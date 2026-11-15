@@ -49,8 +49,8 @@ public enum ShortcutError: Error, Sendable, Equatable {
     /// `fields` names the rejected fields when they are known, and `response` is present only when the API answered.
     case validation(fields: [Field]?, response: Response?)
 
-    /// Too many requests (HTTP 429).
-    case rateLimited(Response)
+    /// Too many requests (HTTP 429). The ``RateLimit`` says when to try again, if the response did. The SDK never retries.
+    case rateLimited(RateLimit, response: Response)
 
     /// The server failed (HTTP 5xx).
     case server(Response)

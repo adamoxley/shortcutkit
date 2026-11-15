@@ -1,4 +1,5 @@
 import Foundation
+import HTTPTypes
 import Transport
 
 /// Turns what went wrong into a `ShortcutError`, for one identity.
@@ -38,10 +39,23 @@ struct ErrorMapper: Sendable {
         case 403: return .forbidden(response)
         case 404: return .notFound(response)
         case 400, 422: return .validation(fields: nil, response: response)
-        case 429: return .rateLimited(response)
+        case 429: return .rateLimited(RateLimit(retryAfter: Self.retryAfter(in: failure.headers)), response: response)
         case 500...599: return .server(response)
         default: return .unexpected(response)
         }
+    }
+
+    /// The `Retry-After` header as a whole number of seconds. A missing header, or one in the date form, gives `nil`.
+    private static func retryAfter(in headers: HTTPFields) -> Duration? {
+        guard
+            let value = headers[.retryAfter]?.trimmingCharacters(in: .whitespaces),
+            let seconds = Int(value),
+            seconds >= 0
+        else {
+            return nil
+        }
+
+        return .seconds(seconds)
     }
 
     private static func summary(of error: URLError) -> String {

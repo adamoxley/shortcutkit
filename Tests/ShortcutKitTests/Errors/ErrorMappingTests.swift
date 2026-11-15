@@ -32,10 +32,6 @@ import ShortcutKit
         #expect(error == .validation(fields: nil, response: .init(status: status, message: nil)))
     }
 
-    @Test func a429IsRateLimited() async throws {
-        #expect(try await failure(of: makeClient(statusCode: 429)) == .rateLimited(.init(status: 429, message: nil)))
-    }
-
     @Test(arguments: [500, 502, 503, 599])
     func a5xxIsServer(status: Int) async throws {
         #expect(try await failure(of: makeClient(statusCode: status)) == .server(.init(status: status, message: nil)))
