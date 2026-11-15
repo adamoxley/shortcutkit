@@ -1,4 +1,5 @@
 import Foundation
+import ShortcutKitTesting
 import Testing
 import Transport
 import ShortcutKit
@@ -103,7 +104,6 @@ import ShortcutKit
     }
 
     private func fixture(named name: String) throws -> Data {
-        let url = try #require(Bundle.module.url(forResource: name, withExtension: "json"))
-        return try Data(contentsOf: url)
+        try Fixture.data(named: name, in: .module)
     }
 }

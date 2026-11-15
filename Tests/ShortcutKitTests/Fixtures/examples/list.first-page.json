@@ -1,0 +1,7 @@
+{
+  "entities": [
+    { "id": "item-1", "name": "First" },
+    { "id": "item-2", "name": "Second" }
+  ],
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/items?cursor=abc"
+}
