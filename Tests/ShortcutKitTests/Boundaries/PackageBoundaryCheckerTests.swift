@@ -34,6 +34,12 @@ import Testing
         #expect(PackageBoundary.forbiddenReferences(in: source) == ["NetworkKit"])
     }
 
+    @Test func flagsAStorageAPI() {
+        let source = "UserDefaults.standard.set(token, forKey: \"token\")\nlet manager = FileManager.default\n// Keychain"
+
+        #expect(PackageBoundary.storageReferences(in: source) == ["UserDefaults", "FileManager"])
+    }
+
     @Test func flagsAPublicOrOpenDeclaration() {
         let source = """
         public struct A {}

@@ -34,6 +34,21 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
+    @Test(arguments: ["ShortcutKit", "Transport"])
+    func neverPersistsAnything(target: String) throws {
+        var violations: [String] = []
+
+        for file in try PackageBoundary.sourceFiles(ofTarget: target) {
+            let source = try String(contentsOf: file, encoding: .utf8)
+
+            for name in PackageBoundary.storageReferences(in: source) {
+                violations.append("\(file.lastPathComponent) uses \(name)")
+            }
+        }
+
+        #expect(violations.isEmpty, "\(violations)")
+    }
+
     @Test func declaresOnlySwiftHTTPTypesAsAnExternalDependency() throws {
         let manifest = try PackageBoundary.manifest()
 
