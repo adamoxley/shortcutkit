@@ -177,6 +177,22 @@ import Transport
         }
     }
 
+    // MARK: - Diagnostics
+
+    @Test func theCredentialNeverAppearsInADescriptionOrADump() {
+        let client = HTTPClient(
+            baseURL: URL(string: "https://api.example.com/api/v4")!,
+            authorization: "Bearer s3cr3t-token",
+            pathPrefix: "workspace"
+        )
+        var dumped = ""
+        dump(client, to: &dumped)
+
+        for text in [client.description, String(describing: client), String(reflecting: client), dumped] {
+            #expect(!text.contains("s3cr3t-token"), "\(text)")
+        }
+    }
+
     // MARK: - Cancellation
 
     @Test func cancellationPropagates() async throws {

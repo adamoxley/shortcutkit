@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Cancellation is Swift's `CancellationError`, never a case here. The SDK takes no action on any error: it does not
 /// retry, sign out or store anything, so what to do is up to the caller.
-public enum ShortcutError: Error, Sendable, Equatable {
+public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// What the API answered with. Present on an error that came from an HTTP response.
     public struct Response: Sendable, Equatable {
         /// The HTTP status code.
@@ -65,4 +65,34 @@ public enum ShortcutError: Error, Sendable, Equatable {
     /// The response could not be decoded. `location` says where, as a type and key path, and never includes the
     /// payload.
     case decoding(location: String)
+
+    /// A short description that never includes a token. The message in a response was already made safe.
+    public var description: String {
+        switch self {
+        case .unauthorized(let identity, let response):
+            "unauthorized for \(identity)\(Self.text(of: response))"
+        case .forbidden(let response):
+            "forbidden\(Self.text(of: response))"
+        case .notFound(let response):
+            "not found\(Self.text(of: response))"
+        case .validation(let fields, let response):
+            "invalid request\(fields.map { " (\($0.map(\.name).joined(separator: ", ")))" } ?? "")"
+                + (response.map(Self.text(of:)) ?? "")
+        case .rateLimited(_, let response):
+            "rate limited\(Self.text(of: response))"
+        case .server(let response):
+            "server error\(Self.text(of: response))"
+        case .unexpected(let response):
+            "unexpected response\(Self.text(of: response))"
+        case .transport(let summary):
+            "transport failure: \(summary)"
+        case .decoding(let location):
+            "decoding failure: \(location)"
+        }
+    }
+
+    private static func text(of response: Response) -> String {
+        let message = response.message.map { ": \($0)" } ?? ""
+        return " (HTTP \(response.status))\(message)"
+    }
 }

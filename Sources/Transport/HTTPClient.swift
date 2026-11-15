@@ -2,7 +2,7 @@ import Foundation
 import HTTPTypes
 import HTTPTypesFoundation
 
-package struct HTTPClient: Sendable {
+package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable {
     private let baseURL: URL
     private let authorization: String
     private let pathPrefix: String?
@@ -24,6 +24,22 @@ package struct HTTPClient: Sendable {
         self.pathPrefix = pathPrefix
         self.session = session
         self.decoder = decoder
+    }
+
+    package var description: String {
+        "HTTPClient(baseURL: \(baseURL), authorization: \(Redaction.replacement))"
+    }
+
+    package var customMirror: Mirror {
+        Mirror(
+            self,
+            children: [
+                "baseURL": baseURL,
+                "authorization": Redaction.replacement,
+                "pathPrefix": pathPrefix as Any
+            ],
+            displayStyle: .struct
+        )
     }
 
     @discardableResult

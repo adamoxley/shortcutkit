@@ -5,7 +5,7 @@ import Transport
 ///
 /// Every request carries that identity's token and workspace. A new sign-in is a new identity and so a new client,
 /// and two clients never share state.
-public struct ShortcutClient: Sendable {
+public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectable {
     /// The identity every request from this client is made with.
     public let identity: Identity
 
@@ -30,6 +30,15 @@ public struct ShortcutClient: Sendable {
                 observer: configuration.observer
             )
         )
+    }
+
+    public var description: String {
+        "ShortcutClient(identity: \(identity))"
+    }
+
+    /// What `dump` shows: the identity, which is itself redacted, and nothing that holds the token.
+    public var customMirror: Mirror {
+        Mirror(self, children: ["identity": identity], displayStyle: .struct)
     }
 
     package func perform<R: APIRequest>(_ request: R) async throws -> R.Response where R.Response: Decodable {

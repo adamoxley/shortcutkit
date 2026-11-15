@@ -41,7 +41,7 @@ import ShortcutKit
         let all = events.all
         #expect(all.count == 2)
 
-        guard case .request(let method, let requested) = all[0],
+        guard case .request(let method, let requested, _) = all[0],
               case .response(let responded, let status) = all[1] else {
             Issue.record("Expected a request event and a response event, saw \(all)")
             return

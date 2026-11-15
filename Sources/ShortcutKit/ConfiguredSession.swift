@@ -12,7 +12,11 @@ struct ConfiguredSession: HTTPSessioning {
         request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
 
         let url = request.url ?? URL(string: "about:blank")!
-        observer?.send(.request(method: request.httpMethod ?? "GET", url: url))
+        observer?.send(.request(
+            method: request.httpMethod ?? "GET",
+            url: url,
+            headers: Redaction.redactedHeaders(request.allHTTPHeaderFields ?? [:])
+        ))
 
         do {
             let result = try await transport.data(for: request)

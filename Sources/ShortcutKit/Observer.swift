@@ -5,8 +5,8 @@ import Foundation
 public struct Observer: Sendable {
     /// Something that happened to a request.
     public enum Event: Sendable {
-        /// A request is about to be sent.
-        case request(method: String, url: URL)
+        /// A request is about to be sent. `headers` has the value of every credential header replaced.
+        case request(method: String, url: URL, headers: [String: String])
 
         /// A response arrived, whatever its status.
         case response(url: URL, status: Int)
