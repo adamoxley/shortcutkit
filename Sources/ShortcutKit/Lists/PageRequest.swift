@@ -1,0 +1,48 @@
+import Foundation
+import Transport
+
+/// A request for one page of a list, and the one place that decides what the request carries.
+///
+/// The API rejects (with a 422) a request that carries a cursor together with anything but `fields`. So a first page
+/// carries the caller's parameters and `fields`, and a next page, made with ``next(cursor:)``, carries only the
+/// `cursor` and `fields`. The next page's request has no way to hold the caller's parameters, so no operation can build
+/// a cursor request with extra ones. The cursor already stands for the limit, order and filters of the first page.
+package struct PageRequest<Item: Projection>: APIRequest {
+    package typealias Response = Page<Item>
+
+    package let method: HTTPMethod = .get
+    package let path: String
+    package let pathScope: APIRequestPathScope
+
+    private let parameters: [URLQueryItem]
+    private let cursor: String?
+
+    /// A request for the first page.
+    ///
+    /// - Parameters:
+    ///   - path: The path of the list, such as `/epics`.
+    ///   - parameters: The caller's parameters, such as `limit` and ordering. `fields` is added from the projection.
+    package init(path: String, parameters: [URLQueryItem] = [], scope: APIRequestPathScope = .scoped) {
+        self.init(path: path, pathScope: scope, parameters: parameters, cursor: nil)
+    }
+
+    private init(path: String, pathScope: APIRequestPathScope, parameters: [URLQueryItem], cursor: String?) {
+        self.path = path
+        self.pathScope = pathScope
+        self.parameters = parameters
+        self.cursor = cursor
+    }
+
+    /// A request for the page that follows one, carrying only `cursor` and `fields`.
+    package func next(cursor: String) -> PageRequest {
+        PageRequest(path: path, pathScope: pathScope, parameters: [], cursor: cursor)
+    }
+
+    package var queryItems: [URLQueryItem] {
+        if let cursor {
+            return [URLQueryItem(name: "cursor", value: cursor), Item.fieldsQuery]
+        }
+
+        return parameters + [Item.fieldsQuery]
+    }
+}
