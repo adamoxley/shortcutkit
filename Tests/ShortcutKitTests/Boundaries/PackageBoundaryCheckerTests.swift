@@ -1,0 +1,67 @@
+import Testing
+
+/// The checks must fail when a rule is broken, so each is tried on source that breaks it.
+@Suite struct PackageBoundaryCheckerTests {
+    @Test func findsEveryKindOfImport() {
+        let source = """
+        import Foundation
+        @preconcurrency import HTTPTypes
+        import struct Foundation.URL
+        public import SwiftUI
+        @_exported import UIKit
+        """
+
+        #expect(PackageBoundary.importedModules(in: source) == ["Foundation", "HTTPTypes", "Foundation", "SwiftUI", "UIKit"])
+    }
+
+    @Test func flagsAnImportOutsideTheAllowedSet() {
+        let source = "import Foundation\nimport SwiftUI\nimport NetworkKit"
+        let violations = PackageBoundary.disallowedImports(in: source, allowed: ["Foundation"])
+
+        #expect(violations == ["SwiftUI", "NetworkKit"])
+    }
+
+    @Test func ignoresImportsAndNamesInComments() {
+        let source = "// import UIKit\n// copied from NetworkKit\nimport Foundation"
+
+        #expect(PackageBoundary.disallowedImports(in: source, allowed: ["Foundation"]).isEmpty)
+        #expect(PackageBoundary.forbiddenReferences(in: source).isEmpty)
+    }
+
+    @Test func flagsACodeReferenceToAnotherLocalPackage() {
+        let source = "let client = NetworkKit.HTTPClient.self"
+
+        #expect(PackageBoundary.forbiddenReferences(in: source) == ["NetworkKit"])
+    }
+
+    @Test func flagsAPublicOrOpenDeclaration() {
+        let source = """
+        public struct A {}
+        open class B {}
+        package struct C {}
+        struct D {}
+        // public struct E {}
+        """
+
+        #expect(PackageBoundary.publicDeclarations(in: source).count == 2)
+    }
+
+    @Test func flagsAnExtraOrLocalDependency() {
+        let manifest = """
+        dependencies: [
+            .package(url: "https://github.com/apple/swift-http-types", from: "1.0.0"),
+            .package(url: "https://github.com/example/other", from: "1.0.0"),
+            .package(path: "../NetworkKit"),
+        ],
+        """
+
+        #expect(PackageBoundary.packageDependencies(in: manifest).count == 3)
+        #expect(PackageBoundary.disallowedDependencies(in: manifest).count == 2)
+    }
+
+    @Test func acceptsTheAllowedDependencyAlone() {
+        let manifest = #".package(url: "https://github.com/apple/swift-http-types", from: "1.0.0")"#
+
+        #expect(PackageBoundary.disallowedDependencies(in: manifest).isEmpty)
+    }
+}
