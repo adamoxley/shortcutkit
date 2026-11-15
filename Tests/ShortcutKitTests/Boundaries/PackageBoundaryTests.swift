@@ -49,6 +49,13 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
+    @Test func shortcutErrorHasNoCancellationCase() throws {
+        let file = PackageBoundary.packageRoot.appending(path: "Sources/ShortcutKit/ShortcutError.swift")
+        let source = try String(contentsOf: file, encoding: .utf8)
+
+        #expect(PackageBoundary.cancellationCases(in: source).isEmpty)
+    }
+
     @Test func offersNoRetryOption() throws {
         var violations: [String] = []
 

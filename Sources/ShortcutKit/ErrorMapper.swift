@@ -6,9 +6,16 @@ import Transport
 struct ErrorMapper: Sendable {
     let identity: Identity
 
-    /// The error to throw for `error`. Cancellation is not an SDK error, so it is returned unchanged.
+    /// The error to throw for `error`.
+    ///
+    /// Being cancelled is not an API failure, so a cancelled task and a cancelled URL request both come out as
+    /// Swift's `CancellationError`, never as a `ShortcutError`.
     func map(_ error: Error) -> Error {
-        if error is ShortcutError || error.isCancellation {
+        if error.isCancellation {
+            return CancellationError()
+        }
+
+        if error is ShortcutError {
             return error
         }
 

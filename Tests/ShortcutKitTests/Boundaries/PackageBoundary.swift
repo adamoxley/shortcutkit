@@ -95,6 +95,13 @@ enum PackageBoundary {
         }
     }
 
+    /// Enum cases named for cancellation. Being cancelled is Swift's `CancellationError`, never an SDK error case.
+    static func cancellationCases(in source: String) -> [String] {
+        codeLines(of: source).filter { line in
+            line.range(of: #"\bcase\s+\w*[Cc]ancel"#, options: .regularExpression) != nil
+        }
+    }
+
     static func publicDeclarations(in source: String) -> [String] {
         codeLines(of: source).filter { line in
             line.range(of: #"\b(public|open)\b"#, options: .regularExpression) != nil

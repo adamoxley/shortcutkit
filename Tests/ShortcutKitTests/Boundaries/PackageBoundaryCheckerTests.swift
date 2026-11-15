@@ -40,6 +40,12 @@ import Testing
         #expect(PackageBoundary.storageReferences(in: source) == ["UserDefaults", "FileManager"])
     }
 
+    @Test func flagsACancellationCase() {
+        let source = "enum E {\n    case transport\n    case cancelled\n    case requestCancelled(String)\n    // case cancelled\n}"
+
+        #expect(PackageBoundary.cancellationCases(in: source).count == 2)
+    }
+
     @Test func flagsARetryOption() {
         let source = "public var maxRetries = 3\nlet retryPolicy = Policy()\n// retries are the caller's choice"
 
