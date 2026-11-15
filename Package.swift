@@ -39,7 +39,8 @@ let package = Package(
         ),
         .testTarget(
             name: "ShortcutKitTests",
-            dependencies: ["ShortcutKit", "ShortcutKitTesting"]
+            dependencies: ["ShortcutKit", "ShortcutKitTesting", "Transport"],
+            resources: [.process("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v6]

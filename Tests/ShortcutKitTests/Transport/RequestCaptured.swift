@@ -1,0 +1,1 @@
+struct RequestCaptured: Error {}
