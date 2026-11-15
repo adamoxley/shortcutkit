@@ -1,0 +1,11 @@
+{
+  "current_items": 2,
+  "current_page": 2,
+  "total_items": 5,
+  "total_pages": 3,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/items?cursor=def456",
+  "entities": [
+    { "id": 3, "name": "Third" },
+    { "id": 4, "name": "Fourth" }
+  ]
+}
