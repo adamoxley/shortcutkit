@@ -1,0 +1,71 @@
+import Foundation
+import Testing
+import ShortcutKit
+
+/// An update type used only to check how changes reach the wire.
+private struct SampleUpdate: Encodable {
+    var name: Change<String> = .unchanged
+    var archived: Change<Bool> = .unchanged
+    var deadline: NullableChange<String> = .unchanged
+    var estimate: NullableChange<Int> = .unchanged
+
+    func encode(to encoder: any Encoder) throws {
+        var body = UpdateBody(encoder)
+        try body.write(name, as: "name")
+        try body.write(archived, as: "archived")
+        try body.write(deadline, as: "deadline")
+        try body.write(estimate, as: "estimate")
+    }
+}
+
+@Suite struct ChangeTests {
+    @Test func anUpdateWithNothingChangedSendsNoFields() throws {
+        #expect(try json(SampleUpdate()) == "{}")
+    }
+
+    @Test func aSetFieldIsSentAndAnUntouchedOneIsAbsent() throws {
+        let update = SampleUpdate(name: .set("New"))
+
+        #expect(try json(update) == #"{"name":"New"}"#)
+    }
+
+    @Test func aClearedNullableFieldIsSentAsNullAndOthersAreUntouched() throws {
+        let update = SampleUpdate(name: .set("New"), deadline: .clear)
+
+        #expect(try json(update) == #"{"deadline":null,"name":"New"}"#)
+    }
+
+    @Test func aNullableFieldCanBeSetAsWellAsCleared() throws {
+        let update = SampleUpdate(deadline: .set("2026-11-13"), estimate: .clear)
+
+        #expect(try json(update) == #"{"deadline":"2026-11-13","estimate":null}"#)
+    }
+
+    @Test func aSetFalseOrZeroIsSentAndNotTreatedAsAbsent() throws {
+        let update = SampleUpdate(archived: .set(false), estimate: .set(0))
+
+        #expect(try json(update) == #"{"archived":false,"estimate":0}"#)
+    }
+
+    @Test func changesCompareByTheirValue() {
+        #expect(Change.set(1) == Change.set(1))
+        #expect(Change.set(1) != Change.unchanged)
+        #expect(NullableChange<Int>.clear == NullableChange<Int>.clear)
+        #expect(NullableChange.set("a") != NullableChange.clear)
+    }
+
+    @Test func changesAreSendable() {
+        let change: any Sendable = Change.set("x")
+        let nullable: any Sendable = NullableChange<String>.clear
+
+        #expect(change is Change<String>)
+        #expect(nullable is NullableChange<String>)
+    }
+
+    private func json(_ update: SampleUpdate) throws -> String {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+
+        return String(data: try encoder.encode(update), encoding: .utf8) ?? ""
+    }
+}
