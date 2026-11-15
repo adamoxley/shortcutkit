@@ -28,7 +28,8 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
                 transport: configuration.transport,
                 userAgent: configuration.userAgent,
                 observer: configuration.observer
-            )
+            ),
+            decoder: ResponseDecoder.make()
         )
     }
 
