@@ -1,7 +1,6 @@
 import Foundation
 import Testing
 import ShortcutKit
-import ShortcutKitTesting
 
 private struct StoryRef: Decodable, Sendable, Equatable {
     let id: Int

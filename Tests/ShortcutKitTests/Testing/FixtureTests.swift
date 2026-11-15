@@ -1,7 +1,6 @@
 import Foundation
 import Testing
 import ShortcutKit
-import ShortcutKitTesting
 
 @Suite struct FixtureTests {
     @Test func aFixtureIsLoadedByName() throws {

@@ -3,7 +3,7 @@ import Testing
 
 /// The rules for the real package. A failure names the file and what broke the rule.
 @Suite struct PackageBoundaryTests {
-    @Test(arguments: ["ShortcutKit", "Transport", "ShortcutKitTesting"])
+    @Test(arguments: ["ShortcutKit", "Transport"])
     func importsOnlyWhatTheTargetMayUse(target: String) throws {
         let allowed = try #require(PackageBoundary.allowedImports[target])
         var violations: [String] = []
@@ -19,8 +19,8 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
-    @Test(arguments: ["ShortcutKit", "Transport", "ShortcutKitTesting"])
-    func neverNamesTheAppUIFrameworksOrOtherLocalPackages(target: String) throws {
+    @Test(arguments: ["ShortcutKit", "Transport"])
+    func neverNamesAUIFramework(target: String) throws {
         var violations: [String] = []
 
         for file in try PackageBoundary.sourceFiles(ofTarget: target) {
@@ -47,13 +47,6 @@ import Testing
         }
 
         #expect(violations.isEmpty, "\(violations)")
-    }
-
-    @Test func theSDKDoesNotDependOnItsTestingProduct() throws {
-        let manifest = try PackageBoundary.manifest()
-        let declaration = try #require(PackageBoundary.targetDeclaration(named: "ShortcutKit", in: manifest))
-
-        #expect(!declaration.contains("ShortcutKitTesting"), "\(declaration)")
     }
 
     @Test func shortcutErrorHasNoCancellationCase() throws {

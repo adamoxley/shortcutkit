@@ -2,21 +2,14 @@ import Foundation
 
 /// Reads the package's own sources and manifest, so its boundaries are checked by `swift test` and not by convention.
 enum PackageBoundary {
-    /// Modules a target may import. Anything else, including UI frameworks, the app and other local packages, is a
-    /// violation.
+    /// Modules a target may import. Anything else, including UI frameworks and other packages, is a violation.
     static let allowedImports: [String: Set<String>] = [
         "ShortcutKit": ["Foundation", "HTTPTypes", "HTTPTypesFoundation", "Transport"],
-        "Transport": ["Foundation", "HTTPTypes", "HTTPTypesFoundation"],
-        "ShortcutKitTesting": [
-            "Foundation", "HTTPTypes", "HTTPTypesFoundation", "ShortcutKit", "Transport", "Synchronization", "Testing"
-        ]
+        "Transport": ["Foundation", "HTTPTypes", "HTTPTypesFoundation"]
     ]
 
-    /// Names that must not appear in package code at all.
-    static let forbiddenNames = [
-        "SwiftUI", "UIKit", "AppKit", "WidgetKit",
-        "NetworkKit", "DesignKit", "MarkdownKit", "SearchKit", "Storage"
-    ]
+    /// UI frameworks, which must not appear in package code at all, so the SDK stays free of any UI.
+    static let forbiddenNames = ["SwiftUI", "UIKit", "AppKit", "WidgetKit"]
 
     /// Storage APIs the SDK must not use, since it holds a token only in memory and never persists anything.
     static let storageNames = ["UserDefaults", "SecItem", "Keychain", "FileManager"]
@@ -44,7 +37,7 @@ enum PackageBoundary {
         try String(contentsOf: packageRoot.appending(path: "Package.swift"), encoding: .utf8)
     }
 
-    /// The source with `//` comment lines removed, since comments may name NetworkKit or say "public".
+    /// The source with `//` comment lines removed, since comments may name a UI framework or say "public".
     static func codeLines(of source: String) -> [String] {
         source
             .split(separator: "\n", omittingEmptySubsequences: false)
@@ -118,16 +111,6 @@ enum PackageBoundary {
         return regex.matches(in: manifest, range: range).compactMap { match in
             Range(match.range, in: manifest).map { String(manifest[$0]) }
         }
-    }
-
-    /// The text of a target's declaration in a manifest, from `.target(` to its closing parenthesis.
-    static func targetDeclaration(named name: String, in manifest: String) -> String? {
-        let regex = try! NSRegularExpression(pattern: #"\.target\(\s*name:\s*"\#(name)"[^)]*\)"#)
-        let range = NSRange(manifest.startIndex..., in: manifest)
-
-        return regex.firstMatch(in: manifest, range: range)
-            .flatMap { Range($0.range, in: manifest) }
-            .map { String(manifest[$0]) }
     }
 
     static func disallowedDependencies(in manifest: String) -> [String] {

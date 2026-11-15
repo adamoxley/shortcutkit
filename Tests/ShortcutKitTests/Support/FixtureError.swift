@@ -1,14 +1,14 @@
 import Foundation
 
 /// Why a fixture could not be loaded. The message always names the fixture.
-public enum FixtureError: Error, Equatable, CustomStringConvertible, LocalizedError {
+enum FixtureError: Error, Equatable, CustomStringConvertible, LocalizedError {
     /// No `Fixtures/<name>.json` file is in the bundle.
     case missing(name: String)
 
     /// The file exists but could not be read.
     case unreadable(name: String)
 
-    public var description: String {
+    var description: String {
         switch self {
         case .missing(let name):
             "Fixture \"\(name)\" was not found. Looked for Fixtures/\(name).json in the test bundle."
@@ -17,7 +17,7 @@ public enum FixtureError: Error, Equatable, CustomStringConvertible, LocalizedEr
         }
     }
 
-    public var errorDescription: String? {
+    var errorDescription: String? {
         description
     }
 }

@@ -9,14 +9,14 @@ import Foundation
 /// ```swift
 /// let body = try Fixture.data(named: "epics/list.first-page", in: .module)
 /// ```
-public enum Fixture {
+enum Fixture {
     /// The contents of the fixture called `name`.
     ///
     /// - Parameters:
     ///   - name: The path under `Fixtures`, without the `.json` extension.
     ///   - bundle: The bundle that holds the fixtures, which for a test target is `Bundle.module`.
-    /// - Throws: ``FixtureError`` naming the fixture, if it is missing or cannot be read.
-    public static func data(named name: String, in bundle: Bundle) throws -> Data {
+    /// - Throws: `FixtureError` naming the fixture, if it is missing or cannot be read.
+    static func data(named name: String, in bundle: Bundle) throws -> Data {
         let parts = name.split(separator: "/").map(String.init)
 
         guard let file = parts.last else {

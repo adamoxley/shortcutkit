@@ -25,7 +25,9 @@ final class DropCapture: @unchecked Sendable {
 
     func run<Result>(_ body: () async throws -> Result) async rethrows -> Result {
         try await DropReport.$sink.withValue(sink) {
-            try await DropReport.$trap.withValue(trap, operation: body)
+            try await DropReport.$trap.withValue(trap) {
+                try await body()
+            }
         }
     }
 

@@ -15,48 +15,29 @@ import Testing
     }
 
     @Test func flagsAnImportOutsideTheAllowedSet() {
-        let source = "import Foundation\nimport SwiftUI\nimport NetworkKit"
+        let source = "import Foundation\nimport SwiftUI\nimport Alamofire"
         let violations = PackageBoundary.disallowedImports(in: source, allowed: ["Foundation"])
 
-        #expect(violations == ["SwiftUI", "NetworkKit"])
+        #expect(violations == ["SwiftUI", "Alamofire"])
     }
 
     @Test func ignoresImportsAndNamesInComments() {
-        let source = "// import UIKit\n// copied from NetworkKit\nimport Foundation"
+        let source = "// import UIKit\n// SwiftUI is not used here\nimport Foundation"
 
         #expect(PackageBoundary.disallowedImports(in: source, allowed: ["Foundation"]).isEmpty)
         #expect(PackageBoundary.forbiddenReferences(in: source).isEmpty)
     }
 
     @Test func flagsACodeReferenceToAnotherLocalPackage() {
-        let source = "let client = NetworkKit.HTTPClient.self"
+        let source = "let view = SwiftUI.Text.self"
 
-        #expect(PackageBoundary.forbiddenReferences(in: source) == ["NetworkKit"])
+        #expect(PackageBoundary.forbiddenReferences(in: source) == ["SwiftUI"])
     }
 
     @Test func flagsAStorageAPI() {
         let source = "UserDefaults.standard.set(token, forKey: \"token\")\nlet manager = FileManager.default\n// Keychain"
 
         #expect(PackageBoundary.storageReferences(in: source) == ["UserDefaults", "FileManager"])
-    }
-
-    @Test func readsATargetDeclarationAndFlagsADependencyOnTesting() {
-        let manifest = """
-        .target(
-            name: "ShortcutKit",
-            dependencies: ["Transport", "ShortcutKitTesting"]
-        ),
-        .target(
-            name: "ShortcutKitTesting",
-            dependencies: ["ShortcutKit"]
-        ),
-        """
-        let sdk = PackageBoundary.targetDeclaration(named: "ShortcutKit", in: manifest)
-        let testing = PackageBoundary.targetDeclaration(named: "ShortcutKitTesting", in: manifest)
-
-        #expect(sdk?.contains("ShortcutKitTesting") == true)
-        #expect(testing?.contains("dependencies: [\"ShortcutKit\"]") == true)
-        #expect(PackageBoundary.targetDeclaration(named: "Missing", in: manifest) == nil)
     }
 
     @Test func flagsACancellationCase() {
@@ -88,7 +69,7 @@ import Testing
         dependencies: [
             .package(url: "https://github.com/apple/swift-http-types", from: "1.0.0"),
             .package(url: "https://github.com/example/other", from: "1.0.0"),
-            .package(path: "../NetworkKit"),
+            .package(path: "../OtherPackage"),
         ],
         """
 

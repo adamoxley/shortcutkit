@@ -5,8 +5,8 @@ import Testing
 
 /// A transport for tests that answers from a script, so code built on the SDK runs without a network.
 ///
-/// Script what each request should get with ``script(_:reply:times:)``, build a client with it as the transport, and
-/// read back what was sent with ``requests``. A request nothing in the script matches fails the test loudly, instead
+/// Script what each request should get with `script(_:reply:times:)`, build a client with it as the transport, and
+/// read back what was sent with `requests`. A request nothing in the script matches fails the test loudly, instead
 /// of getting some default.
 ///
 /// ```swift
@@ -18,9 +18,9 @@ import Testing
 ///     configuration: Configuration(transport: transport)
 /// )
 /// ```
-public final class MockTransport: HTTPTransport, Sendable {
+final class MockTransport: HTTPTransport, Sendable {
     /// Which requests a scripted reply is for. A request must satisfy every part that is set.
-    public struct Matcher: Sendable {
+    struct Matcher: Sendable {
         let method: String?
         let path: String?
         let predicate: (@Sendable (URLRequest) -> Bool)?
@@ -29,7 +29,7 @@ public final class MockTransport: HTTPTransport, Sendable {
         ///   - method: The HTTP method, such as `GET`. `nil` matches any.
         ///   - path: The full URL path, such as `/api/v4/acme/epics`. `nil` matches any.
         ///   - predicate: Any further condition, for example on the query. `nil` adds none.
-        public init(
+        init(
             method: String? = nil,
             path: String? = nil,
             where predicate: (@Sendable (URLRequest) -> Bool)? = nil
@@ -53,7 +53,7 @@ public final class MockTransport: HTTPTransport, Sendable {
     }
 
     /// What a matching request gets back.
-    public enum Reply: Sendable {
+    enum Reply: Sendable {
         /// A response with this status, headers and body.
         case response(status: Int, headers: [String: String], body: Data)
 
@@ -61,19 +61,19 @@ public final class MockTransport: HTTPTransport, Sendable {
         case failure(any Error)
 
         /// A response whose body is `json`.
-        public static func json(_ json: String, status: Int = 200, headers: [String: String] = [:]) -> Reply {
+        static func json(_ json: String, status: Int = 200, headers: [String: String] = [:]) -> Reply {
             .response(status: status, headers: headers, body: Data(json.utf8))
         }
 
         /// A response with no body, such as a `204`.
-        public static func empty(status: Int = 204, headers: [String: String] = [:]) -> Reply {
+        static func empty(status: Int = 204, headers: [String: String] = [:]) -> Reply {
             .response(status: status, headers: headers, body: Data())
         }
     }
 
     /// Thrown, after failing the test, for a request nothing in the script matches.
-    public struct UnscriptedRequest: Error, CustomStringConvertible {
-        public let description: String
+    struct UnscriptedRequest: Error, CustomStringConvertible {
+        let description: String
     }
 
     private struct Entry {
@@ -88,8 +88,12 @@ public final class MockTransport: HTTPTransport, Sendable {
     }
 
     private let state = Mutex(State())
+    private let report: @Sendable (String) -> Void
 
-    public init() {}
+    /// - Parameter report: Told of each request nothing in the script matches. By default it fails the running test.
+    init(report: @escaping @Sendable (String) -> Void = { Issue.record(Comment(rawValue: $0)) }) {
+        self.report = report
+    }
 
     /// Adds a scripted reply. The first entry that matches a request and has uses left answers it.
     ///
@@ -97,16 +101,16 @@ public final class MockTransport: HTTPTransport, Sendable {
     ///   - matcher: Which requests the reply is for.
     ///   - reply: What they get back.
     ///   - times: How many requests it answers, or `nil` for any number.
-    public func script(_ matcher: Matcher, reply: Reply, times: Int? = nil) {
+    func script(_ matcher: Matcher, reply: Reply, times: Int? = nil) {
         state.withLock { $0.entries.append(Entry(matcher: matcher, reply: reply, remaining: times)) }
     }
 
     /// Every request received, in the order it arrived.
-    public var requests: [URLRequest] {
+    var requests: [URLRequest] {
         state.withLock { $0.requests }
     }
 
-    public func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         let reply = state.withLock { state -> Reply? in
             state.requests.append(request)
 
@@ -125,7 +129,7 @@ public final class MockTransport: HTTPTransport, Sendable {
 
         guard let reply else {
             let description = "MockTransport received an unscripted request: \(Self.summary(of: request))"
-            Issue.record(Comment(rawValue: description))
+            report(description)
             throw UnscriptedRequest(description: description)
         }
 

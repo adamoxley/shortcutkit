@@ -24,7 +24,7 @@ Follow these steps for each operation, and for each case worth recording, such a
 
 ### 1. Read the spec
 
-Open `docs/shortcut-api-v4-openapi.json` and find the operation. Note its path, parameters, request body and the
+Open the Shortcut REST API v4 OpenAPI spec and find the operation. Note its path, parameters, request body and the
 response it declares. This is the **Spec** record.
 
 ### 2. Record a response
@@ -83,7 +83,7 @@ Script the fixture, run the operation through a client, then check what was sent
 The epics operation here stands for any operation, and arrives with the Epics epic. A runnable version of the same
 pattern is in `RecordedResponseExampleTests`.
 
-Use ``expectRequest(_:method:path:query:headers:json:sourceLocation:)`` for the request and ordinary expectations for
+Use `expectRequest(_:method:path:query:headers:json:sourceLocation:)` for the request and ordinary expectations for
 the result. A request the script does not cover fails the test, so a changed request cannot pass quietly.
 
 ## Record a discrepancy

@@ -18,20 +18,22 @@ import Testing
 /// ```
 ///
 /// - Parameters:
-///   - request: The request to check, for example one recorded by ``MockTransport``. `nil` fails.
+///   - request: The request to check, for example one recorded by `MockTransport`. `nil` fails.
 ///   - method: The HTTP method, such as `PATCH`.
 ///   - path: The full URL path, such as `/api/v4/acme/epics/12`.
 ///   - query: Every query item the request must have, as name and value, and no others.
 ///   - headers: Headers that must match. Names are compared ignoring case, and other headers are ignored.
 ///   - json: The JSON body the request must have. Key order and whitespace do not matter.
-public func expectRequest(
+///   - report: Told of each difference. By default it fails the running test.
+func expectRequest(
     _ request: URLRequest?,
     method: String? = nil,
     path: String? = nil,
     query: [String: String]? = nil,
     headers: [String: String] = [:],
     json: String? = nil,
-    sourceLocation: SourceLocation = #_sourceLocation
+    sourceLocation: SourceLocation = #_sourceLocation,
+    report: (String, SourceLocation) -> Void = { Issue.record(Comment(rawValue: $0), sourceLocation: $1) }
 ) {
     let mismatches = RequestMismatches.find(
         in: request,
@@ -43,6 +45,6 @@ public func expectRequest(
     )
 
     for mismatch in mismatches {
-        Issue.record(Comment(rawValue: mismatch), sourceLocation: sourceLocation)
+        report(mismatch, sourceLocation)
     }
 }

@@ -1,7 +1,6 @@
 import Foundation
 import Testing
 import ShortcutKit
-@testable import ShortcutKitTesting
 
 @Suite struct RequestAssertionTests {
     private static let token = "s3cr3t-token"
@@ -108,10 +107,17 @@ import ShortcutKit
 
     // MARK: - The public assertion
 
-    @Test func aMismatchFailsTheTest() {
-        withKnownIssue("A mismatch must fail the test") {
-            expectRequest(makeRequest(), method: "POST")
+    @Test func aMismatchIsReportedAgainstTheCallersLocation() {
+        var reported: [(message: String, line: Int)] = []
+        let location = #_sourceLocation
+
+        expectRequest(makeRequest(), method: "POST", sourceLocation: location) { message, location in
+            reported.append((message, location.line))
         }
+
+        #expect(reported.count == 1)
+        #expect(reported.first?.message.contains("POST") == true)
+        #expect(reported.first?.line == location.line)
     }
 
     @Test func aMatchDoesNotFailTheTest() {

@@ -1,7 +1,6 @@
-// The HTTP code the SDK needs, copied from NetworkKit (its sources last changed in commit b5734e3).
-// Declarations that were `public` there are `package` here, so nothing in this target is visible to a
-// consumer of the package. NetworkKit itself is not modified.
+// The HTTP layer under ShortcutKit. It builds a URL request from an `APIRequest`, sends it through an
+// `HTTPSessioning`, and throws `HTTPFailure` (status, body and headers) for any response that is not a success. It
+// knows nothing about Shortcut's API or its errors: `ShortcutClient` turns a failure into a `ShortcutError`.
 //
-// Reshaped since the copy: the client takes plain values in place of the token, base URL and path-prefix
-// closures, and a response that is not a success throws `HTTPFailure` with its status, body and headers. There
-// is no unauthorised hook, because the SDK takes no action on an error.
+// The client takes its token, base URL and path prefix as plain values, because a client is bound to one identity for
+// its whole life. Every declaration is `package`, so nothing in this target is visible to a consumer of the package.

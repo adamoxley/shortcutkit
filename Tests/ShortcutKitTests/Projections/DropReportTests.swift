@@ -2,7 +2,6 @@ import Foundation
 import Testing
 import Transport
 import ShortcutKit
-import ShortcutKitTesting
 
 private struct Person: Projection, Equatable {
     let id: Int

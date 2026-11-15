@@ -2,8 +2,8 @@ import Foundation
 
 /// How a client reaches Shortcut and what it reports.
 ///
-/// Every value has a default, so `Configuration()` is the standard setup. There is deliberately no retry option: a
-/// widget and a foreground app have different budgets, so retrying is the caller's choice.
+/// Every value has a default, so `Configuration()` is the standard setup. There is deliberately no retry option: how
+/// much request budget a caller has varies, so retrying is the caller's choice.
 public struct Configuration: Sendable {
     /// The Shortcut API host. The client adds the `api/v4` path itself.
     public var baseURL: URL

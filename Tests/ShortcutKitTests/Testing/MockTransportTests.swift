@@ -1,8 +1,8 @@
 import Foundation
+import Synchronization
 import Testing
 import Transport
 import ShortcutKit
-import ShortcutKitTesting
 
 @Suite struct MockTransportTests {
     @Test func aClientBuiltWithTheMockReturnsAScriptedResponseAndRecordsTheRequest() async throws {
@@ -32,25 +32,26 @@ import ShortcutKitTesting
         #expect(transport.requests.last?.url?.path == "/api/v4/root-resource")
     }
 
-    @Test func anUnscriptedRequestFailsTheTestAndIsStillRecorded() async throws {
-        let transport = MockTransport()
+    @Test func anUnscriptedRequestIsReportedAndStillRecorded() async throws {
+        let reported = Mutex<[String]>([])
+        let transport = MockTransport(report: { message in reported.withLock { $0.append(message) } })
         let client = makeClient(transport)
 
-        await withKnownIssue("An unscripted request must fail the test") {
-            _ = try? await client.perform(GetResourceRequest())
-        }
+        _ = try? await client.perform(GetResourceRequest())
 
+        #expect(reported.withLock { $0 } == ["MockTransport received an unscripted request: GET /api/v4/acme/resource"])
         #expect(transport.requests.count == 1)
     }
 
     @Test func anUnscriptedRequestIsThrownToo() async throws {
-        let transport = MockTransport()
+        let reported = Mutex<[String]>([])
+        let transport = MockTransport(report: { message in reported.withLock { $0.append(message) } })
 
-        await withKnownIssue("An unscripted request must fail the test") {
-            await #expect(throws: MockTransport.UnscriptedRequest.self) {
-                _ = try await transport.data(for: URLRequest(url: URL(string: "https://example.test/path?a=1")!))
-            }
+        await #expect(throws: MockTransport.UnscriptedRequest.self) {
+            _ = try await transport.data(for: URLRequest(url: URL(string: "https://example.test/path?a=1")!))
         }
+
+        #expect(reported.withLock { $0.count } == 1)
     }
 
     @Test func aRequestIsMatchedByMethodAndPathAndAPredicate() async throws {

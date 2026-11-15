@@ -8,8 +8,8 @@ extension MockTransport.Reply {
     ///   - bundle: The bundle that holds the fixtures, which for a test target is `Bundle.module`.
     ///   - status: The HTTP status to answer with. Defaults to 200.
     ///   - headers: Headers to answer with.
-    /// - Throws: ``FixtureError`` naming the fixture, if it is missing or cannot be read.
-    public static func fixture(
+    /// - Throws: `FixtureError` naming the fixture, if it is missing or cannot be read.
+    static func fixture(
         _ name: String,
         in bundle: Bundle,
         status: Int = 200,
