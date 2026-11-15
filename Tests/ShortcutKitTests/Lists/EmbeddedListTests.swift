@@ -73,9 +73,11 @@ private struct SampleEpic: Decodable {
     }
 
     @Test func aTotalOfTheWrongTypeFallsBackLikeAMissingOne() throws {
-        let list = try decode(#"{"total_items":"many","entities":[{"id":1,"name":"A"}]}"#)
+        let capture = DropCapture()
+        let list = try capture.run { try decode(#"{"total_items":"many","entities":[{"id":1,"name":"A"}]}"#) }
 
         #expect(list.total == 1)
+        #expect(capture.drops == [DroppedField(type: "Int", keyPath: "total_items")])
     }
 
     @Test func anItemThatCannotBeDecodedFailsTheList() {

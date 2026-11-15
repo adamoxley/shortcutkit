@@ -183,6 +183,7 @@ import ShortcutKit
         case .request: "request"
         case .response: "response"
         case .failure: "failure"
+        case .fieldDropped: "fieldDropped"
         }
     }
 

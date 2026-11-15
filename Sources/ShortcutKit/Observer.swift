@@ -13,6 +13,10 @@ public struct Observer: Sendable {
 
         /// The request failed before a response arrived, or was cancelled.
         case failure(url: URL)
+
+        /// A field of a response had an unexpected type and was left out, so it reads as missing. It names the type
+        /// that was expected and where the field is, and never the field's value.
+        case fieldDropped(type: String, keyPath: String)
     }
 
     private let handler: @Sendable (Event) -> Void

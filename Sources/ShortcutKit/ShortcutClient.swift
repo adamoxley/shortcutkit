@@ -11,6 +11,7 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
 
     let http: HTTPClient
     private let errors: ErrorMapper
+    private let observer: Observer?
 
     /// Creates a client that talks to Shortcut with `identity`.
     ///
@@ -20,6 +21,7 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
     public init(identity: Identity, configuration: Configuration = Configuration()) {
         self.identity = identity
         errors = ErrorMapper(identity: identity)
+        observer = configuration.observer
         http = HTTPClient(
             baseURL: configuration.baseURL.appending(path: "api/v4"),
             authorization: "Bearer \(identity.token)",
@@ -42,9 +44,18 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
         Mirror(self, children: ["identity": identity], displayStyle: .struct)
     }
 
+    /// Hands each field dropped during a decode to the observer.
+    private var dropSink: @Sendable (DroppedField) -> Void {
+        { [observer] drop in
+            observer?.send(.fieldDropped(type: drop.type, keyPath: drop.keyPath))
+        }
+    }
+
     package func perform<R: APIRequest>(_ request: R) async throws -> R.Response where R.Response: Decodable {
         do {
-            return try await http.perform(request)
+            return try await DropReport.$sink.withValue(dropSink) {
+                try await http.perform(request)
+            }
         } catch {
             throw errors.map(error)
         }
@@ -52,7 +63,9 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
 
     package func perform<R: APIRequest>(_ request: R) async throws where R.Response == Void {
         do {
-            try await http.perform(request)
+            try await DropReport.$sink.withValue(dropSink) {
+                try await http.perform(request)
+            }
         } catch {
             throw errors.map(error)
         }

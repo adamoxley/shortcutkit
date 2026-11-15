@@ -63,13 +63,15 @@ private struct SampleItem: Projection, Equatable {
     }
 
     @Test func aFieldOfTheWrongTypeIsNilAndTheOtherFieldsStillDecode() throws {
-        let item = try decode(#"{"id":1,"name":42,"archived":"yes","created_at":7,"deadline":5}"#)
+        let capture = DropCapture()
+        let item = try capture.run { try decode(#"{"id":1,"name":42,"archived":"yes","created_at":7,"deadline":5}"#) }
 
         #expect(item.id == 1)
         #expect(item.name == nil)
         #expect(item.archived == nil)
         #expect(item.createdAt == nil)
         #expect(item.deadline == .absent)
+        #expect(capture.drops.count == 4)
     }
 
     // MARK: - Required fields
@@ -84,9 +86,11 @@ private struct SampleItem: Projection, Equatable {
     @Test func oneUnexpectedValueDoesNotFailTheItemsAroundIt() throws {
         let json = #"[{"id":1,"name":"A"},{"id":2,"name":99},{"id":3,"name":"C"}]"#
 
-        let items = try ResponseDecoder.make().decode([SampleItem].self, from: Data(json.utf8))
+        let capture = DropCapture()
+        let items = try capture.run { try ResponseDecoder.make().decode([SampleItem].self, from: Data(json.utf8)) }
 
         #expect(items.map(\.id) == [1, 2, 3])
+        #expect(capture.drops == [DroppedField(type: "String", keyPath: "[1].name")])
         #expect(items.map(\.name) == ["A", nil, "C"])
     }
 
@@ -106,7 +110,11 @@ private struct SampleItem: Projection, Equatable {
     }
 
     @Test func aStringThatIsNotADateIsNil() throws {
-        #expect(try decode(#"{"id":1,"created_at":"yesterday"}"#).createdAt == nil)
+        let capture = DropCapture()
+        let item = try capture.run { try decode(#"{"id":1,"created_at":"yesterday"}"#) }
+
+        #expect(item.createdAt == nil)
+        #expect(capture.drops == [DroppedField(type: "Date", keyPath: "created_at")])
     }
 
     // MARK: - The fields requested
