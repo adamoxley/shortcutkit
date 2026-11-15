@@ -40,6 +40,12 @@ import Testing
         #expect(PackageBoundary.storageReferences(in: source) == ["UserDefaults", "FileManager"])
     }
 
+    @Test func flagsARetryOption() {
+        let source = "public var maxRetries = 3\nlet retryPolicy = Policy()\n// retries are the caller's choice"
+
+        #expect(PackageBoundary.retryOptions(in: source) == ["maxRetries", "retryPolicy"])
+    }
+
     @Test func flagsAPublicOrOpenDeclaration() {
         let source = """
         public struct A {}

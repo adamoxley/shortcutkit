@@ -1,7 +1,8 @@
 import Foundation
+import ShortcutKit
 import Transport
 
-final class MockHTTPSession: HTTPSessioning, @unchecked Sendable {
+final class MockHTTPSession: HTTPSessioning, HTTPTransport, @unchecked Sendable {
     private let data: Data
     private let statusCode: Int
 

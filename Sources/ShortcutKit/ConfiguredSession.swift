@@ -1,0 +1,28 @@
+import Foundation
+import Transport
+
+/// Sends each request through the configured transport, with the user agent set and the observer told.
+struct ConfiguredSession: HTTPSessioning {
+    let transport: any HTTPTransport
+    let userAgent: String
+    let observer: Observer?
+
+    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        var request = request
+        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+
+        let url = request.url ?? URL(string: "about:blank")!
+        observer?.send(.request(method: request.httpMethod ?? "GET", url: url))
+
+        do {
+            let result = try await transport.data(for: request)
+            let status = (result.1 as? HTTPURLResponse)?.statusCode ?? 0
+            observer?.send(.response(url: url, status: status))
+
+            return result
+        } catch {
+            observer?.send(.failure(url: url))
+            throw error
+        }
+    }
+}

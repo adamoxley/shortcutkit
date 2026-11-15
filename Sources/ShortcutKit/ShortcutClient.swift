@@ -12,17 +12,21 @@ public struct ShortcutClient: Sendable {
     let http: HTTPClient
 
     /// Creates a client that talks to Shortcut with `identity`.
-    public init(identity: Identity) {
-        self.init(identity: identity, session: URLSession.shared)
-    }
-
-    package init(identity: Identity, session: any HTTPSessioning) {
+    ///
+    /// - Parameters:
+    ///   - identity: The token and workspace every request is made with.
+    ///   - configuration: How requests are sent and observed. Defaults to the standard configuration.
+    public init(identity: Identity, configuration: Configuration = Configuration()) {
         self.identity = identity
         http = HTTPClient(
-            baseURL: Self.apiRoot,
+            baseURL: configuration.baseURL.appending(path: "api/v4"),
             tokenProvider: { "Bearer \(identity.token)" },
             pathPrefixProvider: { identity.workspace },
-            session: session
+            session: ConfiguredSession(
+                transport: configuration.transport,
+                userAgent: configuration.userAgent,
+                observer: configuration.observer
+            )
         )
     }
 
@@ -33,6 +37,4 @@ public struct ShortcutClient: Sendable {
     package func perform<R: APIRequest>(_ request: R) async throws where R.Response == Void {
         try await http.perform(request)
     }
-
-    private static let apiRoot = URL(string: "https://api.app.shortcut.com/api/v4")!
 }

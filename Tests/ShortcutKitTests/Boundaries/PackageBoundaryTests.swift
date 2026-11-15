@@ -49,6 +49,20 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
+    @Test func offersNoRetryOption() throws {
+        var violations: [String] = []
+
+        for file in try PackageBoundary.sourceFiles(ofTarget: "ShortcutKit") {
+            let source = try String(contentsOf: file, encoding: .utf8)
+
+            for name in PackageBoundary.retryOptions(in: source) {
+                violations.append("\(file.lastPathComponent) has \(name)")
+            }
+        }
+
+        #expect(violations.isEmpty, "\(violations)")
+    }
+
     @Test func declaresOnlySwiftHTTPTypesAsAnExternalDependency() throws {
         let manifest = try PackageBoundary.manifest()
 

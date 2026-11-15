@@ -6,7 +6,7 @@ import ShortcutKit
 @Suite struct ShortcutClientTests {
     @Test func aRequestCarriesTheIdentitysTokenAndWorkspace() async throws {
         let session = CapturingHTTPSession()
-        let client = ShortcutClient(identity: Identity(token: "secret-token", workspace: "acme"), session: session)
+        let client = makeClient(token: "secret-token", workspace: "acme", session: session)
 
         _ = try? await client.perform(GetResourceRequest())
 
@@ -17,7 +17,7 @@ import ShortcutKit
 
     @Test func aRootScopeRequestHasNoWorkspaceSegment() async throws {
         let session = CapturingHTTPSession()
-        let client = ShortcutClient(identity: Identity(token: "secret-token", workspace: "acme"), session: session)
+        let client = makeClient(token: "secret-token", workspace: "acme", session: session)
 
         _ = try? await client.perform(GetRootResourceRequest())
 
@@ -28,8 +28,8 @@ import ShortcutKit
     @Test func clientsWithDifferentIdentitiesSendDifferentCredentialsAndShareNothing() async throws {
         let firstSession = CapturingHTTPSession()
         let secondSession = CapturingHTTPSession()
-        let first = ShortcutClient(identity: Identity(token: "first-token", workspace: "one"), session: firstSession)
-        let second = ShortcutClient(identity: Identity(token: "second-token", workspace: "two"), session: secondSession)
+        let first = makeClient(token: "first-token", workspace: "one", session: firstSession)
+        let second = makeClient(token: "second-token", workspace: "two", session: secondSession)
 
         _ = try? await first.perform(GetResourceRequest())
         _ = try? await second.perform(GetResourceRequest())
@@ -47,5 +47,12 @@ import ShortcutKit
         let sendable: any Sendable = client
 
         #expect(sendable is ShortcutClient)
+    }
+
+    private func makeClient(token: String, workspace: String, session: some HTTPTransport) -> ShortcutClient {
+        ShortcutClient(
+            identity: Identity(token: token, workspace: workspace),
+            configuration: Configuration(transport: session)
+        )
     }
 }

@@ -19,6 +19,9 @@ enum PackageBoundary {
     /// Storage APIs the SDK must not use, since it holds a token only in memory and never persists anything.
     static let storageNames = ["UserDefaults", "SecItem", "Keychain", "FileManager"]
 
+    /// Names that would add a retry option. Retrying is the caller's choice, so the SDK offers none.
+    static let retryOptionNames = ["retries", "retryCount", "maxRetries", "retryPolicy", "retryLimit"]
+
     /// The only external dependency the manifest may declare.
     static let allowedDependency = "github.com/apple/swift-http-types"
 
@@ -80,6 +83,14 @@ enum PackageBoundary {
         let code = codeLines(of: source).joined(separator: "\n")
 
         return storageNames.filter { name in
+            code.range(of: #"\b\#(name)\b"#, options: .regularExpression) != nil
+        }
+    }
+
+    static func retryOptions(in source: String) -> [String] {
+        let code = codeLines(of: source).joined(separator: "\n")
+
+        return retryOptionNames.filter { name in
             code.range(of: #"\b\#(name)\b"#, options: .regularExpression) != nil
         }
     }
