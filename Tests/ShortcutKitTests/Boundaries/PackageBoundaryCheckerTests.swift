@@ -40,6 +40,25 @@ import Testing
         #expect(PackageBoundary.storageReferences(in: source) == ["UserDefaults", "FileManager"])
     }
 
+    @Test func readsATargetDeclarationAndFlagsADependencyOnTesting() {
+        let manifest = """
+        .target(
+            name: "ShortcutKit",
+            dependencies: ["Transport", "ShortcutKitTesting"]
+        ),
+        .target(
+            name: "ShortcutKitTesting",
+            dependencies: ["ShortcutKit"]
+        ),
+        """
+        let sdk = PackageBoundary.targetDeclaration(named: "ShortcutKit", in: manifest)
+        let testing = PackageBoundary.targetDeclaration(named: "ShortcutKitTesting", in: manifest)
+
+        #expect(sdk?.contains("ShortcutKitTesting") == true)
+        #expect(testing?.contains("dependencies: [\"ShortcutKit\"]") == true)
+        #expect(PackageBoundary.targetDeclaration(named: "Missing", in: manifest) == nil)
+    }
+
     @Test func flagsACancellationCase() {
         let source = "enum E {\n    case transport\n    case cancelled\n    case requestCancelled(String)\n    // case cancelled\n}"
 

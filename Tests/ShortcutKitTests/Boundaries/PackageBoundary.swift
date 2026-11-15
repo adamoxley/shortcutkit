@@ -7,7 +7,9 @@ enum PackageBoundary {
     static let allowedImports: [String: Set<String>] = [
         "ShortcutKit": ["Foundation", "HTTPTypes", "HTTPTypesFoundation", "Transport"],
         "Transport": ["Foundation", "HTTPTypes", "HTTPTypesFoundation"],
-        "ShortcutKitTesting": ["Foundation", "HTTPTypes", "HTTPTypesFoundation", "ShortcutKit", "Transport"]
+        "ShortcutKitTesting": [
+            "Foundation", "HTTPTypes", "HTTPTypesFoundation", "ShortcutKit", "Transport", "Synchronization", "Testing"
+        ]
     ]
 
     /// Names that must not appear in package code at all.
@@ -116,6 +118,16 @@ enum PackageBoundary {
         return regex.matches(in: manifest, range: range).compactMap { match in
             Range(match.range, in: manifest).map { String(manifest[$0]) }
         }
+    }
+
+    /// The text of a target's declaration in a manifest, from `.target(` to its closing parenthesis.
+    static func targetDeclaration(named name: String, in manifest: String) -> String? {
+        let regex = try! NSRegularExpression(pattern: #"\.target\(\s*name:\s*"\#(name)"[^)]*\)"#)
+        let range = NSRange(manifest.startIndex..., in: manifest)
+
+        return regex.firstMatch(in: manifest, range: range)
+            .flatMap { Range($0.range, in: manifest) }
+            .map { String(manifest[$0]) }
     }
 
     static func disallowedDependencies(in manifest: String) -> [String] {

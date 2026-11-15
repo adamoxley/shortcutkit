@@ -49,6 +49,13 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
+    @Test func theSDKDoesNotDependOnItsTestingProduct() throws {
+        let manifest = try PackageBoundary.manifest()
+        let declaration = try #require(PackageBoundary.targetDeclaration(named: "ShortcutKit", in: manifest))
+
+        #expect(!declaration.contains("ShortcutKitTesting"), "\(declaration)")
+    }
+
     @Test func shortcutErrorHasNoCancellationCase() throws {
         let file = PackageBoundary.packageRoot.appending(path: "Sources/ShortcutKit/ShortcutError.swift")
         let source = try String(contentsOf: file, encoding: .utf8)
