@@ -1,0 +1,9 @@
+{
+  "current_items": 1,
+  "current_page": 3,
+  "total_items": 5,
+  "total_pages": 3,
+  "entities": [
+    { "id": 5, "name": "Fifth" }
+  ]
+}

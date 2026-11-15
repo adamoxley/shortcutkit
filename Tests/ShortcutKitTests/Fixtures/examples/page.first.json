@@ -1,0 +1,11 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 5,
+  "total_pages": 3,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/items?cursor=abc123",
+  "entities": [
+    { "id": 1, "name": "First" },
+    { "id": 2, "name": "Second" }
+  ]
+}
