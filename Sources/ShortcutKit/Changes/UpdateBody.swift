@@ -31,6 +31,21 @@ package struct UpdateBody {
         }
     }
 
+    /// Writes a list field as up to three keys: `name`, `name_add` and `name_remove`. A part that is `nil` has no key.
+    package mutating func write<Element: Encodable>(_ change: CollectionChange<Element>, as name: String) throws {
+        if let replacement = change.replacement {
+            try container.encode(replacement, forKey: key(name))
+        }
+
+        if let additions = change.additions {
+            try container.encode(additions, forKey: key("\(name)_add"))
+        }
+
+        if let removals = change.removals {
+            try container.encode(removals, forKey: key("\(name)_remove"))
+        }
+    }
+
     private func key(_ name: String) -> DynamicKey {
         DynamicKey(stringValue: name)!
     }
