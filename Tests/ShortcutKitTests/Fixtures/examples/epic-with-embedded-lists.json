@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "name": "Example epic",
+  "stories": {
+    "total_items": 42,
+    "current_items": 2,
+    "list_url": "https://app.shortcut.com/acme/epic/1/stories",
+    "entities": [
+      { "id": 11, "name": "First story" },
+      { "id": 12, "name": "Second story" }
+    ]
+  },
+  "owners": {
+    "total_items": 1,
+    "current_items": 1,
+    "list_url": "https://app.shortcut.com/acme/epic/1/owners",
+    "entities": [
+      { "id": "00000000-0000-4000-8000-000000000001", "name": "Ada Example" }
+    ]
+  }
+}
