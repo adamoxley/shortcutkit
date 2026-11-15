@@ -1,5 +1,5 @@
 import Foundation
-import Transport
+import ShortcutKit
 
 /// Compares a request with what a test expects, and says in plain words where they differ.
 enum RequestMismatches {

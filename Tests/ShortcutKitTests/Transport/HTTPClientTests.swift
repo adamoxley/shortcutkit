@@ -1,7 +1,7 @@
 import Foundation
+import ShortcutKit
 import HTTPTypes
 import Testing
-import Transport
 
 @Suite struct HTTPClientTests {
 
@@ -164,7 +164,7 @@ import Transport
     }
 
     @Test func aResponseThatIsNotHTTPIsInvalid() async throws {
-        struct NonHTTPSession: HTTPSessioning {
+        struct NonHTTPSession: HTTPTransport {
             func data(for request: URLRequest) async throws -> (Data, URLResponse) {
                 (Data(), URLResponse())
             }
@@ -206,7 +206,7 @@ import Transport
         }
     }
 
-    private func makeClient(pathPrefix: String? = nil, session: HTTPSessioning) -> HTTPClient {
+    private func makeClient(pathPrefix: String? = nil, session: any HTTPTransport) -> HTTPClient {
         HTTPClient(
             baseURL: URL(string: "https://api.example.com/api/v4")!,
             authorization: "test-token",

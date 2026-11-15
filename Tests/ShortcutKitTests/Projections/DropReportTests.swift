@@ -1,6 +1,5 @@
 import Foundation
 import Testing
-import Transport
 import ShortcutKit
 
 private struct Person: Projection, Equatable {

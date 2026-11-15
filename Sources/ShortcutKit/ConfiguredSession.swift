@@ -1,8 +1,7 @@
 import Foundation
-import Transport
 
 /// Sends each request through the configured transport, with the user agent set and the observer told.
-struct ConfiguredSession: HTTPSessioning {
+struct ConfiguredSession: HTTPTransport {
     let transport: any HTTPTransport
     let userAgent: String
     let observer: Observer?

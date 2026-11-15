@@ -1,4 +1,4 @@
-import Transport
+import ShortcutKit
 
 struct GetRootResourceRequest: APIRequest {
     typealias Response = TestResource

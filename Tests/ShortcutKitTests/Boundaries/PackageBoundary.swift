@@ -4,8 +4,7 @@ import Foundation
 enum PackageBoundary {
     /// Modules a target may import. Anything else, including UI frameworks and other packages, is a violation.
     static let allowedImports: [String: Set<String>] = [
-        "ShortcutKit": ["Foundation", "HTTPTypes", "HTTPTypesFoundation", "Transport"],
-        "Transport": ["Foundation", "HTTPTypes", "HTTPTypesFoundation"]
+        "ShortcutKit": ["Foundation", "HTTPTypes", "HTTPTypesFoundation"]
     ]
 
     /// UI frameworks, which must not appear in package code at all, so the SDK stays free of any UI.

@@ -1,6 +1,5 @@
 import Foundation
 import Testing
-import Transport
 import ShortcutKit
 
 /// The token must not appear in anything the SDK prints or emits. It is short and ordinary on purpose, so only an

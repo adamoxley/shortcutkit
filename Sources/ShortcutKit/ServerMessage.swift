@@ -1,5 +1,4 @@
 import Foundation
-import Transport
 
 /// Reads the human-readable message out of an error body, in a form that is safe to show.
 enum ServerMessage {

@@ -3,12 +3,11 @@ import Testing
 
 /// The rules for the real package. A failure names the file and what broke the rule.
 @Suite struct PackageBoundaryTests {
-    @Test(arguments: ["ShortcutKit", "Transport"])
-    func importsOnlyWhatTheTargetMayUse(target: String) throws {
-        let allowed = try #require(PackageBoundary.allowedImports[target])
+    @Test func importsOnlyWhatTheTargetMayUse() throws {
+        let allowed = try #require(PackageBoundary.allowedImports["ShortcutKit"])
         var violations: [String] = []
 
-        for file in try PackageBoundary.sourceFiles(ofTarget: target) {
+        for file in try PackageBoundary.sourceFiles(ofTarget: "ShortcutKit") {
             let source = try String(contentsOf: file, encoding: .utf8)
 
             for module in PackageBoundary.disallowedImports(in: source, allowed: allowed) {
@@ -19,11 +18,10 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
-    @Test(arguments: ["ShortcutKit", "Transport"])
-    func neverNamesAUIFramework(target: String) throws {
+    @Test func neverNamesAUIFramework() throws {
         var violations: [String] = []
 
-        for file in try PackageBoundary.sourceFiles(ofTarget: target) {
+        for file in try PackageBoundary.sourceFiles(ofTarget: "ShortcutKit") {
             let source = try String(contentsOf: file, encoding: .utf8)
 
             for name in PackageBoundary.forbiddenReferences(in: source) {
@@ -34,11 +32,10 @@ import Testing
         #expect(violations.isEmpty, "\(violations)")
     }
 
-    @Test(arguments: ["ShortcutKit", "Transport"])
-    func neverPersistsAnything(target: String) throws {
+    @Test func neverPersistsAnything() throws {
         var violations: [String] = []
 
-        for file in try PackageBoundary.sourceFiles(ofTarget: target) {
+        for file in try PackageBoundary.sourceFiles(ofTarget: "ShortcutKit") {
             let source = try String(contentsOf: file, encoding: .utf8)
 
             for name in PackageBoundary.storageReferences(in: source) {
@@ -77,10 +74,10 @@ import Testing
         #expect(PackageBoundary.disallowedDependencies(in: manifest).isEmpty)
     }
 
-    @Test func transportExposesNoPublicSymbol() throws {
+    @Test func theHTTPLayerExposesNoPublicSymbol() throws {
         var violations: [String] = []
 
-        for file in try PackageBoundary.sourceFiles(ofTarget: "Transport") {
+        for file in try PackageBoundary.sourceFiles(ofTarget: "ShortcutKit/Transport") {
             let source = try String(contentsOf: file, encoding: .utf8)
 
             for line in PackageBoundary.publicDeclarations(in: source) {

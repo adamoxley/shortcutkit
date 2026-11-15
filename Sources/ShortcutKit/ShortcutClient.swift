@@ -1,5 +1,4 @@
 import Foundation
-import Transport
 
 /// A client bound to one immutable ``Identity``.
 ///

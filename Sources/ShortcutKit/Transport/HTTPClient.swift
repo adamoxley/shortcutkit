@@ -2,11 +2,14 @@ import Foundation
 import HTTPTypes
 import HTTPTypesFoundation
 
+/// Builds a URL request from an ``APIRequest``, sends it through a transport, and decodes the response. A response that
+/// is not a success throws ``HTTPFailure`` with its status, body and headers. The client knows nothing about
+/// Shortcut's errors: ``ShortcutClient`` turns a failure into a ``ShortcutError``.
 package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable {
     private let baseURL: URL
     private let authorization: String
     private let pathPrefix: String?
-    private let session: HTTPSessioning
+    private let session: any HTTPTransport
     private let decoder: JSONDecoder
 
     /// - Parameters:
@@ -16,7 +19,7 @@ package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable 
         baseURL: URL,
         authorization: String,
         pathPrefix: String? = nil,
-        session: HTTPSessioning = URLSession.shared,
+        session: any HTTPTransport = URLSession.shared,
         decoder: JSONDecoder = JSONDecoder()
     ) {
         self.baseURL = baseURL

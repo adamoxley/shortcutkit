@@ -1,4 +1,4 @@
-import Transport
+import ShortcutKit
 
 struct DeleteResourceRequest: APIRequest {
     typealias Response = Void

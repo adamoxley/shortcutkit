@@ -19,19 +19,15 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Transport",
+            name: "ShortcutKit",
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
                 .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
             ]
         ),
-        .target(
-            name: "ShortcutKit",
-            dependencies: ["Transport"]
-        ),
         .testTarget(
             name: "ShortcutKitTests",
-            dependencies: ["ShortcutKit", "Transport"],
+            dependencies: ["ShortcutKit"],
             resources: [.copy("Fixtures")]
         ),
     ],

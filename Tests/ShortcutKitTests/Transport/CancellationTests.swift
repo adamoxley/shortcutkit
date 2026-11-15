@@ -1,6 +1,6 @@
 import Foundation
+import ShortcutKit
 import Testing
-import Transport
 
 @Suite struct CancellationTests {
     @Test func aCancellationErrorIsACancellation() {

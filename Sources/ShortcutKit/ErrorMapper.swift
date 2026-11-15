@@ -1,6 +1,5 @@
 import Foundation
 import HTTPTypes
-import Transport
 
 /// Turns what went wrong into a `ShortcutError`, for one identity.
 struct ErrorMapper: Sendable {

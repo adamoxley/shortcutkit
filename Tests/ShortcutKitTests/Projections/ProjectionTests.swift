@@ -1,6 +1,5 @@
 import Foundation
 import Testing
-import Transport
 import ShortcutKit
 
 /// A projection used only to check the conventions. `id` is required, and everything else is optional.

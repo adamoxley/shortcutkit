@@ -1,4 +1,4 @@
-import Transport
+import ShortcutKit
 
 struct PostResourceRequest: APIRequest {
     typealias Response = Void
