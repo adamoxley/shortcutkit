@@ -16,6 +16,6 @@ import Transport
     }
 
     @Test func otherErrorsAreNotCancellations() {
-        #expect(!HTTPClientError.unauthorized.isCancellation)
+        #expect(!HTTPClientError.invalidURL.isCancellation)
     }
 }

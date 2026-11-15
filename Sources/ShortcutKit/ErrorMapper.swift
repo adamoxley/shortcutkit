@@ -1,0 +1,83 @@
+import Foundation
+import Transport
+
+/// Turns what went wrong into a `ShortcutError`, for one identity.
+struct ErrorMapper: Sendable {
+    let identity: Identity
+
+    /// The error to throw for `error`. Cancellation is not an SDK error, so it is returned unchanged.
+    func map(_ error: Error) -> Error {
+        if error is ShortcutError || error.isCancellation {
+            return error
+        }
+
+        switch error {
+        case let failure as HTTPFailure:
+            return map(failure)
+        case let decoding as DecodingError:
+            return ShortcutError.decoding(location: Self.location(of: decoding))
+        case let urlError as URLError:
+            return ShortcutError.transport(summary: Self.summary(of: urlError))
+        case HTTPClientError.invalidURL:
+            return ShortcutError.transport(summary: "the request URL was invalid")
+        case HTTPClientError.invalidResponse:
+            return ShortcutError.transport(summary: "the response was not an HTTP response")
+        default:
+            return ShortcutError.transport(summary: "the request failed")
+        }
+    }
+
+    private func map(_ failure: HTTPFailure) -> ShortcutError {
+        let response = ShortcutError.Response(
+            status: failure.status,
+            message: ServerMessage.extract(from: failure.body, token: identity.token)
+        )
+
+        switch failure.status {
+        case 401: return .unauthorized(identity: identity.id, response: response)
+        case 403: return .forbidden(response)
+        case 404: return .notFound(response)
+        case 400, 422: return .validation(fields: nil, response: response)
+        case 429: return .rateLimited(response)
+        case 500...599: return .server(response)
+        default: return .unexpected(response)
+        }
+    }
+
+    private static func summary(of error: URLError) -> String {
+        switch error.code {
+        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff:
+            "there is no network connection"
+        case .timedOut:
+            "the request timed out"
+        case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed:
+            "the host could not be reached"
+        case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+             .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid, .clientCertificateRejected:
+            "a secure connection could not be made"
+        default:
+            "the request failed"
+        }
+    }
+
+    /// Where decoding failed, as a type and key path. It never includes the payload.
+    private static func location(of error: DecodingError) -> String {
+        func path(_ context: DecodingError.Context) -> String {
+            let keys = context.codingPath.map { $0.intValue.map { "[\($0)]" } ?? ".\($0.stringValue)" }
+            return keys.joined()
+        }
+
+        switch error {
+        case .typeMismatch(let type, let context):
+            return "\(type)\(path(context)) had an unexpected type"
+        case .valueNotFound(let type, let context):
+            return "\(type)\(path(context)) was missing"
+        case .keyNotFound(let key, let context):
+            return "key \(key.stringValue) was missing at \(path(context))"
+        case .dataCorrupted(let context):
+            return "the data was corrupted at \(path(context))"
+        @unknown default:
+            return "the response could not be decoded"
+        }
+    }
+}

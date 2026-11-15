@@ -1,0 +1,175 @@
+import Foundation
+import Testing
+import Transport
+import ShortcutKit
+
+@Suite struct ErrorMappingTests {
+    private static let token = "11111111-2222-3333-4444-555555555555"
+
+    // MARK: - Status
+
+    @Test func a401IsUnauthorizedAndNamesTheIdentityWithoutTheToken() async throws {
+        let client = makeClient(statusCode: 401)
+
+        let error = try await failure(of: client)
+
+        #expect(error == .unauthorized(identity: client.identity.id, response: .init(status: 401, message: nil)))
+        #expect(!"\(error)".contains(Self.token))
+    }
+
+    @Test func a403IsForbiddenAndNotUnauthorized() async throws {
+        #expect(try await failure(of: makeClient(statusCode: 403)) == .forbidden(.init(status: 403, message: nil)))
+    }
+
+    @Test func a404IsNotFound() async throws {
+        #expect(try await failure(of: makeClient(statusCode: 404)) == .notFound(.init(status: 404, message: nil)))
+    }
+
+    @Test(arguments: [400, 422])
+    func a400Or422IsValidation(status: Int) async throws {
+        let error = try await failure(of: makeClient(statusCode: status))
+
+        #expect(error == .validation(fields: nil, response: .init(status: status, message: nil)))
+    }
+
+    @Test func a429IsRateLimited() async throws {
+        #expect(try await failure(of: makeClient(statusCode: 429)) == .rateLimited(.init(status: 429, message: nil)))
+    }
+
+    @Test(arguments: [500, 502, 503, 599])
+    func a5xxIsServer(status: Int) async throws {
+        #expect(try await failure(of: makeClient(statusCode: status)) == .server(.init(status: status, message: nil)))
+    }
+
+    @Test(arguments: [301, 402, 409, 418])
+    func anyOtherStatusIsUnexpected(status: Int) async throws {
+        #expect(try await failure(of: makeClient(statusCode: status)) == .unexpected(.init(status: status, message: nil)))
+    }
+
+    // MARK: - Server text
+
+    @Test func theMessageComesFromTheBody() async throws {
+        let client = makeClient(statusCode: 404, body: #"{"message":"Story not found"}"#)
+
+        #expect(try await failure(of: client) == .notFound(.init(status: 404, message: "Story not found")))
+    }
+
+    @Test func aTokenAndBearerTextInTheMessageAreRedacted() async throws {
+        let body = #"{"message":"Bad token \#(Self.token) sent as Bearer abc.def-123 for acme"}"#
+        let client = makeClient(statusCode: 401, body: body)
+
+        guard case .unauthorized(_, let response) = try await failure(of: client) else {
+            Issue.record("Expected unauthorized")
+            return
+        }
+
+        let message = try #require(response.message)
+        #expect(!message.contains(Self.token))
+        #expect(!message.contains("abc.def-123"))
+        #expect(message.contains("[redacted]"))
+        #expect(message.contains("for acme"))
+    }
+
+    @Test func aMessageAtTheSpecLimitIsKeptWhole() async throws {
+        let message = String(String(repeating: "word ", count: 52).prefix(256))
+        let client = makeClient(statusCode: 403, body: #"{"message":"\#(message)"}"#)
+
+        #expect(try await failure(of: client) == .forbidden(.init(status: 403, message: message)))
+    }
+
+    @Test func aLongerMessageIsCutAndMarked() async throws {
+        let client = makeClient(statusCode: 500, body: #"{"message":"\#(String(repeating: "word ", count: 60))"}"#)
+
+        guard case .server(let response) = try await failure(of: client) else {
+            Issue.record("Expected server")
+            return
+        }
+
+        #expect(response.message == String(String(repeating: "word ", count: 60).prefix(256)) + "…")
+    }
+
+    @Test(arguments: [
+        "internal stack trace at line 42",
+        #"{"error":"no message here"}"#,
+        #"{"message":42}"#,
+        #"{"message":"   "}"#,
+        #"["message"]"#
+    ])
+    func aBodyWithoutAUsableMessageGivesNoText(body: String) async throws {
+        let client = makeClient(statusCode: 500, body: body)
+
+        guard case .server(let response) = try await failure(of: client) else {
+            Issue.record("Expected server")
+            return
+        }
+
+        #expect(response.message == nil)
+    }
+
+    // MARK: - Local failures
+
+    @Test func aNetworkFailureIsTransportWithASafeSummary() async throws {
+        let client = makeClient(transport: ThrowingHTTPSession(error: URLError(.notConnectedToInternet)))
+
+        #expect(try await failure(of: client) == .transport(summary: "there is no network connection"))
+    }
+
+    @Test func anyOtherFailureIsTransportWithoutTheUnderlyingErrorText() async throws {
+        let client = makeClient(transport: ThrowingHTTPSession(error: SessionFailure()))
+
+        let error = try await failure(of: client)
+
+        #expect(error == .transport(summary: "the request failed"))
+        #expect(!"\(error)".contains("SessionFailure"))
+    }
+
+    @Test func aResponseThatCannotBeDecodedIsDecodingWithoutThePayload() async throws {
+        let client = makeClient(statusCode: 200, body: #"{"id":5,"name":"Top Secret Name"}"#)
+
+        guard case .decoding(let location) = try await failure(of: client) else {
+            Issue.record("Expected decoding")
+            return
+        }
+
+        #expect(location.contains("id"))
+        #expect(!location.contains("Top Secret Name"))
+    }
+
+    // MARK: - Cancellation
+
+    @Test func cancellationIsNotMapped() async throws {
+        let client = makeClient(transport: ThrowingHTTPSession(error: CancellationError()))
+
+        do {
+            _ = try await client.perform(GetResourceRequest())
+            Issue.record("Expected a throw")
+        } catch {
+            #expect(error is CancellationError)
+        }
+    }
+
+    // MARK: - Helpers
+
+    private func makeClient(statusCode: Int, body: String = "") -> ShortcutClient {
+        makeClient(transport: MockHTTPSession(data: Data(body.utf8), statusCode: statusCode))
+    }
+
+    private func makeClient(transport: some HTTPTransport) -> ShortcutClient {
+        ShortcutClient(
+            identity: Identity(token: Self.token, workspace: "acme"),
+            configuration: Configuration(transport: transport)
+        )
+    }
+
+    private func failure(of client: ShortcutClient) async throws -> ShortcutError {
+        do {
+            _ = try await client.perform(GetResourceRequest())
+        } catch let error as ShortcutError {
+            return error
+        }
+
+        throw SuccessWhereAFailureWasExpected()
+    }
+
+    private struct SuccessWhereAFailureWasExpected: Error {}
+}

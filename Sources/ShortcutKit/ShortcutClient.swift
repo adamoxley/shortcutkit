@@ -10,6 +10,7 @@ public struct ShortcutClient: Sendable {
     public let identity: Identity
 
     let http: HTTPClient
+    private let errors: ErrorMapper
 
     /// Creates a client that talks to Shortcut with `identity`.
     ///
@@ -18,10 +19,11 @@ public struct ShortcutClient: Sendable {
     ///   - configuration: How requests are sent and observed. Defaults to the standard configuration.
     public init(identity: Identity, configuration: Configuration = Configuration()) {
         self.identity = identity
+        errors = ErrorMapper(identity: identity)
         http = HTTPClient(
             baseURL: configuration.baseURL.appending(path: "api/v4"),
-            tokenProvider: { "Bearer \(identity.token)" },
-            pathPrefixProvider: { identity.workspace },
+            authorization: "Bearer \(identity.token)",
+            pathPrefix: identity.workspace,
             session: ConfiguredSession(
                 transport: configuration.transport,
                 userAgent: configuration.userAgent,
@@ -31,10 +33,18 @@ public struct ShortcutClient: Sendable {
     }
 
     package func perform<R: APIRequest>(_ request: R) async throws -> R.Response where R.Response: Decodable {
-        try await http.perform(request)
+        do {
+            return try await http.perform(request)
+        } catch {
+            throw errors.map(error)
+        }
     }
 
     package func perform<R: APIRequest>(_ request: R) async throws where R.Response == Void {
-        try await http.perform(request)
+        do {
+            try await http.perform(request)
+        } catch {
+            throw errors.map(error)
+        }
     }
 }

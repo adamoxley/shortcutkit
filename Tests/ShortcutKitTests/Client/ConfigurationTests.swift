@@ -53,11 +53,11 @@ import ShortcutKit
         #expect(status == 200)
     }
 
-    @Test func theObserverSeesAFailureAndTheErrorStillPropagates() async throws {
+    @Test func theObserverSeesAFailureAndTheClientStillThrows() async throws {
         let events = ObservedEvents()
         let client = makeClient(transport: ThrowingHTTPSession(), observer: events.observer)
 
-        await #expect(throws: SessionFailure.self) {
+        await #expect(throws: ShortcutError.transport(summary: "the request failed")) {
             _ = try await client.perform(GetResourceRequest())
         }
 

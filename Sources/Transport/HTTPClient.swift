@@ -3,60 +3,37 @@ import HTTPTypes
 import HTTPTypesFoundation
 
 package struct HTTPClient: Sendable {
-
-    package typealias TokenProvider = @Sendable () async throws -> String
-    package typealias BaseURLProvider = @Sendable () async throws -> URL
-    package typealias PathPrefixProvider = @Sendable () async throws -> String
-    /// Called when the API answers 401, before the error is thrown, so the app can react in one place.
-    package typealias UnauthorizedHandler = @Sendable () async -> Void
-
-    private let baseURLProvider: BaseURLProvider
-    private let pathPrefixProvider: PathPrefixProvider?
-    private let tokenProvider: TokenProvider
+    private let baseURL: URL
+    private let authorization: String
+    private let pathPrefix: String?
     private let session: HTTPSessioning
     private let decoder: JSONDecoder
-    private let unauthorizedHandler: UnauthorizedHandler?
 
+    /// - Parameters:
+    ///   - authorization: The whole `Authorization` header value, for example `Bearer abc`.
+    ///   - pathPrefix: Added before the path of a request that is scoped, such as a workspace slug.
     package init(
         baseURL: URL,
-        tokenProvider: @escaping TokenProvider,
-        pathPrefixProvider: PathPrefixProvider? = nil,
+        authorization: String,
+        pathPrefix: String? = nil,
         session: HTTPSessioning = URLSession.shared,
-        decoder: JSONDecoder = JSONDecoder(),
-        unauthorizedHandler: UnauthorizedHandler? = nil
+        decoder: JSONDecoder = JSONDecoder()
     ) {
-        self.baseURLProvider = { baseURL }
-        self.pathPrefixProvider = pathPrefixProvider
-        self.tokenProvider = tokenProvider
+        self.baseURL = baseURL
+        self.authorization = authorization
+        self.pathPrefix = pathPrefix
         self.session = session
         self.decoder = decoder
-        self.unauthorizedHandler = unauthorizedHandler
-    }
-
-    package init(
-        baseURLProvider: @escaping BaseURLProvider,
-        tokenProvider: @escaping TokenProvider,
-        pathPrefixProvider: PathPrefixProvider? = nil,
-        session: HTTPSessioning = URLSession.shared,
-        decoder: JSONDecoder = JSONDecoder(),
-        unauthorizedHandler: UnauthorizedHandler? = nil
-    ) {
-        self.baseURLProvider = baseURLProvider
-        self.pathPrefixProvider = pathPrefixProvider
-        self.tokenProvider = tokenProvider
-        self.session = session
-        self.decoder = decoder
-        self.unauthorizedHandler = unauthorizedHandler
     }
 
     @discardableResult
     package func perform<R: APIRequest>(
         _ request: R
     ) async throws -> R.Response where R.Response: Decodable {
-        let urlRequest = try await buildURLRequest(from: request)
+        let urlRequest = try buildURLRequest(from: request)
         let (data, response) = try await session.data(for: urlRequest)
 
-        try await validated(response)
+        try validate(response, body: data)
 
         return try decoder.decode(R.Response.self, from: data)
     }
@@ -64,21 +41,19 @@ package struct HTTPClient: Sendable {
     package func perform<R: APIRequest>(
         _ request: R
     ) async throws where R.Response == Void {
-        let urlRequest = try await buildURLRequest(from: request)
-        let (_, response) = try await session.data(for: urlRequest)
+        let urlRequest = try buildURLRequest(from: request)
+        let (data, response) = try await session.data(for: urlRequest)
 
-        try await validated(response)
+        try validate(response, body: data)
     }
 
-    private func buildURLRequest<R: APIRequest>(from request: R) async throws -> URLRequest {
-        let baseURL = try await baseURLProvider()
-
+    private func buildURLRequest<R: APIRequest>(from request: R) throws -> URLRequest {
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             throw HTTPClientError.invalidURL
         }
 
         let requestPath = request.path.hasPrefix("/") ? String(request.path.dropFirst()) : request.path
-        let scopedPath = try await scopedPath(for: request, requestPath: requestPath)
+        let scopedPath = scopedPath(for: request, requestPath: requestPath)
         components.path = (components.path as NSString).appendingPathComponent(scopedPath)
 
         if !request.queryItems.isEmpty {
@@ -97,15 +72,9 @@ package struct HTTPClient: Sendable {
             return "\(components.percentEncodedPath)?\(query)"
         }()
 
-        let token = try await tokenProvider()
-
-        guard !token.isEmpty else {
-            throw HTTPClientError.missingToken
-        }
-
         var fields = request.headerFields
 
-        fields[.authorization] = token
+        fields[.authorization] = authorization
         fields[.accept] = "application/json"
 
         if request.method.body != nil {
@@ -130,12 +99,11 @@ package struct HTTPClient: Sendable {
         return urlRequest
     }
 
-    private func scopedPath<R: APIRequest>(for request: R, requestPath: String) async throws -> String {
-        guard request.pathScope == .scoped, let pathPrefixProvider else {
+    private func scopedPath<R: APIRequest>(for request: R, requestPath: String) -> String {
+        guard request.pathScope == .scoped, let pathPrefix else {
             return requestPath
         }
 
-        let pathPrefix = try await pathPrefixProvider()
         let normalizedPrefix = pathPrefix.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
 
         guard !normalizedPrefix.isEmpty else {
@@ -145,16 +113,7 @@ package struct HTTPClient: Sendable {
         return "\(normalizedPrefix)/\(requestPath)"
     }
 
-    private func validated(_ response: URLResponse) async throws {
-        do {
-            try validate(response)
-        } catch HTTPClientError.unauthorized {
-            await unauthorizedHandler?()
-            throw HTTPClientError.unauthorized
-        }
-    }
-
-    private func validate(_ response: URLResponse) throws {
+    private func validate(_ response: URLResponse, body: Data) throws {
         guard let httpResponse = response as? HTTPURLResponse else {
             throw HTTPClientError.invalidResponse
         }
@@ -164,10 +123,12 @@ package struct HTTPClient: Sendable {
         switch status {
         case .ok, .created, .accepted, .nonAuthoritativeInformation, .noContent, .resetContent, .partialContent:
             break
-        case .unauthorized:
-            throw HTTPClientError.unauthorized
         default:
-            throw HTTPClientError.unexpectedStatusCode(httpResponse.statusCode)
+            throw HTTPFailure(
+                status: httpResponse.statusCode,
+                body: body,
+                headers: httpResponse.httpResponse?.headerFields ?? [:]
+            )
         }
     }
 }

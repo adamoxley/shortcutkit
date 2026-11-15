@@ -17,6 +17,20 @@ import Transport
         #expect(request.value(forHTTPHeaderField: "Accept") == "application/json")
     }
 
+    @Test func sendsTheGivenValueAsTheWholeAuthorizationHeader() async throws {
+        let session = CapturingHTTPSession()
+        let client = HTTPClient(
+            baseURL: URL(string: "https://api.example.com/api/v4")!,
+            authorization: "Bearer abc",
+            session: session
+        )
+
+        _ = try? await client.perform(GetResourceRequest())
+
+        let request = try #require(session.capturedRequest)
+        #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer abc")
+    }
+
     @Test func buildsCorrectURL() async throws {
         let session = CapturingHTTPSession()
         let client = makeClient(session: session)
@@ -26,28 +40,9 @@ import Transport
         #expect(request.url?.absoluteString == "https://api.example.com/api/v4/resource")
     }
 
-    @Test func buildsCorrectURLFromDynamicBaseURLProvider() async throws {
-        let session = CapturingHTTPSession()
-        let client = HTTPClient(
-            baseURLProvider: { URL(string: "https://api.example.com/api/v4/workspace")! },
-            tokenProvider: { "test-token" },
-            session: session
-        )
-
-        _ = try? await client.perform(GetResourceRequest())
-
-        let request = try #require(session.capturedRequest)
-        #expect(request.url?.absoluteString == "https://api.example.com/api/v4/workspace/resource")
-    }
-
     @Test func buildsCorrectURLWithScopedPathPrefix() async throws {
         let session = CapturingHTTPSession()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
-            pathPrefixProvider: { "workspace" },
-            session: session
-        )
+        let client = makeClient(pathPrefix: "workspace", session: session)
 
         _ = try? await client.perform(GetResourceRequest())
 
@@ -57,17 +52,32 @@ import Transport
 
     @Test func baseURLScopedRequestsIgnorePathPrefix() async throws {
         let session = CapturingHTTPSession()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
-            pathPrefixProvider: { "workspace" },
-            session: session
-        )
+        let client = makeClient(pathPrefix: "workspace", session: session)
 
         _ = try? await client.perform(GetRootResourceRequest())
 
         let request = try #require(session.capturedRequest)
         #expect(request.url?.absoluteString == "https://api.example.com/api/v4/root-resource")
+    }
+
+    @Test func trimsSlashesFromThePathPrefix() async throws {
+        let session = CapturingHTTPSession()
+        let client = makeClient(pathPrefix: "/workspace/", session: session)
+
+        _ = try? await client.perform(GetResourceRequest())
+
+        let request = try #require(session.capturedRequest)
+        #expect(request.url?.absoluteString == "https://api.example.com/api/v4/workspace/resource")
+    }
+
+    @Test func leavesThePathUnchangedForAnEmptyPathPrefix() async throws {
+        let session = CapturingHTTPSession()
+        let client = makeClient(pathPrefix: "/", session: session)
+
+        _ = try? await client.perform(GetResourceRequest())
+
+        let request = try #require(session.capturedRequest)
+        #expect(request.url?.absoluteString == "https://api.example.com/api/v4/resource")
     }
 
     @Test func appendsQueryItems() async throws {
@@ -132,121 +142,37 @@ import Transport
         try await client.perform(DeleteResourceRequest())
     }
 
-    @Test func throwsUnauthorizedFor401() async throws {
-        let client = makeClient(session: MockHTTPSession(data: Data(), statusCode: 401))
+    @Test(arguments: [301, 400, 401, 403, 404, 422, 429, 500, 503])
+    func throwsAFailureCarryingTheStatusForAnyNonSuccess(status: Int) async throws {
+        let client = makeClient(session: MockHTTPSession(data: Data(), statusCode: status))
 
-        await #expect(throws: HTTPClientError.unauthorized) {
-            _ = try await client.perform(GetResourceRequest())
-        }
+        let failure = await failure(from: client)
+
+        #expect(failure?.status == status)
     }
 
-    @Test func throwsUnexpectedStatusCodeForServerErrors() async throws {
-        let client = makeClient(session: MockHTTPSession(data: Data(), statusCode: 500))
-
-        await #expect(throws: HTTPClientError.unexpectedStatusCode(500)) {
-            _ = try await client.perform(GetResourceRequest())
-        }
-    }
-
-    @Test func sendsTheTokenProvidersValueAsTheWholeAuthorizationHeader() async throws {
-        let session = CapturingHTTPSession()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "Bearer abc" },
-            session: session
+    @Test func aFailureCarriesTheBodyAndTheHeaders() async throws {
+        let body = Data(#"{"message":"nope"}"#.utf8)
+        let client = makeClient(
+            session: MockHTTPSession(data: body, statusCode: 429, headers: ["Retry-After": "30"])
         )
 
-        _ = try? await client.perform(GetResourceRequest())
+        let failure = try #require(await failure(from: client))
 
-        let request = try #require(session.capturedRequest)
-        #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer abc")
+        #expect(failure.body == body)
+        #expect(failure.headers[.init("Retry-After")!] == "30")
     }
 
-    @Test func trimsSlashesFromThePathPrefix() async throws {
-        let session = CapturingHTTPSession()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
-            pathPrefixProvider: { "/workspace/" },
-            session: session
-        )
-
-        _ = try? await client.perform(GetResourceRequest())
-
-        let request = try #require(session.capturedRequest)
-        #expect(request.url?.absoluteString == "https://api.example.com/api/v4/workspace/resource")
-    }
-
-    @Test func leavesThePathUnchangedForAnEmptyPathPrefix() async throws {
-        let session = CapturingHTTPSession()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
-            pathPrefixProvider: { "/" },
-            session: session
-        )
-
-        _ = try? await client.perform(GetResourceRequest())
-
-        let request = try #require(session.capturedRequest)
-        #expect(request.url?.absoluteString == "https://api.example.com/api/v4/resource")
-    }
-
-    // MARK: - Unauthorized hook
-
-    @Test func runsTheUnauthorizedHandlerOnceFor401() async throws {
-        let counter = CallCounter()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
-            session: MockHTTPSession(data: Data(), statusCode: 401),
-            unauthorizedHandler: { await counter.increment() }
-        )
-
-        await #expect(throws: HTTPClientError.unauthorized) {
-            _ = try await client.perform(GetResourceRequest())
+    @Test func aResponseThatIsNotHTTPIsInvalid() async throws {
+        struct NonHTTPSession: HTTPSessioning {
+            func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+                (Data(), URLResponse())
+            }
         }
 
-        #expect(await counter.count == 1)
-    }
+        let client = makeClient(session: NonHTTPSession())
 
-    @Test func doesNotRunTheUnauthorizedHandlerFor500() async throws {
-        let counter = CallCounter()
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
-            session: MockHTTPSession(data: Data(), statusCode: 500),
-            unauthorizedHandler: { await counter.increment() }
-        )
-
-        _ = try? await client.perform(GetResourceRequest())
-
-        #expect(await counter.count == 0)
-    }
-
-    // MARK: - Token
-
-    @Test func throwsMissingTokenWhenProviderReturnsEmpty() async throws {
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "" },
-            session: CapturingHTTPSession()
-        )
-
-        await #expect(throws: HTTPClientError.missingToken) {
-            _ = try await client.perform(GetResourceRequest())
-        }
-    }
-
-    @Test func propagatesTokenProviderError() async throws {
-        struct TokenError: Error {}
-        let client = HTTPClient(
-            baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { throw TokenError() },
-            session: CapturingHTTPSession()
-        )
-
-        await #expect(throws: TokenError.self) {
+        await #expect(throws: HTTPClientError.invalidResponse) {
             _ = try await client.perform(GetResourceRequest())
         }
     }
@@ -264,12 +190,22 @@ import Transport
         }
     }
 
-    private func makeClient(session: HTTPSessioning) -> HTTPClient {
+    private func makeClient(pathPrefix: String? = nil, session: HTTPSessioning) -> HTTPClient {
         HTTPClient(
             baseURL: URL(string: "https://api.example.com/api/v4")!,
-            tokenProvider: { "test-token" },
+            authorization: "test-token",
+            pathPrefix: pathPrefix,
             session: session
         )
+    }
+
+    private func failure(from client: HTTPClient) async -> HTTPFailure? {
+        do {
+            _ = try await client.perform(GetResourceRequest())
+            return nil
+        } catch {
+            return error as? HTTPFailure
+        }
     }
 
     private func fixture(named name: String) throws -> Data {
