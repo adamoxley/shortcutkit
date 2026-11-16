@@ -1,0 +1,11 @@
+{
+  "entity": {
+    "entity_type": "health",
+    "id": "00000000-0000-4000-8000-000000000a03",
+    "status": "On Track",
+    "text": "Back on schedule.",
+    "author": { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000001", "name": "Ada Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001" },
+    "created_at": "2026-11-14T09:30:00Z",
+    "updated_at": "2026-11-14T09:30:00Z"
+  }
+}

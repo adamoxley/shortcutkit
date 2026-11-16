@@ -70,6 +70,65 @@ public struct Epics: Sendable {
         try await client.perform(GetEpicRequest(id: id)).entity
     }
 
+    /// One page of an epic's health updates, the first or a later one.
+    ///
+    /// - Parameters:
+    ///   - epic: The epic whose updates to list.
+    ///   - limit: How many updates a page holds. The API's default applies when `nil`.
+    ///   - order: How the updates are ordered. The API's default applies when `nil`.
+    /// - Returns: The updates on the page, and the cursor for the next page if there is one.
+    public func healthUpdates(
+        of epic: Epic.ID,
+        limit: Int? = nil,
+        order: Epic.Health.Order? = nil
+    ) async throws -> Page<Epic.Health.Update> {
+        var parameters: [URLQueryItem] = []
+
+        if let limit {
+            parameters.append(URLQueryItem(name: "limit", value: String(limit)))
+        }
+
+        switch order {
+        case .updatedAt(let direction):
+            parameters += [URLQueryItem(name: "order_by", value: "updated_at"), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+        case .createdAt(let direction):
+            parameters += [URLQueryItem(name: "order_by", value: "created_at"), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+        case nil:
+            break
+        }
+
+        return try await client.perform(PageRequest<Epic.Health.Update>(path: Self.healthPath(of: epic), parameters: parameters))
+    }
+
+    /// The page of an epic's health updates that follows one. The cursor already stands for the first page's limit
+    /// and order, so a later page takes no options.
+    ///
+    /// - Parameters:
+    ///   - epic: The epic whose updates to list.
+    ///   - cursor: The ``Page/nextCursor`` of the previous page.
+    public func healthUpdates(of epic: Epic.ID, after cursor: String) async throws -> Page<Epic.Health.Update> {
+        try await client.perform(PageRequest<Epic.Health.Update>(path: Self.healthPath(of: epic)).next(cursor: cursor))
+    }
+
+    /// Adds a health update to an epic.
+    ///
+    /// - Parameters:
+    ///   - epic: The epic to add it to.
+    ///   - status: How the epic is doing.
+    ///   - text: Text to go with the update, or `nil` for none.
+    /// - Returns: The update that was made.
+    public func addHealthUpdate(
+        to epic: Epic.ID,
+        status: Epic.Health.Status,
+        text: String? = nil
+    ) async throws -> Epic.Health.Update {
+        try await client.perform(AddEpicHealthRequest(epic: epic, body: .init(status: status, text: text))).entity
+    }
+
+    private static func healthPath(of epic: Epic.ID) -> String {
+        "/epics/\(epic.rawValue)/epic-healths"
+    }
+
     static func firstPage(
         limit: Int?,
         order: Epic.Order?,

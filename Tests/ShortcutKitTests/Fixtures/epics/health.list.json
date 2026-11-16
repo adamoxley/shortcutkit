@@ -1,0 +1,26 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/epic-healths?cursor=health-cursor-two",
+  "entities": [
+    {
+      "entity_type": "health",
+      "id": "00000000-0000-4000-8000-000000000a01",
+      "status": "At Risk",
+      "text": "Waiting on design.",
+      "author": { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000001", "name": "Ada Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001" },
+      "created_at": "2026-11-10T09:30:00Z",
+      "updated_at": "2026-11-10T09:30:00Z"
+    },
+    {
+      "entity_type": "health",
+      "id": "00000000-0000-4000-8000-000000000a02",
+      "status": "Paused",
+      "text": null,
+      "created_at": "2026-11-03T09:30:00Z",
+      "updated_at": "2026-11-03T09:30:00Z"
+    }
+  ]
+}
