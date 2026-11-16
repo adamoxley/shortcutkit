@@ -62,6 +62,14 @@ public struct Epics: Sendable {
         }
     }
 
+    /// One epic, with its full detail.
+    ///
+    /// - Parameter id: The epic to get.
+    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
+    public func get(_ id: Epic.ID) async throws -> Epic.Detail {
+        try await client.perform(GetEpicRequest(id: id)).entity
+    }
+
     static func firstPage(
         limit: Int?,
         order: Epic.Order?,
