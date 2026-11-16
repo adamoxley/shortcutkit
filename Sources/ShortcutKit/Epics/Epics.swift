@@ -38,6 +38,30 @@ public struct Epics: Sendable {
         try await client.perform(Self.firstPage(limit: nil, order: nil, archived: nil).next(cursor: cursor))
     }
 
+    /// Every epic, fetched a page at a time as the sequence is read.
+    ///
+    /// Iterate it with `for try await`. The options apply to the first request and the pages after it follow by cursor,
+    /// so they are never sent again. Stopping early fetches no more pages than were needed, an error on any page ends
+    /// the sequence, and cancelling the task stops it fetching. It does not say whether what it produced is the
+    /// complete list.
+    ///
+    /// - Parameters:
+    ///   - limit: How many epics each page holds, from 1 to 100. A value outside that range makes the sequence throw
+    ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
+    ///   - order: How the epics are ordered. The API's default applies when `nil`.
+    ///   - archived: Whether archived epics are included. They are left out when `nil`.
+    public func all(
+        limit: Int? = nil,
+        order: Epic.Order? = nil,
+        archived: Epic.ArchivedFilter? = nil
+    ) -> PageSequence<Epic.Summary> {
+        do {
+            return PageSequence(request: try Self.firstPage(limit: limit, order: order, archived: archived), client: client)
+        } catch {
+            return PageSequence { _ in throw error }
+        }
+    }
+
     static func firstPage(
         limit: Int?,
         order: Epic.Order?,

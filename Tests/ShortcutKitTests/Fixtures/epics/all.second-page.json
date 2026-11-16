@@ -1,0 +1,10 @@
+{
+  "current_items": 1,
+  "current_page": 2,
+  "total_items": 4,
+  "total_pages": 3,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics?cursor=cursor-three",
+  "entities": [
+    { "id": 103, "name": "Retire the old importer", "updated_at": "2026-10-20T10:00:00Z" }
+  ]
+}
