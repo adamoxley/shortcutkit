@@ -1,0 +1,12 @@
+# Test code builds fixtures and scripted values freely, so it keeps the rules that guard correctness and relaxes the
+# ones about shape.
+
+disabled_rules:
+  - force_try
+  - function_parameter_count
+
+line_length:
+  warning: 160
+  error: 220
+  ignores_comments: true
+  ignores_urls: true

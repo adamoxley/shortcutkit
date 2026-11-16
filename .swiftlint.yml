@@ -1,0 +1,149 @@
+# SwiftLint for the ShortcutKit package. It lives inside the package so it travels with it, and CI runs it from here.
+
+check_for_updates: false
+
+included:
+  - Package.swift
+  - Sources
+  - Tests
+  - Examples
+
+type_name:
+  excluded:
+    - ID
+
+nesting:
+  type_level: 3
+
+line_length:
+  warning: 120
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+
+cyclomatic_complexity:
+  ignores_case_statements: true
+
+# The rules below keep the package's boundaries: what it may import, what it may touch, and where each kind of file
+# goes. They replace tests that read the sources, and they report at the line that breaks the rule.
+custom_rules:
+  sources_import_only_what_they_need:
+    name: "Imports in Sources"
+    included: ".*/Sources/ShortcutKit/.*\\.swift$"
+    regex: "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|internal|package|private|fileprivate)\\s+)?import\\s+(?:(?:struct|class|enum|protocol|typealias|func|var|let)\\s+)?(?!(?:Foundation|HTTPTypes|HTTPTypesFoundation)\\b)\\w+"
+    message: "ShortcutKit imports only Foundation, HTTPTypes and HTTPTypesFoundation."
+    severity: error
+
+  tests_import_only_what_they_need:
+    name: "Imports in Tests"
+    included: ".*/Tests/ShortcutKitTests/.*\\.swift$"
+    regex: "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|internal|package|private|fileprivate)\\s+)?import\\s+(?:(?:struct|class|enum|protocol|typealias|func|var|let)\\s+)?(?!(?:Foundation|HTTPTypes|HTTPTypesFoundation|ShortcutKit|Testing|Synchronization)\\b)\\w+"
+    message: "Tests import only Foundation, HTTPTypes, HTTPTypesFoundation, ShortcutKit, Testing and Synchronization."
+    severity: error
+
+  sources_stay_ui_free:
+    name: "No UI frameworks"
+    included: ".*/Sources/ShortcutKit/.*\\.swift$"
+    regex: "\\b(?:SwiftUI|UIKit|AppKit|WidgetKit)\\b"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - doccomment.field
+    message: "ShortcutKit is free of any UI framework, so any UI can use it."
+    severity: error
+
+  sources_never_persist:
+    name: "No storage"
+    included: ".*/Sources/ShortcutKit/.*\\.swift$"
+    regex: "\\b(?:UserDefaults|SecItem|Keychain|FileManager)\\b"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - doccomment.field
+    message: "The SDK holds a token only in memory and never stores anything."
+    severity: error
+
+  sources_offer_no_retry_option:
+    name: "No retry option"
+    included: ".*/Sources/ShortcutKit/.*\\.swift$"
+    regex: "\\b(?:retries|retryCount|maxRetries|retryPolicy|retryLimit)\\b"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - doccomment.field
+    message: "Retrying is the caller's choice, so the SDK offers no retry option."
+    severity: error
+
+  cancellation_is_not_a_shortcut_error_case:
+    name: "No cancellation case"
+    included: ".*/Sources/ShortcutKit/ShortcutError\\.swift$"
+    regex: "\\bcase\\s+\\w*[Cc]ancel"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - doccomment.field
+    message: "Being cancelled is Swift's CancellationError, never a ShortcutError case."
+    severity: error
+
+  http_layer_is_internal:
+    name: "HTTP layer access"
+    included: ".*/Sources/ShortcutKit/Transport/.*\\.swift$"
+    regex: "\\b(?:public|open)\\b"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - doccomment.field
+    message: "The HTTP layer in Transport/ is package-internal. Use package or internal access."
+    severity: error
+
+  requests_are_internal:
+    name: "Requests access"
+    included: ".*/Sources/ShortcutKit/.*/Requests/.*\\.swift$"
+    regex: "\\b(?:public|open)\\b"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - doccomment.field
+    message: "A request type is an implementation detail. Keep it internal."
+    severity: error
+
+  response_models_are_never_encodable:
+    name: "Response models are received only"
+    included: ".*/Sources/ShortcutKit/.*\\.swift$"
+    regex: "\\b(?:struct|enum|class)\\s+\\w+(?:<[^>{]*>)?\\s*:[^{]*(?:\\bProjection\\b[^{]*\\b(?:Encodable|Codable)\\b|\\b(?:Encodable|Codable)\\b[^{]*\\bProjection\\b)"
+    message: "A Projection is only ever decoded from a response, so it must not be Encodable."
+    severity: error
+
+  models_are_never_encodable:
+    name: "Models are received only"
+    included: ".*/Sources/ShortcutKit/.*/Models/.*\\.swift$"
+    regex: "\\b(?:struct|enum|class)\\s+\\w+(?:<[^>{]*>)?\\s*:[^{]*\\b(?:Encodable|Codable)\\b"
+    message: "A type in Models/ is decoded from a response, so it must not be Encodable."
+    severity: error
+
+  parameters_are_never_decodable:
+    name: "Parameters are sent only"
+    included: ".*/Sources/ShortcutKit/.*/Parameters/.*\\.swift$"
+    regex: "\\b(?:struct|enum|class)\\s+\\w+(?:<[^>{]*>)?\\s*:[^{]*\\b(?:Decodable|Codable)\\b"
+    message: "A type in Parameters/ is built by the caller and sent, so it must not be Decodable."
+    severity: error
+
+  request_files_are_named_for_the_request:
+    name: "Request file names"
+    included: ".*/Sources/ShortcutKit/.*/Requests/(?![^/]*Request\\.swift$)[^/]+\\.swift$"
+    regex: "\\A[\\s\\S]"
+    message: "A file in Requests/ is named for the request it holds, such as GetEpicRequest.swift."
+    severity: error
+
+  epics_files_are_grouped_by_role:
+    name: "Epics folder layout"
+    included: ".*/Sources/ShortcutKit/Epics/(?!Epics\\.swift$)[^/]+\\.swift$"
+    regex: "\\A[\\s\\S]"
+    message: "Epics/ holds Epics.swift and the Models, Parameters and Requests folders. Put this file in one of them."
+    severity: error

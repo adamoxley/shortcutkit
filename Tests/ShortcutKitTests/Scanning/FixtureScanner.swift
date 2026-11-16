@@ -44,7 +44,10 @@ enum FixtureScanner {
 
     /// Every fixture file under `Fixtures` in the test target.
     static func fixtureFiles() throws -> [URL] {
-        let directory = PackageBoundary.packageRoot.appending(path: "Tests/ShortcutKitTests/Fixtures")
+        let directory = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()  // Scanning
+            .deletingLastPathComponent()  // ShortcutKitTests
+            .appending(path: "Fixtures")
         let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: nil)
 
         return (enumerator?.allObjects as? [URL] ?? []).filter { $0.pathExtension == "json" }

@@ -74,11 +74,11 @@ import ShortcutKit
         transport.script(.init(), reply: .json(#"{"id":"then","name":"x"}"#))
         let client = makeClient(transport)
 
-        let a = try await client.perform(GetResourceRequest())
-        let b = try await client.perform(GetResourceRequest())
-        let c = try await client.perform(GetResourceRequest())
+        let first = try await client.perform(GetResourceRequest())
+        let second = try await client.perform(GetResourceRequest())
+        let third = try await client.perform(GetResourceRequest())
 
-        #expect([a.id, b.id, c.id] == ["first", "then", "then"])
+        #expect([first.id, second.id, third.id] == ["first", "then", "then"])
     }
 
     @Test func aScriptedFailureIsThrownBeforeAnyResponse() async throws {

@@ -85,7 +85,7 @@ import Testing
         let client = makeClient(session: session)
         _ = try? await client.perform(GetResourceRequest(queryItems: [
             URLQueryItem(name: "page", value: "1"),
-            URLQueryItem(name: "per_page", value: "25"),
+            URLQueryItem(name: "per_page", value: "25")
         ]))
 
         let request = try #require(session.capturedRequest)

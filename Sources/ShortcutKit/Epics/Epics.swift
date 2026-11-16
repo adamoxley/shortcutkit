@@ -56,7 +56,9 @@ public struct Epics: Sendable {
         archived: Epic.ArchivedFilter? = nil
     ) -> PageSequence<Epic.Summary> {
         do {
-            return PageSequence(request: try Self.firstPage(limit: limit, order: order, archived: archived), client: client)
+            let request = try Self.firstPage(limit: limit, order: order, archived: archived)
+
+            return PageSequence(request: request, client: client)
         } catch {
             return PageSequence { _ in throw error }
         }
@@ -90,14 +92,16 @@ public struct Epics: Sendable {
 
         switch order {
         case .updatedAt(let direction):
-            parameters += [URLQueryItem(name: "order_by", value: "updated_at"), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+            parameters += Self.ordering(by: "updated_at", direction)
         case .createdAt(let direction):
-            parameters += [URLQueryItem(name: "order_by", value: "created_at"), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+            parameters += Self.ordering(by: "created_at", direction)
         case nil:
             break
         }
 
-        return try await client.perform(PageRequest<Epic.Health.Update>(path: Self.healthPath(of: epic), parameters: parameters))
+        let request = PageRequest<Epic.Health.Update>(path: Self.healthPath(of: epic), parameters: parameters)
+
+        return try await client.perform(request)
     }
 
     /// The page of an epic's health updates that follows one. The cursor already stands for the first page's limit
@@ -125,6 +129,10 @@ public struct Epics: Sendable {
         try await client.perform(CreateEpicHealthRequest(epic: epic, body: .init(status: status, text: text))).entity
     }
 
+    private static func ordering(by field: String, _ direction: SortDirection) -> [URLQueryItem] {
+        [URLQueryItem(name: "order_by", value: field), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+    }
+
     private static func healthPath(of epic: Epic.ID) -> String {
         "/epics/\(epic.rawValue)/epic-healths"
     }
@@ -150,10 +158,12 @@ public struct Epics: Sendable {
         }
 
         if case .position(let direction) = order {
-            parameters += [URLQueryItem(name: "order_by", value: "position"), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+            parameters += Self.ordering(by: "position", direction)
         }
 
-        return try await client.perform(PageRequest<Epic.State.Summary>(path: "/epic-workflow/states", parameters: parameters))
+        let request = PageRequest<Epic.State.Summary>(path: "/epic-workflow/states", parameters: parameters)
+
+        return try await client.perform(request)
     }
 
     /// The page of the epic workflow's states that follows one. The cursor already stands for the first page's limit

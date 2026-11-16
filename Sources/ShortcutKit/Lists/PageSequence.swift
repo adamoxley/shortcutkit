@@ -51,7 +51,9 @@ public struct PageSequence<Item: Decodable & Sendable>: AsyncSequence, Sendable 
                     let page = try await fetch(requested)
 
                     guard page.nextCursor == nil || page.nextCursor != requested else {
-                        throw ShortcutError.decoding(location: "next_page_url repeated the cursor it was requested with")
+                        throw ShortcutError.decoding(
+                            location: "next_page_url repeated the cursor it was requested with"
+                        )
                     }
 
                     buffer = page.items

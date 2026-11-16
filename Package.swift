@@ -12,24 +12,24 @@ let package = Package(
         .library(
             name: "ShortcutKit",
             targets: ["ShortcutKit"]
-        ),
+        )
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-http-types", from: "1.0.0"),
+        .package(url: "https://github.com/apple/swift-http-types", from: "1.0.0")
     ],
     targets: [
         .target(
             name: "ShortcutKit",
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
-                .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
+                .product(name: "HTTPTypesFoundation", package: "swift-http-types")
             ]
         ),
         .testTarget(
             name: "ShortcutKitTests",
             dependencies: ["ShortcutKit"],
             resources: [.copy("Fixtures")]
-        ),
+        )
     ],
     swiftLanguageModes: [.v6]
 )

@@ -103,9 +103,10 @@ private struct Person: Projection, Equatable {
     @Test func aTestCanReplaceTheTrapSoADropDoesNotCrash() throws {
         let recorded = Box()
 
-        let person = try DropReport.$trap.withValue({ recorded.append($0) }) {
-            try decode(#"{"id":1,"age":"x"}"#)
-        }
+        let person = try DropReport.$trap.withValue(
+            { recorded.append($0) },
+            operation: { try decode(#"{"id":1,"age":"x"}"#) }
+        )
 
         #expect(person.age == nil)
         #expect(recorded.messages.count == 1)

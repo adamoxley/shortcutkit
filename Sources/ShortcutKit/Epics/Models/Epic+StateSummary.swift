@@ -30,7 +30,9 @@ extension Epic.State {
         /// When the state last changed.
         public let updatedAt: Date?
 
-        public static let fields = ["id", "name", "description", "color", "position", "type", "created_at", "updated_at"]
+        public static let fields = [
+            "id", "name", "description", "color", "position", "type", "created_at", "updated_at"
+        ]
 
         private enum CodingKeys: String, CodingKey {
             case id, name, description, color, position

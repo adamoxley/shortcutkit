@@ -82,10 +82,8 @@ import ShortcutKit
     @Test func stoppingEarlyFetchesNoMorePagesThanWereNeeded() async throws {
         let transport = threePageTransport()
 
-        for try await epic in testClient(transport).epics.all() {
-            if epic.id.rawValue == 102 {
-                break
-            }
+        for try await epic in testClient(transport).epics.all() where epic.id.rawValue == 102 {
+            break
         }
 
         #expect(transport.requests.count == 1)

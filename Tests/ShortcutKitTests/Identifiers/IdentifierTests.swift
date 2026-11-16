@@ -61,7 +61,7 @@ import ShortcutKit
     @Test func aUUIDIdentifierIsEncodedInLowerCaseAsTheAPIWritesIt() throws {
         let id = Member.ID(UUID(uuidString: "ABCDEF01-0000-4000-8000-00000000000A")!)
 
-        let encoded = String(decoding: try JSONEncoder().encode(id), as: UTF8.self)
+        let encoded = try #require(String(bytes: try JSONEncoder().encode(id), encoding: .utf8))
 
         #expect(encoded == #""abcdef01-0000-4000-8000-00000000000a""#)
         #expect(try JSONDecoder().decode(Member.ID.self, from: Data(encoded.utf8)) == id)

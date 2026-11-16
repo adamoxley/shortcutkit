@@ -50,7 +50,7 @@ import ShortcutKit
     @Test func aMemberIdIsABareUUIDStringOnTheWire() throws {
         let id = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000003")!)
 
-        let encoded = String(decoding: try JSONEncoder().encode(id), as: UTF8.self)
+        let encoded = try #require(String(bytes: try JSONEncoder().encode(id), encoding: .utf8))
         let decoded = try JSONDecoder().decode(Member.ID.self, from: Data(encoded.utf8))
 
         #expect(encoded == #""00000000-0000-4000-8000-000000000003""#)
@@ -60,7 +60,7 @@ import ShortcutKit
     @Test func theRoleEncodesBackToTheStringItCameFrom() throws {
         let encoded = try JSONEncoder().encode(Member.Role.unknown("contractor"))
 
-        #expect(String(decoding: encoded, as: UTF8.self) == #""contractor""#)
+        #expect(String(bytes: encoded, encoding: .utf8) == #""contractor""#)
     }
 
     @Test func requestsTheFieldsOfAMember() {

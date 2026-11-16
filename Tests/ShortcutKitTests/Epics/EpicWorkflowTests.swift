@@ -72,7 +72,7 @@ import ShortcutKit
     @Test func aStateTypeRoundTripsToTheStringItCameFrom() throws {
         let encoded = try JSONEncoder().encode(Epic.State.Kind.unknown("paused"))
 
-        #expect(String(decoding: encoded, as: UTF8.self) == #""paused""#)
+        #expect(String(bytes: encoded, encoding: .utf8) == #""paused""#)
     }
 
     @Test func aMissingWorkflowMapsToNotFound() async throws {
