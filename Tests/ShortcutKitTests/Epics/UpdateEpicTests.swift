@@ -3,7 +3,7 @@ import ShortcutKit
 import Testing
 
 @Suite struct UpdateEpicTests {
-    private let fields = "id,name,epic_state"
+    private let fields = "id,name"
     private let member = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
     private let otherMember = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000002")!)
     private let team = Team.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000b01")!)

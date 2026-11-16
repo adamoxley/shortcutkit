@@ -1,7 +1,7 @@
 import Foundation
 
-struct UpdateEpicRequest: APIRequest {
-    typealias Response = EntityResponse<Epic.Entity>
+struct UpdateEpicRequest<Item: Decodable & Sendable>: APIRequest {
+    typealias Response = EntityResponse<Item>
 
     /// The body of the update: the changed fields, written through ``UpdateBody``.
     struct Body: Encodable, Sendable {

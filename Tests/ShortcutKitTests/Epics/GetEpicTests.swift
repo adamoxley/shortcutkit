@@ -14,7 +14,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        let epic = try await testClient(transport).epics.get(Epic.ID(101), fields: .detail)
+        let epic = try await testClient(transport).epics.get(Epic.ID(101), .fields(.detail))
 
         #expect(epic.id.rawValue == 101)
         #expect(epic.name == "Launch the new onboarding")
@@ -38,26 +38,26 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: .detail)
+        _ = try await testClient(transport).epics.get(Epic.ID(101), .fields(.detail))
 
         expectRequest(
             transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": detailFields])
     }
 
-    @Test func withNoFieldsGivenOnlyTheBasicOnesAreAskedFor() async throws {
+    @Test func withNoShapeGivenOnlyTheSlimFieldsAreAskedFor() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
         _ = try await testClient(transport).epics.get(Epic.ID(101))
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name,epic_state"])
+        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name"])
     }
 
     @Test func aFewFieldsAreAskedForInTheOrderTheEnumDeclaresThem() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: [.mentionedMembers, .externalID, .name])
+        _ = try await testClient(transport).epics.get(Epic.ID(101), .fields([.mentionedMembers, .externalID, .name]))
 
         expectRequest(
             transport.requests.first, query: ["fields": "id,name,external_id,mentioned_members"])
@@ -67,7 +67,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: .all)
+        _ = try await testClient(transport).epics.get(Epic.ID(101), .fields(.all))
 
         expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: [:])
     }
@@ -76,7 +76,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entity":{"id":101,"name":"Only a name"}}"#))
 
-        let epic = try await testClient(transport).epics.get(Epic.ID(101), fields: [.name])
+        let epic = try await testClient(transport).epics.get(Epic.ID(101), .fields([.name]))
 
         #expect(epic.name == "Only a name")
         #expect(epic.owners == nil)
