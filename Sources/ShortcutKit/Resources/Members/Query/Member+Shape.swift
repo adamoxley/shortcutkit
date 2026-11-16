@@ -2,10 +2,10 @@ extension Member {
     /// What a member operation returns and which fields it asks the API for.
     ///
     /// ```swift
-    /// let slim = try await client.members.get(id)                          // Member.Slim
-    /// let full = try await client.members.get(id, .full)                     // Member.Full
-    /// let some = try await client.members.get(id, .fields([.isDisabled]))    // Member.Selection
-    /// let mine = try await client.members.get(id, MyMember.self)             // your own FieldsModel
+    /// let slim = try await client.members(id).get()                          // Member.Slim
+    /// let full = try await client.members(id).get(.full)                     // Member.Full
+    /// let some = try await client.members(id).get(.fields([.isDisabled]))    // Member.Selection
+    /// let mine = try await client.members(id).get(MyMember.self)             // your own FieldsModel
     /// ```
     public typealias Shape<Model: Decodable & Sendable> = FieldShape<Model, Member.Field>
 }

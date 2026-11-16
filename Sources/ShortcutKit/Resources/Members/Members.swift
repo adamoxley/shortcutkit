@@ -9,40 +9,26 @@ extension ShortcutClient {
 
 /// Operations on members, reached through ``ShortcutClient/members``.
 ///
+/// The collection operations (`list`, `all`) are called on `client.members`. An operation on one member is called on
+/// `client.members(id)`, which names the member once, as the path does.
+///
 /// Every operation takes a ``Member/Shape`` that says what comes back. With none, it is ``Member/Slim``. Pass `.full`
 /// for ``Member/Full``, or `.fields([...])` for ``Member/Selection`` with only the fields you name. The shape also
 /// decides which `fields` the request sends.
 public struct Members: Sendable {
     let client: ShortcutClient
 
-    // MARK: - Get
+    // MARK: - One member
 
-    /// One member, as a ``Member/Slim``.
-    ///
-    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member.
-    public func get(_ id: Member.ID) async throws -> Member.Slim {
-        try await get(id, .slim)
-    }
-
-    /// One member.
-    ///
-    /// - Parameters:
-    ///   - id: The member to get.
-    ///   - shape: What to return, such as `.full` or `.fields([.isDisabled])`.
-    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member, and ``ShortcutError/decoding(_:)`` when
-    ///   the response leaves out a field the shape's model needs.
-    public func get<Model>(_ id: Member.ID, _ shape: Member.Shape<Model>) async throws -> Model {
-        try await client.perform(GetMemberRequest<Model>(id: id, fields: shape.fields)).entity
-    }
-
-    /// One member, as a model that declares its own fields.
+    /// The operations on one member.
     ///
     /// ```swift
-    /// let member = try await client.members.get(id, MyMember.self)
+    /// let member = try await client.members(id).get(.full)
     /// ```
-    public func get<Model: FieldsModel>(_ id: Member.ID, _ model: Model.Type) async throws -> Model
-    where Model.Field == Member.Field {
-        try await get(id, FieldShape<Model, Member.Field>(model))
+    ///
+    /// - Parameter id: The member. Take it from a list or from a value that holds it, such as an epic's owner.
+    public func callAsFunction(_ id: Member.ID) -> ByID {
+        ByID(client: client, id: id)
     }
 
     // MARK: - List
@@ -184,5 +170,39 @@ public struct Members: Sendable {
         }
 
         return PageRequest(path: "/members", parameters: parameters, fields: shape.fields.queryItem)
+    }
+}
+
+extension Members {
+    /// The operations on one member, from ``Members/callAsFunction(_:)``.
+    public struct ByID: Sendable {
+        let client: ShortcutClient
+        let id: Member.ID
+
+        /// The member, as a ``Member/Slim``.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member.
+        public func get() async throws -> Member.Slim {
+            try await get(.slim)
+        }
+
+        /// The member.
+        ///
+        /// - Parameter shape: What to return, such as `.full` or `.fields([.isDisabled])`.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member, and ``ShortcutError/decoding(_:)``
+        ///   when the response leaves out a field the shape's model needs.
+        public func get<Model>(_ shape: Member.Shape<Model>) async throws -> Model {
+            try await client.perform(GetMemberRequest<Model>(id: id, fields: shape.fields)).entity
+        }
+
+        /// The member, as a model that declares its own fields.
+        ///
+        /// ```swift
+        /// let member = try await client.members(id).get(MyMember.self)
+        /// ```
+        public func get<Model: FieldsModel>(_ model: Model.Type) async throws -> Model
+        where Model.Field == Member.Field {
+            try await get(FieldShape<Model, Member.Field>(model))
+        }
     }
 }

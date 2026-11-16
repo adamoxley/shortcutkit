@@ -12,7 +12,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        let member = try await testClient(transport).members.get(id)
+        let member = try await testClient(transport).members(id).get()
 
         let name: String = member.name
         #expect(name == "Ada Example")
@@ -27,7 +27,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        let member = try await testClient(transport).members.get(id, .full)
+        let member = try await testClient(transport).members(id).get(.full)
 
         let name: String = member.name
         let role: Member.Role = member.role
@@ -52,7 +52,7 @@ import Testing
         )
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).members.get(id, .full)
+            _ = try await testClient(transport).members(id).get(.full)
         }
 
         guard case .decoding? = error else {
@@ -67,7 +67,7 @@ import Testing
             .init(),
             reply: .json(#"{"entity":{"id":"00000000-0000-4000-8000-000000000001","disabled":false}}"#))
 
-        let member = try await testClient(transport).members.get(id, .fields([.isDisabled]))
+        let member = try await testClient(transport).members(id).get(.fields([.isDisabled]))
 
         #expect(member.isDisabled == false)
         #expect(member.name == nil)
@@ -105,7 +105,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        let member = try await testClient(transport).members.get(id, NamesOnly.self)
+        let member = try await testClient(transport).members(id).get(NamesOnly.self)
 
         #expect(member.name == "Ada Example")
         #expect(member.mentionName == "ada")

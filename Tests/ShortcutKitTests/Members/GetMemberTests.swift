@@ -15,7 +15,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        let member = try await testClient(transport).members.get(id, .fields(.all))
+        let member = try await testClient(transport).members(id).get(.fields(.all))
 
         #expect(member.id == id)
         #expect(member.name == "Ada Example")
@@ -29,7 +29,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members.get(id, .fields(summary))
+        _ = try await testClient(transport).members(id).get(.fields(summary))
 
         expectRequest(
             transport.requests.first,
@@ -44,7 +44,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
         let upper = Member.ID(UUID(uuidString: "ABCDEF01-0000-4000-8000-00000000000A")!)
 
-        _ = try await testClient(transport).members.get(upper)
+        _ = try await testClient(transport).members(upper).get()
 
         expectRequest(transport.requests.first, path: "/api/v4/acme/members/abcdef01-0000-4000-8000-00000000000a")
     }
@@ -53,7 +53,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members.get(id)
+        _ = try await testClient(transport).members(id).get()
 
         expectRequest(transport.requests.first, query: ["fields": "id,name"])
     }
@@ -62,7 +62,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members.get(id, .fields(.all))
+        _ = try await testClient(transport).members(id).get(.fields(.all))
 
         expectRequest(transport.requests.first, query: [:])
     }
@@ -72,7 +72,7 @@ import Testing
         transport.script(
             .init(), reply: .json(#"{"entity":{"id":"00000000-0000-4000-8000-000000000001","name":"Only a name"}}"#))
 
-        let member = try await testClient(transport).members.get(id, .fields([.name]))
+        let member = try await testClient(transport).members(id).get(.fields([.name]))
 
         #expect(member.name == "Only a name")
         #expect(member.emailAddress == nil)
@@ -84,7 +84,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            _ = try await testClient(transport).members.get(id)
+            _ = try await testClient(transport).members(id).get()
         }
     }
 
@@ -93,7 +93,7 @@ import Testing
         transport.script(.init(), reply: .json(#"{"id":"00000000-0000-4000-8000-000000000001"}"#))
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).members.get(id)
+            _ = try await testClient(transport).members(id).get()
         }
 
         guard case .decoding? = error else {

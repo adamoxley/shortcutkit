@@ -13,7 +13,7 @@
 ///     // decode with `container(keyedBy: Member.Field.self)`
 /// }
 ///
-/// let member = try await client.members.get(id, MyMember.self)
+/// let member = try await client.members(id).get(MyMember.self)
 /// ```
 ///
 /// `id` is always requested, so a model may declare it or leave it out.
