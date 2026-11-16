@@ -7,7 +7,8 @@ import Foundation
 /// `Story.ID` is `Identifier<Story, Int>`. They are different types that wrap the same kind of value, so passing an
 /// `Epic.ID` where a `Story.ID` is expected does not compile. An identifier is never an alias of its raw type.
 ///
-/// It decodes from and encodes to the bare raw JSON value, such as `12`.
+/// It decodes from and encodes to the bare raw JSON value, such as `12`. A UUID is encoded in lower case, as the API
+/// writes it.
 public struct Identifier<Resource, RawValue: Hashable & Codable & Sendable>: Hashable, Sendable, Codable,
     CustomStringConvertible {
     /// The value the API uses, such as the integer `12`.
@@ -24,7 +25,14 @@ public struct Identifier<Resource, RawValue: Hashable & Codable & Sendable>: Has
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
-        try container.encode(rawValue)
+
+        // Foundation writes a UUID in capitals, and the API writes its ids in lower case. An id is sent back as the
+        // API wrote it, so what is sent matches what was received.
+        if let uuid = rawValue as? UUID {
+            try container.encode(uuid.uuidString.lowercased())
+        } else {
+            try container.encode(rawValue)
+        }
     }
 
     public var description: String {

@@ -164,6 +164,25 @@ public struct Epics: Sendable {
         try await client.perform(PageRequest<Epic.State.Summary>(path: "/epic-workflow/states").next(cursor: cursor))
     }
 
+    /// Updates an epic and returns it as it is afterwards.
+    ///
+    /// Only the fields set in `changes` are sent. A name, description or external id outside the limits the API
+    /// states throws ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
+    ///
+    /// - Parameters:
+    ///   - id: The epic to update.
+    ///   - changes: What to change. Every field you leave alone stays as it is.
+    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
+    public func update(_ id: Epic.ID, with changes: Epic.Update) async throws -> Epic.Detail {
+        let violations = changes.violations()
+
+        guard violations.isEmpty else {
+            throw ShortcutError.validation(fields: violations, response: nil)
+        }
+
+        return try await client.perform(UpdateEpicRequest(id: id, update: changes)).entity
+    }
+
     static func firstPage(
         limit: Int?,
         order: Epic.Order?,

@@ -56,3 +56,14 @@ import ShortcutKit
         #expect(try JSONDecoder().decode(Identifier<Member, UUID>.self, from: data) == id)
     }
 }
+
+@Suite struct UUIDIdentifierEncodingTests {
+    @Test func aUUIDIdentifierIsEncodedInLowerCaseAsTheAPIWritesIt() throws {
+        let id = Member.ID(UUID(uuidString: "ABCDEF01-0000-4000-8000-00000000000A")!)
+
+        let encoded = String(decoding: try JSONEncoder().encode(id), as: UTF8.self)
+
+        #expect(encoded == #""abcdef01-0000-4000-8000-00000000000a""#)
+        #expect(try JSONDecoder().decode(Member.ID.self, from: Data(encoded.utf8)) == id)
+    }
+}
