@@ -28,10 +28,10 @@ extension Epic {
         public let stories: EmbeddedList<Story.Reference>?
 
         /// The epic's owners.
-        public let owners: EmbeddedList<Member.Reference>?
+        public let owners: EmbeddedList<Member.Slim>?
 
         /// The members following the epic.
-        public let followers: EmbeddedList<Member.Reference>?
+        public let followers: EmbeddedList<Member.Slim>?
 
         /// The epic's comments.
         public let comments: EmbeddedList<Comment.Reference>?
@@ -67,7 +67,7 @@ extension Epic {
         public let startedAt: Date?
 
         /// The member who requested the epic, or `nil` if there is none.
-        public let requester: Member.Reference?
+        public let requester: Member.Slim?
 
         /// The epic's labels.
         public let labels: EmbeddedList<Label.Reference>?
@@ -91,7 +91,7 @@ extension Epic {
         public let completedAtOverride: Date?
 
         /// The members mentioned in the epic.
-        public let mentionedMembers: EmbeddedList<Member.Reference>?
+        public let mentionedMembers: EmbeddedList<Member.Slim>?
 
         /// The teams mentioned in the epic.
         public let mentionedTeams: EmbeddedList<Team.Reference>?

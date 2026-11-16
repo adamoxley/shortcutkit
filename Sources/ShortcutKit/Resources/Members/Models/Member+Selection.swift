@@ -1,13 +1,13 @@
 import Foundation
 
 extension Member {
-    /// A member as the API describes them.
+    /// A member with the fields the caller chose.
     ///
-    /// Every property but `id` is optional, because the V4 `Member` schema declares no required fields. A property is
-    /// `nil` when the call did not ask for it, or when the API sent null or nothing, and `email_address` can be null.
-    /// Which ones are filled is decided by the ``Fields`` passed to the operation. The field set is proposed and may
-    /// change.
-    public struct Entity: Equatable, Sendable, Decodable {
+    /// Every property but `id` is optional, because the fields are picked at run time with ``Shape/fields(_:)`` and
+    /// the compiler cannot know which were asked for. A property is `nil` when it was not asked for, or when the API
+    /// sent null, as it can for `email_address`. For a model whose properties are not optional, use ``Slim`` or
+    /// ``Full``.
+    public struct Selection: Equatable, Sendable, Decodable {
         /// The member's identifier. It is always asked for.
         public let id: Member.ID
 

@@ -5,7 +5,7 @@ import ShortcutKit
 func listEpics(with client: ShortcutClient) async throws {
     for try await epic in client.epics.all(fields: .summary, limit: 50, order: .descending(.updatedAt)) {
         let state = epic.state?.name ?? "no state"
-        let owners = epic.owners?.items.compactMap(\.name).joined(separator: ", ") ?? ""
+        let owners = epic.owners?.items.map(\.name).joined(separator: ", ") ?? ""
         let stories = epic.stories.map { "\($0.total) stories" } ?? ""
 
         print("#\(epic.id)  \(epic.name ?? "(unnamed)")  [\(state)]  \(owners)  \(stories)")

@@ -14,16 +14,3 @@ extension Member {
         case uri, teams
     }
 }
-
-extension Fields where Field == Member.Field {
-    /// The default: the name, besides the `id` that is always asked for.
-    public static var basic: Fields {
-        [.name]
-    }
-
-    /// What identifies and describes a member: the name, the mention name, the email address, the role and whether the
-    /// account is disabled.
-    public static var summary: Fields {
-        [.name, .mentionName, .emailAddress, .role, .isDisabled]
-    }
-}

@@ -3,6 +3,8 @@ import ShortcutKit
 import Testing
 
 @Suite struct GetMemberTests {
+    private let summary: Fields<Member.Field> = [.name, .mentionName, .emailAddress, .role, .isDisabled]
+
     private let id = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
 
     /// Spec: `GET /api/v4/{workspace-slug}/members/{member-public-id}`, operation `getMember`, answers
@@ -13,7 +15,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        let member = try await testClient(transport).members.get(id, fields: .all)
+        let member = try await testClient(transport).members.get(id, .fields(.all))
 
         #expect(member.id == id)
         #expect(member.name == "Ada Example")
@@ -27,7 +29,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members.get(id, fields: .summary)
+        _ = try await testClient(transport).members.get(id, .fields(summary))
 
         expectRequest(
             transport.requests.first,
@@ -60,7 +62,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members.get(id, fields: .all)
+        _ = try await testClient(transport).members.get(id, .fields(.all))
 
         expectRequest(transport.requests.first, query: [:])
     }
@@ -70,7 +72,7 @@ import Testing
         transport.script(
             .init(), reply: .json(#"{"entity":{"id":"00000000-0000-4000-8000-000000000001","name":"Only a name"}}"#))
 
-        let member = try await testClient(transport).members.get(id, fields: [.name])
+        let member = try await testClient(transport).members.get(id, .fields([.name]))
 
         #expect(member.name == "Only a name")
         #expect(member.emailAddress == nil)

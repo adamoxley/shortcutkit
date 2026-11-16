@@ -40,7 +40,7 @@ public struct Whoami: Equatable, Sendable, Decodable {
     }
 
     /// The member the token belongs to.
-    public let member: Member.Entity?
+    public let member: Member.Selection?
 
     /// The workspace the token is connected to.
     public let workspace: Workspace?

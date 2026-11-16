@@ -1,7 +1,7 @@
 import Foundation
 
-struct GetMemberRequest: APIRequest {
-    typealias Response = EntityResponse<Member.Entity>
+struct GetMemberRequest<Item: Decodable & Sendable>: APIRequest {
+    typealias Response = EntityResponse<Item>
 
     let id: Member.ID
     let fields: Fields<Member.Field>

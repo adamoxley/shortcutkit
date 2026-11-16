@@ -16,7 +16,7 @@ extension Epic.Health {
         public let text: String?
 
         /// The member who made the update.
-        public let author: Member.Reference?
+        public let author: Member.Slim?
 
         /// When the update was made.
         public let createdAt: Date?
