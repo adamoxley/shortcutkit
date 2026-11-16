@@ -6,7 +6,7 @@ import ShortcutKit
 func showMember(_ id: Member.ID, with client: ShortcutClient) async throws {
     do {
         let slim = try await client.members(id).get()  // Member.Slim: id and name
-        let full = try await client.members(id).get(.full)  // Member.Full: every field
+        let full = try await client.members(id).get(.full)  // Member.Full: every field available
 
         let joined = full.createdAt.formatted(date: .abbreviated, time: .omitted)
 

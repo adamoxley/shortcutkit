@@ -9,8 +9,7 @@ func listMemberNames(with client: ShortcutClient) async throws {
     }
 }
 
-/// The same list with every field, including members who have been disabled. `.full` gives a `Member.Full`, so only
-/// `emailAddress` is optional: the API allows null there, for bot and application users.
+/// Lists members with every field available, including members who have been disabled.
 func listMembersWithDetails(with client: ShortcutClient) async throws {
     let members = client.members.all(.full, limit: 100, order: .descending(.name), disabled: .include)
 
