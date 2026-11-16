@@ -9,6 +9,9 @@ extension Member {
         case emailAddress = "email_address"
         case role
         case isDisabled = "disabled"
+        case createdAt = "created_at"
+        case updatedAt = "updated_at"
+        case uri, teams
     }
 }
 

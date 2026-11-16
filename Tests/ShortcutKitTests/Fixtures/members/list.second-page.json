@@ -1,0 +1,18 @@
+{
+  "current_items": 1,
+  "current_page": 2,
+  "total_items": 4,
+  "total_pages": 3,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/members?cursor=members-three",
+  "entities": [
+    {
+      "entity_type": "member",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Katherine Example",
+      "mention_name": "kat",
+      "email_address": "kat@example.test",
+      "role": "observer",
+      "disabled": false
+    }
+  ]
+}

@@ -146,9 +146,9 @@ custom_rules:
 
   members_files_are_grouped_by_role:
     name: "Members folder layout"
-    included: ".*/Sources/ShortcutKit/Resources/Members/(?!Member\\.swift$)[^/]+\\.swift$"
+    included: ".*/Sources/ShortcutKit/Resources/Members/(?!(?:Member|Members)\\.swift$)[^/]+\\.swift$"
     regex: "\\A[\\s\\S]"
-    message: "Resources/Members/ holds Member.swift and the Models and Query folders. Put this file in one of them."
+    message: "Resources/Members/ holds Member.swift, Members.swift and the Models, Query and Requests folders. Put this file in one of them."
     severity: error
 
   epics_files_are_grouped_by_role:

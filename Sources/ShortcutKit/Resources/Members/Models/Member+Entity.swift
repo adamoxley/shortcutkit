@@ -1,3 +1,5 @@
+import Foundation
+
 extension Member {
     /// A member as the API describes them.
     ///
@@ -24,6 +26,18 @@ extension Member {
         /// Whether the member's account is disabled.
         public let isDisabled: Bool?
 
+        /// When the member was created.
+        public let createdAt: Date?
+
+        /// When the member last changed.
+        public let updatedAt: Date?
+
+        /// The address of the member in the API.
+        public let uri: URL?
+
+        /// The teams the member belongs to.
+        public let teams: EmbeddedList<Team.Reference>?
+
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Field.self)
 
@@ -33,6 +47,10 @@ extension Member {
             emailAddress = container.lenient(.emailAddress)
             role = container.lenient(.role)
             isDisabled = container.lenient(.isDisabled)
+            createdAt = container.lenient(.createdAt)
+            updatedAt = container.lenient(.updatedAt)
+            uri = container.lenient(.uri)
+            teams = container.lenient(.teams)
         }
     }
 }

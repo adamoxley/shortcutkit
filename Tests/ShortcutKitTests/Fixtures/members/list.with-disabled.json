@@ -1,0 +1,26 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 2,
+  "total_pages": 1,
+  "entities": [
+    {
+      "entity_type": "member",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Ada Example",
+      "mention_name": "ada",
+      "email_address": "ada@example.test",
+      "role": "admin",
+      "disabled": false
+    },
+    {
+      "entity_type": "member",
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "Former Example",
+      "mention_name": "former",
+      "email_address": "former@example.test",
+      "role": "member",
+      "disabled": true
+    }
+  ]
+}
