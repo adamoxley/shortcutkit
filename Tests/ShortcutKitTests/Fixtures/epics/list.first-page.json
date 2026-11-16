@@ -1,0 +1,80 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics?cursor=cursor-two",
+  "entities": [
+    {
+      "id": 101,
+      "name": "Launch the new onboarding",
+      "description": "Everything for the onboarding launch.",
+      "epic_state": { "entity_type": "epic-state:slim", "id": 7001, "name": "In Progress", "type": "started" },
+      "healths": {
+        "current_items": 1,
+        "total_items": 4,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/epic-healths",
+        "entities": [
+          {
+            "entity_type": "health:slim",
+            "id": "00000000-0000-4000-8000-000000000a01",
+            "status": "At Risk",
+            "created_at": "2026-11-10T09:30:00Z",
+            "updated_at": "2026-11-10T09:30:00Z"
+          }
+        ]
+      },
+      "stories": {
+        "current_items": 2,
+        "total_items": 12,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/stories",
+        "entities": [
+          { "entity_type": "story:slim", "id": 5001, "name": "Draft the welcome email", "app_url": "https://app.shortcut.com/acme/story/5001", "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001" },
+          { "entity_type": "story:slim", "id": 5002, "name": "Build the checklist", "app_url": "https://app.shortcut.com/acme/story/5002", "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5002" }
+        ]
+      },
+      "owners": {
+        "current_items": 1,
+        "total_items": 1,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/owners",
+        "entities": [
+          { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000001", "name": "Ada Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001" }
+        ]
+      },
+      "followers": {
+        "current_items": 1,
+        "total_items": 5,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/followers",
+        "entities": [
+          { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000002", "name": "Grace Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002" }
+        ]
+      },
+      "comments": {
+        "current_items": 1,
+        "total_items": 3,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments",
+        "entities": [
+          { "entity_type": "threaded-comment:slim", "id": 9001, "text": "Looks good to me.", "deleted": false, "app_url": "https://app.shortcut.com/acme/epic/101#activity-9001", "uri": "https://api.app.shortcut.com/api/v4/acme/comments/9001" }
+        ]
+      },
+      "objectives": {
+        "current_items": 1,
+        "total_items": 1,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/objectives",
+        "entities": [
+          { "entity_type": "objective:slim", "id": 3001, "name": "Grow activation", "app_url": "https://app.shortcut.com/acme/objective/3001", "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/3001" }
+        ]
+      },
+      "updated_at": "2026-11-12T14:00:00.250Z",
+      "completed_at": null
+    },
+    {
+      "id": 102,
+      "name": "Tidy the backlog",
+      "epic_state": { "entity_type": "epic-state:slim", "id": 7002, "name": "Done", "type": "done" },
+      "healths": { "current_items": 0, "total_items": 0, "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/102/epic-healths", "entities": [] },
+      "updated_at": "2026-11-01T08:00:00Z",
+      "completed_at": "2026-11-01T08:00:00Z"
+    }
+  ]
+}

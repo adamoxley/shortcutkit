@@ -1,0 +1,9 @@
+{
+  "current_items": 1,
+  "current_page": 2,
+  "total_items": 3,
+  "total_pages": 2,
+  "entities": [
+    { "id": 103, "name": "Retire the old importer", "updated_at": "2026-10-20T10:00:00Z" }
+  ]
+}

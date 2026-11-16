@@ -1,0 +1,8 @@
+{
+  "current_items": 2,
+  "total_items": 2,
+  "entities": [
+    { "id": 101, "name": "Has an id" },
+    { "name": "Has no id" }
+  ]
+}

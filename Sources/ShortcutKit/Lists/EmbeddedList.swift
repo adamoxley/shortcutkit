@@ -26,3 +26,5 @@ public struct EmbeddedList<Element: Decodable & Sendable>: Decodable, Sendable {
         total = container.lenient(.total) ?? items.count
     }
 }
+
+extension EmbeddedList: Equatable where Element: Equatable {}
