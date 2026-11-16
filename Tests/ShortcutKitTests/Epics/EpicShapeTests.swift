@@ -12,7 +12,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
-        let epic = try await testClient(transport).epics.get(id)
+        let epic = try await testClient(transport).epics(id).get()
 
         let name: String = epic.name
         #expect(name == "Launch the new onboarding")
@@ -25,7 +25,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
-        let epic = try await testClient(transport).epics.get(id, .full)
+        let epic = try await testClient(transport).epics(id).get(.full)
 
         let name: String = epic.name
         let description: String = epic.description
@@ -49,7 +49,7 @@ import Testing
         transport.script(.init(), reply: .json(#"{"entity":{"id":101,"name":"Only a name"}}"#))
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.get(id, .full)
+            _ = try await testClient(transport).epics(id).get(.full)
         }
 
         guard case .decoding? = error else {
@@ -62,7 +62,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entity":{"id":101,"archived":false}}"#))
 
-        let epic = try await testClient(transport).epics.get(id, .fields([.isArchived]))
+        let epic = try await testClient(transport).epics(id).get(.fields([.isArchived]))
 
         #expect(epic.isArchived == false)
         #expect(epic.name == nil)
@@ -94,7 +94,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
-        let epic = try await testClient(transport).epics.get(id, NameAndDeadline.self)
+        let epic = try await testClient(transport).epics(id).get(NameAndDeadline.self)
 
         #expect(epic.name == "Launch the new onboarding")
         #expect(epic.deadline == nil)
@@ -134,10 +134,10 @@ import Testing
         let epics = testClient(transport).epics
         let update = Epic.Update(name: .set("Renamed"))
 
-        let slim = try await epics.update(id, with: update)
-        let full = try await epics.update(id, with: update, .full)
-        let selection = try await epics.update(id, with: update, .fields([.name]))
-        let mine = try await epics.update(id, with: update, NameAndDeadline.self)
+        let slim = try await epics(id).update(with: update)
+        let full = try await epics(id).update(with: update, .full)
+        let selection = try await epics(id).update(with: update, .fields([.name]))
+        let mine = try await epics(id).update(with: update, NameAndDeadline.self)
 
         #expect(slim.name == "Launch the new onboarding")
         #expect(full.isStarted == true)
@@ -155,10 +155,10 @@ import Testing
         let epics = testClient(transport).epics
 
         let ids: [Epic.ID] = [
-            try await epics.get(id).id,
-            try await epics.get(id, .full).id,
-            try await epics.get(id, .fields([.name])).id,
-            try await epics.get(id, NameAndDeadline.self).id,
+            try await epics(id).get().id,
+            try await epics(id).get(.full).id,
+            try await epics(id).get(.fields([.name])).id,
+            try await epics(id).get(NameAndDeadline.self).id,
         ]
 
         #expect(ids == Array(repeating: id, count: 4))

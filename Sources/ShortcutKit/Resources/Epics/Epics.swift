@@ -9,11 +9,29 @@ extension ShortcutClient {
 
 /// Operations on epics, reached through ``ShortcutClient/epics``.
 ///
+/// The collection operations (`list`, `all`) are called on `client.epics`. An operation on one epic is called on
+/// `client.epics(id)`, which names the epic once, as the path does.
+///
 /// Every operation that returns an epic takes an ``Epic/Shape`` that says what comes back. With none, it is
 /// ``Epic/Slim``. Pass `.full` for ``Epic/Full``, or `.fields([...])` for ``Epic/Selection`` with only the fields you
 /// name. The shape also decides which `fields` the request sends.
 public struct Epics: Sendable {
     let client: ShortcutClient
+
+    // MARK: - One epic
+
+    /// The operations on one epic.
+    ///
+    /// ```swift
+    /// let epic = try await client.epics(id).get(.full)
+    /// ```
+    ///
+    /// - Parameter id: The epic. Take it from a list or from a value that holds it.
+    public func callAsFunction(_ id: Epic.ID) -> ByID {
+        ByID(client: client, id: id)
+    }
+
+    // MARK: - List
 
     /// One page of epics, as ``Epic/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
     public func list(
@@ -126,31 +144,6 @@ public struct Epics: Sendable {
         archived: Epic.ArchivedFilter? = nil
     ) -> PageSequence<Model> where Model.Field == Epic.Field, Model.ID == Epic.ID {
         all(FieldShape<Model, Epic.Field>(model), limit: limit, order: order, archived: archived)
-    }
-
-    /// One epic, as a ``Epic/Slim``.
-    ///
-    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
-    public func get(_ id: Epic.ID) async throws -> Epic.Slim {
-        try await get(id, .slim)
-    }
-
-    /// One epic.
-    ///
-    /// - Parameters:
-    ///   - id: The epic to get.
-    ///   - shape: What to return, such as `.full` or `.fields([.deadline])`.
-    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic, and ``ShortcutError/decoding(_:)`` when
-    ///   the response leaves out a field the shape's model needs.
-    public func get<Model>(_ id: Epic.ID, _ shape: Epic.Shape<Model>) async throws -> Model
-    where Model.ID == Epic.ID {
-        try await client.perform(GetEpicRequest<Model>(id: id, fields: shape.fields)).entity
-    }
-
-    /// One epic, as a model that declares its own fields.
-    public func get<Model: FieldsModel>(_ id: Epic.ID, _ model: Model.Type) async throws -> Model
-    where Model.Field == Epic.Field, Model.ID == Epic.ID {
-        try await get(id, FieldShape<Model, Epic.Field>(model))
     }
 
     /// One page of an epic's health updates, the first or a later one.
@@ -287,44 +280,6 @@ public struct Epics: Sendable {
         return try await client.perform(first.next(cursor: cursor))
     }
 
-    /// Updates an epic and returns it as a ``Epic/Slim`` afterwards. See ``update(_:with:_:)``.
-    public func update(_ id: Epic.ID, with update: Epic.Update) async throws -> Epic.Slim {
-        try await self.update(id, with: update, .slim)
-    }
-
-    /// Updates an epic and returns it as it is afterwards.
-    ///
-    /// Only the fields set in `update` are sent. A name, description or external id outside the limits the API
-    /// states throws ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
-    ///
-    /// - Parameters:
-    ///   - id: The epic to update.
-    ///   - update: What to change. Every field you leave alone stays as it is.
-    ///   - shape: What to return, such as `.full` or `.fields([.deadline])`.
-    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
-    public func update<Model>(
-        _ id: Epic.ID,
-        with update: Epic.Update,
-        _ shape: Epic.Shape<Model>
-    ) async throws -> Model where Model.ID == Epic.ID {
-        let violations = update.violations()
-
-        guard violations.isEmpty else {
-            throw ShortcutError.validation(fields: violations, response: nil)
-        }
-
-        return try await client.perform(UpdateEpicRequest<Model>(id: id, update: update, fields: shape.fields)).entity
-    }
-
-    /// Updates an epic and returns it as a model that declares its own fields.
-    public func update<Model: FieldsModel>(
-        _ id: Epic.ID,
-        with update: Epic.Update,
-        _ model: Model.Type
-    ) async throws -> Model where Model.Field == Epic.Field, Model.ID == Epic.ID {
-        try await self.update(id, with: update, FieldShape<Model, Epic.Field>(model))
-    }
-
     static func firstPage<Model>(
         _ shape: Epic.Shape<Model>,
         limit: Int?,
@@ -346,5 +301,75 @@ public struct Epics: Sendable {
         }
 
         return PageRequest(path: "/epics", parameters: parameters, fields: shape.fields.queryItem)
+    }
+}
+
+extension Epics {
+    /// The operations on one epic, from ``Epics/callAsFunction(_:)``.
+    public struct ByID: Sendable {
+        let client: ShortcutClient
+        let id: Epic.ID
+
+        /// The epic, as a ``Epic/Slim``.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
+        public func get() async throws -> Epic.Slim {
+            try await get(.slim)
+        }
+
+        /// The epic.
+        ///
+        /// - Parameter shape: What to return, such as `.full` or `.fields([.deadline])`.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic, and ``ShortcutError/decoding(_:)``
+        ///   when the response leaves out a field the shape's model needs.
+        public func get<Model>(_ shape: Epic.Shape<Model>) async throws -> Model where Model.ID == Epic.ID {
+            try await client.perform(GetEpicRequest<Model>(id: id, fields: shape.fields)).entity
+        }
+
+        /// The epic, as a model that declares its own fields.
+        ///
+        /// ```swift
+        /// let epic = try await client.epics(id).get(MyEpic.self)
+        /// ```
+        public func get<Model: FieldsModel>(_ model: Model.Type) async throws -> Model
+        where Model.Field == Epic.Field, Model.ID == Epic.ID {
+            try await get(FieldShape<Model, Epic.Field>(model))
+        }
+
+        /// Updates the epic and returns it as a ``Epic/Slim`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Epic.Update) async throws -> Epic.Slim {
+            try await self.update(with: update, .slim)
+        }
+
+        /// Updates the epic and returns it as it is afterwards.
+        ///
+        /// Only the fields set in `update` are sent. A name, description or external id outside the limits the API
+        /// states throws ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
+        ///
+        /// - Parameters:
+        ///   - update: What to change. Every field you leave alone stays as it is.
+        ///   - shape: What to return, such as `.full` or `.fields([.deadline])`.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
+        public func update<Model>(
+            with update: Epic.Update,
+            _ shape: Epic.Shape<Model>
+        ) async throws -> Model where Model.ID == Epic.ID {
+            let violations = update.violations()
+
+            guard violations.isEmpty else {
+                throw ShortcutError.validation(fields: violations, response: nil)
+            }
+
+            return try await client.perform(UpdateEpicRequest<Model>(id: id, update: update, fields: shape.fields))
+                .entity
+        }
+
+        /// Updates the epic and returns it as a model that declares its own fields.
+        public func update<Model: FieldsModel>(
+            with update: Epic.Update,
+            _ model: Model.Type
+        ) async throws -> Model where Model.Field == Epic.Field, Model.ID == Epic.ID {
+            try await self.update(with: update, FieldShape<Model, Epic.Field>(model))
+        }
     }
 }
