@@ -6,7 +6,7 @@ package enum Redaction {
 
     /// Header names whose values are credentials, in lower case.
     private static let sensitiveHeaders: Set<String> = [
-        "authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key"
+        "authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key",
     ]
 
     /// `text` with `token`, anything shaped like a bearer credential, and long token-like runs replaced.
@@ -35,6 +35,6 @@ package enum Redaction {
     private static let patterns = [
         #"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]+"#,
         #"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"#,
-        #"\b[A-Za-z0-9_-]{32,}\b"#
+        #"\b[A-Za-z0-9_-]{32,}\b"#,
     ]
 }

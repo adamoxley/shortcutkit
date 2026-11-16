@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 private struct Person: Projection, Equatable {
     let id: Int
@@ -119,7 +119,7 @@ private struct Person: Projection, Equatable {
         let client = makeClient(body: #"{"id":1,"age":"\#(Self.secret)"}"#, observer: events.observer)
 
         let capture = DropCapture()
-        let person = try await capture.run { try await client.perform(PersonRequest()) }
+        let person = try await capture.runAsync { try await client.perform(PersonRequest()) }
 
         #expect(person.age == nil)
 
@@ -137,10 +137,11 @@ private struct Person: Projection, Equatable {
 
     @Test func noEventOrTrapMessageContainsTheTokenOrTheValue() async throws {
         let events = ObservedEvents()
-        let client = makeClient(body: #"{"id":1,"age":"\#(Self.secret)"}"#, observer: events.observer, token: "s3cr3t-token")
+        let client = makeClient(
+            body: #"{"id":1,"age":"\#(Self.secret)"}"#, observer: events.observer, token: "s3cr3t-token")
 
         let capture = DropCapture()
-        _ = try await capture.run { try await client.perform(PersonRequest()) }
+        _ = try await capture.runAsync { try await client.perform(PersonRequest()) }
 
         let text = events.all.map { "\($0)" }.joined() + capture.traps.joined()
 

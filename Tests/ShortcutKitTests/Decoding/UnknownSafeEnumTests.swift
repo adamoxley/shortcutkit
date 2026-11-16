@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 /// An enum used only to check the pattern.
 private enum Health: UnknownSafeEnum {

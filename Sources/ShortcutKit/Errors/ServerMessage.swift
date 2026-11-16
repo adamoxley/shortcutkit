@@ -19,7 +19,8 @@ enum ServerMessage {
             return nil
         }
 
-        let safe = Redaction
+        let safe =
+            Redaction
             .redact(message, token: token)
             .trimmingCharacters(in: .whitespacesAndNewlines)
 

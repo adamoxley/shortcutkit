@@ -1,6 +1,6 @@
 import Foundation
-import ShortcutKit
 import HTTPTypes
+import ShortcutKit
 
 struct GetResourceRequest: APIRequest {
     typealias Response = TestResource

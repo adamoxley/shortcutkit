@@ -9,10 +9,10 @@ package enum HTTPMethod: Sendable {
 
     var requestMethod: HTTPRequest.Method {
         switch self {
-        case .get:    .get
-        case .post:   .post
-        case .put:    .put
-        case .patch:  .patch
+        case .get: .get
+        case .post: .post
+        case .put: .put
+        case .patch: .patch
         case .delete: .delete
         }
     }
@@ -22,9 +22,9 @@ package enum HTTPMethod: Sendable {
         case .get:
             nil
         case .post(let body),
-             .put(let body),
-             .patch(let body),
-             .delete(let body):
+            .put(let body),
+            .patch(let body),
+            .delete(let body):
             body
         }
     }

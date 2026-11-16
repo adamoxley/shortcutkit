@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 /// An update type used only to check how mutations reach the wire.
 private struct SampleUpdate: Encodable {

@@ -8,6 +8,10 @@ included:
   - Tests
   - Examples
 
+# swift-format adds a trailing comma to the last element of a multiline collection, so the rule that forbids one is off.
+disabled_rules:
+  - trailing_comma
+
 type_name:
   excluded:
     - ID
@@ -23,6 +27,12 @@ line_length:
 
 cyclomatic_complexity:
   ignores_case_statements: true
+
+# swift-format puts the brace of a wrapped declaration or condition on its own line.
+opening_brace:
+  ignore_multiline_statement_conditions: true
+  ignore_multiline_type_headers: true
+  ignore_multiline_function_signatures: true
 
 # The rules below keep the package's boundaries: what it may import, what it may touch, and where each kind of file
 # goes. They replace tests that read the sources, and they report at the line that breaks the rule.

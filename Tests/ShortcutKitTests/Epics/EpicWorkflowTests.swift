@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct EpicWorkflowTests {
     private let workflowFields = "id,default_epic_state,epic_states,created_at,updated_at"
@@ -28,7 +28,9 @@ import ShortcutKit
         #expect(states.items[1].color == nil)
         #expect(states.items[2].kind == .unknown("paused"))
 
-        expectRequest(transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow", query: ["fields": workflowFields])
+        expectRequest(
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow",
+            query: ["fields": workflowFields])
     }
 
     @Test func aPageOfStatesDecodesAndCarriesTheNextCursor() async throws {
@@ -41,7 +43,9 @@ import ShortcutKit
         #expect(page.items.map(\.kind) == [.unstarted, .started])
         #expect(page.total == 3)
         #expect(page.nextCursor == "states-cursor-two")
-        expectRequest(transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow/states", query: ["fields": stateFields])
+        expectRequest(
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow/states",
+            query: ["fields": stateFields])
     }
 
     @Test func theStatesRequestSendsItsOptions() async throws {

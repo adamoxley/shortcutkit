@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 private struct SampleItem: Projection, Equatable {
     let id: Int
@@ -42,7 +42,9 @@ private struct SampleItem: Projection, Equatable {
         _ = try await client.perform(firstPage().next(cursor: cursor))
 
         #expect(transport.requests.count == 2)
-        expectRequest(transport.requests.last, method: "GET", path: "/api/v4/acme/items", query: ["cursor": "abc123", "fields": "id,name"])
+        expectRequest(
+            transport.requests.last, method: "GET", path: "/api/v4/acme/items",
+            query: ["cursor": "abc123", "fields": "id,name"])
     }
 
     @Test func aNextPageOfANextPageStillCarriesOnlyTheCursorAndFields() async throws {
@@ -56,7 +58,8 @@ private struct SampleItem: Projection, Equatable {
 
     @Test func aNextPageKeepsThePathAndScope() async throws {
         let transport = scriptedTransport()
-        let request = PageRequest<SampleItem>(path: "/members", parameters: [URLQueryItem(name: "limit", value: "5")], scope: .baseURL)
+        let request = PageRequest<SampleItem>(
+            path: "/members", parameters: [URLQueryItem(name: "limit", value: "5")], scope: .baseURL)
 
         _ = try await makeClient(transport).perform(request.next(cursor: "x"))
 
@@ -87,9 +90,13 @@ private struct SampleItem: Projection, Equatable {
         }
 
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("examples/cursor-with-extra-parameters.422", in: .module, status: 422))
+        transport.script(
+            .init(), reply: try .fixture("examples/cursor-with-extra-parameters.422", in: .module, status: 422))
 
-        await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: "cursor must be the only parameter"))) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: nil, response: .init(status: 422, message: "cursor must be the only parameter"))
+        ) {
             _ = try await makeClient(transport).perform(BrokenRequest())
         }
     }
@@ -102,7 +109,7 @@ private struct SampleItem: Projection, Equatable {
             parameters: [
                 URLQueryItem(name: "limit", value: "25"),
                 URLQueryItem(name: "order_by", value: "updated_at"),
-                URLQueryItem(name: "filter", value: "exclude_archived")
+                URLQueryItem(name: "filter", value: "exclude_archived"),
             ]
         )
     }

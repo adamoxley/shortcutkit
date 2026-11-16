@@ -31,7 +31,7 @@ extension Epic.State {
         public let updatedAt: Date?
 
         public static let fields = [
-            "id", "name", "description", "color", "position", "type", "created_at", "updated_at"
+            "id", "name", "description", "color", "position", "type", "created_at", "updated_at",
         ]
 
         private enum CodingKeys: String, CodingKey {

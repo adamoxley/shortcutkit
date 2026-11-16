@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct IdentityTests {
     @Test func theIdentifierIsKeptByCopies() {

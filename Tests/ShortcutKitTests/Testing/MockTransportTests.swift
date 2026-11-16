@@ -1,7 +1,7 @@
 import Foundation
+import ShortcutKit
 import Synchronization
 import Testing
-import ShortcutKit
 
 @Suite struct MockTransportTests {
     @Test func aClientBuiltWithTheMockReturnsAScriptedResponseAndRecordsTheRequest() async throws {
@@ -56,7 +56,9 @@ import ShortcutKit
     @Test func aRequestIsMatchedByMethodAndPathAndAPredicate() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "POST"), reply: .empty(status: 204))
-        transport.script(.init(path: "/api/v4/acme/resource", where: { $0.url?.query == "page=2" }), reply: .json(#"{"id":"2","name":"two"}"#))
+        transport.script(
+            .init(path: "/api/v4/acme/resource", where: { $0.url?.query == "page=2" }),
+            reply: .json(#"{"id":"2","name":"two"}"#))
         transport.script(.init(path: "/api/v4/acme/resource"), reply: .json(#"{"id":"1","name":"one"}"#))
         let client = makeClient(transport)
 

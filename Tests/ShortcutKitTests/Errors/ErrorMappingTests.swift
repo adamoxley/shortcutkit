@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct ErrorMappingTests {
     private static let token = "11111111-2222-3333-4444-555555555555"
@@ -38,7 +38,8 @@ import ShortcutKit
 
     @Test(arguments: [301, 402, 409, 418])
     func anyOtherStatusIsUnexpected(status: Int) async throws {
-        #expect(try await failure(of: makeClient(statusCode: status)) == .unexpected(.init(status: status, message: nil)))
+        #expect(
+            try await failure(of: makeClient(statusCode: status)) == .unexpected(.init(status: status, message: nil)))
     }
 
     // MARK: - Server text
@@ -88,7 +89,7 @@ import ShortcutKit
         #"{"error":"no message here"}"#,
         #"{"message":42}"#,
         #"{"message":"   "}"#,
-        #"["message"]"#
+        #"["message"]"#,
     ])
     func aBodyWithoutAUsableMessageGivesNoText(body: String) async throws {
         let client = makeClient(statusCode: 500, body: body)
@@ -139,7 +140,7 @@ import ShortcutKit
 
     @Test(arguments: [
         URLError.Code.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
-        .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid, .clientCertificateRejected
+        .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid, .clientCertificateRejected,
     ])
     func aFailedSecureConnectionIsTransportWithASafeSummary(code: URLError.Code) async throws {
         let client = makeClient(transport: ThrowingHTTPSession(error: URLError(code)))

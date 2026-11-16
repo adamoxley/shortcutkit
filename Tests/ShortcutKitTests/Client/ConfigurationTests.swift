@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct ConfigurationTests {
     @Test func theDefaultConfigurationNeedsNoArguments() {
@@ -41,7 +41,8 @@ import ShortcutKit
         #expect(all.count == 2)
 
         guard case .request(let method, let requested, _) = all[0],
-              case .response(let responded, let status) = all[1] else {
+            case .response(let responded, let status) = all[1]
+        else {
             Issue.record("Expected a request event and a response event, saw \(all)")
             return
         }

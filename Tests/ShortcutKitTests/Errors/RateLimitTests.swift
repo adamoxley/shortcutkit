@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct RateLimitTests {
     @Test func a429WithARetryAfterGivesTheWait() async throws {

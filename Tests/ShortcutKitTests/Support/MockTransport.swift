@@ -114,9 +114,11 @@ final class MockTransport: HTTPTransport, Sendable {
         let reply = state.withLock { state -> Reply? in
             state.requests.append(request)
 
-            guard let index = state.entries.firstIndex(where: { entry in
-                entry.matcher.matches(request) && (entry.remaining ?? 1) > 0
-            }) else {
+            guard
+                let index = state.entries.firstIndex(where: { entry in
+                    entry.matcher.matches(request) && (entry.remaining ?? 1) > 0
+                })
+            else {
                 return nil
             }
 

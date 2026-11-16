@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 /// A projection used only to check the conventions. `id` is required, and everything else is optional.
 private struct SampleItem: Projection, Equatable {

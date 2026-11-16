@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 /// The token must not appear in anything the SDK prints or emits. It is short and ordinary on purpose, so only an
 /// exact match removes it, not a pattern for token-shaped text.
@@ -17,7 +17,7 @@ import ShortcutKit
             identity.debugDescription,
             String(describing: identity),
             String(reflecting: identity),
-            "\(identity)"
+            "\(identity)",
         ] {
             #expect(!text.contains(Self.token), "\(text)")
         }
@@ -58,7 +58,7 @@ import ShortcutKit
                 String(describing: error),
                 String(reflecting: error),
                 error.localizedDescription,
-                dumped
+                dumped,
             ] {
                 #expect(!text.contains(Self.token), "\(kind(of: error)): \(text)")
             }
@@ -68,7 +68,8 @@ import ShortcutKit
     }
 
     @Test func aMessageContainingTheTokenIsRedactedInTheError() async throws {
-        let client = makeClient(MockHTTPSession(data: Data(#"{"message":"bad s3cr3t-token here"}"#.utf8), statusCode: 404))
+        let client = makeClient(
+            MockHTTPSession(data: Data(#"{"message":"bad s3cr3t-token here"}"#.utf8), statusCode: 404))
 
         guard case .notFound(let response) = try await failure(of: client) else {
             Issue.record("Expected notFound")
@@ -85,7 +86,8 @@ import ShortcutKit
         let client = ShortcutClient(
             identity: Identity(token: Self.token, workspace: "acme"),
             configuration: Configuration(
-                transport: MockHTTPSession(data: Data(), statusCode: 500, headers: ["Set-Cookie": "session=\(Self.token)"]),
+                transport: MockHTTPSession(
+                    data: Data(), statusCode: 500, headers: ["Set-Cookie": "session=\(Self.token)"]),
                 observer: events.observer
             )
         )
@@ -138,7 +140,7 @@ import ShortcutKit
             "authorization": "Bearer \(Self.token)",
             "Cookie": "id=\(Self.token)",
             "X-Api-Key": Self.token,
-            "X-Custom": "keep"
+            "X-Custom": "keep",
         ])
 
         #expect(headers["authorization"] == "[redacted]")
@@ -160,7 +162,7 @@ import ShortcutKit
 
     private static let allErrorKinds: Set<String> = [
         "unauthorized", "forbidden", "notFound", "validation", "rateLimited",
-        "server", "unexpected", "transport", "decoding"
+        "server", "unexpected", "transport", "decoding",
     ]
 
     private func kind(of error: ShortcutError) -> String {
@@ -198,7 +200,7 @@ import ShortcutKit
 
         return statuses.map { Scenario(transport: MockHTTPSession(data: message, statusCode: $0)) } + [
             Scenario(transport: ThrowingHTTPSession(error: URLError(.notConnectedToInternet))),
-            Scenario(transport: MockHTTPSession(data: Data(#"{"id":5,"name":"s3cr3t-token"}"#.utf8), statusCode: 200))
+            Scenario(transport: MockHTTPSession(data: Data(#"{"id":5,"name":"s3cr3t-token"}"#.utf8), statusCode: 200)),
         ]
     }
 

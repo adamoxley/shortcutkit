@@ -73,7 +73,7 @@ struct ErrorMapper: Sendable {
         case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed:
             "the host could not be reached"
         case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
-             .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid, .clientCertificateRejected:
+            .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid, .clientCertificateRejected:
             "a secure connection could not be made"
         default:
             "the request failed"

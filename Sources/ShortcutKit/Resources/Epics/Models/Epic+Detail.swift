@@ -75,10 +75,12 @@ extension Epic {
         /// The teams the epic belongs to.
         public let teams: EmbeddedList<Team.Reference>?
 
-        public static let fields = Summary.fields + [
-            "app_url", "archived", "started", "completed", "deadline", "planned_start_date", "started_at", "requester",
-            "labels", "teams"
-        ]
+        public static let fields =
+            Summary.fields + [
+                "app_url", "archived", "started", "completed", "deadline", "planned_start_date", "started_at",
+                "requester",
+                "labels", "teams",
+            ]
 
         private enum CodingKeys: String, CodingKey {
             case id, name, description, deadline, requester, healths, stories, owners, followers, comments, objectives

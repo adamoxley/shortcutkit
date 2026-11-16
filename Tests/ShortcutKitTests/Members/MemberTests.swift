@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct MemberTests {
     private let decoder = ResponseDecoder.make()
@@ -20,7 +20,8 @@ import ShortcutKit
     }
 
     @Test func aKnownRoleDecodesToItsCase() throws {
-        let member = try decoder.decode(Member.Summary.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000001","role":"admin"}"#.utf8))
+        let member = try decoder.decode(
+            Member.Summary.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000001","role":"admin"}"#.utf8))
 
         #expect(member.role == .admin)
     }
@@ -29,14 +30,16 @@ import ShortcutKit
     /// Observed: Fixtures/members/reference.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
     @Test func aSlimMemberDecodesIntoAReference() throws {
-        let reference = try decoder.decode(Member.Reference.self, from: Fixture.data(named: "members/reference", in: .module))
+        let reference = try decoder.decode(
+            Member.Reference.self, from: Fixture.data(named: "members/reference", in: .module))
 
         #expect(reference.id.rawValue == UUID(uuidString: "00000000-0000-4000-8000-000000000002"))
         #expect(reference.name == "Grace Example")
     }
 
     @Test func aReferenceWithoutANameStillDecodes() throws {
-        let reference = try decoder.decode(Member.Reference.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000002"}"#.utf8))
+        let reference = try decoder.decode(
+            Member.Reference.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000002"}"#.utf8))
 
         #expect(reference.name == nil)
     }

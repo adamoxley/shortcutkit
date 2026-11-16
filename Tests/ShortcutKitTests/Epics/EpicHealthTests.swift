@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct EpicHealthTests {
     private let fields = "id,status,text,author,created_at,updated_at"
@@ -30,7 +30,8 @@ import ShortcutKit
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.list", in: .module))
 
-        _ = try await testClient(transport).epics.healthUpdates(of: Epic.ID(101), limit: 5, order: .createdAt(.descending))
+        _ = try await testClient(transport).epics.healthUpdates(
+            of: Epic.ID(101), limit: 5, order: .createdAt(.descending))
 
         expectRequest(
             transport.requests.first,
@@ -46,7 +47,8 @@ import ShortcutKit
 
         _ = try await testClient(transport).epics.healthUpdates(of: Epic.ID(101), order: .updatedAt(.ascending))
 
-        expectRequest(transport.requests.first, query: ["order_by": "updated_at", "order_dir": "asc", "fields": fields])
+        expectRequest(
+            transport.requests.first, query: ["order_by": "updated_at", "order_dir": "asc", "fields": fields])
     }
 
     @Test func aNextPageSendsOnlyTheCursorAndTheFields() async throws {
@@ -71,7 +73,8 @@ import ShortcutKit
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))
 
-        let update = try await testClient(transport).epics.addHealthUpdate(to: Epic.ID(101), status: .onTrack, text: "Back on schedule.")
+        let update = try await testClient(transport).epics.addHealthUpdate(
+            to: Epic.ID(101), status: .onTrack, text: "Back on schedule.")
 
         expectRequest(
             transport.requests.first,
@@ -100,7 +103,7 @@ import ShortcutKit
         (.onTrack, "On Track"),
         (.offTrack, "Off Track"),
         (.noHealth, "No Health"),
-        (.unknown("Paused"), "Paused")
+        (.unknown("Paused"), "Paused"),
     ])
     func eachStatusIsSentAsItsExactString(status: Epic.Health.Status, raw: String) async throws {
         let transport = MockTransport()

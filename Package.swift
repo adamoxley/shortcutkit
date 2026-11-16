@@ -6,7 +6,7 @@ let package = Package(
     name: "ShortcutKit",
     platforms: [
         .iOS(.v26),
-        .macOS("27.0")
+        .macOS("27.0"),
     ],
     products: [
         .library(
@@ -22,14 +22,14 @@ let package = Package(
             name: "ShortcutKit",
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
-                .product(name: "HTTPTypesFoundation", package: "swift-http-types")
+                .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
             ]
         ),
         .testTarget(
             name: "ShortcutKitTests",
             dependencies: ["ShortcutKit"],
             resources: [.copy("Fixtures")]
-        )
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

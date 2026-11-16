@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct RequestAssertionTests {
     private static let token = "s3cr3t-token"

@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct GetEpicTests {
     private let fields = Epic.Detail.fields.joined(separator: ",")
@@ -38,7 +38,8 @@ import ShortcutKit
 
         _ = try await testClient(transport).epics.get(Epic.ID(101))
 
-        expectRequest(transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": fields])
+        expectRequest(
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": fields])
     }
 
     @Test func theDetailRequestsEverythingTheSummaryDoes() {

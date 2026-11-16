@@ -1,6 +1,6 @@
 import Foundation
-import ShortcutKit
 import HTTPTypes
+import ShortcutKit
 import Testing
 
 @Suite struct HTTPClientTests {
@@ -83,10 +83,11 @@ import Testing
     @Test func appendsQueryItems() async throws {
         let session = CapturingHTTPSession()
         let client = makeClient(session: session)
-        _ = try? await client.perform(GetResourceRequest(queryItems: [
-            URLQueryItem(name: "page", value: "1"),
-            URLQueryItem(name: "per_page", value: "25")
-        ]))
+        _ = try? await client.perform(
+            GetResourceRequest(queryItems: [
+                URLQueryItem(name: "page", value: "1"),
+                URLQueryItem(name: "per_page", value: "25"),
+            ]))
 
         let request = try #require(session.capturedRequest)
         let url = try #require(request.url?.absoluteString)

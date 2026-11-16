@@ -46,7 +46,7 @@ extension Epic {
 
         public static let fields = [
             "id", "name", "description", "epic_state", "healths", "stories", "owners", "followers", "comments",
-            "objectives", "updated_at", "completed_at"
+            "objectives", "updated_at", "completed_at",
         ]
 
         private enum CodingKeys: String, CodingKey {

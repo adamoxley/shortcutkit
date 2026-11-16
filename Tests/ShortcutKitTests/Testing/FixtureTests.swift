@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct FixtureTests {
     @Test func aFixtureIsLoadedByName() throws {
@@ -48,7 +48,8 @@ import ShortcutKit
 
     @Test func aFixtureReplyCarriesTheStatusAndHeaders() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("resource", in: .module, status: 429, headers: ["Retry-After": "9"]))
+        transport.script(
+            .init(), reply: try .fixture("resource", in: .module, status: 429, headers: ["Retry-After": "9"]))
         let client = ShortcutClient(
             identity: Identity(token: "token", workspace: "acme"),
             configuration: Configuration(transport: transport)

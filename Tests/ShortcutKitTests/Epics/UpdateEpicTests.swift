@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct UpdateEpicTests {
     private let fields = Epic.Detail.fields.joined(separator: ",")
@@ -46,12 +46,14 @@ import ShortcutKit
 
         _ = try await testClient(transport).epics.update(
             Epic.ID(101),
-            with: .init(completedAtOverride: .clear, deadline: .clear, plannedStartDate: .clear, startedAtOverride: .clear)
+            with: .init(
+                completedAtOverride: .clear, deadline: .clear, plannedStartDate: .clear, startedAtOverride: .clear)
         )
 
         expectRequest(
             transport.requests.first,
-            json: #"{"completed_at_override":null,"deadline":null,"planned_start_date":null,"started_at_override":null}"#
+            json:
+                #"{"completed_at_override":null,"deadline":null,"planned_start_date":null,"started_at_override":null}"#
         )
     }
 
@@ -80,10 +82,10 @@ import ShortcutKit
         expectRequest(
             transport.requests.first,
             json: """
-            {"follower_ids":["00000000-0000-4000-8000-000000000001"],
-             "owner_ids_add":["00000000-0000-4000-8000-000000000002"],
-             "team_ids_remove":["00000000-0000-4000-8000-000000000b01"]}
-            """
+                {"follower_ids":["00000000-0000-4000-8000-000000000001"],
+                 "owner_ids_add":["00000000-0000-4000-8000-000000000002"],
+                 "team_ids_remove":["00000000-0000-4000-8000-000000000b01"]}
+                """
         )
     }
 
@@ -107,7 +109,8 @@ import ShortcutKit
                 requester: .set(member),
                 startedAtOverride: .set(date),
                 followers: everything,
-                objectives: CollectionMutation(replacement: [Objective.ID(1)], additions: [Objective.ID(1)], removals: [Objective.ID(1)]),
+                objectives: CollectionMutation(
+                    replacement: [Objective.ID(1)], additions: [Objective.ID(1)], removals: [Objective.ID(1)]),
                 owners: everything,
                 teams: CollectionMutation(replacement: [team], additions: [team], removals: [team])
             )
@@ -116,14 +119,15 @@ import ShortcutKit
         let body = try #require(transport.requests.first?.httpBody)
         let keys = Set(try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any]).keys)
 
-        #expect(keys == [
-            "archived", "completed_at_override", "deadline", "description", "epic_state_id", "external_id", "name",
-            "planned_start_date", "requested_by_id", "started_at_override",
-            "follower_ids", "follower_ids_add", "follower_ids_remove",
-            "objective_ids", "objective_ids_add", "objective_ids_remove",
-            "owner_ids", "owner_ids_add", "owner_ids_remove",
-            "team_ids", "team_ids_add", "team_ids_remove"
-        ])
+        #expect(
+            keys == [
+                "archived", "completed_at_override", "deadline", "description", "epic_state_id", "external_id", "name",
+                "planned_start_date", "requested_by_id", "started_at_override",
+                "follower_ids", "follower_ids_add", "follower_ids_remove",
+                "objective_ids", "objective_ids_add", "objective_ids_remove",
+                "owner_ids", "owner_ids_add", "owner_ids_remove",
+                "team_ids", "team_ids_add", "team_ids_remove",
+            ])
         #expect(keys.count == 22)
         #expect(!keys.contains { $0.localizedCaseInsensitiveContains("label") })
     }
@@ -132,15 +136,16 @@ import ShortcutKit
         ("name", ""),
         ("name", String(repeating: "n", count: 257)),
         ("description", String(repeating: "d", count: 100_001)),
-        ("external_id", String(repeating: "e", count: 129))
+        ("external_id", String(repeating: "e", count: 129)),
     ])
     func aValueOutsideTheLimitIsRejectedBeforeAnythingIsSent(field: String, value: String) async throws {
         let transport = MockTransport()
-        let update: Epic.Update = switch field {
-        case "name": .init(name: .set(value))
-        case "description": .init(description: .set(value))
-        default: .init(externalID: .set(value))
-        }
+        let update: Epic.Update =
+            switch field {
+            case "name": .init(name: .set(value))
+            case "description": .init(description: .set(value))
+            default: .init(externalID: .set(value))
+            }
 
         let error = await #expect(throws: ShortcutError.self) {
             _ = try await testClient(transport).epics.update(Epic.ID(101), with: update)
@@ -161,7 +166,9 @@ import ShortcutKit
         let error = await #expect(throws: ShortcutError.self) {
             _ = try await testClient(transport).epics.update(
                 Epic.ID(101),
-                with: .init(description: .set(String(repeating: "d", count: 100_001)), externalID: .set(String(repeating: "e", count: 129)), name: .set(""))
+                with: .init(
+                    description: .set(String(repeating: "d", count: 100_001)),
+                    externalID: .set(String(repeating: "e", count: 129)), name: .set(""))
             )
         }
 

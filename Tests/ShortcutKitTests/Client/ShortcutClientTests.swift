@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct ShortcutClientTests {
     @Test func aRequestCarriesTheIdentitysTokenAndWorkspace() async throws {

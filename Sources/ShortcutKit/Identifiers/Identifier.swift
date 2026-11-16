@@ -10,7 +10,8 @@ import Foundation
 /// It decodes from and encodes to the bare raw JSON value, such as `12`. A UUID is encoded in lower case, as the API
 /// writes it.
 public struct Identifier<Resource, RawValue: Hashable & Codable & Sendable>: Hashable, Sendable, Codable,
-    CustomStringConvertible {
+    CustomStringConvertible
+{
     /// The value the API uses, such as the integer `12`.
     public let rawValue: RawValue
 

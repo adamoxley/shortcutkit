@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct CancellationClientTests {
     @Test func cancellingATaskWithARequestInFlightThrowsCancellationError() async throws {
@@ -46,7 +46,8 @@ import ShortcutKit
         let events = ObservedEvents()
         let client = ShortcutClient(
             identity: Identity(token: "token", workspace: "acme"),
-            configuration: Configuration(transport: ThrowingHTTPSession(error: URLError(.cancelled)), observer: events.observer)
+            configuration: Configuration(
+                transport: ThrowingHTTPSession(error: URLError(.cancelled)), observer: events.observer)
         )
 
         _ = try? await client.perform(GetResourceRequest())

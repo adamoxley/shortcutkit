@@ -14,9 +14,10 @@ func makeClient(token: String, workspace: String) -> ShortcutClient {
 func makeObservedClient(token: String, workspace: String) -> ShortcutClient {
     ShortcutClient(
         identity: Identity(token: token, workspace: workspace),
-        configuration: Configuration(observer: Observer { event in
-            print(event)
-        })
+        configuration: Configuration(
+            observer: Observer { event in
+                print(event)
+            })
     )
 }
 

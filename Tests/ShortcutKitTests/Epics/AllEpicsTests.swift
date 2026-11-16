@@ -1,9 +1,10 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct AllEpicsTests {
-    private let fields = "id,name,description,epic_state,healths,stories,owners,followers,comments,objectives,updated_at,completed_at"
+    private let fields =
+        "id,name,description,epic_state,healths,stories,owners,followers,comments,objectives,updated_at,completed_at"
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics` pages with `next_page_url`, which carries the cursor.
     /// Observed: Fixtures/epics/list.first-page, all.second-page and all.third-page, written from the spec shape and
@@ -20,18 +21,24 @@ import ShortcutKit
         #expect(ids == [101, 102, 103, 104])
         #expect(transport.requests.count == 3)
         expectRequest(transport.requests[0], path: "/api/v4/acme/epics", query: ["fields": fields])
-        expectRequest(transport.requests[1], path: "/api/v4/acme/epics", query: ["cursor": "cursor-two", "fields": fields])
-        expectRequest(transport.requests[2], path: "/api/v4/acme/epics", query: ["cursor": "cursor-three", "fields": fields])
+        expectRequest(
+            transport.requests[1], path: "/api/v4/acme/epics", query: ["cursor": "cursor-two", "fields": fields])
+        expectRequest(
+            transport.requests[2], path: "/api/v4/acme/epics", query: ["cursor": "cursor-three", "fields": fields])
     }
 
     @Test func theOptionsGoOnTheFirstRequestOnlyAndTheLaterPagesCarryOnlyACursor() async throws {
         let transport = threePageTransport()
 
-        for try await _ in testClient(transport).epics.all(limit: 2, order: .updatedAt(.descending), archived: .include) {}
+        let epics = testClient(transport).epics.all(limit: 2, order: .updatedAt(.descending), archived: .include)
+        for try await _ in epics {}
 
         expectRequest(
             transport.requests[0],
-            query: ["limit": "2", "order_by": "updated_at", "order_dir": "desc", "filter": "include_archived", "fields": fields]
+            query: [
+                "limit": "2", "order_by": "updated_at", "order_dir": "desc", "filter": "include_archived",
+                "fields": fields,
+            ]
         )
         expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": fields])
         expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": fields])
@@ -39,8 +46,12 @@ import ShortcutKit
 
     @Test func aFailureOnTheSecondPageThrowsAndNoThirdRequestIsSent() async throws {
         let transport = MockTransport()
-        transport.script(.init(where: { $0.url?.query?.contains("cursor") != true }), reply: try .fixture("epics/list.first-page", in: .module))
-        transport.script(.init(where: { $0.url?.query?.contains("cursor=cursor-two") == true }), reply: .json(#"{"message":"down"}"#, status: 500))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor") != true }),
+            reply: try .fixture("epics/list.first-page", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=cursor-two") == true }),
+            reply: .json(#"{"message":"down"}"#, status: 500))
 
         var ids: [Int] = []
 
@@ -92,10 +103,12 @@ import ShortcutKit
     @Test func aLimitOutsideOneToAHundredThrowsWhenReadAndSendsNothing() async throws {
         let transport = threePageTransport()
 
-        await #expect(throws: ShortcutError.validation(
-            fields: [.init(name: "limit", reason: "must be between 1 and 100")],
-            response: nil
-        )) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "limit", reason: "must be between 1 and 100")],
+                response: nil
+            )
+        ) {
             for try await _ in testClient(transport).epics.all(limit: 101) {}
         }
 
@@ -104,9 +117,15 @@ import ShortcutKit
 
     private func threePageTransport() -> MockTransport {
         let transport = MockTransport()
-        transport.script(.init(where: { $0.url?.query?.contains("cursor") != true }), reply: try! .fixture("epics/list.first-page", in: .module))
-        transport.script(.init(where: { $0.url?.query?.contains("cursor=cursor-two") == true }), reply: try! .fixture("epics/all.second-page", in: .module))
-        transport.script(.init(where: { $0.url?.query?.contains("cursor=cursor-three") == true }), reply: try! .fixture("epics/all.third-page", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor") != true }),
+            reply: try! .fixture("epics/list.first-page", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=cursor-two") == true }),
+            reply: try! .fixture("epics/all.second-page", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=cursor-three") == true }),
+            reply: try! .fixture("epics/all.third-page", in: .module))
         return transport
     }
 }

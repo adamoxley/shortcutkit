@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 /// A worked example of the recorded-response convention, using a test-only operation, so the pattern in
 /// `RecordedResponses` is shown running. A real operation's test has the same shape.

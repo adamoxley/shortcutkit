@@ -39,7 +39,7 @@ package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable 
             children: [
                 "baseURL": baseURL,
                 "authorization": Redaction.replacement,
-                "pathPrefix": pathPrefix as Any
+                "pathPrefix": pathPrefix as Any,
             ],
             displayStyle: .struct
         )

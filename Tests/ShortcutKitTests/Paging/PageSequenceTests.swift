@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 private struct SampleItem: Projection, Equatable {
     let id: Int
@@ -53,8 +53,12 @@ private struct SampleItem: Projection, Equatable {
 
     @Test func aFailureOnPageTwoIsThrownAndNoThirdRequestIsSent() async throws {
         let transport = MockTransport()
-        transport.script(.init(where: { $0.url?.query?.contains("cursor") != true }), reply: try .fixture("examples/page.first", in: .module))
-        transport.script(.init(where: { $0.url?.query?.contains("cursor=abc123") == true }), reply: .json(#"{"message":"down"}"#, status: 500))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor") != true }),
+            reply: try .fixture("examples/page.first", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=abc123") == true }),
+            reply: .json(#"{"message":"down"}"#, status: 500))
         var iterator = PageSequence(request: firstPage(), client: makeClient(transport)).makeAsyncIterator()
 
         #expect(try await iterator.next()?.id == 1)
@@ -130,7 +134,9 @@ private struct SampleItem: Projection, Equatable {
 
         var ids: [Int] = []
 
-        await #expect(throws: ShortcutError.decoding(location: "next_page_url repeated the cursor it was requested with")) {
+        await #expect(
+            throws: ShortcutError.decoding(location: "next_page_url repeated the cursor it was requested with")
+        ) {
             for try await item in sequence {
                 ids.append(item.id)
             }
@@ -154,9 +160,15 @@ private struct SampleItem: Projection, Equatable {
 
     private func threePageTransport() -> MockTransport {
         let transport = MockTransport()
-        transport.script(.init(where: { $0.url?.query?.contains("cursor") != true }), reply: try! .fixture("examples/page.first", in: .module))
-        transport.script(.init(where: { $0.url?.query?.contains("cursor=abc123") == true }), reply: try! .fixture("examples/page.second", in: .module))
-        transport.script(.init(where: { $0.url?.query?.contains("cursor=def456") == true }), reply: try! .fixture("examples/page.last", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor") != true }),
+            reply: try! .fixture("examples/page.first", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=abc123") == true }),
+            reply: try! .fixture("examples/page.second", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=def456") == true }),
+            reply: try! .fixture("examples/page.last", in: .module))
         return transport
     }
 

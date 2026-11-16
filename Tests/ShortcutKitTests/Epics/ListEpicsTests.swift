@@ -1,9 +1,10 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct ListEpicsTests {
-    private let fields = "id,name,description,epic_state,healths,stories,owners,followers,comments,objectives,updated_at,completed_at"
+    private let fields =
+        "id,name,description,epic_state,healths,stories,owners,followers,comments,objectives,updated_at,completed_at"
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics`, operation `listEpics`.
     /// Observed: Fixtures/epics/list.first-page.json, written from the spec shape and not recorded.
@@ -52,7 +53,8 @@ import ShortcutKit
             method: "GET",
             path: "/api/v4/acme/epics",
             query: [
-                "limit": "25", "order_by": "updated_at", "order_dir": "asc", "filter": "include_archived", "fields": fields
+                "limit": "25", "order_by": "updated_at", "order_dir": "asc", "filter": "include_archived",
+                "fields": fields,
             ]
         )
     }
@@ -87,10 +89,12 @@ import ShortcutKit
     func aLimitOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(limit: Int) async throws {
         let transport = MockTransport()
 
-        await #expect(throws: ShortcutError.validation(
-            fields: [.init(name: "limit", reason: "must be between 1 and 100")],
-            response: nil
-        )) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "limit", reason: "must be between 1 and 100")],
+                response: nil
+            )
+        ) {
             _ = try await testClient(transport).epics.list(limit: limit)
         }
 

@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 private struct SampleItem: Decodable, Sendable, Equatable {
     let id: Int
@@ -58,7 +58,7 @@ private struct SampleItem: Decodable, Sendable, Equatable {
     @Test(arguments: [
         #"{"entities":[],"next_page_url":"https://x.test/items"}"#,
         #"{"entities":[],"next_page_url":"https://x.test/items?other=1"}"#,
-        #"{"entities":[],"next_page_url":"https://x.test/items?cursor="}"#
+        #"{"entities":[],"next_page_url":"https://x.test/items?cursor="}"#,
     ])
     func aNextPageURLWithNoCursorFailsInsteadOfEndingTheList(json: String) {
         #expect(throws: DecodingError.self) {

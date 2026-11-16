@@ -4,15 +4,15 @@ import Testing
 @Suite struct FixtureScannerTests {
     @Test func aSafeFixtureHasNoFindings() {
         let json = """
-        {
-          "id": "00000000-0000-4000-8000-000000000001",
-          "name": "First",
-          "owner": { "email_address": "ada@example.test" },
-          "app_url": "https://app.shortcut.com/acme/story/1",
-          "next_page_url": "https://api.app.shortcut.com/api/v4/acme/items?cursor=abc",
-          "workspace": { "slug": "acme" }
-        }
-        """
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "name": "First",
+              "owner": { "email_address": "ada@example.test" },
+              "app_url": "https://app.shortcut.com/acme/story/1",
+              "next_page_url": "https://api.app.shortcut.com/api/v4/acme/items?cursor=abc",
+              "workspace": { "slug": "acme" }
+            }
+            """
 
         #expect(FixtureScanner.findings(in: json).isEmpty)
     }
@@ -53,12 +53,12 @@ import Testing
 
     @Test func aRealWorkspaceSlugIsFoundWhereverItAppears() {
         let json = """
-        {
-          "app_url": "https://app.shortcut.com/realco/story/1",
-          "next": "https://api.app.shortcut.com/api/v4/realco/items",
-          "workspace": { "slug": "realco" }
-        }
-        """
+            {
+              "app_url": "https://app.shortcut.com/realco/story/1",
+              "next": "https://api.app.shortcut.com/api/v4/realco/items",
+              "workspace": { "slug": "realco" }
+            }
+            """
 
         let findings = FixtureScanner.findings(in: json)
 

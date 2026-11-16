@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 import ShortcutKit
+import Testing
 
 @Suite struct IdentifierTests {
     @Test func epicAndStoryIdentifiersAreDifferentTypes() {
@@ -15,7 +15,10 @@ import ShortcutKit
     }
 
     @Test func anIdentifierDecodesFromANumberInsideAnObject() throws {
-        struct Holder: Decodable { let epic: Epic.ID; let story: Story.ID }
+        struct Holder: Decodable {
+            let epic: Epic.ID
+            let story: Story.ID
+        }
 
         let holder = try JSONDecoder().decode(Holder.self, from: Data(#"{"epic":12,"story":34}"#.utf8))
 

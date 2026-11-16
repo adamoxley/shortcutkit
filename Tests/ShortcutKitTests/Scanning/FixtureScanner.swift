@@ -17,7 +17,8 @@ enum FixtureScanner {
     static func findings(in text: String) -> [String] {
         var findings: [String] = []
 
-        for uuid in matches(#"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"#, in: text)
+        for uuid in matches(
+            #"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"#, in: text)
         where uuid.range(of: placeholderUUID, options: .regularExpression) == nil {
             findings.append("a real-looking UUID or token (\(masked(uuid)))")
         }

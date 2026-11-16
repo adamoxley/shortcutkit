@@ -47,7 +47,8 @@ enum RequestMismatches {
     }
 
     private static func queryItems(of request: URLRequest) -> [String: String] {
-        let items = request.url
+        let items =
+            request.url
             .flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) }?
             .queryItems ?? []
 
@@ -77,7 +78,8 @@ enum RequestMismatches {
         }
 
         guard
-            let expectedObject = try? JSONSerialization.jsonObject(with: Data(expected.utf8), options: .fragmentsAllowed)
+            let expectedObject = try? JSONSerialization.jsonObject(
+                with: Data(expected.utf8), options: .fragmentsAllowed)
         else {
             return ["body: the expected JSON is not valid JSON: \(expected)"]
         }
@@ -99,6 +101,7 @@ enum RequestMismatches {
     }
 
     private static func describe(_ query: [String: String]) -> String {
-        query.isEmpty ? "no query" : query.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: "&")
+        query.isEmpty
+            ? "no query" : query.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: "&")
     }
 }
