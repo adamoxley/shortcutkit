@@ -177,6 +177,17 @@ import Testing
         }
     }
 
+    @Test func aBaseURLWithoutASchemeOrHostIsInvalidAndNothingIsSent() async throws {
+        let session = CapturingHTTPSession()
+        let client = HTTPClient(baseURL: URL(string: "not-a-url")!, authorization: "test-token", session: session)
+
+        await #expect(throws: HTTPClientError.invalidURL) {
+            _ = try await client.perform(GetResourceRequest())
+        }
+
+        #expect(session.capturedRequest == nil)
+    }
+
     // MARK: - Diagnostics
 
     @Test func theCredentialNeverAppearsInADescriptionOrADump() {
