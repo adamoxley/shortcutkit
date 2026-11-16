@@ -64,6 +64,49 @@ import Testing
         #expect(PackageBoundary.publicDeclarations(in: source).count == 2)
     }
 
+    @Test func readsTheTypesADeclarationConformsTo() {
+        let source = """
+        public struct Summary: Projection, Equatable {}
+        public enum Order: Sendable, Hashable {}
+        public struct Page<Item: Decodable & Sendable>: Decodable, Sendable {}
+        // struct Hidden: Codable {}
+        """
+
+        let declarations = PackageBoundary.declarations(in: source)
+
+        #expect(declarations.map(\.name) == ["Summary", "Order", "Page"])
+        #expect(declarations[0].conformances == ["Projection", "Equatable"])
+        #expect(declarations[2].conformances == ["Decodable", "Sendable"])
+    }
+
+    @Test func flagsAnEncodableResponseModelAndADecodableInput() {
+        let encodableProjection = "struct Summary: Projection, Encodable {}"
+        let encodableModel = "struct Reference: Codable, Sendable {}"
+        let decodableInput = "struct Update: Sendable, Decodable {}"
+
+        #expect(PackageBoundary.directionViolations(in: encodableProjection, folder: "Epics").count == 1)
+        #expect(PackageBoundary.directionViolations(in: encodableModel, folder: "Models").count == 1)
+        #expect(PackageBoundary.directionViolations(in: decodableInput, folder: "Parameters").count == 1)
+    }
+
+    @Test func acceptsAResponseModelThatIsOnlyDecodableAndAnInputThatIsNeither() {
+        let model = "struct Reference: Decodable, Sendable, Hashable {}"
+        let projection = "struct Summary: Projection, Equatable {}"
+        let input = "struct Update: Sendable {}"
+        let order = "enum Order: Sendable, Hashable {}"
+
+        #expect(PackageBoundary.directionViolations(in: model, folder: "Models").isEmpty)
+        #expect(PackageBoundary.directionViolations(in: projection, folder: "Models").isEmpty)
+        #expect(PackageBoundary.directionViolations(in: input, folder: "Parameters").isEmpty)
+        #expect(PackageBoundary.directionViolations(in: order, folder: "Parameters").isEmpty)
+    }
+
+    @Test func aTypeThatGoesBothWaysIsFineOutsideTheModelAndParameterFolders() {
+        let identifier = "struct Identifier<Resource, RawValue: Hashable & Codable>: Hashable, Codable {}"
+
+        #expect(PackageBoundary.directionViolations(in: identifier, folder: "Identifiers").isEmpty)
+    }
+
     @Test func flagsAnExtraOrLocalDependency() {
         let manifest = """
         dependencies: [

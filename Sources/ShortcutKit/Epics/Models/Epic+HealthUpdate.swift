@@ -1,15 +1,6 @@
 import Foundation
 
 extension Epic.Health {
-    /// How a list of an epic's health updates is ordered.
-    public enum Order: Sendable, Hashable {
-        /// By when each update was last changed, in the given direction.
-        case updatedAt(SortDirection)
-
-        /// By when each update was made, in the given direction.
-        case createdAt(SortDirection)
-    }
-
     /// One health update on an epic: its status, the text that came with it, and who made it.
     ///
     /// The V4 schema declares no required fields, so everything but `id` is optional, and `text` can be null. The

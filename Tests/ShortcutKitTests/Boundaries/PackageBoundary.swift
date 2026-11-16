@@ -96,6 +96,47 @@ enum PackageBoundary {
         }
     }
 
+    /// The name of each type declared in a source, with the protocols it lists after its colon.
+    static func declarations(in source: String) -> [(name: String, conformances: Set<String>)] {
+        let code = codeLines(of: source).joined(separator: "\n")
+        let regex = try! NSRegularExpression(pattern: #"\b(?:struct|enum|class|actor)\s+(\w+)(?:<[^>{]*>)?\s*:\s*([^{]*)\{"#)
+        let range = NSRange(code.startIndex..., in: code)
+
+        return regex.matches(in: code, range: range).compactMap { match in
+            guard let name = Range(match.range(at: 1), in: code), let list = Range(match.range(at: 2), in: code) else {
+                return nil
+            }
+
+            let conformances = code[list]
+                .split(separator: ",")
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+            return (String(code[name]), Set(conformances))
+        }
+    }
+
+    /// Types that break the rule that a response model is only ever received and an input is only ever sent.
+    ///
+    /// A `Projection`, or any type in a `Models` folder, is decoded from a response, so it must not be `Encodable`. A
+    /// type in a `Parameters` folder is built by the caller and written into a request, so it must not be `Decodable`.
+    /// Types that go both ways, such as an identifier or a status, live outside those folders.
+    static func directionViolations(in source: String, folder: String) -> [String] {
+        let encodable: Set<String> = ["Encodable", "Codable"]
+        let decodable: Set<String> = ["Decodable", "Codable"]
+
+        return declarations(in: source).compactMap { name, conformances in
+            if (conformances.contains("Projection") || folder == "Models"), !conformances.isDisjoint(with: encodable) {
+                return "\(name) is a response model and must not be encodable"
+            }
+
+            if folder == "Parameters", !conformances.isDisjoint(with: decodable) {
+                return "\(name) is an input and must not be decodable"
+            }
+
+            return nil
+        }
+    }
+
     static func publicDeclarations(in source: String) -> [String] {
         codeLines(of: source).filter { line in
             line.range(of: #"\b(public|open)\b"#, options: .regularExpression) != nil

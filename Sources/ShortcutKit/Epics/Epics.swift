@@ -122,7 +122,7 @@ public struct Epics: Sendable {
         status: Epic.Health.Status,
         text: String? = nil
     ) async throws -> Epic.Health.Update {
-        try await client.perform(AddEpicHealthRequest(epic: epic, body: .init(status: status, text: text))).entity
+        try await client.perform(CreateEpicHealthRequest(epic: epic, body: .init(status: status, text: text))).entity
     }
 
     private static func healthPath(of epic: Epic.ID) -> String {

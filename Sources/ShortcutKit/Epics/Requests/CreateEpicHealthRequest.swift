@@ -1,6 +1,6 @@
 import Foundation
 
-struct AddEpicHealthRequest: APIRequest {
+struct CreateEpicHealthRequest: APIRequest {
     typealias Response = EntityResponse<Epic.Health.Update>
 
     /// The body: `status` is required and `text` is left out when there is none.

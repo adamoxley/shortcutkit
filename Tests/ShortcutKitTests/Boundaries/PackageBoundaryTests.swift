@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import ShortcutKit
 
 /// The rules for the real package. A failure names the file and what broke the rule.
 @Suite struct PackageBoundaryTests {
@@ -44,6 +45,36 @@ import Testing
         }
 
         #expect(violations.isEmpty, "\(violations)")
+    }
+
+    @Test func aResponseModelIsNeverEncodableAndAnInputIsNeverDecodable() throws {
+        var violations: [String] = []
+
+        for file in try PackageBoundary.sourceFiles(ofTarget: "ShortcutKit") {
+            let source = try String(contentsOf: file, encoding: .utf8)
+            let folder = file.deletingLastPathComponent().lastPathComponent
+
+            for violation in PackageBoundary.directionViolations(in: source, folder: folder) {
+                violations.append("\(file.lastPathComponent): \(violation)")
+            }
+        }
+
+        #expect(violations.isEmpty, "\(violations)")
+    }
+
+    /// The source check above catches a declaration, and this catches what a type gets some other way.
+    @Test func theTypesWeHaveCannotBeSentOrReadTheWrongWay() {
+        let responseModels: [Any.Type] = [
+            Epic.Summary.self, Epic.Detail.self, Epic.Health.Update.self, Epic.State.Summary.self,
+            Epic.Workflow.Summary.self, Member.Summary.self
+        ]
+
+        for type in responseModels {
+            #expect(!(type is any Encodable.Type), "\(type) can be encoded")
+        }
+
+        #expect(!(Epic.Update.self is any Decodable.Type))
+        #expect(!(Epic.Update.self is any Encodable.Type))
     }
 
     @Test func shortcutErrorHasNoCancellationCase() throws {
