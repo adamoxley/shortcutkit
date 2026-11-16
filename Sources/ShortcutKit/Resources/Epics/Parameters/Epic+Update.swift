@@ -1,73 +1,73 @@
 import Foundation
 
 extension Epic {
-    /// The changes to make to an epic. Every field starts as ``Change/unchanged``, so only the fields you set are
+    /// The mutations to make to an epic. Every field starts as ``Mutation/unchanged``, so only the fields you set are
     /// sent.
     ///
     /// This covers every field the V4 update accepts, and no other, so a field the API does not take cannot be sent.
-    /// A field the API can clear uses ``NullableChange``, and any other field uses ``Change``, which has no way to
-    /// clear it. A list of members, objectives or teams uses ``CollectionChange``, which can replace the list, add to
+    /// A field the API can clear uses ``NullableMutation``, and any other field uses ``Mutation``, which has no way to
+    /// clear it. A list of members, objectives or teams uses ``CollectionMutation``, which can replace the list, add to
     /// it and remove from it.
     ///
     /// The API rejects a label key, and the update does not offer one.
     public struct Update: Sendable {
         /// Archives or unarchives the epic.
-        public var archived: Change<Bool>
+        public var archived: Mutation<Bool>
 
         /// Overrides when the epic counts as completed. Clearing it removes the override.
-        public var completedAtOverride: NullableChange<Date>
+        public var completedAtOverride: NullableMutation<Date>
 
         /// The date the epic is due. Clearing it removes the deadline.
-        public var deadline: NullableChange<Date>
+        public var deadline: NullableMutation<Date>
 
         /// The epic's description, up to 100,000 characters.
-        public var description: Change<String>
+        public var description: Mutation<String>
 
         /// The epic's workflow state.
-        public var state: Change<Epic.State.ID>
+        public var state: Mutation<Epic.State.ID>
 
         /// An identifier from another system, up to 128 characters.
-        public var externalID: Change<String>
+        public var externalID: Mutation<String>
 
         /// The epic's name, 1 to 256 characters.
-        public var name: Change<String>
+        public var name: Mutation<String>
 
         /// The date the epic is planned to start. Clearing it removes the date.
-        public var plannedStartDate: NullableChange<Date>
+        public var plannedStartDate: NullableMutation<Date>
 
         /// The member who requested the epic.
-        public var requester: Change<Member.ID>
+        public var requester: Mutation<Member.ID>
 
         /// Overrides when the epic counts as started. Clearing it removes the override.
-        public var startedAtOverride: NullableChange<Date>
+        public var startedAtOverride: NullableMutation<Date>
 
         /// The members following the epic.
-        public var followers: CollectionChange<Member.ID>
+        public var followers: CollectionMutation<Member.ID>
 
         /// The objectives the epic belongs to.
-        public var objectives: CollectionChange<Objective.ID>
+        public var objectives: CollectionMutation<Objective.ID>
 
         /// The epic's owners.
-        public var owners: CollectionChange<Member.ID>
+        public var owners: CollectionMutation<Member.ID>
 
         /// The teams the epic belongs to.
-        public var teams: CollectionChange<Team.ID>
+        public var teams: CollectionMutation<Team.ID>
 
         public init(
-            archived: Change<Bool> = .unchanged,
-            completedAtOverride: NullableChange<Date> = .unchanged,
-            deadline: NullableChange<Date> = .unchanged,
-            description: Change<String> = .unchanged,
-            state: Change<Epic.State.ID> = .unchanged,
-            externalID: Change<String> = .unchanged,
-            name: Change<String> = .unchanged,
-            plannedStartDate: NullableChange<Date> = .unchanged,
-            requester: Change<Member.ID> = .unchanged,
-            startedAtOverride: NullableChange<Date> = .unchanged,
-            followers: CollectionChange<Member.ID> = .unchanged,
-            objectives: CollectionChange<Objective.ID> = .unchanged,
-            owners: CollectionChange<Member.ID> = .unchanged,
-            teams: CollectionChange<Team.ID> = .unchanged
+            archived: Mutation<Bool> = .unchanged,
+            completedAtOverride: NullableMutation<Date> = .unchanged,
+            deadline: NullableMutation<Date> = .unchanged,
+            description: Mutation<String> = .unchanged,
+            state: Mutation<Epic.State.ID> = .unchanged,
+            externalID: Mutation<String> = .unchanged,
+            name: Mutation<String> = .unchanged,
+            plannedStartDate: NullableMutation<Date> = .unchanged,
+            requester: Mutation<Member.ID> = .unchanged,
+            startedAtOverride: NullableMutation<Date> = .unchanged,
+            followers: CollectionMutation<Member.ID> = .unchanged,
+            objectives: CollectionMutation<Objective.ID> = .unchanged,
+            owners: CollectionMutation<Member.ID> = .unchanged,
+            teams: CollectionMutation<Team.ID> = .unchanged
         ) {
             self.archived = archived
             self.completedAtOverride = completedAtOverride

@@ -2,12 +2,12 @@ import Foundation
 import Testing
 import ShortcutKit
 
-/// An update type used only to check how changes reach the wire.
+/// An update type used only to check how mutations reach the wire.
 private struct SampleUpdate: Encodable {
-    var name: Change<String> = .unchanged
-    var archived: Change<Bool> = .unchanged
-    var deadline: NullableChange<String> = .unchanged
-    var estimate: NullableChange<Int> = .unchanged
+    var name: Mutation<String> = .unchanged
+    var archived: Mutation<Bool> = .unchanged
+    var deadline: NullableMutation<String> = .unchanged
+    var estimate: NullableMutation<Int> = .unchanged
 
     func encode(to encoder: any Encoder) throws {
         var body = UpdateBody(encoder)
@@ -18,7 +18,7 @@ private struct SampleUpdate: Encodable {
     }
 }
 
-@Suite struct ChangeTests {
+@Suite struct MutationTests {
     @Test func anUpdateWithNothingChangedSendsNoFields() throws {
         #expect(try json(SampleUpdate()) == "{}")
     }
@@ -48,18 +48,18 @@ private struct SampleUpdate: Encodable {
     }
 
     @Test func changesCompareByTheirValue() {
-        #expect(Change.set(1) == Change.set(1))
-        #expect(Change.set(1) != Change.unchanged)
-        #expect(NullableChange<Int>.clear == NullableChange<Int>.clear)
-        #expect(NullableChange.set("a") != NullableChange.clear)
+        #expect(Mutation.set(1) == Mutation.set(1))
+        #expect(Mutation.set(1) != Mutation.unchanged)
+        #expect(NullableMutation<Int>.clear == NullableMutation<Int>.clear)
+        #expect(NullableMutation.set("a") != NullableMutation.clear)
     }
 
     @Test func changesAreSendable() {
-        let change: any Sendable = Change.set("x")
-        let nullable: any Sendable = NullableChange<String>.clear
+        let mutation: any Sendable = Mutation.set("x")
+        let nullable: any Sendable = NullableMutation<String>.clear
 
-        #expect(change is Change<String>)
-        #expect(nullable is NullableChange<String>)
+        #expect(mutation is Mutation<String>)
+        #expect(nullable is NullableMutation<String>)
     }
 
     private func json(_ update: SampleUpdate) throws -> String {

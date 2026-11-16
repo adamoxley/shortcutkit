@@ -2,7 +2,7 @@ import Foundation
 
 /// Writes the fields of an update, leaving out every field that is unchanged.
 ///
-/// This is the one place that decides how a change reaches the wire, so every update treats an untouched field and
+/// This is the one place that decides how a mutation reaches the wire, so every update treats an untouched field and
 /// a cleared one the same way: an untouched field has no key, and only a cleared nullable field is sent as `null`.
 package struct UpdateBody {
     private var container: KeyedEncodingContainer<DynamicKey>
@@ -11,8 +11,8 @@ package struct UpdateBody {
         container = encoder.container(keyedBy: DynamicKey.self)
     }
 
-    package mutating func write<Value: Encodable>(_ change: Change<Value>, as name: String) throws {
-        switch change {
+    package mutating func write<Value: Encodable>(_ mutation: Mutation<Value>, as name: String) throws {
+        switch mutation {
         case .unchanged:
             break
         case .set(let value):
@@ -20,8 +20,8 @@ package struct UpdateBody {
         }
     }
 
-    package mutating func write<Value: Encodable>(_ change: NullableChange<Value>, as name: String) throws {
-        switch change {
+    package mutating func write<Value: Encodable>(_ mutation: NullableMutation<Value>, as name: String) throws {
+        switch mutation {
         case .unchanged:
             break
         case .set(let value):
@@ -32,16 +32,16 @@ package struct UpdateBody {
     }
 
     /// Writes a list field as up to three keys: `name`, `name_add` and `name_remove`. A part that is `nil` has no key.
-    package mutating func write<Element: Encodable>(_ change: CollectionChange<Element>, as name: String) throws {
-        if let replacement = change.replacement {
+    package mutating func write<Element: Encodable>(_ mutation: CollectionMutation<Element>, as name: String) throws {
+        if let replacement = mutation.replacement {
             try container.encode(replacement, forKey: key(name))
         }
 
-        if let additions = change.additions {
+        if let additions = mutation.additions {
             try container.encode(additions, forKey: key("\(name)_add"))
         }
 
-        if let removals = change.removals {
+        if let removals = mutation.removals {
             try container.encode(removals, forKey: key("\(name)_remove"))
         }
     }

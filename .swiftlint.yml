@@ -79,7 +79,7 @@ custom_rules:
 
   cancellation_is_not_a_shortcut_error_case:
     name: "No cancellation case"
-    included: ".*/Sources/ShortcutKit/ShortcutError\\.swift$"
+    included: ".*/Sources/ShortcutKit/Errors/ShortcutError\\.swift$"
     regex: "\\bcase\\s+\\w*[Cc]ancel"
     excluded_match_kinds:
       - comment
@@ -143,7 +143,7 @@ custom_rules:
 
   epics_files_are_grouped_by_role:
     name: "Epics folder layout"
-    included: ".*/Sources/ShortcutKit/Epics/(?!Epics\\.swift$)[^/]+\\.swift$"
+    included: ".*/Sources/ShortcutKit/Resources/Epics/(?!(?:Epic|Epics)\\.swift$)[^/]+\\.swift$"
     regex: "\\A[\\s\\S]"
-    message: "Epics/ holds Epics.swift and the Models, Parameters and Requests folders. Put this file in one of them."
+    message: "Resources/Epics/ holds Epic.swift, Epics.swift and the Models, Parameters and Requests folders. Put this file in one of them."
     severity: error

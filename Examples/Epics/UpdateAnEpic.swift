@@ -26,7 +26,7 @@ func changeOwners(
     removing removed: Member.ID,
     with client: ShortcutClient
 ) async throws -> Epic.Detail {
-    try await client.epics.update(id, with: .init(owners: CollectionChange(additions: [added], removals: [removed])))
+    try await client.epics.update(id, with: .init(owners: CollectionMutation(additions: [added], removals: [removed])))
 }
 
 /// Several fields in one request. A name outside 1 to 256 characters throws `.validation` before anything is sent.

@@ -1,5 +1,5 @@
 /// What to do with a field the API can clear when updating a resource: leave it alone, set it, or clear it.
-public enum NullableChange<Value: Sendable>: Sendable {
+public enum NullableMutation<Value: Sendable>: Sendable {
     /// The field is not sent, so the API leaves it as it is.
     case unchanged
 
@@ -10,4 +10,4 @@ public enum NullableChange<Value: Sendable>: Sendable {
     case clear
 }
 
-extension NullableChange: Equatable where Value: Equatable {}
+extension NullableMutation: Equatable where Value: Equatable {}

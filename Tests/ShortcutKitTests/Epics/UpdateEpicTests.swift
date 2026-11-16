@@ -91,7 +91,7 @@ import ShortcutKit
     @Test func everySpecFieldCanBeSentAndNothingElse() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
-        let everything = CollectionChange(replacement: [member], additions: [member], removals: [member])
+        let everything = CollectionMutation(replacement: [member], additions: [member], removals: [member])
 
         _ = try await testClient(transport).epics.update(
             Epic.ID(101),
@@ -107,9 +107,9 @@ import ShortcutKit
                 requester: .set(member),
                 startedAtOverride: .set(date),
                 followers: everything,
-                objectives: CollectionChange(replacement: [Objective.ID(1)], additions: [Objective.ID(1)], removals: [Objective.ID(1)]),
+                objectives: CollectionMutation(replacement: [Objective.ID(1)], additions: [Objective.ID(1)], removals: [Objective.ID(1)]),
                 owners: everything,
-                teams: CollectionChange(replacement: [team], additions: [team], removals: [team])
+                teams: CollectionMutation(replacement: [team], additions: [team], removals: [team])
             )
         )
 

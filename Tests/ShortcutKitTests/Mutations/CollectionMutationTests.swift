@@ -12,9 +12,9 @@ private struct FieldValue: Encodable, Sendable, Equatable {
     }
 }
 
-/// An update type used only to check how a list change reaches the wire.
+/// An update type used only to check how a list mutation reaches the wire.
 private struct SampleUpdate<Element: Encodable & Sendable>: Encodable {
-    var owners: CollectionChange<Element> = .unchanged
+    var owners: CollectionMutation<Element> = .unchanged
 
     func encode(to encoder: any Encoder) throws {
         var body = UpdateBody(encoder)
@@ -22,10 +22,10 @@ private struct SampleUpdate<Element: Encodable & Sendable>: Encodable {
     }
 }
 
-@Suite struct CollectionChangeTests {
+@Suite struct CollectionMutationTests {
     @Test func anUntouchedListEncodesToNoKeys() throws {
         #expect(try json(SampleUpdate<Int>()) == "{}")
-        #expect(CollectionChange<Int>.unchanged.isUnchanged)
+        #expect(CollectionMutation<Int>.unchanged.isUnchanged)
     }
 
     @Test func aReplacementAloneEncodesToItsKey() throws {
@@ -47,13 +47,13 @@ private struct SampleUpdate<Element: Encodable & Sendable>: Encodable {
     }
 
     @Test func anAdditionAndARemovalTogetherEncodeToBothKeys() throws {
-        let update = SampleUpdate(owners: CollectionChange(additions: [3], removals: [4]))
+        let update = SampleUpdate(owners: CollectionMutation(additions: [3], removals: [4]))
 
         #expect(try json(update) == #"{"owner_ids_add":[3],"owner_ids_remove":[4]}"#)
     }
 
     @Test func aReplacementAndAnAdditionTogetherEncodeToBothKeysBecauseTheTypeDoesNotForbidIt() throws {
-        let update = SampleUpdate(owners: CollectionChange(replacement: [1], additions: [2]))
+        let update = SampleUpdate(owners: CollectionMutation(replacement: [1], additions: [2]))
 
         #expect(try json(update) == #"{"owner_ids":[1],"owner_ids_add":[2]}"#)
     }
@@ -62,7 +62,7 @@ private struct SampleUpdate<Element: Encodable & Sendable>: Encodable {
         let update = SampleUpdate<Int>(owners: .replace(with: []))
 
         #expect(try json(update) == #"{"owner_ids":[]}"#)
-        #expect(!CollectionChange<Int>.replace(with: []).isUnchanged)
+        #expect(!CollectionMutation<Int>.replace(with: []).isUnchanged)
     }
 
     @Test func itWorksWithUUIDEntries() throws {
@@ -79,8 +79,8 @@ private struct SampleUpdate<Element: Encodable & Sendable>: Encodable {
     }
 
     @Test func changesCompareByTheirParts() {
-        #expect(CollectionChange.add([1]) == CollectionChange.add([1]))
-        #expect(CollectionChange.add([1]) != CollectionChange.remove([1]))
+        #expect(CollectionMutation.add([1]) == CollectionMutation.add([1]))
+        #expect(CollectionMutation.add([1]) != CollectionMutation.remove([1]))
     }
 
     private func json(_ update: some Encodable) throws -> String {
