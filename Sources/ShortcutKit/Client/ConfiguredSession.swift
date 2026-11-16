@@ -7,10 +7,13 @@ struct ConfiguredSession: HTTPTransport {
     let observer: Observer?
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        guard let url = request.url else {
+            throw HTTPClientError.invalidURL
+        }
+
         var request = request
         request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
 
-        let url = request.url ?? URL(string: "about:blank")!
         observer?.send(
             .request(
                 method: request.httpMethod ?? "GET",

@@ -139,12 +139,13 @@ final class MockTransport: HTTPTransport, Sendable {
         case .failure(let error):
             throw error
         case .response(let status, let headers, let body):
-            let response = HTTPURLResponse(
-                url: request.url ?? URL(string: "about:blank")!,
-                statusCode: status,
-                httpVersion: nil,
-                headerFields: headers
-            )!
+            guard
+                let url = request.url,
+                let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: headers)
+            else {
+                throw HTTPClientError.invalidURL
+            }
+
             return (body, response)
         }
     }
