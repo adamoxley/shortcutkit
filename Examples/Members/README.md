@@ -4,23 +4,23 @@ How to use ShortcutKit's member operations, and how to choose what comes back. E
 would be in your own code, so they assume you have already added ShortcutKit to your package or project as a dependency
 and imported it.
 
-| File | Shows |
-|---|---|
-| `WhoAmI.swift` | Asking who the token belongs to, and telling a rejected token from a forbidden one |
-| `ListMembers.swift` | Walking every member with `for try await`, sorting, including disabled members, and paging by hand |
-| `GetAMember.swift` | Getting one member with `client.members(id)`, the shapes `.full` and `.fields`, and getting an id from an epic |
-| `YourOwnMemberModel.swift` | Defining your own model that declares its fields, and passing its type to `list`, `all` and `get` |
+| File | Shows | v4 endpoint |
+|---|---|---|
+| `WhoAmI.swift` | Asking who the token belongs to, and telling a rejected token from a forbidden one | [Get Whoami](https://developer.shortcut.com/api/rest/v4#Get-Whoami) |
+| `ListMembers.swift` | Walking every member with `for try await`, sorting, including disabled members, and paging by hand | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members) |
+| `GetAMember.swift` | Getting one member with `client.members(id)`, the shapes `.full` and `.fields`, and getting an id from an epic | [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
+| `YourOwnMemberModel.swift` | Defining your own model that declares its fields, and passing its type to `list`, `all` and `get` | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members), [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
 
 The collection operations are called on `client.members`, and an operation on one member is called on
 `client.members(id)`.
 
 What an operation returns depends on the shape you pass:
 
-| You pass | You get |
-|---|---|
-| nothing, or `.slim` | `Member.Slim`: id and name, not optional |
-| `.full` | `Member.Full`: every field, not optional except `emailAddress` |
-| `.fields([...])` | `Member.Selection`: the fields you name, every property but `id` optional |
-| `MyModel.self` | your own model that conforms to `FieldsModel` |
+| You pass | You get | v4 reference |
+|---|---|---|
+| nothing, or `.slim` | `Member.Slim`: ID and name | [MemberSlim](https://developer.shortcut.com/api/rest/v4#MemberSlim) |
+| `.full` | `Member.Full`: every field available | [Member](https://developer.shortcut.com/api/rest/v4#Member) |
+| `.fields([...])` | `Member.Selection`: the fields you name | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) and [Member](https://developer.shortcut.com/api/rest/v4#Member) |
+| `MyModel.self` | Your own `FieldsModel` | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) |
 
 Nothing here changes anything: every member operation reads.

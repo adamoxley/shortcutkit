@@ -1,8 +1,8 @@
 import Foundation
 import ShortcutKit
 
-// Every failure is a `ShortcutError`, except being cancelled, which is Swift's `CancellationError`. The SDK never
-// retries, signs anyone out or stores anything, so what to do about an error is up to you.
+// API and transport failures are `ShortcutError` cases. Task cancellation throws `CancellationError`.
+// The SDK leaves retry and recovery decisions to the caller.
 
 /// A line for each way a call can fail. The switch is exhaustive, so a case added later is a compile error here.
 func describe(_ error: any Error) -> String {
@@ -16,8 +16,8 @@ func describe(_ error: any Error) -> String {
 
     switch error {
     case .unauthorized(let identity, _):
-        // The token was rejected. `identity` says which sign-in, without exposing the token.
-        return "Sign in again. \(identity) was rejected."
+        // `identity` identifies the request without exposing the API token.
+        return "API token rejected for \(identity)."
     case .forbidden:
         return "This token can't do that in this workspace."
     case .notFound:
@@ -28,7 +28,10 @@ func describe(_ error: any Error) -> String {
         return "Check \(names)."
     case .rateLimited(let limit, _):
         // `retryAfter` is present only when the response said how long to wait.
-        return "Too many requests. Try again in \(limit.retryAfter.map { "\($0)" } ?? "a little while")."
+        guard let retryAfter = limit.retryAfter else {
+            return "Too many requests."
+        }
+        return "Too many requests. Retry after \(retryAfter)."
     case .server:
         return "Shortcut had a problem. Try again later."
     case .unexpected(let response):
