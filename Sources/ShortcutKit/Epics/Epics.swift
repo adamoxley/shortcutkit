@@ -129,6 +129,41 @@ public struct Epics: Sendable {
         "/epics/\(epic.rawValue)/epic-healths"
     }
 
+    /// The workspace's epic workflow, with its default state and its states.
+    ///
+    /// The workflow belongs to the workspace and not to any one epic.
+    public func workflow() async throws -> Epic.Workflow.Summary {
+        try await client.perform(GetEpicWorkflowRequest()).entity
+    }
+
+    /// One page of the epic workflow's states, the first or a later one.
+    ///
+    /// - Parameters:
+    ///   - limit: How many states a page holds. The API's default applies when `nil`.
+    ///   - order: How the states are ordered. The API's default applies when `nil`.
+    /// - Returns: The states on the page, and the cursor for the next page if there is one.
+    public func states(limit: Int? = nil, order: Epic.State.Order? = nil) async throws -> Page<Epic.State.Summary> {
+        var parameters: [URLQueryItem] = []
+
+        if let limit {
+            parameters.append(URLQueryItem(name: "limit", value: String(limit)))
+        }
+
+        if case .position(let direction) = order {
+            parameters += [URLQueryItem(name: "order_by", value: "position"), URLQueryItem(name: "order_dir", value: direction.queryValue)]
+        }
+
+        return try await client.perform(PageRequest<Epic.State.Summary>(path: "/epic-workflow/states", parameters: parameters))
+    }
+
+    /// The page of the epic workflow's states that follows one. The cursor already stands for the first page's limit
+    /// and order, so a later page takes no options.
+    ///
+    /// - Parameter cursor: The ``Page/nextCursor`` of the previous page.
+    public func states(after cursor: String) async throws -> Page<Epic.State.Summary> {
+        try await client.perform(PageRequest<Epic.State.Summary>(path: "/epic-workflow/states").next(cursor: cursor))
+    }
+
     static func firstPage(
         limit: Int?,
         order: Epic.Order?,

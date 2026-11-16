@@ -1,0 +1,11 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epic-workflow/states?cursor=states-cursor-two",
+  "entities": [
+    { "entity_type": "epic-state", "id": 7000, "name": "To Do", "description": "Not started.", "color": "#cccccc", "position": 1, "type": "unstarted", "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z" },
+    { "entity_type": "epic-state", "id": 7001, "name": "In Progress", "description": "", "color": null, "position": 2, "type": "started", "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z" }
+  ]
+}
