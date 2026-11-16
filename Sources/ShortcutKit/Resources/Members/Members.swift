@@ -76,6 +76,16 @@ public struct Members: Sendable {
         }
     }
 
+    /// One member.
+    ///
+    /// - Parameters:
+    ///   - id: The member to get.
+    ///   - fields: Which fields of the member to return.
+    /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member.
+    public func get(_ id: Member.ID, fields: Fields<Member.Field> = .basic) async throws -> Member.Entity {
+        try await client.perform(GetMemberRequest(id: id, fields: fields)).entity
+    }
+
     static func firstPage(
         fields: Fields<Member.Field>,
         limit: Int?,
