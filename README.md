@@ -59,3 +59,9 @@ swift-format lint --strict --recursive Sources Tests Examples
 
 Tests use fixtures and a mock transport; they do not call the live API.
 
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
+
+## License
+
+ShortcutKit is released under the [MIT License](LICENSE).
+
