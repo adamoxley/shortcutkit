@@ -154,6 +154,21 @@ import Testing
         #expect(transport.requests.count == 3)
     }
 
+    @Test func theResultOfEveryShapeHasAMemberID() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
+        let member = testClient(transport).members(id)
+
+        let ids: [Member.ID] = [
+            try await member.get().id,
+            try await member.get(.full).id,
+            try await member.get(.fields([.name])).id,
+            try await member.get(NamesOnly.self).id,
+        ]
+
+        #expect(ids == Array(repeating: id, count: 4))
+    }
+
     @Test func theBuiltInModelsDeclareTheirFields() {
         #expect(Member.Slim.fields.names == ["id", "name"])
         #expect(Member.Full.fields.names == nil)

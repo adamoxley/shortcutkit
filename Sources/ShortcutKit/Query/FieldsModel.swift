@@ -1,4 +1,4 @@
-/// A model that names the fields it needs.
+/// A model that names the fields it needs and has an identity.
 ///
 /// A resource's models conform to it, and so can a consumer's own. The operations read ``fields`` to build the
 /// request, and decode the response into the model, so the fields asked for and the properties decoded sit in one
@@ -16,8 +16,14 @@
 /// let member = try await client.members(id).get(MyMember.self)
 /// ```
 ///
-/// `id` is always requested, so a model may declare it or leave it out.
-public protocol FieldsModel: Decodable, Sendable {
+/// A model must have an `id`, because every request asks for it and so every response carries it. The compiler holds
+/// a conforming model to that, and its type says which resource it identifies (`Member.ID` for a member).
+///
+/// The compiler requires the `id` property but cannot check that your decoder reads it. If the model uses the
+/// `Decodable` conformance Swift writes for it, with no default value on `id`, `id` is always read, and leaving it out
+/// of a `CodingKeys` enum you wrote is a compile error. If you write `init(from:)` yourself, as the SDK's own models
+/// do, reading `id` is up to you, so test it.
+public protocol FieldsModel: Identifiable, Decodable, Sendable {
     /// The resource's field enum.
     associatedtype Field: QueryField
 

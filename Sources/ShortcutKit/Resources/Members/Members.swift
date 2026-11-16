@@ -61,7 +61,7 @@ public struct Members: Sendable {
         limit: Int? = nil,
         order: Order<Member.OrderField>? = nil,
         disabled: Member.DisabledFilter? = nil
-    ) async throws -> Page<Model> {
+    ) async throws -> Page<Model> where Model.ID == Member.ID {
         try await client.perform(
             Self.firstPage(shape, limit: limit, order: order, disabled: disabled))
     }
@@ -73,7 +73,7 @@ public struct Members: Sendable {
         limit: Int? = nil,
         order: Order<Member.OrderField>? = nil,
         disabled: Member.DisabledFilter? = nil
-    ) async throws -> Page<Model> where Model.Field == Member.Field {
+    ) async throws -> Page<Model> where Model.Field == Member.Field, Model.ID == Member.ID {
         try await list(FieldShape<Model, Member.Field>(model), limit: limit, order: order, disabled: disabled)
     }
 
@@ -87,7 +87,8 @@ public struct Members: Sendable {
     /// - Parameters:
     ///   - cursor: The ``Page/nextCursor`` of the previous page.
     ///   - shape: What to return for each member. Use the shape the first page used.
-    public func list<Model>(after cursor: String, _ shape: Member.Shape<Model>) async throws -> Page<Model> {
+    public func list<Model>(after cursor: String, _ shape: Member.Shape<Model>) async throws -> Page<Model>
+    where Model.ID == Member.ID {
         let first: PageRequest<Model> = try Self.firstPage(shape, limit: nil, order: nil, disabled: nil)
 
         return try await client.perform(first.next(cursor: cursor))
@@ -95,7 +96,7 @@ public struct Members: Sendable {
 
     /// The page of members that follows one, as a model that declares its own fields.
     public func list<Model: FieldsModel>(after cursor: String, _ model: Model.Type) async throws -> Page<Model>
-    where Model.Field == Member.Field {
+    where Model.Field == Member.Field, Model.ID == Member.ID {
         try await list(after: cursor, FieldShape<Model, Member.Field>(model))
     }
 
@@ -128,7 +129,7 @@ public struct Members: Sendable {
         limit: Int? = nil,
         order: Order<Member.OrderField>? = nil,
         disabled: Member.DisabledFilter? = nil
-    ) -> PageSequence<Model> {
+    ) -> PageSequence<Model> where Model.ID == Member.ID {
         do {
             let request: PageRequest<Model> = try Self.firstPage(
                 shape, limit: limit, order: order, disabled: disabled)
@@ -145,7 +146,7 @@ public struct Members: Sendable {
         limit: Int? = nil,
         order: Order<Member.OrderField>? = nil,
         disabled: Member.DisabledFilter? = nil
-    ) -> PageSequence<Model> where Model.Field == Member.Field {
+    ) -> PageSequence<Model> where Model.Field == Member.Field, Model.ID == Member.ID {
         all(FieldShape<Model, Member.Field>(model), limit: limit, order: order, disabled: disabled)
     }
 
@@ -154,7 +155,7 @@ public struct Members: Sendable {
         limit: Int?,
         order: Order<Member.OrderField>?,
         disabled: Member.DisabledFilter?
-    ) throws -> PageRequest<Model> {
+    ) throws -> PageRequest<Model> where Model.ID == Member.ID {
         var parameters: [URLQueryItem] = []
 
         if let limit {
@@ -191,7 +192,7 @@ extension Members {
         /// - Parameter shape: What to return, such as `.full` or `.fields([.isDisabled])`.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
-        public func get<Model>(_ shape: Member.Shape<Model>) async throws -> Model {
+        public func get<Model>(_ shape: Member.Shape<Model>) async throws -> Model where Model.ID == Member.ID {
             try await client.perform(GetMemberRequest<Model>(id: id, fields: shape.fields)).entity
         }
 
@@ -201,7 +202,7 @@ extension Members {
         /// let member = try await client.members(id).get(MyMember.self)
         /// ```
         public func get<Model: FieldsModel>(_ model: Model.Type) async throws -> Model
-        where Model.Field == Member.Field {
+        where Model.Field == Member.Field, Model.ID == Member.ID {
             try await get(FieldShape<Model, Member.Field>(model))
         }
     }

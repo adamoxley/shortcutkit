@@ -1,3 +1,5 @@
+import Foundation
+
 extension Member {
     /// The smallest form of a member: an identifier and a name.
     ///

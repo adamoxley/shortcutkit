@@ -7,7 +7,7 @@ extension Member {
     /// let some = try await client.members(id).get(.fields([.isDisabled]))    // Member.Selection
     /// let mine = try await client.members(id).get(MyMember.self)             // your own FieldsModel
     /// ```
-    public typealias Shape<Model: Decodable & Sendable> = FieldShape<Model, Member.Field>
+    public typealias Shape<Model: Identifiable & Decodable & Sendable> = FieldShape<Model, Member.Field>
 }
 
 extension FieldShape where Model == Member.Slim, Field == Member.Field {

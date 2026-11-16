@@ -2,8 +2,8 @@ import Foundation
 import ShortcutKit
 
 /// A model of your own. It declares the fields it needs, and decodes them with the SDK's field enum, so what is asked
-/// for and what is read sit in one type. The properties are not optional unless you make them so, and `id` is always
-/// requested.
+/// for and what is read sit in one type. The properties are not optional unless you make them so. It must have an
+/// `id` of type `Member.ID`, which every request asks for.
 struct MemberContact: FieldsModel {
     static var fields: Fields<Member.Field> {
         [.name, .emailAddress]

@@ -7,7 +7,7 @@ extension Member {
     /// the compiler cannot know which were asked for. A property is `nil` when it was not asked for, or when the API
     /// sent null, as it can for `email_address`. For a model whose properties are not optional, use ``Slim`` or
     /// ``Full``.
-    public struct Selection: Equatable, Sendable, Decodable {
+    public struct Selection: Identifiable, Equatable, Sendable, Decodable {
         /// The member's identifier. It is always asked for.
         public let id: Member.ID
 
