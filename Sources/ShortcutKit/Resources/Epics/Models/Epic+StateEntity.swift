@@ -5,7 +5,7 @@ extension Epic.State {
     ///
     /// The V4 schema declares no required fields, so everything but `id` is optional, and `color` can be null. Its
     /// ``kind`` is unknown-safe. The field set is proposed and may change.
-    public struct Summary: Projection, Equatable {
+    public struct Entity: Equatable, Sendable, Decodable {
         /// The state's identifier.
         public let id: Epic.State.ID
 
@@ -30,19 +30,8 @@ extension Epic.State {
         /// When the state last changed.
         public let updatedAt: Date?
 
-        public static let fields = [
-            "id", "name", "description", "color", "position", "type", "created_at", "updated_at",
-        ]
-
-        private enum CodingKeys: String, CodingKey {
-            case id, name, description, color, position
-            case kind = "type"
-            case createdAt = "created_at"
-            case updatedAt = "updated_at"
-        }
-
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
+            let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Epic.State.ID.self, forKey: .id)
             name = container.lenient(.name)

@@ -2,15 +2,13 @@ import Foundation
 import ShortcutKit
 import Testing
 
-/// A projection used only to check the conventions. `id` is required, and everything else is optional.
-private struct SampleItem: Projection, Equatable {
+/// A model used only to check the decoding conventions. `id` is required, and everything else is optional.
+private struct SampleItem: Decodable, Equatable, Sendable {
     let id: Int
     let name: String?
     let archived: Bool?
     let createdAt: Date?
     let deadline: Presence<String>
-
-    static let fields = ["id", "name", "archived", "created_at", "deadline"]
 
     enum CodingKeys: String, CodingKey {
         case id, name, archived, deadline
@@ -28,7 +26,7 @@ private struct SampleItem: Projection, Equatable {
     }
 }
 
-@Suite struct ProjectionTests {
+@Suite struct LenientDecodingTests {
     // MARK: - Optional fields
 
     @Test func aMissingFieldIsNil() throws {
@@ -113,37 +111,6 @@ private struct SampleItem: Projection, Equatable {
 
         #expect(item.createdAt == nil)
         #expect(capture.drops == [DroppedField(type: "Date", keyPath: "created_at")])
-    }
-
-    // MARK: - The fields requested
-
-    @Test func theFieldsQueryItemListsTheProjectionsFields() {
-        #expect(SampleItem.fieldsQuery == URLQueryItem(name: "fields", value: "id,name,archived,created_at,deadline"))
-    }
-
-    @Test func aRequestSendsExactlyTheFieldsTheProjectionDeclares() async throws {
-        struct SampleRequest: APIRequest {
-            typealias Response = [SampleItem]
-            var method: HTTPMethod { .get }
-            var path: String { "/items" }
-            var queryItems: [URLQueryItem] { [SampleItem.fieldsQuery] }
-        }
-
-        let transport = MockTransport()
-        transport.script(.init(), reply: .json(#"[{"id":1}]"#))
-        let client = ShortcutClient(
-            identity: Identity(token: "token", workspace: "acme"),
-            configuration: Configuration(transport: transport)
-        )
-
-        let items = try await client.perform(SampleRequest())
-
-        #expect(items.count == 1)
-        expectRequest(
-            transport.requests.first,
-            path: "/api/v4/acme/items",
-            query: ["fields": SampleItem.fields.joined(separator: ",")]
-        )
     }
 
     private func decode(_ json: String) throws -> SampleItem {

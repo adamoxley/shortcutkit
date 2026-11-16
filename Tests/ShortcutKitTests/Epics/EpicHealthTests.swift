@@ -3,7 +3,7 @@ import ShortcutKit
 import Testing
 
 @Suite struct EpicHealthTests {
-    private let fields = "id,status,text,author,created_at,updated_at"
+    private let fields = "id,status,text"
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths`, status is one of `At Risk`, `On Track`,
     /// `Off Track` and `No Health`.
@@ -31,7 +31,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/health.list", in: .module))
 
         _ = try await testClient(transport).epics.healthUpdates(
-            of: Epic.ID(101), limit: 5, order: .createdAt(.descending))
+            of: Epic.ID(101), limit: 5, order: .descending(.createdAt))
 
         expectRequest(
             transport.requests.first,
@@ -45,7 +45,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.list", in: .module))
 
-        _ = try await testClient(transport).epics.healthUpdates(of: Epic.ID(101), order: .updatedAt(.ascending))
+        _ = try await testClient(transport).epics.healthUpdates(of: Epic.ID(101), order: .ascending(.updatedAt))
 
         expectRequest(
             transport.requests.first, query: ["order_by": "updated_at", "order_dir": "asc", "fields": fields])
@@ -112,6 +112,22 @@ import Testing
         _ = try await testClient(transport).epics.addHealthUpdate(to: Epic.ID(101), status: status)
 
         expectRequest(transport.requests.first, json: #"{"status":"\#(raw)"}"#)
+    }
+
+    @Test(arguments: [0, -1, 101])
+    func aLimitOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(limit: Int) async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "limit", reason: "must be between 1 and 100")],
+                response: nil
+            )
+        ) {
+            _ = try await testClient(transport).epics.healthUpdates(of: Epic.ID(101), limit: limit)
+        }
+
+        #expect(transport.requests.isEmpty)
     }
 
     @Test func aMissingEpicMapsToNotFound() async throws {

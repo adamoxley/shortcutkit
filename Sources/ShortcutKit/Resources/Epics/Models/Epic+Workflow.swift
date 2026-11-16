@@ -10,7 +10,7 @@ extension Epic {
         ///
         /// The V4 schema declares no required fields, so everything but `id` is optional. The field set is proposed and
         /// may change.
-        public struct Summary: Projection, Equatable {
+        public struct Entity: Equatable, Sendable, Decodable {
             /// The workflow's identifier.
             public let id: Epic.Workflow.ID
 
@@ -18,7 +18,7 @@ extension Epic {
             public let defaultState: Epic.State.Reference?
 
             /// The workflow's states.
-            public let states: EmbeddedList<Epic.State.Summary>?
+            public let states: EmbeddedList<Epic.State.Entity>?
 
             /// When the workflow was created.
             public let createdAt: Date?
@@ -26,18 +26,8 @@ extension Epic {
             /// When the workflow last changed.
             public let updatedAt: Date?
 
-            public static let fields = ["id", "default_epic_state", "epic_states", "created_at", "updated_at"]
-
-            private enum CodingKeys: String, CodingKey {
-                case id
-                case defaultState = "default_epic_state"
-                case states = "epic_states"
-                case createdAt = "created_at"
-                case updatedAt = "updated_at"
-            }
-
             public init(from decoder: any Decoder) throws {
-                let container = try decoder.container(keyedBy: CodingKeys.self)
+                let container = try decoder.container(keyedBy: Field.self)
 
                 id = try container.decode(Epic.Workflow.ID.self, forKey: .id)
                 defaultState = container.lenient(.defaultState)

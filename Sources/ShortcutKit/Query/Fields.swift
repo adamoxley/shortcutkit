@@ -63,4 +63,9 @@ public struct Fields<Field: QueryField>: Sendable, Hashable, ExpressibleByArrayL
     package var queryItem: URLQueryItem? {
         names.map { URLQueryItem(name: "fields", value: $0.joined(separator: ",")) }
     }
+
+    /// The query items this selection adds to a request: `fields`, or none when every field is wanted.
+    package var queryItems: [URLQueryItem] {
+        queryItem.map { [$0] } ?? []
+    }
 }

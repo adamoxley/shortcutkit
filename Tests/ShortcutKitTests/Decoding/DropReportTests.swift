@@ -2,13 +2,11 @@ import Foundation
 import ShortcutKit
 import Testing
 
-private struct Person: Projection, Equatable {
+private struct Person: Decodable, Equatable, Sendable {
     let id: Int
     let age: Int?
     let nickname: String?
     let manager: Presence<String>
-
-    static let fields = ["id", "age", "nickname", "manager"]
 
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)

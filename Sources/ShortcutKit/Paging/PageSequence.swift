@@ -69,7 +69,7 @@ public struct PageSequence<Item: Decodable & Sendable>: AsyncSequence, Sendable 
     }
 }
 
-extension PageSequence where Item: Projection {
+extension PageSequence {
     /// Every item of the list `request` starts, walking its pages with `client`.
     package init(request: PageRequest<Item>, client: ShortcutClient) {
         self.init { cursor in

@@ -3,8 +3,8 @@ import ShortcutKit
 import Testing
 
 @Suite struct EpicWorkflowTests {
-    private let workflowFields = "id,default_epic_state,epic_states,created_at,updated_at"
-    private let stateFields = "id,name,description,color,position,type,created_at,updated_at"
+    private let workflowFields = "id,default_epic_state,epic_states"
+    private let stateFields = "id,name,type"
 
     /// Spec: `GET /api/v4/{workspace-slug}/epic-workflow` answers `{"entity": {...}}` with the workflow's states embedded.
     /// Observed: Fixtures/epics/workflow.ok.json, written from the spec shape and not recorded.
@@ -52,7 +52,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/states.first-page", in: .module))
 
-        _ = try await testClient(transport).epics.states(limit: 10, order: .position(.ascending))
+        _ = try await testClient(transport).epics.states(limit: 10, order: .ascending(.position))
 
         expectRequest(
             transport.requests.first,
@@ -71,6 +71,22 @@ import Testing
             path: "/api/v4/acme/epic-workflow/states",
             query: ["cursor": "states-cursor-two", "fields": stateFields]
         )
+    }
+
+    @Test(arguments: [0, -1, 101])
+    func aLimitOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(limit: Int) async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "limit", reason: "must be between 1 and 100")],
+                response: nil
+            )
+        ) {
+            _ = try await testClient(transport).epics.states(limit: limit)
+        }
+
+        #expect(transport.requests.isEmpty)
     }
 
     @Test func aStateTypeRoundTripsToTheStringItCameFrom() throws {

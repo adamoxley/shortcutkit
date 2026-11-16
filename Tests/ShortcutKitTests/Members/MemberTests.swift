@@ -9,7 +9,7 @@ import Testing
     /// Observed: Fixtures/members/summary.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response, so the role values are unconfirmed.
     @Test func aMemberDecodesWithANullEmailAndAnUnrecognisedRole() throws {
-        let member = try decoder.decode(Member.Summary.self, from: Fixture.data(named: "members/summary", in: .module))
+        let member = try decoder.decode(Member.Entity.self, from: Fixture.data(named: "members/summary", in: .module))
 
         #expect(member.id == Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!))
         #expect(member.name == "Ada Example")
@@ -21,7 +21,7 @@ import Testing
 
     @Test func aKnownRoleDecodesToItsCase() throws {
         let member = try decoder.decode(
-            Member.Summary.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000001","role":"admin"}"#.utf8))
+            Member.Entity.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000001","role":"admin"}"#.utf8))
 
         #expect(member.role == .admin)
     }
@@ -46,7 +46,7 @@ import Testing
 
     @Test func aMemberWithoutAnIdFails() {
         #expect(throws: DecodingError.self) {
-            _ = try decoder.decode(Member.Summary.self, from: Data(#"{"name":"No Id"}"#.utf8))
+            _ = try decoder.decode(Member.Entity.self, from: Data(#"{"name":"No Id"}"#.utf8))
         }
     }
 
@@ -66,7 +66,18 @@ import Testing
         #expect(String(bytes: encoded, encoding: .utf8) == #""contractor""#)
     }
 
-    @Test func requestsTheFieldsOfAMember() {
-        #expect(Member.Summary.fieldsQuery.value == "id,name,mention_name,email_address,role,disabled")
+    @Test func theSummaryPresetAsksForTheFieldsThatDescribeAMember() {
+        #expect(
+            Fields<Member.Field>.summary.names == ["id", "name", "mention_name", "email_address", "role", "disabled"])
+    }
+
+    @Test func theBasicPresetIsTheName() {
+        #expect(Fields<Member.Field>.basic.names == ["id", "name"])
+    }
+
+    @Test func aFieldIsSentUnderTheNameTheAPIUses() {
+        let fields: Fields<Member.Field> = [.isDisabled, .emailAddress]
+
+        #expect(fields.names == ["id", "email_address", "disabled"])
     }
 }

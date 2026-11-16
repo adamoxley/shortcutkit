@@ -2,11 +2,11 @@ import Foundation
 import ShortcutKit
 import Testing
 
-private struct SampleItem: Projection, Equatable {
+private struct SampleItem: Decodable, Equatable, Sendable {
     let id: Int
     let name: String?
 
-    static let fields = ["id", "name"]
+    static let fieldsQuery = URLQueryItem(name: "fields", value: "id,name")
 
     enum CodingKeys: String, CodingKey { case id, name }
 
@@ -59,7 +59,11 @@ private struct SampleItem: Projection, Equatable {
     @Test func aNextPageKeepsThePathAndScope() async throws {
         let transport = scriptedTransport()
         let request = PageRequest<SampleItem>(
-            path: "/members", parameters: [URLQueryItem(name: "limit", value: "5")], scope: .baseURL)
+            path: "/members",
+            parameters: [URLQueryItem(name: "limit", value: "5")],
+            fields: SampleItem.fieldsQuery,
+            scope: .baseURL
+        )
 
         _ = try await makeClient(transport).perform(request.next(cursor: "x"))
 
@@ -110,7 +114,8 @@ private struct SampleItem: Projection, Equatable {
                 URLQueryItem(name: "limit", value: "25"),
                 URLQueryItem(name: "order_by", value: "updated_at"),
                 URLQueryItem(name: "filter", value: "exclude_archived"),
-            ]
+            ],
+            fields: SampleItem.fieldsQuery
         )
     }
 

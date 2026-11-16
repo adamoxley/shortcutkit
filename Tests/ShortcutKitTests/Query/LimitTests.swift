@@ -2,7 +2,7 @@ import Foundation
 import ShortcutKit
 import Testing
 
-@Suite struct QueryItemsTests {
+@Suite struct LimitTests {
     @Test(arguments: [1, 50, 100])
     func aLimitInsideTheRangeIsSent(value: Int) throws {
         let limit = try Limit(value)
@@ -33,18 +33,5 @@ import Testing
         ) {
             _ = try Limit(251, in: 1...250)
         }
-    }
-
-    @Test(arguments: [
-        (SortDirection.ascending, "asc"),
-        (SortDirection.descending, "desc"),
-    ])
-    func orderingIsSentAsAFieldAndADirection(direction: SortDirection, value: String) {
-        let items = QueryItems.ordering(by: "updated_at", direction)
-
-        #expect(
-            items == [
-                URLQueryItem(name: "order_by", value: "updated_at"), URLQueryItem(name: "order_dir", value: value),
-            ])
     }
 }

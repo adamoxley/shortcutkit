@@ -5,7 +5,7 @@ extension Epic.Health {
     ///
     /// The V4 schema declares no required fields, so everything but `id` is optional, and `text` can be null. The
     /// field set is proposed and may change.
-    public struct Update: Projection, Equatable {
+    public struct Update: Equatable, Sendable, Decodable {
         /// The update's identifier.
         public let id: Epic.Health.ID
 
@@ -24,16 +24,8 @@ extension Epic.Health {
         /// When the update was last changed.
         public let updatedAt: Date?
 
-        public static let fields = ["id", "status", "text", "author", "created_at", "updated_at"]
-
-        private enum CodingKeys: String, CodingKey {
-            case id, status, text, author
-            case createdAt = "created_at"
-            case updatedAt = "updated_at"
-        }
-
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
+            let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Epic.Health.ID.self, forKey: .id)
             status = container.lenient(.status)

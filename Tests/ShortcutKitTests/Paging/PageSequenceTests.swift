@@ -2,11 +2,11 @@ import Foundation
 import ShortcutKit
 import Testing
 
-private struct SampleItem: Projection, Equatable {
+private struct SampleItem: Decodable, Equatable, Sendable {
     let id: Int
     let name: String?
 
-    static let fields = ["id", "name"]
+    static let fieldsQuery = URLQueryItem(name: "fields", value: "id,name")
 
     enum CodingKeys: String, CodingKey { case id, name }
 
@@ -155,7 +155,8 @@ private struct SampleItem: Projection, Equatable {
     // MARK: - Helpers
 
     private func firstPage() -> PageRequest<SampleItem> {
-        PageRequest(path: "/items", parameters: [URLQueryItem(name: "limit", value: "2")])
+        PageRequest(
+            path: "/items", parameters: [URLQueryItem(name: "limit", value: "2")], fields: SampleItem.fieldsQuery)
     }
 
     private func threePageTransport() -> MockTransport {

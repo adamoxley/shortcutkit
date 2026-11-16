@@ -6,7 +6,7 @@ func listEpicStates(with client: ShortcutClient) async throws {
     let workflow = try await client.epics.workflow()
     print("New epics start in: \(workflow.defaultState?.name ?? "no default")")
 
-    for state in try await client.epics.states(order: .position(.ascending)).items {
+    for state in try await client.epics.states(fields: [.name, .position, .kind], order: .ascending(.position)).items {
         let kind: String
 
         switch state.kind {

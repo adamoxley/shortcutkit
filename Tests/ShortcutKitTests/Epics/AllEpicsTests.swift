@@ -14,7 +14,7 @@ import Testing
         let transport = threePageTransport()
 
         var ids: [Int] = []
-        for try await epic in testClient(transport).epics.all() {
+        for try await epic in testClient(transport).epics.all(fields: .summary) {
             ids.append(epic.id.rawValue)
         }
 
@@ -30,7 +30,8 @@ import Testing
     @Test func theOptionsGoOnTheFirstRequestOnlyAndTheLaterPagesCarryOnlyACursor() async throws {
         let transport = threePageTransport()
 
-        let epics = testClient(transport).epics.all(limit: 2, order: .updatedAt(.descending), archived: .include)
+        let epics = testClient(transport).epics.all(
+            fields: .summary, limit: 2, order: .descending(.updatedAt), archived: .include)
         for try await _ in epics {}
 
         expectRequest(
@@ -56,7 +57,7 @@ import Testing
         var ids: [Int] = []
 
         await #expect(throws: ShortcutError.server(.init(status: 500, message: "down"))) {
-            for try await epic in testClient(transport).epics.all() {
+            for try await epic in testClient(transport).epics.all(fields: .summary) {
                 ids.append(epic.id.rawValue)
             }
         }
@@ -72,7 +73,7 @@ import Testing
         let task = Task {
             var count = 0
 
-            for try await _ in epics.all() {
+            for try await _ in epics.all(fields: .summary) {
                 count += 1
 
                 if count == 2 {
@@ -93,7 +94,7 @@ import Testing
     @Test func stoppingEarlyFetchesNoMorePagesThanWereNeeded() async throws {
         let transport = threePageTransport()
 
-        for try await epic in testClient(transport).epics.all() where epic.id.rawValue == 102 {
+        for try await epic in testClient(transport).epics.all(fields: .summary) where epic.id.rawValue == 102 {
             break
         }
 
@@ -109,7 +110,7 @@ import Testing
                 response: nil
             )
         ) {
-            for try await _ in testClient(transport).epics.all(limit: 101) {}
+            for try await _ in testClient(transport).epics.all(fields: .summary, limit: 101) {}
         }
 
         #expect(transport.requests.isEmpty)

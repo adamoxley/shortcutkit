@@ -4,17 +4,17 @@ import ShortcutKit
 // An update is one `Epic.Update` value. Every field starts as unchanged, so only the fields you set are sent.
 
 /// Changes the name and nothing else.
-func rename(_ id: Epic.ID, to name: String, with client: ShortcutClient) async throws -> Epic.Detail {
+func rename(_ id: Epic.ID, to name: String, with client: ShortcutClient) async throws -> Epic.Entity {
     try await client.epics.update(id, with: .init(name: .set(name)))
 }
 
 /// Sets a deadline, and clears it again. Only a field the API can clear has a `clear`: a deadline does, and a name
 /// doesn't, so `Epic.Update(name: .clear)` doesn't compile.
-func setDeadline(_ id: Epic.ID, to date: Date, with client: ShortcutClient) async throws -> Epic.Detail {
+func setDeadline(_ id: Epic.ID, to date: Date, with client: ShortcutClient) async throws -> Epic.Entity {
     try await client.epics.update(id, with: .init(deadline: .set(date)))
 }
 
-func removeDeadline(from id: Epic.ID, with client: ShortcutClient) async throws -> Epic.Detail {
+func removeDeadline(from id: Epic.ID, with client: ShortcutClient) async throws -> Epic.Entity {
     try await client.epics.update(id, with: .init(deadline: .clear))
 }
 
@@ -25,11 +25,11 @@ func changeOwners(
     adding added: Member.ID,
     removing removed: Member.ID,
     with client: ShortcutClient
-) async throws -> Epic.Detail {
+) async throws -> Epic.Entity {
     try await client.epics.update(id, with: .init(owners: CollectionMutation(additions: [added], removals: [removed])))
 }
 
 /// Several fields in one request. A name outside 1 to 256 characters throws `.validation` before anything is sent.
-func archive(_ id: Epic.ID, renamedTo name: String, with client: ShortcutClient) async throws -> Epic.Detail {
+func archive(_ id: Epic.ID, renamedTo name: String, with client: ShortcutClient) async throws -> Epic.Entity {
     try await client.epics.update(id, with: .init(archived: .set(true), name: .set(name)))
 }

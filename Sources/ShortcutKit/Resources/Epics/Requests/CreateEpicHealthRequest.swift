@@ -11,8 +11,9 @@ struct CreateEpicHealthRequest: APIRequest {
 
     let epic: Epic.ID
     let body: Body
+    let fields: Fields<Epic.Health.Field>
 
     var method: HTTPMethod { .post(.json(body)) }
     var path: String { "/epics/\(epic.rawValue)/epic-healths" }
-    var queryItems: [URLQueryItem] { [Epic.Health.Update.fieldsQuery] }
+    var queryItems: [URLQueryItem] { fields.queryItems }
 }

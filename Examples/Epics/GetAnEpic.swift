@@ -4,7 +4,7 @@ import ShortcutKit
 /// Prints one epic's detail. An id is its own type, so an `Epic.ID` can't be passed where a `Story.ID` is expected.
 func showEpic(_ number: Int, with client: ShortcutClient) async throws {
     do {
-        let epic = try await client.epics.get(Epic.ID(number))
+        let epic = try await client.epics.get(Epic.ID(number), fields: .detail)
 
         print("#\(epic.id)  \(epic.name ?? "(unnamed)")")
         print("state:     \(epic.state?.name ?? "none")")

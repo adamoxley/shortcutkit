@@ -3,16 +3,18 @@ import ShortcutKit
 import Testing
 
 @Suite struct GetEpicTests {
-    private let fields = Epic.Detail.fields.joined(separator: ",")
+    private let detailFields =
+        "id,name,description,epic_state,healths,stories,owners,followers,comments,objectives,updated_at,completed_at,"
+        + "app_url,archived,started,completed,deadline,planned_start_date,started_at,requester,labels,teams"
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}`, operation `getEpic`, answers `{"entity": {...}}`.
     /// Observed: Fixtures/epics/get.ok.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func anEpicDecodesIntoItsDetailIncludingANullDeadlineAndANullRequester() async throws {
+    @Test func anEpicDecodesWithANullDeadlineAndANullRequester() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        let epic = try await testClient(transport).epics.get(Epic.ID(101))
+        let epic = try await testClient(transport).epics.get(Epic.ID(101), fields: .detail)
 
         #expect(epic.id.rawValue == 101)
         #expect(epic.name == "Launch the new onboarding")
@@ -32,19 +34,53 @@ import Testing
         #expect(epic.teams?.items.first?.name == "Platform")
     }
 
-    @Test func theRequestAsksForTheEpicByIdWithTheFieldsOfTheDetail() async throws {
+    @Test func theRequestAsksForTheEpicByIDWithTheFieldsGiven() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
+
+        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: .detail)
+
+        expectRequest(
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": detailFields])
+    }
+
+    @Test func withNoFieldsGivenOnlyTheBasicOnesAreAskedFor() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
         _ = try await testClient(transport).epics.get(Epic.ID(101))
 
-        expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": fields])
+        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name,epic_state"])
     }
 
-    @Test func theDetailRequestsEverythingTheSummaryDoes() {
-        #expect(Epic.Detail.fields.starts(with: Epic.Summary.fields))
-        #expect(Epic.Detail.fields.contains("requester"))
+    @Test func aFewFieldsAreAskedForInTheOrderTheEnumDeclaresThem() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
+
+        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: [.mentionedMembers, .externalID, .name])
+
+        expectRequest(
+            transport.requests.first, query: ["fields": "id,name,external_id,mentioned_members"])
+    }
+
+    @Test func allLeavesTheFieldsParameterOutSoTheAPIReturnsEveryField() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
+
+        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: .all)
+
+        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: [:])
+    }
+
+    @Test func aFieldThatWasNotAskedForReadsAsNil() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: .json(#"{"entity":{"id":101,"name":"Only a name"}}"#))
+
+        let epic = try await testClient(transport).epics.get(Epic.ID(101), fields: [.name])
+
+        #expect(epic.name == "Only a name")
+        #expect(epic.owners == nil)
+        #expect(epic.deadline == nil)
     }
 
     @Test func aMissingEpicMapsToNotFound() async throws {

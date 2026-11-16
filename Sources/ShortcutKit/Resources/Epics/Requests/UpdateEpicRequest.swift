@@ -1,7 +1,7 @@
 import Foundation
 
 struct UpdateEpicRequest: APIRequest {
-    typealias Response = EntityResponse<Epic.Detail>
+    typealias Response = EntityResponse<Epic.Entity>
 
     /// The body of the update: the changed fields, written through ``UpdateBody``.
     struct Body: Encodable, Sendable {
@@ -15,6 +15,7 @@ struct UpdateEpicRequest: APIRequest {
 
     let id: Epic.ID
     let update: Epic.Update
+    let fields: Fields<Epic.Field>
 
     var method: HTTPMethod {
         let encoder = JSONEncoder()
@@ -24,5 +25,5 @@ struct UpdateEpicRequest: APIRequest {
     }
 
     var path: String { "/epics/\(id.rawValue)" }
-    var queryItems: [URLQueryItem] { [Epic.Detail.fieldsQuery] }
+    var queryItems: [URLQueryItem] { fields.queryItems }
 }
