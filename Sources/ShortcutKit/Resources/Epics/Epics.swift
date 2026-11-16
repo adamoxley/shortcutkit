@@ -92,9 +92,9 @@ public struct Epics: Sendable {
 
         switch order {
         case .updatedAt(let direction):
-            parameters += Self.ordering(by: "updated_at", direction)
+            parameters += QueryItems.ordering(by: "updated_at", direction)
         case .createdAt(let direction):
-            parameters += Self.ordering(by: "created_at", direction)
+            parameters += QueryItems.ordering(by: "created_at", direction)
         case nil:
             break
         }
@@ -129,10 +129,6 @@ public struct Epics: Sendable {
         try await client.perform(CreateEpicHealthRequest(epic: epic, body: .init(status: status, text: text))).entity
     }
 
-    private static func ordering(by field: String, _ direction: SortDirection) -> [URLQueryItem] {
-        [URLQueryItem(name: "order_by", value: field), URLQueryItem(name: "order_dir", value: direction.queryValue)]
-    }
-
     private static func healthPath(of epic: Epic.ID) -> String {
         "/epics/\(epic.rawValue)/epic-healths"
     }
@@ -158,7 +154,7 @@ public struct Epics: Sendable {
         }
 
         if case .position(let direction) = order {
-            parameters += Self.ordering(by: "position", direction)
+            parameters += QueryItems.ordering(by: "position", direction)
         }
 
         let request = PageRequest<Epic.State.Summary>(path: "/epic-workflow/states", parameters: parameters)
@@ -201,14 +197,7 @@ public struct Epics: Sendable {
         var parameters: [URLQueryItem] = []
 
         if let limit {
-            guard (1...100).contains(limit) else {
-                throw ShortcutError.validation(
-                    fields: [.init(name: "limit", reason: "must be between 1 and 100")],
-                    response: nil
-                )
-            }
-
-            parameters.append(URLQueryItem(name: "limit", value: String(limit)))
+            parameters.append(try Limit(limit).queryItem)
         }
 
         if case .updatedAt(let direction) = order {

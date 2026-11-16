@@ -138,10 +138,10 @@ custom_rules:
     severity: error
 
   parameters_are_never_decodable:
-    name: "Parameters are sent only"
-    included: ".*/Sources/ShortcutKit/.*/Parameters/.*\\.swift$"
+    name: "Query and Body types are sent only"
+    included: ".*/Sources/ShortcutKit/(?:.*/)?(?:Parameters|Query|Body)/.*\\.swift$"
     regex: "\\b(?:struct|enum|class)\\s+\\w+(?:<[^>{]*>)?\\s*:[^{]*\\b(?:Decodable|Codable)\\b"
-    message: "A type in Parameters/ is built by the caller and sent, so it must not be Decodable."
+    message: "A type in Query/, Body/ or Parameters/ is built by the caller and sent, so it must not be Decodable."
     severity: error
 
   request_files_are_named_for_the_request:
