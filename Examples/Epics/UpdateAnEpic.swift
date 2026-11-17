@@ -34,3 +34,17 @@ func changeOwners(
 func archive(_ id: Epic.ID, renamedTo name: String, with client: ShortcutClient) async throws -> Epic.Slim {
     try await client.epics(id).update(with: .init(archived: .set(true), name: .set(name)))
 }
+
+/// Gets the updated epic back in another shape, passed after `with:`. `.full` returns an `Epic.Full`, so the response
+/// carries every field of the epic as it is after the change.
+func renameAndReadBack(_ id: Epic.ID, to name: String, with client: ShortcutClient) async throws -> Epic.Full {
+    try await client.epics(id).update(with: .init(name: .set(name)), .full)
+}
+
+/// Asks for only the fields you need after the change. The result is an `Epic.Selection`, so every property but `id`
+/// is optional.
+func setDeadlineAndReadItBack(_ id: Epic.ID, to date: Date, with client: ShortcutClient) async throws -> Date? {
+    let epic = try await client.epics(id).update(with: .init(deadline: .set(date)), .fields([.deadline]))
+
+    return epic.deadline
+}
