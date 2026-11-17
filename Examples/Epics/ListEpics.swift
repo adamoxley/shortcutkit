@@ -18,8 +18,8 @@ func listEpicNames(with client: ShortcutClient) async throws {
     }
 }
 
-/// The same list one page at a time, for when you decide when the next page is fetched. A later page takes only the
-/// shape, because the cursor already stands for the first page's limit, order and filter.
+/// The same list one page at a time, for when you decide when the next page is fetched. A later page takes the cursor
+/// and no options, because the cursor already stands for the first page's limit, order and filter.
 func listEpicsOnePageAtATime(with client: ShortcutClient) async throws {
     var page = try await client.epics.list(limit: 25, archived: .include)
 
