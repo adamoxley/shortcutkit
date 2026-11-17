@@ -32,19 +32,53 @@ selection of fields. The slim form is the default.
 | `Member.Selection` | The fields you request | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) and [Member](https://developer.shortcut.com/api/rest/v4#Member) |
 
 ```swift
-// Member.Slim: id and name, not optional
+// Member.Slim: id and name
 let slim = try await client.members(id).get()
 
 // Member.Full: every field available
 let full = try await client.members(id).get(.full)
 
-// Member.Selection: only the fields you name, every property but `id` optional
+// Member.Selection: only the fields you name
 let selected = try await client.members(id).get(.fields([.isDisabled]))
 ```
 
-Or define a model of your own that declares the fields it needs, and pass its type where you would pass a shape. Your
-model must handle fields the [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows to be `null`.
-Here, `emailAddress` is optional and uses `decodeIfPresent` because the API allows a null email address:
+The shapes differ in which fields they ask the API for, and a request for fewer fields transfers less data. `Slim`
+asks for the ID and name, `Full` asks for every field, and `Selection` asks only for the fields you name.
+
+### When a field is missing
+
+The `Slim`, `Full` and `Selection` models decode leniently. Every property but `id` is optional, so a field the API
+leaves out, sends as `null` or sends as a value of an unexpected type reads as `nil`. The rest of the item, and the page
+it is in, still decode, so a change to one field never fails a request or crashes your app. Fall back to a value that
+suits your screen:
+
+```swift
+let name = member.name ?? "(unnamed)"
+let deadline = epic.deadline?.formatted(date: .abbreviated, time: .omitted) ?? "No deadline set"
+```
+
+A response without an `id` still fails, because an item can't be told apart from the others without one.
+
+The client's [observer](#observer) is told when a field you asked for is not what the API should send. Its
+`fieldDropped` event carries a reason:
+
+| Reason | When |
+|---|---|
+| `missing` | The field was asked for and the response does not have it. |
+| `null` | The field was asked for and is `null`, although the API does not allow null for it. |
+| `invalidType` | The field has a value of an unexpected type, such as a number where a string was expected. |
+
+A `null` for a field the API allows to be null, such as an epic's `deadline` or a member's `emailAddress`, is not
+reported, because that is how the API says nothing is set. A field you did not ask for is never reported. A Debug build
+also stops on an `invalidType` drop, so a broken API change is noticed in development.
+
+Fields of an entity embedded in another, such as an epic's owners, are not reported yet.
+
+If you would rather not handle optionals, define a model of your own that declares the fields it needs, and pass its type
+where you would pass a shape. Your model decodes itself, so it chooses how strict to be. A property declared without
+`decodeIfPresent` makes the decode throw, and fail the page, if the API leaves that field out. The built-in shapes never
+do. Your model must also handle fields the [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows
+to be `null`. Here, `emailAddress` is optional and uses `decodeIfPresent` because the API allows a null email address:
 
 ```swift
 struct MemberContact: FieldsModel {
@@ -135,8 +169,8 @@ let observer = Observer { event in
         print("HTTP \(status)")
     case .failure:
         print("Request failed before a response arrived")
-    case .fieldDropped(let type, let keyPath):
-        print("Dropped \(keyPath): expected \(type)")
+    case .fieldDropped(let type, let keyPath, let reason):
+        print("Field \(keyPath) (\(type)): \(reason)")
     }
 }
 
@@ -151,7 +185,7 @@ let client = ShortcutClient(
 | `request` | Before a request is sent; credential headers are redacted. |
 | `response` | When a response arrives, including an HTTP error response. |
 | `failure` | When a request fails or is cancelled before a response arrives. |
-| `fieldDropped` | When a response field has an unexpected type and is left out of the decoded model. The event names the expected type and field path, not its value. |
+| `fieldDropped` | When a field you asked for is missing, is null where the API does not allow null, or has an unexpected type, and reads as `nil`. The event names the expected type, the field path and the reason, never its value. |
 
 The observer callback may run on any thread. If it updates UI state, hand that work to the main actor.
 

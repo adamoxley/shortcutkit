@@ -1,11 +1,11 @@
 import Foundation
 import ShortcutKit
 
-/// Prints every member's name. With no shape given, a member is a `Member.Slim`: an id and a name, and the name is a
-/// `String`, not an optional.
+/// Prints every member's name. With no shape given, a member is a `Member.Slim`: an id and a name. Every property but
+/// `id` is optional, because a field the API leaves out reads as `nil` and the observer is told.
 func listMemberNames(with client: ShortcutClient) async throws {
     for try await member in client.members.all(order: .ascending(.name)) {
-        print(member.name)
+        print(member.name ?? "(unnamed)")
     }
 }
 
@@ -14,11 +14,13 @@ func listMembersWithDetails(with client: ShortcutClient) async throws {
     let members = client.members.all(.full, limit: 100, order: .descending(.name), disabled: .include)
 
     for try await member in members {
-        let state = member.isDisabled ? "disabled" : "active"
-
+        let name = member.name ?? "(unnamed)"
+        let mention = member.mentionName ?? "?"
+        let role = member.role?.rawValue ?? "unknown role"
+        let state = member.isDisabled == true ? "disabled" : "active"
         let email = member.emailAddress ?? "no email"
 
-        print("\(member.name)  @\(member.mentionName)  \(member.role.rawValue)  \(state)  \(email)")
+        print("\(name)  @\(mention)  \(role)  \(state)  \(email)")
     }
 }
 
@@ -29,7 +31,7 @@ func listMembersOnePageAtATime(with client: ShortcutClient) async throws {
 
     while true {
         for member in page.items {
-            print(member.name)
+            print(member.name ?? "(unnamed)")
         }
 
         guard let cursor = page.nextCursor else {
