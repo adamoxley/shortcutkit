@@ -11,7 +11,8 @@
       "mention_name": "ada",
       "email_address": "ada@example.test",
       "role": "admin",
-      "disabled": false
+      "disabled": false,
+      "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
     },
     {
       "entity_type": "member",
@@ -20,7 +21,8 @@
       "mention_name": "former",
       "email_address": "former@example.test",
       "role": "member",
-      "disabled": true
+      "disabled": true,
+      "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000005"
     }
   ]
 }

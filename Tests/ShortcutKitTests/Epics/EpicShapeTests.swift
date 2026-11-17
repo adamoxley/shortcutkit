@@ -8,7 +8,7 @@ import Testing
     /// Spec: `EpicSlim` requires `app_url`, `entity_type`, `id`, `name` and `uri`.
     /// Observed: a live workspace returned every `Epic` property on all 59 of its epics.
     /// Discrepancy: the fixture is written from the spec shape and not recorded.
-    @Test func withNoShapeGivenTheResultIsSlimAndOnlyIDAndNameAreAskedFor() async throws {
+    @Test func withNoShapeGivenTheResultIsSlimAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
@@ -16,7 +16,9 @@ import Testing
 
         let name: String = epic.name
         #expect(name == "Launch the new onboarding")
-        expectRequest(transport.requests.first, query: ["fields": "id,name"])
+        #expect(epic.appURL.absoluteString == "https://app.shortcut.com/acme/epic/101")
+        #expect(epic.uri.absoluteString == "https://api.app.shortcut.com/api/v4/acme/epics/101")
+        expectRequest(transport.requests.first, query: ["fields": "id,name,app_url,uri"])
     }
 
     /// Spec: `Epic` declares no required fields, but all but eight are not nullable, and leaving `fields` out returns
@@ -78,8 +80,8 @@ import Testing
 
         #expect(first.items.map(\.name) == ["Launch the new onboarding", "Tidy the backlog"])
         #expect(second.items.map(\.id.rawValue) == [103])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": "id,name"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name"])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
     }
 
     @Test func aFullPageFailsAsAWholeWhenAnEpicLeavesOutAField() async throws {
@@ -143,7 +145,7 @@ import Testing
         #expect(full.isStarted == true)
         #expect(selection.name == "Launch the new onboarding")
         #expect(mine.name == "Launch the new onboarding")
-        expectRequest(transport.requests[0], query: ["fields": "id,name"])
+        expectRequest(transport.requests[0], query: ["fields": "id,name,app_url,uri"])
         expectRequest(transport.requests[1], query: [:])
         expectRequest(transport.requests[2], query: ["fields": "id,name"])
         expectRequest(transport.requests[3], query: ["fields": "id,name,deadline"])
@@ -165,7 +167,7 @@ import Testing
     }
 
     @Test func theBuiltInModelsDeclareTheirFields() {
-        #expect(Epic.Slim.fields.names == ["id", "name"])
+        #expect(Epic.Slim.fields.names == ["id", "name", "app_url", "uri"])
         #expect(Epic.Full.fields.names == nil)
     }
 

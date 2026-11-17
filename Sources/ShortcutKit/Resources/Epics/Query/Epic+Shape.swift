@@ -11,7 +11,7 @@ extension Epic {
 }
 
 extension FieldShape where Model == Epic.Slim, Field == Epic.Field {
-    /// The smallest form: an identifier and a name.
+    /// The API's slim form: an identifier, a name, and the epic's addresses on the web and in the API.
     public static var slim: Self {
         Self(Epic.Slim.self)
     }

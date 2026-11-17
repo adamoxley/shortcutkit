@@ -40,7 +40,7 @@ import Testing
         _ = try await testClient(transport).members.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/members", query: ["fields": "id,name"])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/members", query: ["fields": "id,name,uri"])
     }
 
     @Test func aFirstPageSendsItsOptionsAndTheSelectedFields() async throws {

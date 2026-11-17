@@ -21,7 +21,7 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `Epic.Slim`: id and name |
+| nothing, or `.slim` | `Epic.Slim`: id, name, app URL and URI |
 | `.full` | `Epic.Full`: every field, optional only where the API allows null |
 | `.fields([...])` | `Epic.Selection`: the fields you name, every property but `id` optional |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

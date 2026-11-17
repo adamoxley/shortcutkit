@@ -11,7 +11,7 @@ extension Member {
 }
 
 extension FieldShape where Model == Member.Slim, Field == Member.Field {
-    /// The smallest form: an identifier and a name.
+    /// The API's slim form: an identifier, a name, and the member's address in the API.
     public static var slim: Self {
         Self(Member.Slim.self)
     }

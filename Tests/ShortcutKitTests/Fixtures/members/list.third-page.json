@@ -11,7 +11,8 @@
       "mention_name": "maggie",
       "email_address": "maggie@example.test",
       "role": "member",
-      "disabled": false
+      "disabled": false,
+      "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000004"
     }
   ]
 }

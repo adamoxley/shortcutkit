@@ -19,9 +19,9 @@ import Testing
 
         #expect(names == ["Ada Example", "Grace Example", "Katherine Example", "Margaret Example"])
         #expect(transport.requests.count == 3)
-        expectRequest(transport.requests[0], path: "/api/v4/acme/members", query: ["fields": "id,name"])
-        expectRequest(transport.requests[1], query: ["cursor": "members-two", "fields": "id,name"])
-        expectRequest(transport.requests[2], query: ["cursor": "members-three", "fields": "id,name"])
+        expectRequest(transport.requests[0], path: "/api/v4/acme/members", query: ["fields": "id,name,uri"])
+        expectRequest(transport.requests[1], query: ["cursor": "members-two", "fields": "id,name,uri"])
+        expectRequest(transport.requests[2], query: ["cursor": "members-three", "fields": "id,name,uri"])
     }
 
     @Test func theOptionsGoOnTheFirstRequestOnlyAndTheLaterPagesCarryOnlyACursor() async throws {

@@ -11,7 +11,8 @@ func listEpics(with client: ShortcutClient) async throws {
     }
 }
 
-/// With no shape given, an epic is an `Epic.Slim`: an id and a name, and the name is a `String`, not an optional.
+/// With no shape given, an epic is an `Epic.Slim`: an id, a name, and the epic's addresses on the web and in the
+/// API. None of them is optional.
 func listEpicNames(with client: ShortcutClient) async throws {
     for try await epic in client.epics.all() {
         print(epic.name)
