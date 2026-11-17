@@ -16,7 +16,6 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
     private let parameters: [URLQueryItem]
     private let fields: URLQueryItem?
     private let cursor: String?
-    private let reportsRequestedFields: Bool
 
     /// A request for the first page.
     ///
@@ -24,18 +23,13 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
     ///   - path: The path of the list, such as `/epics`.
     ///   - parameters: The caller's parameters, such as `limit` and ordering.
     ///   - fields: The `fields` query item of the selection, or `nil` to leave it out and get every field.
-    ///   - reportsRequestedFields: Whether the observer is told of a requested field the response leaves out. Only a
-    ///     model that knows which of its fields can be null may ask for it.
     package init(
         path: String,
         parameters: [URLQueryItem] = [],
         fields: URLQueryItem?,
-        scope: APIRequestPathScope = .scoped,
-        reportsRequestedFields: Bool = false
+        scope: APIRequestPathScope = .scoped
     ) {
-        self.init(
-            path: path, pathScope: scope, parameters: parameters, fields: fields, cursor: nil,
-            reportsRequestedFields: reportsRequestedFields)
+        self.init(path: path, pathScope: scope, parameters: parameters, fields: fields, cursor: nil)
     }
 
     private init(
@@ -43,26 +37,22 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
         pathScope: APIRequestPathScope,
         parameters: [URLQueryItem],
         fields: URLQueryItem?,
-        cursor: String?,
-        reportsRequestedFields: Bool
+        cursor: String?
     ) {
         self.path = path
         self.pathScope = pathScope
         self.parameters = parameters
         self.fields = fields
         self.cursor = cursor
-        self.reportsRequestedFields = reportsRequestedFields
     }
 
     /// A request for the page that follows one, carrying only `cursor` and `fields`.
     package func next(cursor: String) -> PageRequest {
-        PageRequest(
-            path: path, pathScope: pathScope, parameters: [], fields: fields, cursor: cursor,
-            reportsRequestedFields: reportsRequestedFields)
+        PageRequest(path: path, pathScope: pathScope, parameters: [], fields: fields, cursor: cursor)
     }
 
     package var requestedFields: RequestedFields? {
-        reportsRequestedFields ? .page(fields) : nil
+        .page(fields)
     }
 
     package var queryItems: [URLQueryItem] {
