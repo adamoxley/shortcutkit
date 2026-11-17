@@ -46,7 +46,7 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
     /// Hands each field dropped during a decode to the observer.
     private var dropSink: @Sendable (DroppedField) -> Void {
         { [observer] drop in
-            observer?.send(.fieldDropped(type: drop.type, keyPath: drop.keyPath, reason: drop.reason))
+            observer?.send(.fieldDropped(type: drop.type, keyPath: drop.keyPath))
         }
     }
 

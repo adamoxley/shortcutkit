@@ -5,6 +5,74 @@
   "total_pages": 3,
   "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics?cursor=cursor-three",
   "entities": [
-    { "id": 103, "name": "Retire the old importer", "updated_at": "2026-10-20T10:00:00Z" }
+    {
+      "id": 103,
+      "name": "Retire the old importer",
+      "updated_at": "2026-10-20T10:00:00Z",
+      "description": "",
+      "epic_state": {
+        "entity_type": "epic-state:slim",
+        "id": 7001,
+        "name": "In Progress",
+        "type": "started"
+      },
+      "healths": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/epic-healths",
+        "entities": []
+      },
+      "stories": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/stories",
+        "entities": []
+      },
+      "owners": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/owners",
+        "entities": []
+      },
+      "followers": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/followers",
+        "entities": []
+      },
+      "comments": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/comments",
+        "entities": []
+      },
+      "objectives": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/objectives",
+        "entities": []
+      },
+      "completed_at": null,
+      "app_url": "https://app.shortcut.com/acme/epic/103",
+      "archived": false,
+      "started": false,
+      "completed": false,
+      "deadline": null,
+      "planned_start_date": null,
+      "started_at": null,
+      "requester": null,
+      "labels": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/labels",
+        "entities": []
+      },
+      "teams": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/103/teams",
+        "entities": []
+      }
+    }
   ]
 }

@@ -47,27 +47,14 @@ asks for the ID and name, `Full` asks for every field, and `Selection` asks only
 
 ### When a field is missing
 
-`Slim` and `Full` follow the v4 spec. A property is optional only where the spec allows the API to send `null`, such as
-a member's `emailAddress` or an epic's `deadline`, and every other property is not optional. If a response leaves one of
-those out, the decode throws a `ShortcutError.decoding` that names the field, and the page it is in fails with it.
+Every shape follows the v4 spec. A property is optional only where the spec allows the API to send `null`, such as a
+member's `emailAddress` or an epic's `deadline`. If a field the spec does not allow to be null is missing, null or of an
+unexpected type, the decode throws a `ShortcutError.decoding` that names the field, and the page it is in fails with it.
 
-`Selection` decodes leniently. Every property but `id` is optional, and a field that is missing, `null` or of an
-unexpected type reads as `nil`. The rest of the item, and its page, still decode, so a change to one field never fails
-the request. The embedded members inside an epic's `Selection` are lenient `Member.Selection` values too. A response
-without an `id` still fails, because an item can't be told apart from the others without one.
-
-The client's [observer](#observer) is told when a field you asked for in a `Selection` is not what the API should send.
-Its `fieldDropped` event carries a reason:
-
-| Reason | When |
-|---|---|
-| `missing` | The field was asked for and the response does not have it. |
-| `null` | The field was asked for and is `null`, although the API does not allow null for it. |
-| `invalidType` | The field has a value of an unexpected type, such as a number where a string was expected. |
-
-A `null` for a field the API allows to be null is not reported, because that is how the API says nothing is set. A field
-you did not ask for is never reported. A Debug build also stops on an `invalidType` drop, so a broken API change is
-noticed in development.
+A `Selection` makes every property but `id` optional, because you choose the fields. A property is `nil` when you did
+not ask for it. A field you did ask for is read the same way as in `Slim` and `Full`: it must be there unless the spec
+allows null, and throws if it is not. So `nil` on a field you asked for means the API sent null, or left the field out,
+where the spec allows null.
 
 If you would rather not handle optionals in a `Selection`, define a model of your own that declares the fields it needs,
 and pass its type where you would pass a shape. Your model decodes itself, so it chooses how strict to be. A property
@@ -164,8 +151,8 @@ let observer = Observer { event in
         print("HTTP \(status)")
     case .failure:
         print("Request failed before a response arrived")
-    case .fieldDropped(let type, let keyPath, let reason):
-        print("Field \(keyPath) (\(type)): \(reason)")
+    case .fieldDropped(let type, let keyPath):
+        print("Dropped \(keyPath): expected \(type)")
     }
 }
 
@@ -180,7 +167,7 @@ let client = ShortcutClient(
 | `request` | Before a request is sent; credential headers are redacted. |
 | `response` | When a response arrives, including an HTTP error response. |
 | `failure` | When a request fails or is cancelled before a response arrives. |
-| `fieldDropped` | When a field you asked for in a `Selection` is missing, is null where the API does not allow null, or has an unexpected type, and reads as `nil`. The event names the expected type, the field path and the reason, never its value. |
+| `fieldDropped` | When a response field has an unexpected type and is left out of the decoded model. The event names the expected type and field path, not its value. |
 
 The observer callback may run on any thread. If it updates UI state, hand that work to the main actor.
 

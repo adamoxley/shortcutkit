@@ -121,14 +121,16 @@ private struct Person: Decodable, Equatable, Sendable {
 
         #expect(person.age == nil)
 
-        let dropped = events.all.compactMap { event -> DroppedField? in
-            guard case .fieldDropped(let type, let keyPath, let reason) = event else {
+        let dropped = events.all.compactMap { event -> (String, String)? in
+            guard case .fieldDropped(let type, let keyPath) = event else {
                 return nil
             }
-            return DroppedField(type: type, keyPath: keyPath, reason: reason)
+            return (type, keyPath)
         }
 
-        #expect(dropped == [DroppedField(type: "Int", keyPath: "age", reason: .invalidType)])
+        #expect(dropped.count == 1)
+        #expect(dropped.first?.0 == "Int")
+        #expect(dropped.first?.1 == "age")
     }
 
     @Test func noEventOrTrapMessageContainsTheTokenOrTheValue() async throws {

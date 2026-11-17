@@ -1,4 +1,4 @@
-/// A field that lenient decoding left out, and why.
+/// A field that lenient decoding left out because its value had an unexpected type.
 package struct DroppedField: Sendable, Equatable {
     /// The type the field was expected to be, such as `Int`.
     package let type: String
@@ -6,22 +6,17 @@ package struct DroppedField: Sendable, Equatable {
     /// Where the field is, such as `owner.age` or `entities[2].name`. Never the field's value.
     package let keyPath: String
 
-    /// Why the field was left out.
-    package let reason: Observer.DropReason
-
-    package init(type: String, keyPath: String, reason: Observer.DropReason = .invalidType) {
+    package init(type: String, keyPath: String) {
         self.type = type
         self.keyPath = keyPath
-        self.reason = reason
     }
 }
 
 /// Where a dropped field is reported.
 ///
 /// Lenient decoding keeps one unexpected value from failing a whole page, so production loses a field and never
-/// crashes. That must not be silent. The client hands each drop to its observer. A value of an unexpected type also
-/// trips an assertion, which stops a Debug build so a broken API change is noticed in development, and does nothing
-/// in a Release build. A field that is missing or null is only reported to the observer.
+/// crashes. That must not be silent. A drop trips an assertion, which stops a Debug build so a broken API change is
+/// noticed in development, and does nothing in a Release build. The client also hands each drop to its observer.
 package enum DropReport {
     /// Told of each drop. The client sets this around a decode to reach its observer.
     @TaskLocal package static var sink: (@Sendable (DroppedField) -> Void)?
@@ -34,9 +29,6 @@ package enum DropReport {
 
     package static func report(_ drop: DroppedField) {
         sink?(drop)
-
-        if drop.reason == .invalidType {
-            trap("A field was dropped because it had an unexpected type: expected \(drop.type) at \(drop.keyPath)")
-        }
+        trap("A field was dropped because it had an unexpected type: expected \(drop.type) at \(drop.keyPath)")
     }
 }

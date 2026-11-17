@@ -36,8 +36,8 @@ import Testing
         #expect(first.updatedAt != nil)
 
         let second = try #require(page.items.last)
-        #expect(second.description == nil)
-        #expect(second.owners == nil)
+        #expect(second.description == "")
+        #expect(second.owners?.items.isEmpty == true)
         #expect(second.healths?.items.isEmpty == true)
         #expect(second.completedAt != nil)
     }
@@ -127,7 +127,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/list.missing-id", in: .module))
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.list(.fields(.summary))
+            _ = try await testClient(transport).epics.list(.fields([.name]))
         }
 
         guard case .decoding(let location)? = error else {
