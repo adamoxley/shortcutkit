@@ -14,8 +14,7 @@ import Testing
 
         let epic = try await testClient(transport).epics(id).get()
 
-        let name: String = epic.name
-        #expect(name == "Launch the new onboarding")
+        #expect(epic.name == "Launch the new onboarding")
         expectRequest(transport.requests.first, query: ["fields": "id,name"])
     }
 
@@ -27,35 +26,26 @@ import Testing
 
         let epic = try await testClient(transport).epics(id).get(.full)
 
-        let name: String = epic.name
-        let description: String = epic.description
-        let updatedAt: Date = epic.updatedAt
-        let isArchived: Bool = epic.isArchived
-        let owners = epic.owners.items
-
-        #expect(name == "Launch the new onboarding")
-        #expect(description.isEmpty == false)
-        #expect(updatedAt.timeIntervalSince1970 > 0)
-        #expect(isArchived == false)
-        #expect(owners.first?.name == "Ada Example")
-        #expect(epic.state.kind == .started)
+        #expect(epic.name == "Launch the new onboarding")
+        #expect(epic.description?.isEmpty == false)
+        #expect(try #require(epic.updatedAt).timeIntervalSince1970 > 0)
+        #expect(epic.isArchived == false)
+        #expect(epic.owners?.items.first?.name == "Ada Example")
+        #expect(epic.state?.kind == .started)
         #expect(epic.deadline == nil)
         #expect(epic.requester == nil)
         expectRequest(transport.requests.first, query: [:])
     }
 
-    @Test func fullFailsWhenTheResponseLeavesOutAField() async throws {
+    @Test func fullStillDecodesWhenTheResponseLeavesOutAField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entity":{"id":101,"name":"Only a name"}}"#))
 
-        let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics(id).get(.full)
-        }
+        let epic = try await testClient(transport).epics(id).get(.full)
 
-        guard case .decoding? = error else {
-            Issue.record("Expected a decoding error, got \(String(describing: error))")
-            return
-        }
+        #expect(epic.name == "Only a name")
+        #expect(epic.owners == nil)
+        #expect(epic.deadline == nil)
     }
 
     @Test func fieldsAsksForOnlyThoseAndEveryPropertyButIDIsOptional() async throws {
@@ -82,12 +72,14 @@ import Testing
         expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name"])
     }
 
-    @Test func aFullPageFailsAsAWholeWhenAnEpicLeavesOutAField() async throws {
+    @Test func aFullPageStillDecodesWhenAnEpicLeavesOutAField() async throws {
         let transport = scriptedPages()
 
-        await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.list(.full)
-        }
+        let page = try await testClient(transport).epics.list(.full)
+
+        #expect(page.items.map(\.id.rawValue) == [101, 102])
+        #expect(page.items.first?.name == "Launch the new onboarding")
+        #expect(page.items.first?.uri == nil)
     }
 
     @Test func aConsumersOwnModelDeclaresItsFieldsAndGetDecodesIntoIt() async throws {

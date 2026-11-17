@@ -17,7 +17,7 @@ import Testing
 
         #expect(epic.id.rawValue == 101)
         #expect(epic.externalID == "ext-101")
-        #expect(epic.uri.absoluteString.hasSuffix("/epics/101"))
+        #expect(epic.uri?.absoluteString.hasSuffix("/epics/101") == true)
 
         // These four are null in the fixture, which is how the API sends a value that is not set.
         #expect(epic.completedAt == nil)

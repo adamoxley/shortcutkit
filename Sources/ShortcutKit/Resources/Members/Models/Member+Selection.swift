@@ -3,10 +3,12 @@ import Foundation
 extension Member {
     /// A member with the fields the caller chose.
     ///
-    /// Every property but `id` is optional, because the fields are picked at run time with ``Shape/fields(_:)`` and
-    /// the compiler cannot know which were asked for. A property is `nil` when it was not asked for, or when the API
-    /// sent null, as it can for `email_address`. For a model whose properties are not optional, use ``Slim`` or
-    /// ``Full``.
+    /// Every property but `id` is optional, because decoding is lenient and the fields are picked at run time with
+    /// ``Shape/fields(_:)``. A property is `nil` when it was not asked for, or when the response leaves it out, sends
+    /// null or sends a value of an unexpected type. A field that was asked for and is missing, null where the spec does
+    /// not allow null, or of the wrong type is reported to the client's observer. `email_address` is not reported when
+    /// it is null, because bot and application users have none. For properties that are not optional, define your own
+    /// model.
     public struct Selection: Identifiable, Equatable, Sendable, Decodable {
         /// The member's identifier. It is always asked for.
         public let id: Member.ID
@@ -42,15 +44,15 @@ extension Member {
             let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Member.ID.self, forKey: .id)
-            name = container.lenient(.name)
-            mentionName = container.lenient(.mentionName)
-            emailAddress = container.lenient(.emailAddress)
-            role = container.lenient(.role)
-            isDisabled = container.lenient(.isDisabled)
-            createdAt = container.lenient(.createdAt)
-            updatedAt = container.lenient(.updatedAt)
-            uri = container.lenient(.uri)
-            teams = container.lenient(.teams)
+            name = container.field(.name)
+            mentionName = container.field(.mentionName)
+            emailAddress = container.field(.emailAddress, nullable: true)
+            role = container.field(.role)
+            isDisabled = container.field(.isDisabled)
+            createdAt = container.field(.createdAt)
+            updatedAt = container.field(.updatedAt)
+            uri = container.field(.uri)
+            teams = container.field(.teams)
         }
     }
 }

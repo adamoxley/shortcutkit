@@ -12,7 +12,7 @@ import Testing
     @Test func aThreePageListYieldsEveryMemberInOrder() async throws {
         let transport = threePageTransport()
 
-        var names: [String] = []
+        var names: [String?] = []
         for try await member in testClient(transport).members.all() {
             names.append(member.name)
         }

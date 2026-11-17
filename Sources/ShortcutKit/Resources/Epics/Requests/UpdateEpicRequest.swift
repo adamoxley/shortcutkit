@@ -26,4 +26,5 @@ struct UpdateEpicRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/epics/\(id.rawValue)" }
     var queryItems: [URLQueryItem] { fields.queryItems }
+    var requestedFields: RequestedFields? { .entity(fields) }
 }

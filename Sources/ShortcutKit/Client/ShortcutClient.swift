@@ -46,14 +46,16 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
     /// Hands each field dropped during a decode to the observer.
     private var dropSink: @Sendable (DroppedField) -> Void {
         { [observer] drop in
-            observer?.send(.fieldDropped(type: drop.type, keyPath: drop.keyPath))
+            observer?.send(.fieldDropped(type: drop.type, keyPath: drop.keyPath, reason: drop.reason))
         }
     }
 
     package func perform<R: APIRequest>(_ request: R) async throws -> R.Response where R.Response: Decodable {
         do {
-            return try await DropReport.$sink.withValue(dropSink) {
-                try await http.perform(request)
+            return try await RequestedFields.$current.withValue(request.requestedFields) {
+                try await DropReport.$sink.withValue(dropSink) {
+                    try await http.perform(request)
+                }
             }
         } catch {
             throw errors.map(error)
@@ -62,8 +64,10 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
 
     package func perform<R: APIRequest>(_ request: R) async throws where R.Response == Void {
         do {
-            try await DropReport.$sink.withValue(dropSink) {
-                try await http.perform(request)
+            try await RequestedFields.$current.withValue(request.requestedFields) {
+                try await DropReport.$sink.withValue(dropSink) {
+                    try await http.perform(request)
+                }
             }
         } catch {
             throw errors.map(error)

@@ -38,11 +38,11 @@ import Testing
         #expect(reference.name == "Grace Example")
     }
 
-    @Test func aSlimWithoutANameFails() {
-        #expect(throws: DecodingError.self) {
-            _ = try decoder.decode(
-                Member.Slim.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000002"}"#.utf8))
-        }
+    @Test func aSlimWithoutANameReadsTheNameAsNil() throws {
+        let slim = try decoder.decode(
+            Member.Slim.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000002"}"#.utf8))
+
+        #expect(slim.name == nil)
     }
 
     @Test func aMemberWithoutAnIdFails() {

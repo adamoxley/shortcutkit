@@ -14,8 +14,7 @@ import Testing
 
         let member = try await testClient(transport).members(id).get()
 
-        let name: String = member.name
-        #expect(name == "Ada Example")
+        #expect(member.name == "Ada Example")
         expectRequest(transport.requests.first, query: ["fields": "id,name"])
     }
 
@@ -29,20 +28,15 @@ import Testing
 
         let member = try await testClient(transport).members(id).get(.full)
 
-        let name: String = member.name
-        let role: Member.Role = member.role
-        let createdAt: Date = member.createdAt
-        let teams = member.teams.items
-
-        #expect(name == "Ada Example")
-        #expect(role == .admin)
-        #expect(createdAt.timeIntervalSince1970 > 0)
-        #expect(teams.first?.name == "Platform")
+        #expect(member.name == "Ada Example")
+        #expect(member.role == .admin)
+        #expect(try #require(member.createdAt).timeIntervalSince1970 > 0)
+        #expect(member.teams?.items.first?.name == "Platform")
         #expect(member.emailAddress == "ada@example.test")
         expectRequest(transport.requests.first, query: [:])
     }
 
-    @Test func fullFailsWhenTheResponseLeavesOutAField() async throws {
+    @Test func fullStillDecodesWhenTheResponseLeavesOutAField() async throws {
         let transport = MockTransport()
         transport.script(
             .init(),
@@ -51,14 +45,13 @@ import Testing
             )
         )
 
-        let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).members(id).get(.full)
-        }
+        let member = try await testClient(transport).members(id).get(.full)
 
-        guard case .decoding? = error else {
-            Issue.record("Expected a decoding error, got \(String(describing: error))")
-            return
-        }
+        #expect(member.name == "Ada")
+        #expect(member.role == .admin)
+        #expect(member.mentionName == nil)
+        #expect(member.createdAt == nil)
+        #expect(member.teams == nil)
     }
 
     @Test func fieldsAsksForOnlyThoseAndEveryPropertyButIDIsOptional() async throws {
