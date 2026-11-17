@@ -18,7 +18,7 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get | v4 reference |
 |---|---|---|
-| nothing, or `.slim` | `Member.Slim`: ID and name | [MemberSlim](https://developer.shortcut.com/api/rest/v4#MemberSlim) |
+| nothing, or `.slim` | `Member.Slim`: ID, name and URI | [MemberSlim](https://developer.shortcut.com/api/rest/v4#MemberSlim) |
 | `.full` | `Member.Full`: every field available | [Member](https://developer.shortcut.com/api/rest/v4#Member) |
 | `.fields([...])` | `Member.Selection`: the fields you name | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) and [Member](https://developer.shortcut.com/api/rest/v4#Member) |
 | `MyModel.self` | Your own `FieldsModel` | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) |

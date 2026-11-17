@@ -50,7 +50,8 @@ import Testing
 
         _ = try await testClient(transport).epics(Epic.ID(101)).get()
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name"])
+        expectRequest(
+            transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name,app_url,uri"])
     }
 
     @Test func aFewFieldsAreAskedForInTheOrderTheEnumDeclaresThem() async throws {

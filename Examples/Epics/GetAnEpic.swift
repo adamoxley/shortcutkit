@@ -23,7 +23,8 @@ func showEpic(_ number: Int, with client: ShortcutClient) async throws {
     }
 }
 
-/// The smallest form, for when only the name is needed. With no shape, the result is an `Epic.Slim`: an id and a name.
+/// The smallest form, for when only the name is needed. With no shape, the result is an `Epic.Slim`: an id, a name, and the epic's
+/// addresses on the web and in the API.
 func epicName(_ id: Epic.ID, with client: ShortcutClient) async throws -> String {
     try await client.epics(id).get().name
 }

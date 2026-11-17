@@ -1,8 +1,8 @@
 import Foundation
 import ShortcutKit
 
-/// Prints every member's name. With no shape given, a member is a `Member.Slim`: an id and a name, and the name is a
-/// `String`, not an optional.
+/// Prints every member's name. With no shape given, a member is a `Member.Slim`: an id, a name and the member's address in the API.
+/// None of them is optional.
 func listMemberNames(with client: ShortcutClient) async throws {
     for try await member in client.members.all(order: .ascending(.name)) {
         print(member.name)

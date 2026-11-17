@@ -126,7 +126,8 @@
         "total_items": 0,
         "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/teams",
         "entities": []
-      }
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
     },
     {
       "id": 102,
@@ -195,7 +196,8 @@
         "total_items": 0,
         "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/102/teams",
         "entities": []
-      }
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/102"
     }
   ]
 }

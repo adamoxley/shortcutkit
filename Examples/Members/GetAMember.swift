@@ -5,7 +5,7 @@ import ShortcutKit
 /// decides what comes back. An id is its own type, so a `Member.ID` can't be passed where an `Epic.ID` is expected.
 func showMember(_ id: Member.ID, with client: ShortcutClient) async throws {
     do {
-        let slim = try await client.members(id).get()  // Member.Slim: id and name
+        let slim = try await client.members(id).get()  // Member.Slim: id, name and uri
         let full = try await client.members(id).get(.full)  // Member.Full: every field available
 
         let joined = full.createdAt.formatted(date: .abbreviated, time: .omitted)

@@ -71,7 +71,8 @@
         "total_items": 0,
         "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/104/teams",
         "entities": []
-      }
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/104"
     }
   ]
 }

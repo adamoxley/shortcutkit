@@ -6,9 +6,9 @@ import Testing
     private let id = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
 
     /// Spec: `MemberSlim` requires `entity_type`, `id`, `name` and `uri`.
-    /// Observed: `fields=id,name` returned exactly those two on a live workspace.
+    /// Observed: a live workspace embeds members as `member:slim` with `entity_type`, `id`, `name` and `uri`.
     /// Discrepancy: none known.
-    @Test func withNoShapeGivenTheResultIsSlimAndOnlyIDAndNameAreAskedFor() async throws {
+    @Test func withNoShapeGivenTheResultIsSlimAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
@@ -16,7 +16,8 @@ import Testing
 
         let name: String = member.name
         #expect(name == "Ada Example")
-        expectRequest(transport.requests.first, query: ["fields": "id,name"])
+        #expect(member.uri.absoluteString.hasPrefix("https://api.app.shortcut.com/api/v4/acme/members/"))
+        expectRequest(transport.requests.first, query: ["fields": "id,name,uri"])
     }
 
     /// Spec: `Member` declares no required fields, but every property but `email_address` and `agent` is not
@@ -97,8 +98,8 @@ import Testing
         let second = try await client.members.list(after: try #require(first.nextCursor))
 
         #expect(second.items.map(\.name) == ["Katherine Example"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": "id,name"])
-        expectRequest(transport.requests[1], query: ["cursor": "members-two", "fields": "id,name"])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": "id,name,uri"])
+        expectRequest(transport.requests[1], query: ["cursor": "members-two", "fields": "id,name,uri"])
     }
 
     @Test func aConsumersOwnModelDeclaresItsFieldsAndGetDecodesIntoIt() async throws {
@@ -170,7 +171,7 @@ import Testing
     }
 
     @Test func theBuiltInModelsDeclareTheirFields() {
-        #expect(Member.Slim.fields.names == ["id", "name"])
+        #expect(Member.Slim.fields.names == ["id", "name", "uri"])
         #expect(Member.Full.fields.names == nil)
     }
 }

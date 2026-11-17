@@ -110,7 +110,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/list.first-page", in: .module))
 
         await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.list(.fields([.name, .uri]))
+            _ = try await testClient(transport).epics.list(.fields([.name, .mentionedTeams]))
         }
     }
 

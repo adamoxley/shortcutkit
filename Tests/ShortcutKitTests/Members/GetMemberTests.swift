@@ -55,7 +55,7 @@ import Testing
 
         _ = try await testClient(transport).members(id).get()
 
-        expectRequest(transport.requests.first, query: ["fields": "id,name"])
+        expectRequest(transport.requests.first, query: ["fields": "id,name,uri"])
     }
 
     @Test func allLeavesTheFieldsParameterOut() async throws {

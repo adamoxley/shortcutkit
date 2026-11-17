@@ -66,7 +66,7 @@ import Testing
 
         _ = try await testClient(transport).epics.list()
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/epics", query: ["fields": "id,name"])
+        expectRequest(transport.requests.first, path: "/api/v4/acme/epics", query: ["fields": "id,name,app_url,uri"])
     }
 
     @Test func withNoOptionsOnlyTheFieldsAreSent() async throws {
