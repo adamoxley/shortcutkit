@@ -44,15 +44,15 @@ extension Member {
             let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Member.ID.self, forKey: .id)
-            name = container.field(.name)
-            mentionName = container.field(.mentionName)
-            emailAddress = container.field(.emailAddress, nullable: true)
-            role = container.field(.role)
-            isDisabled = container.field(.isDisabled)
-            createdAt = container.field(.createdAt)
-            updatedAt = container.field(.updatedAt)
-            uri = container.field(.uri)
-            teams = container.field(.teams)
+            name = container.lenient(.name)
+            mentionName = container.lenient(.mentionName)
+            emailAddress = container.lenient(.emailAddress, nullable: true)
+            role = container.lenient(.role)
+            isDisabled = container.lenient(.isDisabled)
+            createdAt = container.lenient(.createdAt)
+            updatedAt = container.lenient(.updatedAt)
+            uri = container.lenient(.uri)
+            teams = container.lenient(.teams)
         }
     }
 }

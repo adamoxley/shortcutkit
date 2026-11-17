@@ -170,7 +170,8 @@ public struct Members: Sendable {
             parameters.append(disabled.queryItem)
         }
 
-        return PageRequest(path: "/members", parameters: parameters, fields: shape.fields.queryItem)
+        return PageRequest(
+            path: "/members", parameters: parameters, fields: shape.fields.queryItem, reportsRequestedFields: true)
     }
 }
 

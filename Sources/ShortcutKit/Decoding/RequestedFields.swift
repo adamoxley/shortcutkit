@@ -3,8 +3,8 @@ import Foundation
 /// Which fields a request asked for, so decoding can tell a field that went missing from one never asked for.
 ///
 /// The client sets it around each decode, the way it sets the drop sink. A model decoding with
-/// ``Swift/KeyedDecodingContainer/field(_:nullable:as:)`` reports a requested field that is missing, or null where the
-/// spec does not allow null. It only does so for the item the request is about, which sits at `rootDepth` in the
+/// ``Swift/KeyedDecodingContainer/lenient(_:nullable:as:)`` reports a requested field that is missing, or null where
+/// the spec does not allow null. It only does so for the item the request is about, which sits at `rootDepth` in the
 /// response: an entity embedded in it, such as an epic's owner, is not checked against the epic's fields.
 package struct RequestedFields: Sendable {
     /// What the request asked for, or `nil` when it left `fields` out and so asked for every field.

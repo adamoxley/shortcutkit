@@ -300,7 +300,8 @@ public struct Epics: Sendable {
             parameters.append(archived.queryItem)
         }
 
-        return PageRequest(path: "/epics", parameters: parameters, fields: shape.fields.queryItem)
+        return PageRequest(
+            path: "/epics", parameters: parameters, fields: shape.fields.queryItem, reportsRequestedFields: true)
     }
 }
 

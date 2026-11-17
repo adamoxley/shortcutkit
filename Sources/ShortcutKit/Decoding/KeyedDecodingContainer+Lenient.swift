@@ -4,31 +4,16 @@ extension KeyedDecodingContainer {
     /// The value under `key`, or `nil` if the key is missing, holds `null`, or holds a value of an unexpected type.
     ///
     /// This is the convention for an optional property, so one unexpected value in a beta API does not fail the whole
-    /// item, or the page it is in. A value of an unexpected type is reported through ``DropReport``, so it is never
-    /// silent: it stops a Debug build and reaches the client's observer. A missing field or a `null` is not reported.
-    package func lenient<Value: Decodable>(_ key: Key, as type: Value.Type = Value.self) -> Value? {
-        guard contains(key), (try? decodeNil(forKey: key)) != true else {
-            return nil
-        }
-
-        do {
-            return try decode(type, forKey: key)
-        } catch {
-            reportDrop(of: Value.self, at: key, reason: .invalidType)
-            return nil
-        }
-    }
-
-    /// The value under `key`, or `nil` if it is missing, null or of an unexpected type, and says so to the observer
-    /// when the field was asked for.
+    /// item, or the page it is in. It is never silent. A value of an unexpected type is reported through
+    /// ``DropReport``: it stops a Debug build and reaches the client's observer.
     ///
-    /// This is for a field of a model the caller can choose the fields of. A value of an unexpected type is always
-    /// reported. A field that was asked for and is missing is reported, and so is one that is null although the spec
-    /// does not allow null for it. A field the spec allows to be null (`nullable`) is not reported when it is null,
-    /// because null is what the API sends when nothing is set, and neither is a field that was not asked for.
+    /// When the request that is being decoded asked for the field (see ``RequestedFields``), a field that is missing is
+    /// reported too, and so is one that is null although the spec does not allow null for it. A field the spec allows
+    /// to be null (`nullable`) is not reported when it is null, because null is what the API sends when nothing is set.
+    /// A field the request did not ask for is never reported for being missing.
     ///
     /// - Parameter nullable: Whether the spec allows the field to be null.
-    package func field<Value: Decodable>(
+    package func lenient<Value: Decodable>(
         _ key: Key,
         nullable: Bool = false,
         as type: Value.Type = Value.self
