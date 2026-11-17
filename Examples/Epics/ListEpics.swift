@@ -2,7 +2,7 @@ import Foundation
 import ShortcutKit
 
 /// Prints one line per epic, walking every page. A `for try await` loop is all it takes: there is no cursor to manage.
-/// `.full` returns an `Epic.Full` with every field, so only the fields the API allows to be null are optional.
+/// `.full` returns an `Epic.Full`: every field, optional only where the API allows null.
 func listEpics(with client: ShortcutClient) async throws {
     for try await epic in client.epics.all(.full, limit: 50, order: .descending(.updatedAt)) {
         let owners = epic.owners.items.map(\.name).joined(separator: ", ")
