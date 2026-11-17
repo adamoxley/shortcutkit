@@ -22,8 +22,8 @@ func listMembersWithDetails(with client: ShortcutClient) async throws {
     }
 }
 
-/// One page at a time, for when you decide when the next page is fetched. A later page takes only the shape, because
-/// the cursor already stands for the first page's limit, order and filter.
+/// One page at a time, for when you decide when the next page is fetched. A later page takes the cursor and no options,
+/// because the cursor already stands for the first page's limit, order and filter.
 func listMembersOnePageAtATime(with client: ShortcutClient) async throws {
     var page = try await client.members.list(limit: 25, order: .ascending(.name))
 

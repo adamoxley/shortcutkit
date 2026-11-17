@@ -1,7 +1,7 @@
 import Foundation
 
-struct GetEpicRequest: APIRequest {
-    typealias Response = EntityResponse<Epic.Entity>
+struct GetEpicRequest<Item: Decodable & Sendable>: APIRequest {
+    typealias Response = EntityResponse<Item>
 
     let id: Epic.ID
     let fields: Fields<Epic.Field>

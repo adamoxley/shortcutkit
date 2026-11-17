@@ -1,14 +1,14 @@
 import Foundation
 
 extension Epic {
-    /// An epic as the API describes it.
+    /// An epic with the fields the caller chose.
     ///
-    /// Every property but `id` is optional, because the V4 schema declares no required fields. A property is `nil` when
-    /// the call did not ask for it, or when the API sent null or nothing, so which ones are filled is decided by the
-    /// ``Fields`` passed to the operation. Nine properties can be null in a response (`completed_at`,
-    /// `completed_at_override`, `deadline`, `external_id`, `planned_start_date`, `requester`, `started_at`,
-    /// `started_at_override`), and an absent field and a null one both read as `nil`.
-    public struct Entity: Equatable, Sendable, Decodable {
+    /// Every property but `id` is optional, because the fields are picked at run time with ``Shape/fields(_:)`` and
+    /// the compiler cannot know which were asked for. A property is `nil` when it was not asked for, or when the API
+    /// sent null, as it can for `completed_at`, `completed_at_override`, `deadline`, `external_id`,
+    /// `planned_start_date`, `requester`, `started_at` and `started_at_override`. For a model whose properties are not
+    /// optional, use ``Slim`` or ``Full``.
+    public struct Selection: Identifiable, Equatable, Sendable, Decodable {
         /// The epic's identifier. It is always asked for.
         public let id: Epic.ID
 

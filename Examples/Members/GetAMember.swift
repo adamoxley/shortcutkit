@@ -18,7 +18,7 @@ func showMember(_ id: Member.ID, with client: ShortcutClient) async throws {
 
 /// Ids come from values you already have, such as a list or an epic's owner, so you rarely type one.
 func showTheFirstOwner(of epicID: Epic.ID, with client: ShortcutClient) async throws {
-    let epic = try await client.epics.get(epicID, fields: [.owners])
+    let epic = try await client.epics(epicID).get(.fields([.owners]))
 
     guard let owner = epic.owners?.items.first else {
         print("No owner.")

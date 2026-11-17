@@ -14,7 +14,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        let epic = try await testClient(transport).epics.get(Epic.ID(101), fields: .detail)
+        let epic = try await testClient(transport).epics(Epic.ID(101)).get(.fields(.detail))
 
         #expect(epic.id.rawValue == 101)
         #expect(epic.name == "Launch the new onboarding")
@@ -38,26 +38,26 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: .detail)
+        _ = try await testClient(transport).epics(Epic.ID(101)).get(.fields(.detail))
 
         expectRequest(
             transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": detailFields])
     }
 
-    @Test func withNoFieldsGivenOnlyTheBasicOnesAreAskedFor() async throws {
+    @Test func withNoShapeGivenOnlyTheSlimFieldsAreAskedFor() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101))
+        _ = try await testClient(transport).epics(Epic.ID(101)).get()
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name,epic_state"])
+        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name"])
     }
 
     @Test func aFewFieldsAreAskedForInTheOrderTheEnumDeclaresThem() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: [.mentionedMembers, .externalID, .name])
+        _ = try await testClient(transport).epics(Epic.ID(101)).get(.fields([.mentionedMembers, .externalID, .name]))
 
         expectRequest(
             transport.requests.first, query: ["fields": "id,name,external_id,mentioned_members"])
@@ -67,7 +67,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.get(Epic.ID(101), fields: .all)
+        _ = try await testClient(transport).epics(Epic.ID(101)).get(.fields(.all))
 
         expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: [:])
     }
@@ -76,7 +76,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entity":{"id":101,"name":"Only a name"}}"#))
 
-        let epic = try await testClient(transport).epics.get(Epic.ID(101), fields: [.name])
+        let epic = try await testClient(transport).epics(Epic.ID(101)).get(.fields([.name]))
 
         #expect(epic.name == "Only a name")
         #expect(epic.owners == nil)
@@ -88,7 +88,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            _ = try await testClient(transport).epics.get(Epic.ID(999))
+            _ = try await testClient(transport).epics(Epic.ID(999)).get()
         }
     }
 
@@ -97,7 +97,7 @@ import Testing
         transport.script(.init(), reply: .json(#"{"id":101}"#))
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.get(Epic.ID(101))
+            _ = try await testClient(transport).epics(Epic.ID(101)).get()
         }
 
         guard case .decoding? = error else {

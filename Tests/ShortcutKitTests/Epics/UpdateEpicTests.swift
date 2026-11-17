@@ -3,7 +3,7 @@ import ShortcutKit
 import Testing
 
 @Suite struct UpdateEpicTests {
-    private let fields = "id,name,epic_state"
+    private let fields = "id,name"
     private let member = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
     private let otherMember = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000002")!)
     private let team = Team.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000b01")!)
@@ -17,7 +17,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        let epic = try await testClient(transport).epics.update(Epic.ID(101), with: .init(name: .set("Renamed")))
+        let epic = try await testClient(transport).epics(Epic.ID(101)).update(with: .init(name: .set("Renamed")))
 
         expectRequest(
             transport.requests.first,
@@ -35,7 +35,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.update(Epic.ID(101), with: .init())
+        _ = try await testClient(transport).epics(Epic.ID(101)).update(with: .init())
 
         expectRequest(transport.requests.first, json: "{}")
     }
@@ -44,8 +44,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.update(
-            Epic.ID(101),
+        _ = try await testClient(transport).epics(Epic.ID(101)).update(
             with: .init(
                 completedAtOverride: .clear, deadline: .clear, plannedStartDate: .clear, startedAtOverride: .clear)
         )
@@ -61,7 +60,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.update(Epic.ID(101), with: .init(deadline: .set(date)))
+        _ = try await testClient(transport).epics(Epic.ID(101)).update(with: .init(deadline: .set(date)))
 
         expectRequest(transport.requests.first, json: #"{"deadline":"2026-11-20T00:00:00Z"}"#)
     }
@@ -70,8 +69,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.update(
-            Epic.ID(101),
+        _ = try await testClient(transport).epics(Epic.ID(101)).update(
             with: .init(
                 followers: .replace(with: [member]),
                 owners: .add([otherMember]),
@@ -95,8 +93,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
         let everything = CollectionMutation(replacement: [member], additions: [member], removals: [member])
 
-        _ = try await testClient(transport).epics.update(
-            Epic.ID(101),
+        _ = try await testClient(transport).epics(Epic.ID(101)).update(
             with: .init(
                 archived: .set(true),
                 completedAtOverride: .set(date),
@@ -148,7 +145,7 @@ import Testing
             }
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.update(Epic.ID(101), with: update)
+            _ = try await testClient(transport).epics(Epic.ID(101)).update(with: update)
         }
 
         guard case .validation(let rejected?, nil)? = error else {
@@ -164,8 +161,7 @@ import Testing
         let transport = MockTransport()
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.update(
-                Epic.ID(101),
+            _ = try await testClient(transport).epics(Epic.ID(101)).update(
                 with: .init(
                     description: .set(String(repeating: "d", count: 100_001)),
                     externalID: .set(String(repeating: "e", count: 129)), name: .set(""))
@@ -184,8 +180,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
-        _ = try await testClient(transport).epics.update(
-            Epic.ID(101),
+        _ = try await testClient(transport).epics(Epic.ID(101)).update(
             with: .init(
                 description: .set(String(repeating: "d", count: 100_000)),
                 externalID: .set(String(repeating: "e", count: 128)),
@@ -201,7 +196,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            _ = try await testClient(transport).epics.update(Epic.ID(999), with: .init(name: .set("x")))
+            _ = try await testClient(transport).epics(Epic.ID(999)).update(with: .init(name: .set("x")))
         }
     }
 
@@ -210,7 +205,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 422))
 
         await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
-            _ = try await testClient(transport).epics.update(Epic.ID(101), with: .init(name: .set("x")))
+            _ = try await testClient(transport).epics(Epic.ID(101)).update(with: .init(name: .set("x")))
         }
     }
 }
