@@ -52,8 +52,10 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
 
     package func perform<R: APIRequest>(_ request: R) async throws -> R.Response where R.Response: Decodable {
         do {
-            return try await DropReport.$sink.withValue(dropSink) {
-                try await http.perform(request)
+            return try await RequestedFields.$current.withValue(request.requestedFields) {
+                try await DropReport.$sink.withValue(dropSink) {
+                    try await http.perform(request)
+                }
             }
         } catch {
             throw errors.map(error)
@@ -62,8 +64,10 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
 
     package func perform<R: APIRequest>(_ request: R) async throws where R.Response == Void {
         do {
-            try await DropReport.$sink.withValue(dropSink) {
-                try await http.perform(request)
+            try await RequestedFields.$current.withValue(request.requestedFields) {
+                try await DropReport.$sink.withValue(dropSink) {
+                    try await http.perform(request)
+                }
             }
         } catch {
             throw errors.map(error)

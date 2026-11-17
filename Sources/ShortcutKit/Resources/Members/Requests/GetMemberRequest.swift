@@ -12,4 +12,5 @@ struct GetMemberRequest<Item: Decodable & Sendable>: APIRequest {
     var path: String { "/members/\(id.rawValue.uuidString.lowercased())" }
 
     var queryItems: [URLQueryItem] { fields.queryItems }
+    var requestedFields: RequestedFields? { .entity(fields) }
 }

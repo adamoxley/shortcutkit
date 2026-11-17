@@ -3,11 +3,13 @@ import Foundation
 extension Epic {
     /// An epic with the fields the caller chose.
     ///
-    /// Every property but `id` is optional, because the fields are picked at run time with ``Shape/fields(_:)`` and
-    /// the compiler cannot know which were asked for. A property is `nil` when it was not asked for, or when the API
-    /// sent null, as it can for `completed_at`, `completed_at_override`, `deadline`, `external_id`,
-    /// `planned_start_date`, `requester`, `started_at` and `started_at_override`. For a model whose properties are not
-    /// optional, use ``Slim`` or ``Full``.
+    /// Every property but `id` is optional, because the fields are picked at run time with ``Shape/fields(_:)`` and the
+    /// compiler cannot know which were asked for. A property is `nil` when it was not asked for. A field that was asked
+    /// for is read as the spec says it is: if the spec does not allow null, the field must be there and not null, or
+    /// decoding throws ``ShortcutError/decoding(_:)``, as it does for ``Slim`` and ``Full``. A field the spec allows to
+    /// be null (`completed_at`, `completed_at_override`, `deadline`, `external_id`, `planned_start_date`, `requester`,
+    /// `started_at` and `started_at_override`) is `nil` when it is missing or null. For properties that are not
+    /// optional, define your own model.
     public struct Selection: Identifiable, Equatable, Sendable, Decodable {
         /// The epic's identifier. It is always asked for.
         public let id: Epic.ID
@@ -100,34 +102,34 @@ extension Epic {
             let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Epic.ID.self, forKey: .id)
-            name = container.lenient(.name)
-            description = container.lenient(.description)
-            state = container.lenient(.state)
-            healths = container.lenient(.healths)
-            stories = container.lenient(.stories)
-            owners = container.lenient(.owners)
-            followers = container.lenient(.followers)
-            comments = container.lenient(.comments)
-            objectives = container.lenient(.objectives)
-            updatedAt = container.lenient(.updatedAt)
-            completedAt = container.lenient(.completedAt)
-            appURL = container.lenient(.appURL)
-            isArchived = container.lenient(.isArchived)
-            isStarted = container.lenient(.isStarted)
-            isCompleted = container.lenient(.isCompleted)
-            deadline = container.lenient(.deadline)
-            plannedStartDate = container.lenient(.plannedStartDate)
-            startedAt = container.lenient(.startedAt)
-            requester = container.lenient(.requester)
-            labels = container.lenient(.labels)
-            teams = container.lenient(.teams)
-            uri = container.lenient(.uri)
-            externalID = container.lenient(.externalID)
-            createdAt = container.lenient(.createdAt)
-            startedAtOverride = container.lenient(.startedAtOverride)
-            completedAtOverride = container.lenient(.completedAtOverride)
-            mentionedMembers = container.lenient(.mentionedMembers)
-            mentionedTeams = container.lenient(.mentionedTeams)
+            name = try container.selected(.name)
+            description = try container.selected(.description)
+            state = try container.selected(.state)
+            healths = try container.selected(.healths)
+            stories = try container.selected(.stories)
+            owners = try container.selected(.owners)
+            followers = try container.selected(.followers)
+            comments = try container.selected(.comments)
+            objectives = try container.selected(.objectives)
+            updatedAt = try container.selected(.updatedAt)
+            completedAt = try container.selected(.completedAt, nullable: true)
+            appURL = try container.selected(.appURL)
+            isArchived = try container.selected(.isArchived)
+            isStarted = try container.selected(.isStarted)
+            isCompleted = try container.selected(.isCompleted)
+            deadline = try container.selected(.deadline, nullable: true)
+            plannedStartDate = try container.selected(.plannedStartDate, nullable: true)
+            startedAt = try container.selected(.startedAt, nullable: true)
+            requester = try container.selected(.requester, nullable: true)
+            labels = try container.selected(.labels)
+            teams = try container.selected(.teams)
+            uri = try container.selected(.uri)
+            externalID = try container.selected(.externalID, nullable: true)
+            createdAt = try container.selected(.createdAt)
+            startedAtOverride = try container.selected(.startedAtOverride, nullable: true)
+            completedAtOverride = try container.selected(.completedAtOverride, nullable: true)
+            mentionedMembers = try container.selected(.mentionedMembers)
+            mentionedTeams = try container.selected(.mentionedTeams)
         }
     }
 }

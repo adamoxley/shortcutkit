@@ -10,7 +10,12 @@
     "archived": false,
     "started": true,
     "completed": false,
-    "epic_state": { "entity_type": "epic-state:slim", "id": 7001, "name": "In Progress", "type": "started" },
+    "epic_state": {
+      "entity_type": "epic-state:slim",
+      "id": 7001,
+      "name": "In Progress",
+      "type": "started"
+    },
     "deadline": null,
     "planned_start_date": "2026-11-01T00:00:00Z",
     "started_at": "2026-11-03T09:00:00.500Z",
@@ -24,7 +29,12 @@
       "total_items": 1,
       "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/owners",
       "entities": [
-        { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000001", "name": "Ada Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001" }
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "Ada Example",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+        }
       ]
     },
     "labels": {
@@ -32,7 +42,13 @@
       "total_items": 2,
       "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/labels",
       "entities": [
-        { "entity_type": "label:slim", "id": 4001, "name": "growth", "app_url": "https://app.shortcut.com/acme/label/4001", "uri": "https://api.app.shortcut.com/api/v4/acme/labels/4001" }
+        {
+          "entity_type": "label:slim",
+          "id": 4001,
+          "name": "growth",
+          "app_url": "https://app.shortcut.com/acme/label/4001",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/labels/4001"
+        }
       ]
     },
     "mentioned_members": {
@@ -40,7 +56,12 @@
       "total_items": 1,
       "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/mentioned-members",
       "entities": [
-        { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000002", "name": "Grace Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002" }
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace Example",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+        }
       ]
     },
     "mentioned_teams": {
@@ -54,8 +75,44 @@
       "total_items": 1,
       "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/teams",
       "entities": [
-        { "entity_type": "team:slim", "id": "00000000-0000-4000-8000-000000000b01", "name": "Platform", "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000b01", "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01" }
+        {
+          "entity_type": "team:slim",
+          "id": "00000000-0000-4000-8000-000000000b01",
+          "name": "Platform",
+          "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000b01",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01"
+        }
       ]
+    },
+    "healths": {
+      "current_items": 0,
+      "total_items": 0,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/epic-healths",
+      "entities": []
+    },
+    "stories": {
+      "current_items": 0,
+      "total_items": 0,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/stories",
+      "entities": []
+    },
+    "followers": {
+      "current_items": 0,
+      "total_items": 0,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/followers",
+      "entities": []
+    },
+    "comments": {
+      "current_items": 0,
+      "total_items": 0,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments",
+      "entities": []
+    },
+    "objectives": {
+      "current_items": 0,
+      "total_items": 0,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/objectives",
+      "entities": []
     }
   }
 }

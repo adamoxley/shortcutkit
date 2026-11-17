@@ -51,6 +51,10 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
         PageRequest(path: path, pathScope: pathScope, parameters: [], fields: fields, cursor: cursor)
     }
 
+    package var requestedFields: RequestedFields? {
+        .page(fields)
+    }
+
     package var queryItems: [URLQueryItem] {
         if let cursor {
             return [URLQueryItem(name: "cursor", value: cursor)] + (fields.map { [$0] } ?? [])

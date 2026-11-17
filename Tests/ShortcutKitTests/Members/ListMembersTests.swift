@@ -104,7 +104,9 @@ import Testing
         transport.script(
             .init(),
             reply: .json(
-                #"{"entities":[{"id":"00000000-0000-4000-8000-000000000001","name":"Ada Example","disabled":false}]}"#)
+                #"{"entities":[{"id":"00000000-0000-4000-8000-000000000001","name":"Ada Example","mention_name":"ada","#
+                    + #""email_address":null,"role":"admin","disabled":false}]}"#
+            )
         )
         let members = testClient(transport).members
 

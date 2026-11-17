@@ -9,4 +9,5 @@ struct GetEpicRequest<Item: Decodable & Sendable>: APIRequest {
     var method: HTTPMethod { .get }
     var path: String { "/epics/\(id.rawValue)" }
     var queryItems: [URLQueryItem] { fields.queryItems }
+    var requestedFields: RequestedFields? { .entity(fields) }
 }

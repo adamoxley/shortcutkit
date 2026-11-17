@@ -32,19 +32,35 @@ selection of fields. The slim form is the default.
 | `Member.Selection` | The fields you request | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) and [Member](https://developer.shortcut.com/api/rest/v4#Member) |
 
 ```swift
-// Member.Slim: id and name, not optional
+// Member.Slim: id and name
 let slim = try await client.members(id).get()
 
 // Member.Full: every field available
 let full = try await client.members(id).get(.full)
 
-// Member.Selection: only the fields you name, every property but `id` optional
+// Member.Selection: only the fields you name
 let selected = try await client.members(id).get(.fields([.isDisabled]))
 ```
 
-Or define a model of your own that declares the fields it needs, and pass its type where you would pass a shape. Your
-model must handle fields the [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows to be `null`.
-Here, `emailAddress` is optional and uses `decodeIfPresent` because the API allows a null email address:
+The shapes differ in which fields they ask the API for, and a request for fewer fields transfers less data. `Slim`
+asks for the ID and name, `Full` asks for every field, and `Selection` asks only for the fields you name.
+
+### When a field is missing
+
+Every shape follows the v4 spec. A property is optional only where the spec allows the API to send `null`, such as a
+member's `emailAddress` or an epic's `deadline`. If a field the spec does not allow to be null is missing, null or of an
+unexpected type, the decode throws a `ShortcutError.decoding` that names the field, and the page it is in fails with it.
+
+A `Selection` makes every property but `id` optional, because you choose the fields. A property is `nil` when you did
+not ask for it. A field you did ask for is read the same way as in `Slim` and `Full`: it must be there unless the spec
+allows null, and throws if it is not. So `nil` on a field you asked for means the API sent null, or left the field out,
+where the spec allows null.
+
+If you would rather not handle optionals in a `Selection`, define a model of your own that declares the fields it needs,
+and pass its type where you would pass a shape. Your model decodes itself, so it chooses how strict to be. A property
+declared without `decodeIfPresent` makes the decode throw, and fail the page, if the API leaves that field out. Your
+model must also handle fields the [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows
+to be `null`. Here, `emailAddress` is optional and uses `decodeIfPresent` because the API allows a null email address:
 
 ```swift
 struct MemberContact: FieldsModel {
