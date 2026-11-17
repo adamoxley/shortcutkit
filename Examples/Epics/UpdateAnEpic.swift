@@ -43,8 +43,10 @@ func renameAndReadBack(_ id: Epic.ID, to name: String, with client: ShortcutClie
 
 /// Asks for only the fields you need after the change. The result is an `Epic.Selection`, so every property but `id`
 /// is optional.
-func setDeadlineAndReadItBack(_ id: Epic.ID, to date: Date, with client: ShortcutClient) async throws -> Date? {
-    let epic = try await client.epics(id).update(with: .init(deadline: .set(date)), .fields([.deadline]))
-
-    return epic.deadline
+func setDeadlineAndReadItBack(
+    _ id: Epic.ID,
+    to date: Date,
+    with client: ShortcutClient
+) async throws -> Epic.Selection {
+    try await client.epics(id).update(with: .init(deadline: .set(date)), .fields([.deadline]))
 }
