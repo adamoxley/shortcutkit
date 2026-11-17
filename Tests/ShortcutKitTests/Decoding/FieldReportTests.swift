@@ -18,12 +18,12 @@ import Testing
     /// `requester`, `started_at` and `started_at_override` nullable.
     /// Observed: all 59 epics of a live workspace had every field, and those that are null were null.
     /// Discrepancy: the fixture is written from the spec shape and not recorded.
-    @Test func aCompleteFullEpicIsNotReportedEvenWhereAFieldIsNull() async throws {
+    @Test func aCompleteEpicIsNotReportedEvenWhereAFieldIsNull() async throws {
         let events = ObservedEvents()
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
-        let epic = try await client(transport, events).epics(epic).get(.full)
+        let epic = try await client(transport, events).epics(epic).get(.fields(.all))
 
         #expect(epic.deadline == nil)
         #expect(epic.requester == nil)
@@ -35,7 +35,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try edited("members/entity.all-fields") { $0["email_address"] = NSNull() })
 
-        let result = try await client(transport, events).members(member).get(.full)
+        let result = try await client(transport, events).members(member).get(.fields(.all))
 
         #expect(result.emailAddress == nil)
         #expect(reports(events).isEmpty)
@@ -62,12 +62,12 @@ import Testing
         #expect(capture.traps.isEmpty, "A missing field is reported to the observer and does not stop a Debug build.")
     }
 
-    @Test func everyFieldIsRequestedForFullSoAMissingOneIsReported() async throws {
+    @Test func askingForEveryFieldMeansAMissingOneIsReported() async throws {
         let events = ObservedEvents()
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entity":{"id":101,"name":"Only a name"}}"#))
 
-        _ = try await client(transport, events).epics(epic).get(.full)
+        _ = try await client(transport, events).epics(epic).get(.fields(.all))
 
         let names = Set(reports(events).map(\.keyPath))
 
@@ -87,12 +87,12 @@ import Testing
         #expect(reports(events).isEmpty)
     }
 
-    @Test func aSlimMemberWithoutANameIsReported() async throws {
+    @Test func aMemberWithoutARequestedNameIsReported() async throws {
         let events = ObservedEvents()
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entity":{"id":"00000000-0000-4000-8000-000000000001"}}"#))
 
-        let result = try await client(transport, events).members(member).get()
+        let result = try await client(transport, events).members(member).get(.fields([.name]))
 
         #expect(result.name == nil)
         #expect(reports(events) == [Report(keyPath: "entity.name", reason: .missing)])
@@ -106,7 +106,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try edited("epics/entity.all-fields") { $0["name"] = NSNull() })
 
-        let result = try await capture.runAsync { try await client(transport, events).epics(epic).get(.full) }
+        let result = try await capture.runAsync { try await client(transport, events).epics(epic).get(.fields(.all)) }
 
         #expect(result.name == nil)
         #expect(reports(events) == [Report(keyPath: "entity.name", reason: .null)])
@@ -121,7 +121,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try edited("epics/entity.all-fields") { $0["name"] = 42 })
 
-        let result = try await capture.runAsync { try await client(transport, events).epics(epic).get(.full) }
+        let result = try await capture.runAsync { try await client(transport, events).epics(epic).get(.fields(.all)) }
 
         #expect(result.name == nil)
         #expect(reports(events) == [Report(keyPath: "entity.name", reason: .invalidType)])
@@ -145,7 +145,7 @@ import Testing
             ])
     }
 
-    @Test func anEntityEmbeddedInAnEpicIsNotCheckedAgainstTheEpicsFields() async throws {
+    @Test func anEmbeddedMemberWithoutANameDoesNotLoseTheListOrTheEpic() async throws {
         let events = ObservedEvents()
         let transport = MockTransport()
         transport.script(
@@ -156,9 +156,11 @@ import Testing
                 entity["owners"] = owners
             })
 
-        let result = try await client(transport, events).epics(epic).get(.full)
+        let result = try await client(transport, events).epics(epic).get(.fields(.all))
 
+        #expect(result.owners?.items.count == 1)
         #expect(result.owners?.items.first?.name == nil)
+        #expect(result.name == "Launch the new onboarding")
         #expect(reports(events).isEmpty)
     }
 
@@ -167,7 +169,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/list.missing-id", in: .module))
 
         await #expect(throws: ShortcutError.self) {
-            _ = try await client(transport, ObservedEvents()).epics.list(.full)
+            _ = try await client(transport, ObservedEvents()).epics.list(.fields(.all))
         }
     }
 

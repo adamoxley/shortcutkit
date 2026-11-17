@@ -5,8 +5,8 @@ extension Member {
     ///
     /// Other resources embed it, such as an epic's owners, and a member operation returns it for ``Shape/slim``.
     ///
-    /// Decoding is lenient, so `name` is optional: if the response leaves it out, sends null or sends an unexpected
-    /// type, it reads as `nil`, the page still decodes, and the client's observer is told. Only `id` is required.
+    /// The V4 spec requires `name` on this shape, and every embedded member in a live workspace had one, so it is read
+    /// strictly. A slim member without a name fails to decode, and so does the epic or page that holds it.
     public struct Slim: FieldsModel, Hashable {
         public static var fields: Fields<Member.Field> {
             [.name]
@@ -16,9 +16,9 @@ extension Member {
         public let id: Member.ID
 
         /// The member's name.
-        public let name: String?
+        public let name: String
 
-        public init(id: Member.ID, name: String?) {
+        public init(id: Member.ID, name: String) {
             self.id = id
             self.name = name
         }
@@ -27,7 +27,7 @@ extension Member {
             let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Member.ID.self, forKey: .id)
-            name = container.field(.name)
+            name = try container.decode(String.self, forKey: .name)
         }
     }
 }

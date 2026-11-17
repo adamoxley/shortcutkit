@@ -22,9 +22,6 @@ What an operation returns depends on the shape you pass:
 | You pass | You get |
 |---|---|
 | nothing, or `.slim` | `Epic.Slim`: id and name |
-| `.full` | `Epic.Full`: every field |
-| `.fields([...])` | `Epic.Selection`: the fields you name |
+| `.full` | `Epic.Full`: every field, optional only where the API allows null |
+| `.fields([...])` | `Epic.Selection`: the fields you name, every property but `id` optional |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |
-
-Every property of these models but `id` is optional, because a field the API leaves out reads as `nil` and the client's
-observer is told. See "When a field is missing" in the usage guide.

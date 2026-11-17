@@ -47,20 +47,17 @@ asks for the ID and name, `Full` asks for every field, and `Selection` asks only
 
 ### When a field is missing
 
-The `Slim`, `Full` and `Selection` models decode leniently. Every property but `id` is optional, so a field the API
-leaves out, sends as `null` or sends as a value of an unexpected type reads as `nil`. The rest of the item, and the page
-it is in, still decode, so a change to one field never fails a request or crashes your app. Fall back to a value that
-suits your screen:
+`Slim` and `Full` follow the v4 spec. A property is optional only where the spec allows the API to send `null`, such as
+a member's `emailAddress` or an epic's `deadline`, and every other property is not optional. If a response leaves one of
+those out, the decode throws a `ShortcutError.decoding` that names the field, and the page it is in fails with it.
 
-```swift
-let name = member.name ?? "(unnamed)"
-let deadline = epic.deadline?.formatted(date: .abbreviated, time: .omitted) ?? "No deadline set"
-```
+`Selection` decodes leniently. Every property but `id` is optional, and a field that is missing, `null` or of an
+unexpected type reads as `nil`. The rest of the item, and its page, still decode, so a change to one field never fails
+the request. The embedded members inside an epic's `Selection` are lenient `Member.Selection` values too. A response
+without an `id` still fails, because an item can't be told apart from the others without one.
 
-A response without an `id` still fails, because an item can't be told apart from the others without one.
-
-The client's [observer](#observer) is told when a field you asked for is not what the API should send. Its
-`fieldDropped` event carries a reason:
+The client's [observer](#observer) is told when a field you asked for in a `Selection` is not what the API should send.
+Its `fieldDropped` event carries a reason:
 
 | Reason | When |
 |---|---|
@@ -68,16 +65,14 @@ The client's [observer](#observer) is told when a field you asked for is not wha
 | `null` | The field was asked for and is `null`, although the API does not allow null for it. |
 | `invalidType` | The field has a value of an unexpected type, such as a number where a string was expected. |
 
-A `null` for a field the API allows to be null, such as an epic's `deadline` or a member's `emailAddress`, is not
-reported, because that is how the API says nothing is set. A field you did not ask for is never reported. A Debug build
-also stops on an `invalidType` drop, so a broken API change is noticed in development.
+A `null` for a field the API allows to be null is not reported, because that is how the API says nothing is set. A field
+you did not ask for is never reported. A Debug build also stops on an `invalidType` drop, so a broken API change is
+noticed in development.
 
-Fields of an entity embedded in another, such as an epic's owners, are not reported yet.
-
-If you would rather not handle optionals, define a model of your own that declares the fields it needs, and pass its type
-where you would pass a shape. Your model decodes itself, so it chooses how strict to be. A property declared without
-`decodeIfPresent` makes the decode throw, and fail the page, if the API leaves that field out. The built-in shapes never
-do. Your model must also handle fields the [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows
+If you would rather not handle optionals in a `Selection`, define a model of your own that declares the fields it needs,
+and pass its type where you would pass a shape. Your model decodes itself, so it chooses how strict to be. A property
+declared without `decodeIfPresent` makes the decode throw, and fail the page, if the API leaves that field out. Your
+model must also handle fields the [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows
 to be `null`. Here, `emailAddress` is optional and uses `decodeIfPresent` because the API allows a null email address:
 
 ```swift
@@ -185,7 +180,7 @@ let client = ShortcutClient(
 | `request` | Before a request is sent; credential headers are redacted. |
 | `response` | When a response arrives, including an HTTP error response. |
 | `failure` | When a request fails or is cancelled before a response arrives. |
-| `fieldDropped` | When a field you asked for is missing, is null where the API does not allow null, or has an unexpected type, and reads as `nil`. The event names the expected type, the field path and the reason, never its value. |
+| `fieldDropped` | When a field you asked for in a `Selection` is missing, is null where the API does not allow null, or has an unexpected type, and reads as `nil`. The event names the expected type, the field path and the reason, never its value. |
 
 The observer callback may run on any thread. If it updates UI state, hand that work to the main actor.
 

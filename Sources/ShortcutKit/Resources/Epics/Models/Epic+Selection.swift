@@ -8,8 +8,11 @@ extension Epic {
     /// null or sends a value of an unexpected type. A field that was asked for and is missing, null where the spec does
     /// not allow null, or of the wrong type is reported to the client's observer. A field the spec allows to be null
     /// (`completed_at`, `completed_at_override`, `deadline`, `external_id`, `planned_start_date`, `requester`,
-    /// `started_at` and `started_at_override`) is not reported when it is null. For properties that are not optional,
-    /// define your own model.
+    /// `started_at` and `started_at_override`) is not reported when it is null.
+    ///
+    /// The members an epic embeds (`requester`, `owners`, `followers` and `mentionedMembers`) are ``Member/Selection``
+    /// values, so they decode leniently too. The API sends an embedded member as its slim form, so only `id`, `name`
+    /// and `uri` are ever filled. For properties that are not optional, define your own model.
     public struct Selection: Identifiable, Equatable, Sendable, Decodable {
         /// The epic's identifier. It is always asked for.
         public let id: Epic.ID
@@ -30,10 +33,10 @@ extension Epic {
         public let stories: EmbeddedList<Story.Reference>?
 
         /// The epic's owners.
-        public let owners: EmbeddedList<Member.Slim>?
+        public let owners: EmbeddedList<Member.Selection>?
 
         /// The members following the epic.
-        public let followers: EmbeddedList<Member.Slim>?
+        public let followers: EmbeddedList<Member.Selection>?
 
         /// The epic's comments.
         public let comments: EmbeddedList<Comment.Reference>?
@@ -69,7 +72,7 @@ extension Epic {
         public let startedAt: Date?
 
         /// The member who requested the epic, or `nil` if there is none.
-        public let requester: Member.Slim?
+        public let requester: Member.Selection?
 
         /// The epic's labels.
         public let labels: EmbeddedList<Label.Reference>?
@@ -93,7 +96,7 @@ extension Epic {
         public let completedAtOverride: Date?
 
         /// The members mentioned in the epic.
-        public let mentionedMembers: EmbeddedList<Member.Slim>?
+        public let mentionedMembers: EmbeddedList<Member.Selection>?
 
         /// The teams mentioned in the epic.
         public let mentionedTeams: EmbeddedList<Team.Reference>?

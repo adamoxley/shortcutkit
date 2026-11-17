@@ -8,11 +8,9 @@ func showMember(_ id: Member.ID, with client: ShortcutClient) async throws {
         let slim = try await client.members(id).get()  // Member.Slim: id and name
         let full = try await client.members(id).get(.full)  // Member.Full: every field available
 
-        let name = slim.name ?? "(unnamed)"
-        let role = full.role?.rawValue ?? "unknown role"
-        let joined = full.createdAt?.formatted(date: .abbreviated, time: .omitted) ?? "an unknown date"
+        let joined = full.createdAt.formatted(date: .abbreviated, time: .omitted)
 
-        print("\(name)  \(role)  joined \(joined)")
+        print("\(slim.name)  \(full.role.rawValue)  joined \(joined)")
     } catch ShortcutError.notFound {
         print("There is no such member.")
     }
@@ -29,11 +27,11 @@ func showTheFirstOwner(of epicID: Epic.ID, with client: ShortcutClient) async th
 
     let member = try await client.members(owner.id).get(.full)
 
-    print("\(member.name ?? "(unnamed)") (\(member.emailAddress ?? "no email"))")
+    print("\(member.name) (\(member.emailAddress ?? "no email"))")
 }
 
-/// For a quick one-off, name the fields and only those are asked for, which keeps the response small. A property you
-/// did not ask for reads as `nil`.
+/// For a quick one-off, name the fields. Every property of a `Member.Selection` but `id` is optional, because the
+/// compiler cannot know which fields you asked for.
 func isDisabled(_ id: Member.ID, with client: ShortcutClient) async throws -> Bool {
     let member = try await client.members(id).get(.fields([.isDisabled]))
 
