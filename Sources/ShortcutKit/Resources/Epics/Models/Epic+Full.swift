@@ -24,7 +24,7 @@ extension Epic {
         public let description: String
 
         /// The epic's workflow state.
-        public let state: Epic.State.Reference
+        public let state: Epic.State.Slim
 
         /// The epic's health updates.
         public let healths: EmbeddedList<Epic.Health.Slim>
@@ -107,7 +107,7 @@ extension Epic {
             id = try container.decode(Epic.ID.self, forKey: .id)
             name = try container.decode(String.self, forKey: .name)
             description = try container.decode(String.self, forKey: .description)
-            state = try container.decode(Epic.State.Reference.self, forKey: .state)
+            state = try container.decode(Epic.State.Slim.self, forKey: .state)
             healths = try container.decode(EmbeddedList<Epic.Health.Slim>.self, forKey: .healths)
             stories = try container.decode(EmbeddedList<Story.Reference>.self, forKey: .stories)
             owners = try container.decode(EmbeddedList<Member.Slim>.self, forKey: .owners)

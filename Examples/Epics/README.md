@@ -12,7 +12,8 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `UpdateAnEpic.swift` | Changing, clearing and adding to fields in one typed update |
 | `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
-| `EpicWorkflow.swift` | Reading the epic workflow and its states |
+| `EpicWorkflow.swift` | Reading the workflow and its states in each shape, walking and paging the states |
+| `YourOwnWorkflowModel.swift` | Defining your own models for the workflow and its states |
 
 Nothing here changes anything unless you call an update or a health function.
 

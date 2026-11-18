@@ -21,7 +21,7 @@ extension Epic {
         public let description: String?
 
         /// The epic's workflow state.
-        public let state: Epic.State.Reference?
+        public let state: Epic.State.Slim?
 
         /// The epic's health updates.
         public let healths: EmbeddedList<Epic.Health.Slim>?
