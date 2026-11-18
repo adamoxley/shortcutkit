@@ -8,7 +8,7 @@ func listEpics(with client: ShortcutClient) async throws {
         let owners = epic.owners.items.map(\.name).joined(separator: ", ")
 
         print(
-            "#\(epic.id)  \(epic.name)  [\(epic.epicState.name ?? "no state")]  \(owners)  \(epic.stories.total) stories"
+            "#\(epic.id)  \(epic.name)  [\(epic.epicState.name)]  \(owners)  \(epic.stories.total) stories"
         )
     }
 }
