@@ -1,7 +1,7 @@
 import Foundation
 
-struct CreateEpicHealthRequest: APIRequest {
-    typealias Response = EntityResponse<Epic.Health.Update>
+struct CreateEpicHealthRequest<Item: Decodable & Sendable>: APIRequest {
+    typealias Response = EntityResponse<Item>
 
     /// The body: `status` is required and `text` is left out when there is none.
     struct Body: Encodable, Sendable {
@@ -16,4 +16,5 @@ struct CreateEpicHealthRequest: APIRequest {
     var method: HTTPMethod { .post(.json(body)) }
     var path: String { "/epics/\(epic.rawValue)/epic-healths" }
     var queryItems: [URLQueryItem] { fields.queryItems }
+    var requestedFields: RequestedFields? { .entity(fields) }
 }

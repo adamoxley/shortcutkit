@@ -28,6 +28,7 @@ import Testing
 
     @Test func theHealthStateAndWorkflowFieldsCarryTheNamesTheAPIUses() {
         #expect(Fields<Epic.Health.Field>([.status, .objective]).names == ["id", "status", "objective"])
+        #expect(Epic.Health.Slim.fields.names == ["id", "status", "created_at", "updated_at"])
         #expect(Fields<Epic.State.Field>([.kind, .position]).names == ["id", "position", "type"])
         #expect(
             Fields<Epic.Workflow.Field>([.states, .defaultState]).names == ["id", "default_epic_state", "epic_states"])

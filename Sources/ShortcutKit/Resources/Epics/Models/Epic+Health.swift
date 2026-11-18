@@ -1,7 +1,7 @@
 import Foundation
 
 extension Epic {
-    /// An epic's health. `Epic.Health.ID` identifies one update.
+    /// An epic's health. Its models nest here, and `Epic.Health.ID` identifies one update.
     public enum Health {
         /// The identifier of a health update. The API's health ids are UUIDs.
         public typealias ID = Identifier<Health, UUID>
@@ -35,31 +35,6 @@ extension Epic {
                 case .noHealth: "No Health"
                 case .unknown(let value): value
                 }
-            }
-        }
-
-        /// The minimal health update an epic embeds. The field set is proposed and may change.
-        public struct Reference: Decodable, Sendable, Hashable {
-            /// The update's identifier.
-            public let id: Health.ID
-
-            /// How the epic was doing.
-            public let status: Status?
-
-            /// When the update was made.
-            public let createdAt: Date?
-
-            private enum CodingKeys: String, CodingKey {
-                case id, status
-                case createdAt = "created_at"
-            }
-
-            public init(from decoder: any Decoder) throws {
-                let container = try decoder.container(keyedBy: CodingKeys.self)
-
-                id = try container.decode(Health.ID.self, forKey: .id)
-                status = container.lenient(.status)
-                createdAt = container.lenient(.createdAt)
             }
         }
     }
