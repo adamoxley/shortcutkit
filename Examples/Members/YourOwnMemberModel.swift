@@ -1,25 +1,15 @@
 import Foundation
 import ShortcutKit
 
-/// A model of your own. It declares the fields it needs, and decodes them with the SDK's field enum, so what is asked
-/// for and what is read sit in one type. The properties are not optional unless you make them so. It must have an
-/// `id` of type `Member.ID`, which every request asks for.
-struct MemberContact: FieldsModel {
-    static var fields: Fields<Member.Field> {
-        [.name, .emailAddress]
-    }
-
+/// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and a
+/// decoder that reads each one. A property is a field of the resource, so a name that isn't a `Member.Field` doesn't
+/// compile. An optional property reads `nil` when the API leaves the field out or sends null, and any other property
+/// throws when the field is missing. It must have an `id` of type `Member.ID`, which every request asks for.
+@Entity(Member.Field.self)
+struct MemberContact {
     let id: Member.ID
     let name: String
     let emailAddress: String?
-
-    init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Member.Field.self)
-
-        id = try container.decode(Member.ID.self, forKey: .id)
-        name = try container.decode(String.self, forKey: .name)
-        emailAddress = try container.decodeIfPresent(String.self, forKey: .emailAddress)
-    }
 }
 
 /// Pass the type where you would pass a shape. The request asks for `MemberContact.fields` and nothing else, and the
