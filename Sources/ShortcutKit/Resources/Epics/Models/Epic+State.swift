@@ -1,5 +1,5 @@
 extension Epic {
-    /// An epic's workflow state, such as "In Progress". `Epic.State.ID` identifies one.
+    /// An epic's workflow state, such as "In Progress". Its models nest here, and `Epic.State.ID` identifies one.
     public enum State {
         /// The identifier of an epic state. The API's epic state ids are 64-bit integers.
         public typealias ID = Identifier<State, Int>
@@ -31,31 +31,6 @@ extension Epic {
                 case .done: "done"
                 case .unknown(let value): value
                 }
-            }
-        }
-
-        /// The minimal state an epic embeds. The field set is proposed and may change.
-        public struct Reference: Decodable, Sendable, Hashable {
-            /// The state's identifier.
-            public let id: State.ID
-
-            /// The state's name.
-            public let name: String?
-
-            /// What kind of state it is.
-            public let kind: Kind?
-
-            private enum CodingKeys: String, CodingKey {
-                case id, name
-                case kind = "type"
-            }
-
-            public init(from decoder: any Decoder) throws {
-                let container = try decoder.container(keyedBy: CodingKeys.self)
-
-                id = try container.decode(State.ID.self, forKey: .id)
-                name = container.lenient(.name)
-                kind = container.lenient(.kind)
             }
         }
     }

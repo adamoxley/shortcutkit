@@ -146,62 +146,6 @@ public struct Epics: Sendable {
         all(FieldShape<Model, Epic.Field>(model), limit: limit, order: order, archived: archived)
     }
 
-    /// The workspace's epic workflow, with its default state and its states.
-    ///
-    /// The workflow belongs to the workspace and not to any one epic.
-    ///
-    /// - Parameter fields: Which fields of the workflow to return.
-    public func workflow(fields: Fields<Epic.Workflow.Field> = .basic) async throws -> Epic.Workflow.Entity {
-        try await client.perform(GetEpicWorkflowRequest(fields: fields)).entity
-    }
-
-    /// One page of the epic workflow's states, the first or a later one.
-    ///
-    /// - Parameters:
-    ///   - fields: Which fields of each state to return.
-    ///   - limit: How many states a page holds, from 1 to 100. A value outside that range throws
-    ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default applies when `nil`.
-    ///   - order: How the states are ordered. The API's default applies when `nil`.
-    /// - Returns: The states on the page, and the cursor for the next page if there is one.
-    public func states(
-        fields: Fields<Epic.State.Field> = .basic,
-        limit: Int? = nil,
-        order: Order<Epic.State.OrderField>? = nil
-    ) async throws -> Page<Epic.State.Entity> {
-        var parameters: [URLQueryItem] = []
-
-        if let limit {
-            parameters.append(try Limit(limit).queryItem)
-        }
-
-        if let order {
-            parameters += order.queryItems
-        }
-
-        let request = PageRequest<Epic.State.Entity>(
-            path: "/epic-workflow/states",
-            parameters: parameters,
-            fields: fields.queryItem
-        )
-
-        return try await client.perform(request)
-    }
-
-    /// The page of the epic workflow's states that follows one. The cursor already stands for the first page's limit
-    /// and order, so a later page takes no options.
-    ///
-    /// - Parameters:
-    ///   - cursor: The ``Page/nextCursor`` of the previous page.
-    ///   - fields: Which fields of each state to return. Use the selection the first page used.
-    public func states(
-        after cursor: String,
-        fields: Fields<Epic.State.Field> = .basic
-    ) async throws -> Page<Epic.State.Entity> {
-        let first = PageRequest<Epic.State.Entity>(path: "/epic-workflow/states", fields: fields.queryItem)
-
-        return try await client.perform(first.next(cursor: cursor))
-    }
-
     static func firstPage<Model>(
         _ shape: Epic.Shape<Model>,
         limit: Int?,
