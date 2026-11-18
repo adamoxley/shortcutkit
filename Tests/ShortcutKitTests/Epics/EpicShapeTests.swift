@@ -32,15 +32,15 @@ import Testing
         let name: String = epic.name
         let description: String = epic.description
         let updatedAt: Date = epic.updatedAt
-        let isArchived: Bool = epic.isArchived
+        let archived: Bool = epic.archived
         let owners = epic.owners.items
 
         #expect(name == "Launch the new onboarding")
         #expect(description.isEmpty == false)
         #expect(updatedAt.timeIntervalSince1970 > 0)
-        #expect(isArchived == false)
+        #expect(archived == false)
         #expect(owners.first?.name == "Ada Example")
-        #expect(epic.state.kind == .started)
+        #expect(epic.epicState.type == .started)
         #expect(epic.deadline == nil)
         #expect(epic.requester == nil)
         expectRequest(transport.requests.first, query: [:])
@@ -130,7 +130,7 @@ import Testing
         let mine = try await epics(id).update(with: update, NameAndDeadline.self)
 
         #expect(slim.name == "Launch the new onboarding")
-        #expect(full.isStarted == true)
+        #expect(full.started == true)
         #expect(mine.name == "Launch the new onboarding")
         expectRequest(transport.requests[0], query: ["fields": "id,name,app_url,uri"])
         expectRequest(transport.requests[1], query: [:])

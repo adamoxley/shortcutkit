@@ -6,7 +6,7 @@ extension Epic.State {
     /// declared here.
     public enum Field: String, QueryField, CodingKey {
         case id, name, description, color, position
-        case kind = "type"
+        case type
         case createdAt = "created_at"
         case updatedAt = "updated_at"
     }

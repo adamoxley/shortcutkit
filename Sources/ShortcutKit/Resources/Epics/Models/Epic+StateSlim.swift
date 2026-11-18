@@ -1,7 +1,7 @@
 import Foundation
 
 extension Epic.State {
-    /// The API's `EpicStateSlim`: an identifier, a name and a kind.
+    /// The API's `EpicStateSlim`: an identifier, a name and a type.
     ///
     /// An epic embeds it as its state, and the workflow embeds it as its default state. An epic state operation returns
     /// it when no shape is given or for ``Shape/slim``.
@@ -10,7 +10,7 @@ extension Epic.State {
     /// one out fails to decode, and so does the epic or page that holds it.
     public struct Slim: FieldsModel, Hashable {
         public static var fields: Fields<Epic.State.Field> {
-            [.name, .kind]
+            [.name, .type]
         }
 
         /// The state's identifier.
@@ -19,13 +19,13 @@ extension Epic.State {
         /// The state's name, such as "In Progress".
         public let name: String
 
-        /// What kind of state it is.
-        public let kind: Kind
+        /// What type of state it is.
+        public let type: Kind
 
-        public init(id: Epic.State.ID, name: String, kind: Kind) {
+        public init(id: Epic.State.ID, name: String, type: Kind) {
             self.id = id
             self.name = name
-            self.kind = kind
+            self.type = type
         }
 
         public init(from decoder: any Decoder) throws {
@@ -33,7 +33,7 @@ extension Epic.State {
 
             id = try container.decode(Epic.State.ID.self, forKey: .id)
             name = try container.decode(String.self, forKey: .name)
-            kind = try container.decode(Kind.self, forKey: .kind)
+            type = try container.decode(Kind.self, forKey: .type)
         }
     }
 }

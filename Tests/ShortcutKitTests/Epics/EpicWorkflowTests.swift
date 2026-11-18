@@ -18,16 +18,16 @@ import Testing
 
         let workflow = try await testClient(transport).epicWorkflow.get()
 
-        let defaultState: Epic.State.Slim = workflow.defaultState
+        let defaultState: Epic.State.Slim = workflow.defaultEpicState
         #expect(workflow.id.rawValue == 6001)
         #expect(defaultState.name == "To Do")
-        #expect(defaultState.kind == .unstarted)
-        #expect(workflow.states.total == 3)
-        #expect(workflow.states.items.map(\.name) == ["To Do", "In Progress", "Parked"])
-        #expect(workflow.states.items.map(\.position) == [1, 2, 3])
-        #expect(workflow.states.items[0].color == "#cccccc")
-        #expect(workflow.states.items[1].color == nil)
-        #expect(workflow.states.items[2].kind == .unknown("paused"))
+        #expect(defaultState.type == .unstarted)
+        #expect(workflow.epicStates.total == 3)
+        #expect(workflow.epicStates.items.map(\.name) == ["To Do", "In Progress", "Parked"])
+        #expect(workflow.epicStates.items.map(\.position) == [1, 2, 3])
+        #expect(workflow.epicStates.items[0].color == "#cccccc")
+        #expect(workflow.epicStates.items[1].color == nil)
+        #expect(workflow.epicStates.items[2].type == .unknown("paused"))
         expectRequest(
             transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow", query: [:])
     }
@@ -76,7 +76,7 @@ import Testing
         let name: String = page.items[0].name
         #expect(name == "To Do")
         #expect(page.items.map(\.id.rawValue) == [7000, 7001])
-        #expect(page.items.map(\.kind) == [.unstarted, .started])
+        #expect(page.items.map(\.type) == [.unstarted, .started])
         #expect(page.total == 3)
         #expect(page.nextCursor == "states-cursor-two")
         expectRequest(

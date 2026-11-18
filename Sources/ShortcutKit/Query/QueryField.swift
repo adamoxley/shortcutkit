@@ -7,7 +7,7 @@
 /// ```swift
 /// enum Field: String, QueryField {
 ///     case id, name, description
-///     case state = "epic_state"
+///     case epicState = "epic_state"
 /// }
 /// ```
 public protocol QueryField: RawRepresentable, CaseIterable, Hashable, Sendable where RawValue == String {}

@@ -7,22 +7,22 @@ import ShortcutKit
 // or your own model when you pass its type.
 
 /// Prints the states an epic can be in, in workflow order. With no shape given, a state is an `Epic.State.Slim`: an id,
-/// a name and a kind, none of them optional.
+/// a name and a type, none of them optional.
 func listEpicStates(with client: ShortcutClient) async throws {
     let workflow = try await client.epicWorkflow.get()
-    print("New epics start in: \(workflow.defaultState.name)")
+    print("New epics start in: \(workflow.defaultEpicState.name)")
 
     for try await state in client.epicWorkflow.states.all(order: .ascending(.position)) {
-        let kind: String
+        let type: String
 
-        switch state.kind {
-        case .unstarted: kind = "not started"
-        case .started: kind = "in progress"
-        case .done: kind = "done"
-        case .unknown(let value): kind = value
+        switch state.type {
+        case .unstarted: type = "not started"
+        case .started: type = "in progress"
+        case .done: type = "done"
+        case .unknown(let value): type = value
         }
 
-        print("\(state.name)  (\(kind))")
+        print("\(state.name)  (\(type))")
     }
 }
 

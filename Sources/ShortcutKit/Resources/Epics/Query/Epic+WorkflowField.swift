@@ -5,8 +5,8 @@ extension Epic.Workflow {
     /// is requested and what is read cannot drift apart. The fields are sent in the order declared here.
     public enum Field: String, QueryField, CodingKey {
         case id
-        case defaultState = "default_epic_state"
-        case states = "epic_states"
+        case defaultEpicState = "default_epic_state"
+        case epicStates = "epic_states"
         case createdAt = "created_at"
         case updatedAt = "updated_at"
     }

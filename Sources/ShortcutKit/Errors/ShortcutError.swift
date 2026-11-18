@@ -58,7 +58,7 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// An HTTP status with no other case, for example an unlisted 4xx.
     case unexpected(Response)
 
-    /// The request failed before a response arrived. `summary` is a short, safe description of the kind of failure,
+    /// The request failed before a response arrived. `summary` is a short, safe description of the type of failure,
     /// never the underlying system error text.
     case transport(summary: String)
 

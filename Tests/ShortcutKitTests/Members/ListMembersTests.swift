@@ -23,7 +23,7 @@ import Testing
         #expect(ada.mentionName == "ada")
         #expect(ada.emailAddress == "ada@example.test")
         #expect(ada.role == .admin)
-        #expect(ada.isDisabled == false)
+        #expect(ada.disabled == false)
         #expect(ada.uri.absoluteString.hasSuffix("00000000-0000-4000-8000-000000000001"))
         #expect(ada.teams.items.first?.name == "Platform")
         #expect(ada.teams.total == 2)
@@ -110,8 +110,8 @@ import Testing
         let without = try await members.list(MemberSummary.self)
         let with = try await members.list(MemberSummary.self, disabled: .include)
 
-        #expect(without.items.contains { $0.isDisabled == true } == false)
-        #expect(with.items.contains { $0.isDisabled == true })
+        #expect(without.items.contains { $0.disabled == true } == false)
+        #expect(with.items.contains { $0.disabled == true })
         #expect(with.items.map(\.name) == ["Ada Example", "Former Example"])
     }
 
@@ -145,7 +145,7 @@ import Testing
         #expect(member.mentionName != nil)
         #expect(member.emailAddress != nil)
         #expect(member.role != nil)
-        #expect(member.isDisabled != nil)
+        #expect(member.disabled != nil)
         #expect(member.createdAt != nil)
         #expect(member.updatedAt != nil)
         #expect(member.uri != nil)

@@ -29,7 +29,7 @@ extension Member {
         public let role: Role
 
         /// Whether the member's account is disabled.
-        public let isDisabled: Bool
+        public let disabled: Bool
 
         /// When the member was created.
         public let createdAt: Date
@@ -51,7 +51,7 @@ extension Member {
             mentionName = try container.decode(String.self, forKey: .mentionName)
             emailAddress = try container.decodeIfPresent(String.self, forKey: .emailAddress)
             role = try container.decode(Role.self, forKey: .role)
-            isDisabled = try container.decode(Bool.self, forKey: .isDisabled)
+            disabled = try container.decode(Bool.self, forKey: .disabled)
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
             uri = try container.decode(URL.self, forKey: .uri)

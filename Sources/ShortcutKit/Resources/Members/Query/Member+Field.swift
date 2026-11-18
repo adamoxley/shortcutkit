@@ -8,7 +8,7 @@ extension Member {
         case mentionName = "mention_name"
         case emailAddress = "email_address"
         case role
-        case isDisabled = "disabled"
+        case disabled
         case createdAt = "created_at"
         case updatedAt = "updated_at"
         case uri, teams

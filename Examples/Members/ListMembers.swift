@@ -14,7 +14,7 @@ func listMembersWithDetails(with client: ShortcutClient) async throws {
     let members = client.members.all(.full, limit: 100, order: .descending(.name), disabled: .include)
 
     for try await member in members {
-        let state = member.isDisabled ? "disabled" : "active"
+        let state = member.disabled ? "disabled" : "active"
 
         let email = member.emailAddress ?? "no email"
 

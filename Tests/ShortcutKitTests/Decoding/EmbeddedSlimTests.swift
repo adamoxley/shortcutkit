@@ -41,7 +41,7 @@ import Testing
         let comment = try decode(
             Comment.Slim.self, #"{"id":null,"text":null,"deleted":true,"app_url":null,"uri":null}"#)
 
-        #expect(comment.isDeleted)
+        #expect(comment.deleted)
         #expect(comment.id == nil)
         #expect(comment.text == nil)
     }
@@ -52,7 +52,7 @@ import Testing
 
         #expect(comment.id?.rawValue == 42)
         #expect(comment.text == "Looks good")
-        #expect(comment.isDeleted == false)
+        #expect(comment.deleted == false)
     }
 
     @Test func aCommentThatLeavesOutDeletedFails() {

@@ -6,7 +6,7 @@ import Foundation
 /// selection is a few fields, a named preset, or ``all``.
 ///
 /// ```swift
-/// let lean: Fields<Epic.Field> = [.name, .state]
+/// let lean: Fields<Epic.Field> = [.name, .epicState]
 /// let everything = Fields<Epic.Field>.all
 /// ```
 ///

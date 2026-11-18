@@ -1,7 +1,7 @@
 import Foundation
 
 /// Looks through recorded fixtures for anything that must not be committed: a credential, a real identifier, an email
-/// address or a real workspace. A finding names the kind and shows only a masked excerpt, so a test log never repeats a
+/// address or a real workspace. A finding names the type and shows only a masked excerpt, so a test log never repeats a
 /// real secret.
 enum FixtureScanner {
     /// The only workspace slug a fixture may contain.

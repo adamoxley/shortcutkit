@@ -8,7 +8,7 @@ struct EpicSummary {
     let id: Epic.ID
     let name: String?
     let description: String?
-    let state: Epic.State.Slim?
+    let epicState: Epic.State.Slim?
     let healths: EmbeddedList<Epic.Health.Slim>?
     let stories: EmbeddedList<Story.Slim>?
     let owners: EmbeddedList<Member.Slim>?
@@ -25,7 +25,7 @@ struct EpicDetail {
     let id: Epic.ID
     let name: String?
     let description: String?
-    let state: Epic.State.Slim?
+    let epicState: Epic.State.Slim?
     let healths: EmbeddedList<Epic.Health.Slim>?
     let stories: EmbeddedList<Story.Slim>?
     let owners: EmbeddedList<Member.Slim>?
@@ -35,9 +35,9 @@ struct EpicDetail {
     let updatedAt: Date?
     let completedAt: Date?
     let appURL: URL?
-    let isArchived: Bool?
-    let isStarted: Bool?
-    let isCompleted: Bool?
+    let archived: Bool?
+    let started: Bool?
+    let completed: Bool?
     let deadline: Date?
     let plannedStartDate: Date?
     let startedAt: Date?
