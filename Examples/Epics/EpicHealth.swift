@@ -10,7 +10,7 @@ func reportHealth(
     saying text: String?,
     with client: ShortcutClient
 ) async throws {
-    let update = try await client.epics(id).health.add(status: status, text: text)
+    let update = try await client.epics(id).health.create(.init(status: status, text: text))
 
     print("Posted \(update.status.rawValue) at \(update.createdAt.formatted()).")
 }

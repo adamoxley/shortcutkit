@@ -2,8 +2,8 @@ extension Epic.Health {
     /// What a health operation returns and which fields it asks the API for.
     ///
     /// ```swift
-    /// let slim = try await client.epics(id).health.add(status: .onTrack)            // Epic.Health.Slim
-    /// let full = try await client.epics(id).health.add(status: .onTrack, .full)     // Epic.Health.Full
+    /// let slim = try await client.epics(id).health.create(.init(status: .onTrack))            // Epic.Health.Slim
+    /// let full = try await client.epics(id).health.create(.init(status: .onTrack), .full)     // Epic.Health.Full
     /// let some = try await client.epics(id).health.list(.fields([.text]))           // Epic.Health.Selection
     /// let mine = try await client.epics(id).health.list(MyHealth.self)              // your own FieldsModel
     /// ```

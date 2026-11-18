@@ -3,7 +3,7 @@ import Foundation
 extension Epics.ByID {
     /// The operations on one epic's health updates, from ``Epics/ByID/health``.
     ///
-    /// The collection operations (`list`, `add`) are called on `client.epics(id).health`. An operation on one update is
+    /// The collection operations (`list`, `create`) are called on `client.epics(id).health`. An operation on one update is
     /// called on `client.epics(id).health(healthID)`, which names the update once, as the path does.
     ///
     /// Every operation takes an ``Epic/Health/Shape`` that says what comes back. With none, it is ``Epic/Health/Slim``.
@@ -95,42 +95,35 @@ extension Epics.ByID {
             try await list(after: cursor, FieldShape<Model, Epic.Health.Field>(model))
         }
 
-        // MARK: - Add
+        // MARK: - Create
 
-        /// Adds a health update to the epic and returns it as a ``Epic/Health/Slim``. See ``add(status:text:_:)``.
-        public func add(status: Epic.Health.Status, text: String? = nil) async throws -> Epic.Health.Slim {
-            try await add(status: status, text: text, .slim)
+        /// Posts a health update to the epic and returns it as a ``Epic/Health/Slim``. See ``create(_:_:)``.
+        public func create(_ create: Epic.Health.Create) async throws -> Epic.Health.Slim {
+            try await self.create(create, .slim)
         }
 
-        /// Adds a health update to the epic.
+        /// Posts a health update to the epic.
         ///
         /// - Parameters:
-        ///   - status: How the epic is doing.
-        ///   - text: Text to go with the update, or `nil` for none.
+        ///   - create: The status, and the text to go with it.
         ///   - shape: What to return, such as `.full` or `.fields([.createdAt])`.
         /// - Returns: The update that was made.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
-        public func add<Model>(
-            status: Epic.Health.Status,
-            text: String? = nil,
+        public func create<Model>(
+            _ create: Epic.Health.Create,
             _ shape: Epic.Health.Shape<Model>
         ) async throws -> Model where Model.ID == Epic.Health.ID {
-            let request = CreateEpicHealthRequest<Model>(
-                epic: epic,
-                body: .init(status: status, text: text),
-                fields: shape.fields
-            )
+            let request = CreateEpicHealthRequest<Model>(epic: epic, body: create, fields: shape.fields)
 
             return try await client.perform(request).entity
         }
 
-        /// Adds a health update to the epic and returns it as a model that declares its own fields.
-        public func add<Model: FieldsModel>(
-            status: Epic.Health.Status,
-            text: String? = nil,
+        /// Posts a health update to the epic and returns it as a model that declares its own fields.
+        public func create<Model: FieldsModel>(
+            _ create: Epic.Health.Create,
             _ model: Model.Type
         ) async throws -> Model where Model.Field == Epic.Health.Field, Model.ID == Epic.Health.ID {
-            try await add(status: status, text: text, FieldShape<Model, Epic.Health.Field>(model))
+            try await self.create(create, FieldShape<Model, Epic.Health.Field>(model))
         }
 
         private func firstPage<Model>(

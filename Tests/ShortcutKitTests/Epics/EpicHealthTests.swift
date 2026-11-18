@@ -202,17 +202,18 @@ import Testing
         }
     }
 
-    // MARK: - Add
+    // MARK: - Create
 
     /// Spec: `POST /api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths` takes `status` (required) and `text`,
     /// and answers 201 with `{"entity": {...}}`.
     /// Observed: Fixtures/epics/health.created.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func addingAnUpdateSendsTheBodyAndReturnsItSlim() async throws {
+    @Test func creatingAnUpdateSendsTheBodyAndReturnsItSlim() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))
 
-        let update = try await testClient(transport).epics(epic).health.add(status: .onTrack, text: "Back on schedule.")
+        let update = try await testClient(transport).epics(epic).health.create(
+            .init(status: .onTrack, text: "Back on schedule."))
 
         expectRequest(
             transport.requests.first,
@@ -226,11 +227,12 @@ import Testing
         #expect(update.status == .onTrack)
     }
 
-    @Test func anAddedUpdateCanComeBackInAnotherShape() async throws {
+    @Test func aCreatedUpdateCanComeBackInAnotherShape() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))
 
-        let update = try await testClient(transport).epics(epic).health.add(status: .onTrack, text: "Back.", .full)
+        let update = try await testClient(transport).epics(epic).health.create(
+            .init(status: .onTrack, text: "Back."), .full)
 
         #expect(update.text == "Back on schedule.")
         #expect(update.author.name == "Ada Example")
@@ -241,7 +243,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))
 
-        _ = try await testClient(transport).epics(epic).health.add(status: .atRisk)
+        _ = try await testClient(transport).epics(epic).health.create(.init(status: .atRisk))
 
         expectRequest(transport.requests.first, json: #"{"status":"At Risk"}"#)
     }
@@ -257,7 +259,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))
 
-        _ = try await testClient(transport).epics(epic).health.add(status: status)
+        _ = try await testClient(transport).epics(epic).health.create(.init(status: status))
 
         expectRequest(transport.requests.first, json: #"{"status":"\#(raw)"}"#)
     }
@@ -267,7 +269,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            _ = try await testClient(transport).epics(Epic.ID(999)).health.add(status: .onTrack)
+            _ = try await testClient(transport).epics(Epic.ID(999)).health.create(.init(status: .onTrack))
         }
     }
 

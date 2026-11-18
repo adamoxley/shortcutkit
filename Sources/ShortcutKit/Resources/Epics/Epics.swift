@@ -235,7 +235,7 @@ extension Epics {
         /// The operations on the epic's health updates.
         ///
         /// ```swift
-        /// let update = try await client.epics(id).health.add(status: .onTrack, text: "Back on schedule.")
+        /// let update = try await client.epics(id).health.create(.init(status: .onTrack, text: "Back on schedule."))
         /// ```
         public var health: Health {
             Health(client: client, epic: id)
