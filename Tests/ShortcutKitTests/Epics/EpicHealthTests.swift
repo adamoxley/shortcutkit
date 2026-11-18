@@ -146,6 +146,29 @@ import Testing
         )
     }
 
+    @Test func allWalksEveryPageWithTheShapesFields() async throws {
+        let transport = MockTransport()
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor") != true }),
+            reply: try .fixture("epics/health.list", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=health-cursor-two") == true }),
+            reply: .json(
+                Self.page(
+                    #"{"id":"\#(Self.uuid)","status":"On Track","created_at":"2026-11-10T09:30:00Z","updated_at":"2026-11-10T09:30:00Z"}"#
+                )))
+
+        var ids: [UUID] = []
+        for try await update in testClient(transport).epics(epic).health.all(limit: 2) {
+            ids.append(update.id.rawValue)
+        }
+
+        #expect(ids.count == 3)
+        #expect(transport.requests.count == 2)
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
+        expectRequest(transport.requests[1], query: ["cursor": "health-cursor-two", "fields": slimFields])
+    }
+
     @Test(arguments: [0, -1, 101])
     func aLimitOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(limit: Int) async throws {
         let transport = MockTransport()

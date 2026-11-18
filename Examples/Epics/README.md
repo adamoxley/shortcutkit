@@ -10,7 +10,8 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `ListEpics.swift` | Walking every epic with `for try await`, choosing a shape, and paging by hand |
 | `GetAnEpic.swift` | Getting one epic with `client.epics(id)` in each shape, and handling one that doesn't exist |
 | `UpdateAnEpic.swift` | Changing, clearing and adding to fields in one typed update |
-| `EpicHealth.swift` | Posting, listing and getting health updates |
+| `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
+| `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
 | `EpicWorkflow.swift` | Reading the epic workflow and its states |
 
 Nothing here changes anything unless you call an update or a health function.

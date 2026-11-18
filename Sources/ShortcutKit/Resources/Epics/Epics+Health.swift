@@ -3,7 +3,7 @@ import Foundation
 extension Epics.ByID {
     /// The operations on one epic's health updates, from ``Epics/ByID/health``.
     ///
-    /// The collection operations (`list`, `create`) are called on `client.epics(id).health`. An operation on one update is
+    /// The collection operations (`list`, `all`, `create`) are called on `client.epics(id).health`. An operation on one update is
     /// called on `client.epics(id).health(healthID)`, which names the update once, as the path does.
     ///
     /// Every operation takes an ``Epic/Health/Shape`` that says what comes back. With none, it is ``Epic/Health/Slim``.
@@ -93,6 +93,49 @@ extension Epics.ByID {
             _ model: Model.Type
         ) async throws -> Page<Model> where Model.Field == Epic.Health.Field, Model.ID == Epic.Health.ID {
             try await list(after: cursor, FieldShape<Model, Epic.Health.Field>(model))
+        }
+
+        // MARK: - All
+
+        /// Every health update of the epic, as ``Epic/Health/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        public func all(
+            limit: Int? = nil,
+            order: Order<Epic.Health.OrderField>? = nil
+        ) -> PageSequence<Epic.Health.Slim> {
+            all(.slim, limit: limit, order: order)
+        }
+
+        /// Every health update of the epic, fetched a page at a time as the sequence is read.
+        ///
+        /// Iterate it with `for try await`. The options apply to the first request and the pages after it follow by
+        /// cursor, so they are never sent again, apart from `fields`.
+        ///
+        /// - Parameters:
+        ///   - shape: What to return for each update, such as `.full` or `.fields([.text])`.
+        ///   - limit: How many updates each page holds, from 1 to 100. A value outside that range makes the sequence
+        ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
+        ///   - order: How the updates are ordered. The API's default applies when `nil`.
+        public func all<Model>(
+            _ shape: Epic.Health.Shape<Model>,
+            limit: Int? = nil,
+            order: Order<Epic.Health.OrderField>? = nil
+        ) -> PageSequence<Model> where Model.ID == Epic.Health.ID {
+            do {
+                let request: PageRequest<Model> = try firstPage(shape, limit: limit, order: order)
+
+                return PageSequence(request: request, client: client)
+            } catch {
+                return PageSequence { _ in throw error }
+            }
+        }
+
+        /// Every health update, as a model that declares its own fields. Options are as in ``all(_:limit:order:)``.
+        public func all<Model: FieldsModel>(
+            _ model: Model.Type,
+            limit: Int? = nil,
+            order: Order<Epic.Health.OrderField>? = nil
+        ) -> PageSequence<Model> where Model.Field == Epic.Health.Field, Model.ID == Epic.Health.ID {
+            all(FieldShape<Model, Epic.Health.Field>(model), limit: limit, order: order)
         }
 
         // MARK: - Create
