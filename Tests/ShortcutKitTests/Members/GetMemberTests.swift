@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct GetMemberTests {
-    private let summary: Fields<Member.Field> = [.name, .mentionName, .emailAddress, .role, .isDisabled]
 
     private let id = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
 
@@ -15,21 +14,21 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        let member = try await testClient(transport).members(id).get(.fields(.all))
+        let member = try await testClient(transport).members(id).get(.full)
 
         #expect(member.id == id)
         #expect(member.name == "Ada Example")
         #expect(member.mentionName == "ada")
         #expect(member.emailAddress == "ada@example.test")
         #expect(member.role == .admin)
-        #expect(member.teams?.items.first?.name == "Platform")
+        #expect(member.teams.items.first?.name == "Platform")
     }
 
     @Test func theRequestAsksForTheMemberByIDAndTheFieldsGiven() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members(id).get(.fields(summary))
+        _ = try await testClient(transport).members(id).get(MemberSummary.self)
 
         expectRequest(
             transport.requests.first,
@@ -62,21 +61,9 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
-        _ = try await testClient(transport).members(id).get(.fields(.all))
+        _ = try await testClient(transport).members(id).get(.full)
 
         expectRequest(transport.requests.first, query: [:])
-    }
-
-    @Test func aFieldThatWasNotAskedForReadsAsNil() async throws {
-        let transport = MockTransport()
-        transport.script(
-            .init(), reply: .json(#"{"entity":{"id":"00000000-0000-4000-8000-000000000001","name":"Only a name"}}"#))
-
-        let member = try await testClient(transport).members(id).get(.fields([.name]))
-
-        #expect(member.name == "Only a name")
-        #expect(member.emailAddress == nil)
-        #expect(member.teams == nil)
     }
 
     @Test func aMissingMemberMapsToNotFound() async throws {

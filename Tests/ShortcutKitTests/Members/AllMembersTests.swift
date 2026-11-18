@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct AllMembersTests {
-    private let summary: Fields<Member.Field> = [.name, .mentionName, .emailAddress, .role, .isDisabled]
 
     /// Spec: `GET /api/v4/{workspace-slug}/members` pages with `next_page_url`, which carries the cursor.
     /// Observed: Fixtures/members/list.first-page, list.second-page and list.third-page, written from the spec shape
@@ -26,7 +25,7 @@ import Testing
 
     @Test func theOptionsGoOnTheFirstRequestOnlyAndTheLaterPagesCarryOnlyACursor() async throws {
         let transport = threePageTransport()
-        let members = testClient(transport).members.all(.fields(summary), limit: 2, order: .descending(.name))
+        let members = testClient(transport).members.all(MemberSummary.self, limit: 2, order: .descending(.name))
 
         for try await _ in members {}
 

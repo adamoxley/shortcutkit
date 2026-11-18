@@ -10,6 +10,7 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `ListEpics.swift` | Walking every epic with `for try await`, choosing a shape, and paging by hand |
 | `GetAnEpic.swift` | Getting one epic with `client.epics(id)` in each shape, and handling one that doesn't exist |
 | `UpdateAnEpic.swift` | Changing, clearing and adding to fields in one typed update |
+| `YourOwnEpicModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `update` |
 | `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
 | `EpicWorkflow.swift` | Reading the workflow and its states in each shape, walking and paging the states |
@@ -25,5 +26,4 @@ What an operation returns depends on the shape you pass:
 |---|---|
 | nothing, or `.slim` | `Epic.Slim`: id, name, app URL and URI |
 | `.full` | `Epic.Full`: every field, optional only where the API allows null |
-| `.fields([...])` | `Epic.Selection`: the fields you name, every property but `id` optional |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

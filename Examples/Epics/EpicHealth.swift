@@ -2,8 +2,8 @@ import Foundation
 import ShortcutKit
 
 // An epic's health updates are called on `client.epics(id).health`, because every health path carries the epic's id. An
-// operation returns an `Epic.Health.Slim` when no shape is given, an `Epic.Health.Full` for `.full`, an
-// `Epic.Health.Selection` for `.fields([...])`, or your own model when you pass its type.
+// operation returns an `Epic.Health.Slim` when no shape is given, an `Epic.Health.Full` for `.full`, or your own model
+// when you pass its type.
 
 /// Posts a health update. It takes one `Epic.Health.Create` value. Its status is one of the four the API has, and a
 /// status the SDK doesn't know yet decodes to `.unknown` and is sent back unchanged, so a new value never crashes an
@@ -25,12 +25,6 @@ func reportHealthAndReadItBack(of id: Epic.ID, with client: ShortcutClient) asyn
     try await client.epics(id).health.create(.init(status: .onTrack, text: "Back on schedule."), .full)
 }
 
-/// Posts an update and asks for only the field you need. The result is an `Epic.Health.Selection`, so every property
-/// but `id` is optional.
-func reportHealthAndReadItsDate(of id: Epic.ID, with client: ShortcutClient) async throws -> Epic.Health.Selection {
-    try await client.epics(id).health.create(.init(status: .atRisk), .fields([.createdAt]))
-}
-
 /// The most recent health update, if the epic has one. With no shape given, each update is an `Epic.Health.Slim`: an
 /// id, a status and two dates, none of them optional.
 func latestStatus(of id: Epic.ID, with client: ShortcutClient) async throws -> Epic.Health.Status? {
@@ -45,13 +39,6 @@ func latestHealth(of id: Epic.ID, with client: ShortcutClient) async throws -> E
     let page = try await client.epics(id).health.list(.full, limit: 1, order: .descending(.createdAt))
 
     return page.items.first
-}
-
-/// Asks for only the fields you need. The result is an `Epic.Health.Selection`, so every property but `id` is optional.
-func latestHealthText(of id: Epic.ID, with client: ShortcutClient) async throws -> String? {
-    let page = try await client.epics(id).health.list(.fields([.text]), limit: 1, order: .descending(.createdAt))
-
-    return page.items.first?.text
 }
 
 /// Walks the epic's whole health history, oldest first. The pages are fetched as the loop advances.

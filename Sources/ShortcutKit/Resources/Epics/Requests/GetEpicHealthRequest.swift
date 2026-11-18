@@ -13,5 +13,4 @@ struct GetEpicHealthRequest<Item: Decodable & Sendable>: APIRequest {
     var path: String { "/epics/\(epic.rawValue)/epic-healths/\(health.rawValue.uuidString.lowercased())" }
 
     var queryItems: [URLQueryItem] { fields.queryItems }
-    var requestedFields: RequestedFields? { .entity(fields) }
 }

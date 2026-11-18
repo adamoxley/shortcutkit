@@ -60,17 +60,6 @@ import Testing
         }
     }
 
-    @Test func fieldsAsksForOnlyThoseAndEveryPropertyButIDIsOptional() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: .json(#"{"entity":{"id":101,"archived":false}}"#))
-
-        let epic = try await testClient(transport).epics(id).get(.fields([.isArchived]))
-
-        #expect(epic.isArchived == false)
-        #expect(epic.name == nil)
-        expectRequest(transport.requests.first, query: ["fields": "id,archived"])
-    }
-
     @Test func aPageOfSlimsPagesByCursorWithTheShapesFields() async throws {
         let transport = scriptedPages()
 
@@ -138,17 +127,14 @@ import Testing
 
         let slim = try await epics(id).update(with: update)
         let full = try await epics(id).update(with: update, .full)
-        let selection = try await epics(id).update(with: update, .fields([.name]))
         let mine = try await epics(id).update(with: update, NameAndDeadline.self)
 
         #expect(slim.name == "Launch the new onboarding")
         #expect(full.isStarted == true)
-        #expect(selection.name == "Launch the new onboarding")
         #expect(mine.name == "Launch the new onboarding")
         expectRequest(transport.requests[0], query: ["fields": "id,name,app_url,uri"])
         expectRequest(transport.requests[1], query: [:])
-        expectRequest(transport.requests[2], query: ["fields": "id,name"])
-        expectRequest(transport.requests[3], query: ["fields": "id,name,deadline"])
+        expectRequest(transport.requests[2], query: ["fields": "id,name,deadline"])
     }
 
     @Test func theResultOfEveryShapeHasAnEpicID() async throws {
@@ -159,11 +145,10 @@ import Testing
         let ids: [Epic.ID] = [
             try await epics(id).get().id,
             try await epics(id).get(.full).id,
-            try await epics(id).get(.fields([.name])).id,
             try await epics(id).get(NameAndDeadline.self).id,
         ]
 
-        #expect(ids == Array(repeating: id, count: 4))
+        #expect(ids == Array(repeating: id, count: 3))
     }
 
     @Test func theBuiltInModelsDeclareTheirFields() {

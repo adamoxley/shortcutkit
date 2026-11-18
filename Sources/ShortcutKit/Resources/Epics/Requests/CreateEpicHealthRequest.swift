@@ -10,5 +10,4 @@ struct CreateEpicHealthRequest<Item: Decodable & Sendable>: APIRequest {
     var method: HTTPMethod { .post(.json(body)) }
     var path: String { "/epics/\(epic.rawValue)/epic-healths" }
     var queryItems: [URLQueryItem] { fields.queryItems }
-    var requestedFields: RequestedFields? { .entity(fields) }
 }

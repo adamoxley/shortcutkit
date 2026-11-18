@@ -2,8 +2,9 @@ import Foundation
 
 /// Who the current token belongs to: the member, the workspace it is connected to, and what it is allowed to do.
 ///
-/// The endpoint takes no parameters, so there is no field selection and the result is always the same shape. Every
-/// property is optional, because the V4 schema declares no required fields. The default workflow and workflow state
+/// The endpoint takes no parameters, so there is no field selection and the result is always the same shape. The member
+/// is a ``Member/Full``, because the endpoint returns the API's `Member`. Every property of `Whoami` is optional,
+/// because the V4 schema declares no required fields. The default workflow and workflow state
 /// the response also carries are not exposed.
 public struct Whoami: Equatable, Sendable, Decodable {
     /// The workspace a token is connected to.
@@ -40,7 +41,7 @@ public struct Whoami: Equatable, Sendable, Decodable {
     }
 
     /// The member the token belongs to.
-    public let member: Member.Selection?
+    public let member: Member.Full?
 
     /// The workspace the token is connected to.
     public let workspace: Workspace?

@@ -10,7 +10,7 @@ import Testing
     /// Discrepancy: not yet checked against a live response, so the role values are unconfirmed.
     @Test func aMemberDecodesWithANullEmailAndAnUnrecognisedRole() throws {
         let member = try decoder.decode(
-            Member.Selection.self, from: Fixture.data(named: "members/summary", in: .module))
+            MemberSummary.self, from: Fixture.data(named: "members/summary", in: .module))
 
         #expect(member.id == Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!))
         #expect(member.name == "Ada Example")
@@ -22,9 +22,9 @@ import Testing
 
     @Test func aKnownRoleDecodesToItsCase() throws {
         let member = try decoder.decode(
-            Member.Selection.self, from: Data(#"{"id":"00000000-0000-4000-8000-000000000001","role":"admin"}"#.utf8))
+            Member.Role.self, from: Data(#""admin""#.utf8))
 
-        #expect(member.role == .admin)
+        #expect(member == .admin)
     }
 
     /// Spec: a slim member requires `entity_type`, `id`, `name` and `uri`.
@@ -47,7 +47,7 @@ import Testing
 
     @Test func aMemberWithoutAnIdFails() {
         #expect(throws: DecodingError.self) {
-            _ = try decoder.decode(Member.Selection.self, from: Data(#"{"name":"No Id"}"#.utf8))
+            _ = try decoder.decode(Member.Slim.self, from: Data(#"{"name":"No Id"}"#.utf8))
         }
     }
 

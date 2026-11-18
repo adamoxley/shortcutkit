@@ -4,7 +4,6 @@ import Testing
 
 @Suite struct ListMembersTests {
     private let summaryFields = "id,name,mention_name,email_address,role,disabled"
-    private let summary: Fields<Member.Field> = [.name, .mentionName, .emailAddress, .role, .isDisabled]
 
     /// Spec: `GET /api/v4/{workspace-slug}/members`, operation `listMembers`, pages with `next_page_url`.
     /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded.
@@ -14,7 +13,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
 
-        let page = try await testClient(transport).members.list(.fields(.all))
+        let page = try await testClient(transport).members.list(.full)
 
         #expect(page.items.map(\.name) == ["Ada Example", "Grace Example"])
         #expect(page.total == 4)
@@ -25,11 +24,9 @@ import Testing
         #expect(ada.emailAddress == "ada@example.test")
         #expect(ada.role == .admin)
         #expect(ada.isDisabled == false)
-        #expect(ada.createdAt != nil)
-        #expect(ada.updatedAt != nil)
-        #expect(ada.uri?.absoluteString.hasSuffix("00000000-0000-4000-8000-000000000001") == true)
-        #expect(ada.teams?.items.first?.name == "Platform")
-        #expect(ada.teams?.total == 2)
+        #expect(ada.uri.absoluteString.hasSuffix("00000000-0000-4000-8000-000000000001"))
+        #expect(ada.teams.items.first?.name == "Platform")
+        #expect(ada.teams.total == 2)
         #expect(page.items.last?.emailAddress == nil)
     }
 
@@ -48,7 +45,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
 
         _ = try await testClient(transport).members.list(
-            .fields(summary), limit: 25, order: .ascending(.name), disabled: .include)
+            MemberSummary.self, limit: 25, order: .ascending(.name), disabled: .include)
 
         expectRequest(
             transport.requests.first,
@@ -65,7 +62,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/list.second-page", in: .module))
 
-        let page = try await testClient(transport).members.list(after: "members-two", .fields(summary))
+        let page = try await testClient(transport).members.list(after: "members-two", MemberSummary.self)
 
         expectRequest(
             transport.requests.first,
@@ -110,8 +107,8 @@ import Testing
         )
         let members = testClient(transport).members
 
-        let without = try await members.list(.fields(summary))
-        let with = try await members.list(.fields(summary), disabled: .include)
+        let without = try await members.list(MemberSummary.self)
+        let with = try await members.list(MemberSummary.self, disabled: .include)
 
         #expect(without.items.contains { $0.isDisabled == true } == false)
         #expect(with.items.contains { $0.isDisabled == true })
@@ -142,7 +139,7 @@ import Testing
 
         #expect(keys.subtracting(["entity_type"]) == Set(Member.Field.allCases.map(\.rawValue)))
 
-        let member = try ResponseDecoder.make().decode(EntityResponse<Member.Selection>.self, from: data).entity
+        let member = try ResponseDecoder.make().decode(EntityResponse<Member.Full>.self, from: data).entity
 
         #expect(member.name != nil)
         #expect(member.mentionName != nil)

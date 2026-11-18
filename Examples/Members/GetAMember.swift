@@ -18,9 +18,9 @@ func showMember(_ id: Member.ID, with client: ShortcutClient) async throws {
 
 /// Ids come from values you already have, such as a list or an epic's owner, so you rarely type one.
 func showTheFirstOwner(of epicID: Epic.ID, with client: ShortcutClient) async throws {
-    let epic = try await client.epics(epicID).get(.fields([.owners]))
+    let epic = try await client.epics(epicID).get(.full)
 
-    guard let owner = epic.owners?.items.first else {
+    guard let owner = epic.owners.items.first else {
         print("No owner.")
         return
     }
@@ -28,12 +28,4 @@ func showTheFirstOwner(of epicID: Epic.ID, with client: ShortcutClient) async th
     let member = try await client.members(owner.id).get(.full)
 
     print("\(member.name) (\(member.emailAddress ?? "no email"))")
-}
-
-/// For a quick one-off, name the fields. Every property of a `Member.Selection` but `id` is optional, because the
-/// compiler cannot know which fields you asked for.
-func isDisabled(_ id: Member.ID, with client: ShortcutClient) async throws -> Bool {
-    let member = try await client.members(id).get(.fields([.isDisabled]))
-
-    return member.isDisabled ?? false
 }

@@ -28,11 +28,3 @@ func showEpic(_ number: Int, with client: ShortcutClient) async throws {
 func epicName(_ id: Epic.ID, with client: ShortcutClient) async throws -> String {
     try await client.epics(id).get().name
 }
-
-/// For a quick one-off, name the fields. Every property of an `Epic.Selection` but `id` is optional, because the
-/// compiler cannot know which fields you asked for.
-func isArchived(_ id: Epic.ID, with client: ShortcutClient) async throws -> Bool {
-    let epic = try await client.epics(id).get(.fields([.isArchived]))
-
-    return epic.isArchived ?? false
-}

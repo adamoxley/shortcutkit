@@ -8,5 +8,4 @@ struct GetEpicWorkflowRequest<Item: Decodable & Sendable>: APIRequest {
     var method: HTTPMethod { .get }
     var path: String { "/epic-workflow" }
     var queryItems: [URLQueryItem] { fields.queryItems }
-    var requestedFields: RequestedFields? { .entity(fields) }
 }
