@@ -23,7 +23,7 @@ extension Epic.Health {
         public let author: Member.Slim?
 
         /// The objective the update is for.
-        public let objective: Objective.Reference?
+        public let objective: Objective.Slim?
 
         /// The epic the update is for.
         public let epic: Epic.Slim?

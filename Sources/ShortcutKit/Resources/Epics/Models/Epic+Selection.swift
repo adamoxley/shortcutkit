@@ -27,7 +27,7 @@ extension Epic {
         public let healths: EmbeddedList<Epic.Health.Slim>?
 
         /// The epic's stories.
-        public let stories: EmbeddedList<Story.Reference>?
+        public let stories: EmbeddedList<Story.Slim>?
 
         /// The epic's owners.
         public let owners: EmbeddedList<Member.Slim>?
@@ -36,10 +36,10 @@ extension Epic {
         public let followers: EmbeddedList<Member.Slim>?
 
         /// The epic's comments.
-        public let comments: EmbeddedList<Comment.Reference>?
+        public let comments: EmbeddedList<Comment.Slim>?
 
         /// The objectives the epic belongs to.
-        public let objectives: EmbeddedList<Objective.Reference>?
+        public let objectives: EmbeddedList<Objective.Slim>?
 
         /// When the epic last changed.
         public let updatedAt: Date?
@@ -72,10 +72,10 @@ extension Epic {
         public let requester: Member.Slim?
 
         /// The epic's labels.
-        public let labels: EmbeddedList<Label.Reference>?
+        public let labels: EmbeddedList<Label.Slim>?
 
         /// The teams the epic belongs to.
-        public let teams: EmbeddedList<Team.Reference>?
+        public let teams: EmbeddedList<Team.Slim>?
 
         /// The address of the epic in the API.
         public let uri: URL?
@@ -96,7 +96,7 @@ extension Epic {
         public let mentionedMembers: EmbeddedList<Member.Slim>?
 
         /// The teams mentioned in the epic.
-        public let mentionedTeams: EmbeddedList<Team.Reference>?
+        public let mentionedTeams: EmbeddedList<Team.Slim>?
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Field.self)

@@ -30,7 +30,7 @@ extension Epic {
         public let healths: EmbeddedList<Epic.Health.Slim>
 
         /// The epic's stories.
-        public let stories: EmbeddedList<Story.Reference>
+        public let stories: EmbeddedList<Story.Slim>
 
         /// The epic's owners.
         public let owners: EmbeddedList<Member.Slim>
@@ -39,10 +39,10 @@ extension Epic {
         public let followers: EmbeddedList<Member.Slim>
 
         /// The epic's comments.
-        public let comments: EmbeddedList<Comment.Reference>
+        public let comments: EmbeddedList<Comment.Slim>
 
         /// The objectives the epic belongs to.
-        public let objectives: EmbeddedList<Objective.Reference>
+        public let objectives: EmbeddedList<Objective.Slim>
 
         /// When the epic last changed.
         public let updatedAt: Date
@@ -75,10 +75,10 @@ extension Epic {
         public let requester: Member.Slim?
 
         /// The epic's labels.
-        public let labels: EmbeddedList<Label.Reference>
+        public let labels: EmbeddedList<Label.Slim>
 
         /// The teams the epic belongs to.
-        public let teams: EmbeddedList<Team.Reference>
+        public let teams: EmbeddedList<Team.Slim>
 
         /// The address of the epic in the API.
         public let uri: URL
@@ -99,7 +99,7 @@ extension Epic {
         public let mentionedMembers: EmbeddedList<Member.Slim>
 
         /// The teams mentioned in the epic.
-        public let mentionedTeams: EmbeddedList<Team.Reference>
+        public let mentionedTeams: EmbeddedList<Team.Slim>
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Field.self)
@@ -109,11 +109,11 @@ extension Epic {
             description = try container.decode(String.self, forKey: .description)
             state = try container.decode(Epic.State.Slim.self, forKey: .state)
             healths = try container.decode(EmbeddedList<Epic.Health.Slim>.self, forKey: .healths)
-            stories = try container.decode(EmbeddedList<Story.Reference>.self, forKey: .stories)
+            stories = try container.decode(EmbeddedList<Story.Slim>.self, forKey: .stories)
             owners = try container.decode(EmbeddedList<Member.Slim>.self, forKey: .owners)
             followers = try container.decode(EmbeddedList<Member.Slim>.self, forKey: .followers)
-            comments = try container.decode(EmbeddedList<Comment.Reference>.self, forKey: .comments)
-            objectives = try container.decode(EmbeddedList<Objective.Reference>.self, forKey: .objectives)
+            comments = try container.decode(EmbeddedList<Comment.Slim>.self, forKey: .comments)
+            objectives = try container.decode(EmbeddedList<Objective.Slim>.self, forKey: .objectives)
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
             completedAt = try container.decodeIfPresent(Date.self, forKey: .completedAt)
             appURL = try container.decode(URL.self, forKey: .appURL)
@@ -124,15 +124,15 @@ extension Epic {
             plannedStartDate = try container.decodeIfPresent(Date.self, forKey: .plannedStartDate)
             startedAt = try container.decodeIfPresent(Date.self, forKey: .startedAt)
             requester = try container.decodeIfPresent(Member.Slim.self, forKey: .requester)
-            labels = try container.decode(EmbeddedList<Label.Reference>.self, forKey: .labels)
-            teams = try container.decode(EmbeddedList<Team.Reference>.self, forKey: .teams)
+            labels = try container.decode(EmbeddedList<Label.Slim>.self, forKey: .labels)
+            teams = try container.decode(EmbeddedList<Team.Slim>.self, forKey: .teams)
             uri = try container.decode(URL.self, forKey: .uri)
             externalID = try container.decodeIfPresent(String.self, forKey: .externalID)
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             startedAtOverride = try container.decodeIfPresent(Date.self, forKey: .startedAtOverride)
             completedAtOverride = try container.decodeIfPresent(Date.self, forKey: .completedAtOverride)
             mentionedMembers = try container.decode(EmbeddedList<Member.Slim>.self, forKey: .mentionedMembers)
-            mentionedTeams = try container.decode(EmbeddedList<Team.Reference>.self, forKey: .mentionedTeams)
+            mentionedTeams = try container.decode(EmbeddedList<Team.Slim>.self, forKey: .mentionedTeams)
         }
     }
 }

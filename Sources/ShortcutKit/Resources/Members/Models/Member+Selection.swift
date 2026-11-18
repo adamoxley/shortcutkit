@@ -38,7 +38,7 @@ extension Member {
         public let uri: URL?
 
         /// The teams the member belongs to.
-        public let teams: EmbeddedList<Team.Reference>?
+        public let teams: EmbeddedList<Team.Slim>?
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Field.self)
