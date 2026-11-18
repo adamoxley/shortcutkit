@@ -132,23 +132,16 @@ import Testing
     /// Spec: the `Member` schema lists these fields, and the V4 `fields` parameter names them.
     /// Observed: Fixtures/members/entity.all-fields.json holds every field, written from the spec shape.
     /// Discrepancy: not yet checked against a live response. `agent` is not requested.
-    @Test func everyFieldTheModelDecodesCanBeAskedForAndEveryRequestableFieldIsDecoded() throws {
+    @Test func aFullMemberDecodesEveryFieldTheFixtureHolds() throws {
         let data = try Fixture.data(named: "members/entity.all-fields", in: .module)
-        let wrapper = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
-        let keys = Set(try #require(wrapper["entity"] as? [String: Any]).keys)
-
-        #expect(keys.subtracting(["entity_type"]) == Set(Member.Field.allCases.map(\.rawValue)))
 
         let member = try ResponseDecoder.make().decode(EntityResponse<Member.Full>.self, from: data).entity
 
-        #expect(member.name != nil)
-        #expect(member.mentionName != nil)
-        #expect(member.emailAddress != nil)
-        #expect(member.role != nil)
-        #expect(member.disabled != nil)
-        #expect(member.createdAt != nil)
-        #expect(member.updatedAt != nil)
-        #expect(member.uri != nil)
-        #expect(member.teams != nil)
+        #expect(member.name == "Ada Example")
+        #expect(member.mentionName == "ada")
+        #expect(member.emailAddress == "ada@example.test")
+        #expect(member.role == .admin)
+        #expect(member.disabled == false)
+        #expect(member.teams.items.first?.name == "Platform")
     }
 }

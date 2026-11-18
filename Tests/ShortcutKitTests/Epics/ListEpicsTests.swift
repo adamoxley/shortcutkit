@@ -127,7 +127,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/list.missing-id", in: .module))
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.list(EpicSummary.self)
+            _ = try await testClient(transport).epics.list(EpicName.self)
         }
 
         guard case .decoding(let location)? = error else {

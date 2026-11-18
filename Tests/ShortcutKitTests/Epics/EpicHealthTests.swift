@@ -286,15 +286,15 @@ import Testing
 }
 
 private struct HealthNote: FieldsModel {
-    static var fields: Fields<Epic.Health.Field> { [.text] }
+    static var fields: Fields<Epic.Health.Field> { Fields(Epic.Health.Field.text) }
 
     let id: Epic.Health.ID
     let text: String?
 
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Epic.Health.Field.self)
+        let container = try FieldContainer<Epic.Health.Field>(decoder)
 
-        id = try container.decode(Epic.Health.ID.self, forKey: .id)
-        text = try container.decodeIfPresent(String.self, forKey: .text)
+        id = try container.decode(Epic.Health.Field.id)
+        text = try container.decode(Epic.Health.Field.text)
     }
 }

@@ -10,7 +10,7 @@ extension Epic.State {
     /// one out fails to decode, and so does the epic or page that holds it.
     public struct Slim: FieldsModel, Hashable {
         public static var fields: Fields<Epic.State.Field> {
-            [.name, .type]
+            Fields(Field.name, Field.type)
         }
 
         /// The state's identifier.
@@ -29,11 +29,11 @@ extension Epic.State {
         }
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Epic.State.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            type = try container.decode(Kind.self, forKey: .type)
+            id = try container.decode(Field.id)
+            name = try container.decode(Field.name)
+            type = try container.decode(Field.type)
         }
     }
 }

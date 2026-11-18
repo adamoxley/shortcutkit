@@ -28,13 +28,13 @@ extension Epic.Workflow {
         public let updatedAt: Date
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Epic.Workflow.ID.self, forKey: .id)
-            defaultEpicState = try container.decode(Epic.State.Slim.self, forKey: .defaultEpicState)
-            epicStates = try container.decode(EmbeddedList<Epic.State.Full>.self, forKey: .epicStates)
-            createdAt = try container.decode(Date.self, forKey: .createdAt)
-            updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+            id = try container.decode(Field.id)
+            defaultEpicState = try container.decode(Field.defaultEpicState)
+            epicStates = try container.decode(Field.epicStates)
+            createdAt = try container.decode(Field.createdAt)
+            updatedAt = try container.decode(Field.updatedAt)
         }
     }
 }

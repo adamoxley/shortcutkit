@@ -46,7 +46,7 @@ let contact = try await client.members(id).get(MemberContact.self)
 
 `MemberContact` is a type you write. Mark it with `@Entity` and give it the properties you want, named after the
 resource's fields. The macro writes the list of fields to request, and the decoding. It must have an `id` of type
-`Member.ID`. Here, `emailAddress` is optional because the
+`Member.ID`. Here, `emailAddress` is a `String?` because the
 [v4 Member schema](https://developer.shortcut.com/api/rest/v4#Member) allows a null email address:
 
 ```swift
@@ -58,14 +58,16 @@ struct MemberContact {
 }
 ```
 
-A property that is not a case of `Member.Field` does not compile. A property of an optional type reads `nil` when the
-API leaves the field out or sends null, and any other property makes the decode throw a `ShortcutError.decoding` when
-the field is missing. A stored property with a default value is not read.
+Each property is read with the field of the same name from `Member.Field`, which holds the API's name for the field and
+the type of its value. A property that is not a field of `Member` does not compile, and neither does one whose type
+differs from the field's: `emailAddress` as a `String` fails, because the API allows null there. A property of an
+optional type for a field that cannot be null is read as required. A stored property with a default value is not
+read.
 
 `@Entity` is a Swift macro, so building ShortcutKit also builds the
 [swift-syntax](https://github.com/swiftlang/swift-syntax) package it uses. If you would rather not use it, conform to
-`FieldsModel` by hand: declare `static var fields: Fields<Member.Field>` and write `init(from:)`, decoding with
-`container(keyedBy: Member.Field.self)`.
+`FieldsModel` by hand: declare `static var fields: Fields<Member.Field>`, and write `init(from:)` decoding each property
+with `FieldContainer<Member.Field>(decoder)` and the descriptors, such as `container.decode(Member.Field.name)`.
 
 The choices differ in which fields they ask the API for, and a request for fewer fields transfers less data. `Slim` asks
 for the ID, name and URI that the API's `MemberSlim` has, `Full` asks for every field, and your own model asks for the
@@ -78,8 +80,8 @@ fields in its `fields`.
 | **Choose it when** | You need the fields the API defines for its slim form. | You need every field of the entity. | You need a limited set of fields. |
 | **Properties** | The properties match the API's slim entity, where the entity has a slim form. A property is optional only where the spec allows null for that field. | Every property is non-optional except the ones the spec allows to be null, such as a member's `emailAddress` or an epic's `deadline`. | Whatever you declare. |
 | **Benefit** | The smallest typed result, with no optionals to handle. | Every field, typed as the spec defines it. | Non-optional properties for exactly the fields you need. |
-| **Cost** | You get only the fields the API defines for its slim form. | The largest response, because every field is requested. | You declare the struct, and keep its properties matched to the API. |
-| **If the API changes a field** | A field the spec does not allow to be null that is missing, null or of an unexpected type throws a `ShortcutError.decoding` that names the field. | A field the spec does not allow to be null that is missing, null or of an unexpected type throws a `ShortcutError.decoding` that names the field. | Your model decides. A non-optional property throws a `ShortcutError.decoding` when the field is missing, and an optional one reads as `nil`. Keeping the model matched to the API is up to you. |
+| **Cost** | You get only the fields the API defines for its slim form. | The largest response, because every field is requested. | You declare the struct. The compiler checks each property against the field's name and type. |
+| **If the API changes a field** | A field the spec does not allow to be null that is missing, null or of an unexpected type throws a `ShortcutError.decoding` that names the field. | A field the spec does not allow to be null that is missing, null or of an unexpected type throws a `ShortcutError.decoding` that names the field. | Your model decides which fields it reads. A property for a field that cannot be null throws a `ShortcutError.decoding` when the field is missing, and a property for a field that can be null reads as `nil`. Keeping the model matched to the API is up to you. |
 
 ### When a field is missing
 
@@ -89,9 +91,9 @@ missing, null or of an unexpected type, the decode throws a `ShortcutError.decod
 it is in fails with it.
 
 If you want fewer fields than `Slim` has, or fewer than `Full` asks for, use a model of your own, such as `MemberContact`
-above. Your model chooses how strict to be: a non-optional property makes the decode throw, and fail the page, if the
-API leaves that field out. Make a property optional for the fields the spec allows to be `null`, which is why
-`MemberContact` has an optional `emailAddress`.
+above. A property for a field that cannot be null makes the decode throw, and fail the page, if the API leaves that
+field out. A property for a field the spec allows to be `null` is optional, which is why `MemberContact` has an optional
+`emailAddress`.
 
 To fetch one member, pass its typed ID to `client.members(id)`.
 
