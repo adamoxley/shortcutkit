@@ -48,7 +48,7 @@ import Testing
 
         for scenario in try scenarios() {
             let error = try await failure(scenario)
-            kinds.insert(kind(of: error))
+            kinds.insert(type(of: error))
 
             var dumped = ""
             dump(error, to: &dumped)
@@ -60,7 +60,7 @@ import Testing
                 error.localizedDescription,
                 dumped,
             ] {
-                #expect(!text.contains(Self.token), "\(kind(of: error)): \(text)")
+                #expect(!text.contains(Self.token), "\(type(of: error)): \(text)")
             }
         }
 
@@ -97,7 +97,7 @@ import Testing
         var kinds: Set<String> = []
 
         for event in events.all {
-            kinds.insert(kind(of: event))
+            kinds.insert(type(of: event))
 
             var dumped = ""
             dump(event, to: &dumped)
@@ -129,7 +129,7 @@ import Testing
 
         let failure = try #require(events.all.last)
 
-        #expect(kind(of: failure) == "failure")
+        #expect(type(of: failure) == "failure")
         #expect(!"\(failure)".contains(Self.token))
     }
 
@@ -165,7 +165,7 @@ import Testing
         "server", "unexpected", "transport", "decoding",
     ]
 
-    private func kind(of error: ShortcutError) -> String {
+    private func type(of error: ShortcutError) -> String {
         switch error {
         case .unauthorized: "unauthorized"
         case .forbidden: "forbidden"
@@ -179,7 +179,7 @@ import Testing
         }
     }
 
-    private func kind(of event: Observer.Event) -> String {
+    private func type(of event: Observer.Event) -> String {
         switch event {
         case .request: "request"
         case .response: "response"

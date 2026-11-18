@@ -24,7 +24,7 @@ extension Epic {
         public let description: String
 
         /// The epic's workflow state.
-        public let state: Epic.State.Slim
+        public let epicState: Epic.State.Slim
 
         /// The epic's health updates.
         public let healths: EmbeddedList<Epic.Health.Slim>
@@ -54,13 +54,13 @@ extension Epic {
         public let appURL: URL
 
         /// Whether the epic is archived.
-        public let isArchived: Bool
+        public let archived: Bool
 
         /// Whether the epic has been started.
-        public let isStarted: Bool
+        public let started: Bool
 
         /// Whether the epic is completed.
-        public let isCompleted: Bool
+        public let completed: Bool
 
         /// The date the epic is due, or `nil` if it has none.
         public let deadline: Date?
@@ -107,7 +107,7 @@ extension Epic {
             id = try container.decode(Epic.ID.self, forKey: .id)
             name = try container.decode(String.self, forKey: .name)
             description = try container.decode(String.self, forKey: .description)
-            state = try container.decode(Epic.State.Slim.self, forKey: .state)
+            epicState = try container.decode(Epic.State.Slim.self, forKey: .epicState)
             healths = try container.decode(EmbeddedList<Epic.Health.Slim>.self, forKey: .healths)
             stories = try container.decode(EmbeddedList<Story.Slim>.self, forKey: .stories)
             owners = try container.decode(EmbeddedList<Member.Slim>.self, forKey: .owners)
@@ -117,9 +117,9 @@ extension Epic {
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
             completedAt = try container.decodeIfPresent(Date.self, forKey: .completedAt)
             appURL = try container.decode(URL.self, forKey: .appURL)
-            isArchived = try container.decode(Bool.self, forKey: .isArchived)
-            isStarted = try container.decode(Bool.self, forKey: .isStarted)
-            isCompleted = try container.decode(Bool.self, forKey: .isCompleted)
+            archived = try container.decode(Bool.self, forKey: .archived)
+            started = try container.decode(Bool.self, forKey: .started)
+            completed = try container.decode(Bool.self, forKey: .completed)
             deadline = try container.decodeIfPresent(Date.self, forKey: .deadline)
             plannedStartDate = try container.decodeIfPresent(Date.self, forKey: .plannedStartDate)
             startedAt = try container.decodeIfPresent(Date.self, forKey: .startedAt)

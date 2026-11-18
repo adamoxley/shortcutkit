@@ -10,5 +10,5 @@ struct MemberSummary {
     let mentionName: String
     let emailAddress: String?
     let role: Member.Role
-    let isDisabled: Bool
+    let disabled: Bool
 }

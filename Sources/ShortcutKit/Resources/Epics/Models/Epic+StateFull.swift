@@ -4,7 +4,7 @@ extension Epic.State {
     /// A workflow state with every field the API describes, none of them optional unless the API allows null.
     ///
     /// The V4 spec marks `color` nullable, so it is the only optional property. A response that leaves any other field
-    /// out fails to decode. Its ``kind`` is unknown-safe.
+    /// out fails to decode. Its ``type`` is unknown-safe.
     ///
     /// The request leaves `fields` out, so the API returns every field.
     public struct Full: FieldsModel, Equatable {
@@ -27,8 +27,8 @@ extension Epic.State {
         /// Where the state sits in the workflow.
         public let position: Int
 
-        /// What kind of state it is.
-        public let kind: Kind
+        /// What type of state it is.
+        public let type: Kind
 
         /// When the state was created.
         public let createdAt: Date
@@ -44,7 +44,7 @@ extension Epic.State {
             description = try container.decode(String.self, forKey: .description)
             color = try container.decodeIfPresent(String.self, forKey: .color)
             position = try container.decode(Int.self, forKey: .position)
-            kind = try container.decode(Kind.self, forKey: .kind)
+            type = try container.decode(Kind.self, forKey: .type)
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         }

@@ -4,7 +4,7 @@ extension Epic {
         /// The identifier of an epic state. The API's epic state ids are 64-bit integers.
         public typealias ID = Identifier<State, Int>
 
-        /// What kind of state it is.
+        /// What type of state it is.
         ///
         /// The V4 spec does not list the values, so the cases below are the kinds Shortcut's workflow states have
         /// long had and are not confirmed against a response. Any other value decodes to ``unknown(_:)`` and encodes

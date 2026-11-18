@@ -1,6 +1,6 @@
 import Testing
 
-/// The scan must fail when a fixture holds something it should not, so each kind is planted in a sample and checked.
+/// The scan must fail when a fixture holds something it should not, so each type is planted in a sample and checked.
 @Suite struct FixtureScannerTests {
     @Test func aSafeFixtureHasNoFindings() {
         let json = """

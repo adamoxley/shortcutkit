@@ -5,7 +5,7 @@ import Testing
 @Suite struct FieldsTests {
     private enum Field: String, QueryField {
         case id, name, description, owners
-        case state = "epic_state"
+        case epicState = "epic_state"
     }
 
     @Test func aSelectionAsksForIDFirstAndTheRestInDeclarationOrder() {
@@ -24,7 +24,7 @@ import Testing
     }
 
     @Test func aFieldIsSentUnderTheNameTheAPIUses() {
-        let fields: Fields<Field> = [.state]
+        let fields: Fields<Field> = [.epicState]
 
         #expect(fields.names == ["id", "epic_state"])
     }
@@ -49,7 +49,7 @@ import Testing
     }
 
     @Test func addingFieldsGivesAWiderSelection() {
-        let fields = Fields<Field>([.name]).adding(.owners, .state)
+        let fields = Fields<Field>([.name]).adding(.owners, .epicState)
 
         #expect(fields.names == ["id", "name", "owners", "epic_state"])
     }

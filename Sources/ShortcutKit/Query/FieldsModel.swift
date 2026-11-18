@@ -6,10 +6,10 @@
 ///
 /// ```swift
 /// struct MyMember: FieldsModel {
-///     static var fields: Fields<Member.Field> { [.name, .isDisabled] }
+///     static var fields: Fields<Member.Field> { [.name, .disabled] }
 ///     let id: Member.ID
 ///     let name: String
-///     let isDisabled: Bool
+///     let disabled: Bool
 ///     // decode with `container(keyedBy: Member.Field.self)`
 /// }
 ///

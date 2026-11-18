@@ -21,8 +21,8 @@ import Testing
 
         let first = try #require(page.items.first)
         #expect(first.name == "Launch the new onboarding")
-        #expect(first.state?.name == "In Progress")
-        #expect(first.state?.kind == .started)
+        #expect(first.epicState?.name == "In Progress")
+        #expect(first.epicState?.type == .started)
         #expect(first.healths?.items.first?.status == .atRisk)
         #expect(first.healths?.total == 4)
         #expect(first.stories?.items.map(\.name) == ["Draft the welcome email", "Build the checklist"])

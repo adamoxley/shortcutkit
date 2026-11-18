@@ -71,9 +71,9 @@ import Testing
 
         _ = try await testClient(transport).epics(Epic.ID(101)).update(
             with: .init(
-                followers: .replace(with: [member]),
-                owners: .add([otherMember]),
-                teams: .remove([team])
+                followerIDs: .replace(with: [member]),
+                ownerIDs: .add([otherMember]),
+                teamIDs: .remove([team])
             )
         )
 
@@ -99,17 +99,17 @@ import Testing
                 completedAtOverride: .set(date),
                 deadline: .set(date),
                 description: .set("text"),
-                state: .set(Epic.State.ID(7001)),
+                epicStateID: .set(Epic.State.ID(7001)),
                 externalID: .set("external"),
                 name: .set("name"),
                 plannedStartDate: .set(date),
-                requester: .set(member),
+                requestedByID: .set(member),
                 startedAtOverride: .set(date),
-                followers: everything,
-                objectives: CollectionMutation(
+                followerIDs: everything,
+                objectiveIDs: CollectionMutation(
                     replacement: [Objective.ID(1)], additions: [Objective.ID(1)], removals: [Objective.ID(1)]),
-                owners: everything,
-                teams: CollectionMutation(replacement: [team], additions: [team], removals: [team])
+                ownerIDs: everything,
+                teamIDs: CollectionMutation(replacement: [team], additions: [team], removals: [team])
             )
         )
 

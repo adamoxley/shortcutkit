@@ -16,10 +16,10 @@ extension Epic.Workflow {
         public let id: Epic.Workflow.ID
 
         /// The state a new epic starts in.
-        public let defaultState: Epic.State.Slim
+        public let defaultEpicState: Epic.State.Slim
 
         /// The workflow's states.
-        public let states: EmbeddedList<Epic.State.Full>
+        public let epicStates: EmbeddedList<Epic.State.Full>
 
         /// When the workflow was created.
         public let createdAt: Date
@@ -31,8 +31,8 @@ extension Epic.Workflow {
             let container = try decoder.container(keyedBy: Field.self)
 
             id = try container.decode(Epic.Workflow.ID.self, forKey: .id)
-            defaultState = try container.decode(Epic.State.Slim.self, forKey: .defaultState)
-            states = try container.decode(EmbeddedList<Epic.State.Full>.self, forKey: .states)
+            defaultEpicState = try container.decode(Epic.State.Slim.self, forKey: .defaultEpicState)
+            epicStates = try container.decode(EmbeddedList<Epic.State.Full>.self, forKey: .epicStates)
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         }

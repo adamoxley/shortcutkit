@@ -14,7 +14,7 @@ private struct EpicCard {
     let id: Epic.ID
     let name: String
     let appURL: URL
-    let isArchived: Bool
+    let archived: Bool
     let owners: EmbeddedList<Member.Slim>
     let deadline: Date?
 }

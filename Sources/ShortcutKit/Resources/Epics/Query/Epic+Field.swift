@@ -6,14 +6,14 @@ extension Epic {
     /// declared here.
     public enum Field: String, QueryField, CodingKey {
         case id, name, description
-        case state = "epic_state"
+        case epicState = "epic_state"
         case healths, stories, owners, followers, comments, objectives
         case updatedAt = "updated_at"
         case completedAt = "completed_at"
         case appURL = "app_url"
-        case isArchived = "archived"
-        case isStarted = "started"
-        case isCompleted = "completed"
+        case archived
+        case started
+        case completed
         case deadline
         case plannedStartDate = "planned_start_date"
         case startedAt = "started_at"

@@ -17,7 +17,7 @@ import Testing
         #expect(member.mentionName == "ada")
         #expect(member.emailAddress == nil)
         #expect(member.role == .unknown("contractor"))
-        #expect(member.isDisabled == false)
+        #expect(member.disabled == false)
     }
 
     @Test func aKnownRoleDecodesToItsCase() throws {
@@ -68,7 +68,7 @@ import Testing
     }
 
     @Test func aFieldIsSentUnderTheNameTheAPIUses() {
-        let fields: Fields<Member.Field> = [.isDisabled, .emailAddress]
+        let fields: Fields<Member.Field> = [.disabled, .emailAddress]
 
         #expect(fields.names == ["id", "email_address", "disabled"])
     }

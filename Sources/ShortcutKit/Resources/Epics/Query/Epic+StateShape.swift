@@ -10,7 +10,7 @@ extension Epic.State {
 }
 
 extension FieldShape where Model == Epic.State.Slim, Field == Epic.State.Field {
-    /// The API's slim form: an identifier, a name and a kind.
+    /// The API's slim form: an identifier, a name and a type.
     public static var slim: Self {
         Self(Epic.State.Slim.self)
     }

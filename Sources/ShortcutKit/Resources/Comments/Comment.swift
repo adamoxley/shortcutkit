@@ -10,7 +10,7 @@ public enum Comment {
     /// Other resources embed it, such as an epic's comments.
     ///
     /// The V4 spec requires every field of `CommentSlim` but allows null for `id`, `text`, `app_url` and `uri`, which
-    /// is how a deleted comment arrives. Those four are optional, and `isDeleted` is not.
+    /// is how a deleted comment arrives. Those four are optional, and `deleted` is not.
     public struct Slim: Decodable, Sendable, Hashable {
         /// The comment's identifier, or `nil` when the comment was deleted.
         public let id: Comment.ID?
@@ -19,7 +19,7 @@ public enum Comment {
         public let text: String?
 
         /// Whether the comment has been deleted.
-        public let isDeleted: Bool
+        public let deleted: Bool
 
         /// The address of the comment's page on the web, or `nil` when the comment was deleted.
         public let appURL: URL?
@@ -27,17 +27,17 @@ public enum Comment {
         /// The address of the comment in the API, or `nil` when the comment was deleted.
         public let uri: URL?
 
-        public init(id: Comment.ID?, text: String?, isDeleted: Bool, appURL: URL?, uri: URL?) {
+        public init(id: Comment.ID?, text: String?, deleted: Bool, appURL: URL?, uri: URL?) {
             self.id = id
             self.text = text
-            self.isDeleted = isDeleted
+            self.deleted = deleted
             self.appURL = appURL
             self.uri = uri
         }
 
         private enum CodingKeys: String, CodingKey {
             case id, text, uri
-            case isDeleted = "deleted"
+            case deleted = "deleted"
             case appURL = "app_url"
         }
 
@@ -46,7 +46,7 @@ public enum Comment {
 
             id = try container.decodeIfPresent(Comment.ID.self, forKey: .id)
             text = try container.decodeIfPresent(String.self, forKey: .text)
-            isDeleted = try container.decode(Bool.self, forKey: .isDeleted)
+            deleted = try container.decode(Bool.self, forKey: .deleted)
             appURL = try container.decodeIfPresent(URL.self, forKey: .appURL)
             uri = try container.decodeIfPresent(URL.self, forKey: .uri)
         }
