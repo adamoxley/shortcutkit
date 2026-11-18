@@ -41,7 +41,7 @@ extension Member {
         public let uri: URL
 
         /// The teams the member belongs to.
-        public let teams: EmbeddedList<Team.Reference>
+        public let teams: EmbeddedList<Team.Slim>
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Field.self)
@@ -55,7 +55,7 @@ extension Member {
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
             uri = try container.decode(URL.self, forKey: .uri)
-            teams = try container.decode(EmbeddedList<Team.Reference>.self, forKey: .teams)
+            teams = try container.decode(EmbeddedList<Team.Slim>.self, forKey: .teams)
         }
     }
 }

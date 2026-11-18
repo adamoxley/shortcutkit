@@ -25,7 +25,7 @@ extension Epic.Health {
         public let author: Member.Slim
 
         /// The objective the update is for, or `nil` when it is not for one.
-        public let objective: Objective.Reference?
+        public let objective: Objective.Slim?
 
         /// The epic the update is for, or `nil` when the API does not send it.
         public let epic: Epic.Slim?
@@ -43,7 +43,7 @@ extension Epic.Health {
             status = try container.decode(Status.self, forKey: .status)
             text = try container.decodeIfPresent(String.self, forKey: .text)
             author = try container.decode(Member.Slim.self, forKey: .author)
-            objective = try container.decodeIfPresent(Objective.Reference.self, forKey: .objective)
+            objective = try container.decodeIfPresent(Objective.Slim.self, forKey: .objective)
             epic = try container.decodeIfPresent(Epic.Slim.self, forKey: .epic)
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             updatedAt = try container.decode(Date.self, forKey: .updatedAt)
