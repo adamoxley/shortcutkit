@@ -146,84 +146,6 @@ public struct Epics: Sendable {
         all(FieldShape<Model, Epic.Field>(model), limit: limit, order: order, archived: archived)
     }
 
-    /// One page of an epic's health updates, the first or a later one.
-    ///
-    /// - Parameters:
-    ///   - epic: The epic whose updates to list.
-    ///   - fields: Which fields of each update to return.
-    ///   - limit: How many updates a page holds, from 1 to 100. A value outside that range throws
-    ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default applies when `nil`.
-    ///   - order: How the updates are ordered. The API's default applies when `nil`.
-    /// - Returns: The updates on the page, and the cursor for the next page if there is one.
-    public func healthUpdates(
-        of epic: Epic.ID,
-        fields: Fields<Epic.Health.Field> = .basic,
-        limit: Int? = nil,
-        order: Order<Epic.Health.OrderField>? = nil
-    ) async throws -> Page<Epic.Health.Update> {
-        var parameters: [URLQueryItem] = []
-
-        if let limit {
-            parameters.append(try Limit(limit).queryItem)
-        }
-
-        if let order {
-            parameters += order.queryItems
-        }
-
-        let request = PageRequest<Epic.Health.Update>(
-            path: Self.healthPath(of: epic),
-            parameters: parameters,
-            fields: fields.queryItem
-        )
-
-        return try await client.perform(request)
-    }
-
-    /// The page of an epic's health updates that follows one. The cursor already stands for the first page's limit
-    /// and order, so a later page takes no options.
-    ///
-    /// - Parameters:
-    ///   - epic: The epic whose updates to list.
-    ///   - cursor: The ``Page/nextCursor`` of the previous page.
-    ///   - fields: Which fields of each update to return. Use the selection the first page used.
-    public func healthUpdates(
-        of epic: Epic.ID,
-        after cursor: String,
-        fields: Fields<Epic.Health.Field> = .basic
-    ) async throws -> Page<Epic.Health.Update> {
-        let first = PageRequest<Epic.Health.Update>(path: Self.healthPath(of: epic), fields: fields.queryItem)
-
-        return try await client.perform(first.next(cursor: cursor))
-    }
-
-    /// Adds a health update to an epic.
-    ///
-    /// - Parameters:
-    ///   - epic: The epic to add it to.
-    ///   - status: How the epic is doing.
-    ///   - text: Text to go with the update, or `nil` for none.
-    ///   - fields: Which fields of the new update to return.
-    /// - Returns: The update that was made.
-    public func addHealthUpdate(
-        to epic: Epic.ID,
-        status: Epic.Health.Status,
-        text: String? = nil,
-        fields: Fields<Epic.Health.Field> = .basic
-    ) async throws -> Epic.Health.Update {
-        let request = CreateEpicHealthRequest(
-            epic: epic,
-            body: .init(status: status, text: text),
-            fields: fields
-        )
-
-        return try await client.perform(request).entity
-    }
-
-    private static func healthPath(of epic: Epic.ID) -> String {
-        "/epics/\(epic.rawValue)/epic-healths"
-    }
-
     /// The workspace's epic workflow, with its default state and its states.
     ///
     /// The workflow belongs to the workspace and not to any one epic.
@@ -309,6 +231,15 @@ extension Epics {
     public struct ByID: Sendable {
         let client: ShortcutClient
         let id: Epic.ID
+
+        /// The operations on the epic's health updates.
+        ///
+        /// ```swift
+        /// let update = try await client.epics(id).health.create(.init(status: .onTrack, text: "Back on schedule."))
+        /// ```
+        public var health: Health {
+            Health(client: client, epic: id)
+        }
 
         /// The epic, as a ``Epic/Slim``.
         ///

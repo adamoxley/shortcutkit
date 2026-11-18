@@ -24,7 +24,7 @@ extension Epic {
         public let state: Epic.State.Reference?
 
         /// The epic's health updates.
-        public let healths: EmbeddedList<Epic.Health.Reference>?
+        public let healths: EmbeddedList<Epic.Health.Slim>?
 
         /// The epic's stories.
         public let stories: EmbeddedList<Story.Reference>?

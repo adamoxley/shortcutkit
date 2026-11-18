@@ -10,8 +10,26 @@
       "id": "00000000-0000-4000-8000-000000000a01",
       "status": "At Risk",
       "text": "Waiting on design.",
-      "author": { "entity_type": "member:slim", "id": "00000000-0000-4000-8000-000000000001", "name": "Ada Example", "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001" },
-      "objective": { "entity_type": "objective:slim", "id": 3001, "name": "Grow activation", "app_url": "https://app.shortcut.com/acme/objective/3001", "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/3001" },
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "objective": {
+        "entity_type": "objective:slim",
+        "id": 3001,
+        "name": "Grow activation",
+        "app_url": "https://app.shortcut.com/acme/objective/3001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/3001"
+      },
+      "epic": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
       "created_at": "2026-11-10T09:30:00Z",
       "updated_at": "2026-11-10T09:30:00Z"
     },
@@ -20,6 +38,14 @@
       "id": "00000000-0000-4000-8000-000000000a02",
       "status": "Paused",
       "text": null,
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "objective": null,
+      "epic": null,
       "created_at": "2026-11-03T09:30:00Z",
       "updated_at": "2026-11-03T09:30:00Z"
     }
