@@ -11,7 +11,7 @@ extension Epic.Workflow {
 }
 
 extension FieldShape where Model == Epic.Workflow.Full, Field == Epic.Workflow.Field {
-    /// Every field. The request leaves `fields` out, so the API returns all of them.
+    /// Every field. The request names all of them in `fields`.
     public static var full: Self {
         Self(Epic.Workflow.Full.self)
     }

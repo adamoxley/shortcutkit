@@ -8,11 +8,8 @@ extension Epic.Health {
     ///
     /// The V4 spec requires every one of these on `HealthSlim`, so they are read strictly. A slim health update that
     /// leaves one out fails to decode, and so does the epic or page that holds it.
-    public struct Slim: FieldsModel, Hashable {
-        public static var fields: Fields<Epic.Health.Field> {
-            Fields(Field.status, Field.createdAt, Field.updatedAt)
-        }
-
+    @Entity(Epic.Health.Field.self)
+    public struct Slim: Hashable {
         /// The update's identifier.
         public let id: Epic.Health.ID
 
@@ -30,15 +27,6 @@ extension Epic.Health {
             self.status = status
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            status = try container.decode(Field.status)
-            createdAt = try container.decode(Field.createdAt)
-            updatedAt = try container.decode(Field.updatedAt)
         }
     }
 }

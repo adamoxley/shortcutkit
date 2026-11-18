@@ -6,13 +6,10 @@ extension Member {
     /// The V4 spec marks `email_address` nullable, because bot and application users have none, so it is the only
     /// optional property. A response that leaves any other field out fails to decode.
     ///
-    /// The request leaves `fields` out, so the API returns every field. The ones ``Member/Field`` does not name, such as
-    /// `agent`, are ignored. The embedded `teams` list holds the first few teams only: read its total for the count.
-    public struct Full: FieldsModel, Equatable {
-        public static var fields: Fields<Member.Field> {
-            .all
-        }
-
+    /// The request names every field in ``Member/Field``, so the API leaves out any field that is not in it, such as
+    /// `agent`. The embedded `teams` list holds the first few teams only: read its total for the count.
+    @Entity(Member.Field.self)
+    public struct Full: Equatable {
         /// The member's identifier.
         public let id: Member.ID
 
@@ -42,20 +39,5 @@ extension Member {
 
         /// The teams the member belongs to.
         public let teams: EmbeddedList<Team.Slim>
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            name = try container.decode(Field.name)
-            mentionName = try container.decode(Field.mentionName)
-            emailAddress = try container.decode(Field.emailAddress)
-            role = try container.decode(Field.role)
-            disabled = try container.decode(Field.disabled)
-            createdAt = try container.decode(Field.createdAt)
-            updatedAt = try container.decode(Field.updatedAt)
-            uri = try container.decode(Field.uri)
-            teams = try container.decode(Field.teams)
-        }
     }
 }
