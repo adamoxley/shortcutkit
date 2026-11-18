@@ -4,9 +4,9 @@ import SwiftSyntax
 import SwiftSyntaxBuilder
 import SwiftSyntaxMacros
 
-/// `@Model(Member.Field.self)` reads the stored properties of a struct and writes what `FieldsModel` needs: the
+/// `@Entity(Member.Field.self)` reads the stored properties of a struct and writes what `FieldsModel` needs: the
 /// `fields` it asks for, and an `init(from:)` that reads each one with the field enum as its keys.
-public struct ModelMacro: MemberMacro, ExtensionMacro {
+public struct EntityMacro: MemberMacro, ExtensionMacro {
     private struct Property {
         let name: String
         let type: TypeSyntax
@@ -32,7 +32,9 @@ public struct ModelMacro: MemberMacro, ExtensionMacro {
 
         let reads = properties.map { property -> String in
             let call = property.isOptional ? "decodeIfPresent" : "decode"
-            return "self.\(property.name) = try container.\(call)(\(property.decodedType.trimmedDescription).self, forKey: .\(property.name))"
+            let type = property.decodedType.trimmedDescription
+
+            return "self.\(property.name) = try container.\(call)(\(type).self, forKey: .\(property.name))"
         }.joined(separator: "\n    ")
 
         return [
@@ -62,7 +64,7 @@ public struct ModelMacro: MemberMacro, ExtensionMacro {
         return [try ExtensionDeclSyntax("extension \(type.trimmed): FieldsModel {}")]
     }
 
-    /// `Member.Field` from `@Model(Member.Field.self)`.
+    /// `Member.Field` from `@Entity(Member.Field.self)`.
     private static func fieldEnum(of node: AttributeSyntax) throws -> String {
         guard
             let arguments = node.arguments?.as(LabeledExprListSyntax.self),
@@ -70,7 +72,7 @@ public struct ModelMacro: MemberMacro, ExtensionMacro {
             member.declName.baseName.text == "self",
             let base = member.base
         else {
-            throw MacroError("Pass the resource's field enum, such as `@Model(Member.Field.self)`.")
+            throw MacroError("Pass the resource's field enum, such as `@Entity(Member.Field.self)`.")
         }
 
         return base.trimmedDescription
@@ -83,6 +85,7 @@ public struct ModelMacro: MemberMacro, ExtensionMacro {
             variable.bindings.count == 1,
             let binding = variable.bindings.first,
             binding.accessorBlock == nil,
+            binding.initializer == nil,
             let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text,
             let type = binding.typeAnnotation?.type
         else {
@@ -107,5 +110,5 @@ struct MacroError: Error, CustomStringConvertible {
 
 @main
 struct ShortcutKitMacrosPlugin: CompilerPlugin {
-    let providingMacros: [any Macro.Type] = [ModelMacro.self]
+    let providingMacros: [any Macro.Type] = [EntityMacro.self]
 }

@@ -1,25 +1,13 @@
 import Foundation
 import ShortcutKit
 
-/// A model of your own. It declares the fields it needs, and decodes them with the SDK's field enum, so what is asked
-/// for and what is read sit in one type. The properties are not optional unless you make them so. It must have an
-/// `id` of type `Epic.ID`, which every request asks for.
-struct EpicDeadline: FieldsModel {
-    static var fields: Fields<Epic.Field> {
-        [.name, .deadline]
-    }
-
+/// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and a
+/// decoder that reads each one. It must have an `id` of type `Epic.ID`, which every request asks for.
+@Entity(Epic.Field.self)
+struct EpicDeadline {
     let id: Epic.ID
     let name: String
     let deadline: Date?
-
-    init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Epic.Field.self)
-
-        id = try container.decode(Epic.ID.self, forKey: .id)
-        name = try container.decode(String.self, forKey: .name)
-        deadline = try container.decodeIfPresent(Date.self, forKey: .deadline)
-    }
 }
 
 /// Pass the type where you would pass a shape. The request asks for `EpicDeadline.fields` and nothing else, and the

@@ -2,14 +2,14 @@ import Foundation
 import ShortcutKit
 import Testing
 
-@Model(Member.Field.self)
+@Entity(Member.Field.self)
 private struct MemberContact {
     let id: Member.ID
     let name: String
     let emailAddress: String?
 }
 
-@Model(Epic.Field.self)
+@Entity(Epic.Field.self)
 private struct EpicCard {
     let id: Epic.ID
     let name: String
@@ -19,7 +19,7 @@ private struct EpicCard {
     let deadline: Date?
 }
 
-@Suite struct ModelMacroTests {
+@Suite struct EntityMacroTests {
     private let id = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
 
     @Test func theMacroWritesFieldsFromTheProperties() {
