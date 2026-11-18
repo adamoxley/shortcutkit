@@ -12,7 +12,7 @@ func showEpic(_ number: Int, with client: ShortcutClient) async throws {
         let labels = epic.labels.items.compactMap(\.name).joined(separator: ", ")
 
         print("#\(epic.id)  \(epic.name)")
-        print("state:     \(epic.epicState.name ?? "none")")
+        print("state:     \(epic.epicState.name)")
         print("deadline:  \(deadline)")
         print("requester: \(epic.requester?.name ?? "none")")
         print("owners:    \(owners)")
