@@ -13,7 +13,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("epics/list.first-page", in: .module))
 
-        let page = try await testClient(transport).epics.list(.fields(.summary))
+        let page = try await testClient(transport).epics.list(EpicSummary.self)
 
         #expect(page.items.map(\.id.rawValue) == [101, 102])
         #expect(page.total == 3)
@@ -47,7 +47,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/list.first-page", in: .module))
 
         _ = try await testClient(transport).epics.list(
-            .fields(.summary), limit: 25, order: .ascending(.updatedAt), archived: .include)
+            EpicSummary.self, limit: 25, order: .ascending(.updatedAt), archived: .include)
 
         expectRequest(
             transport.requests.first,
@@ -73,7 +73,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/list.first-page", in: .module))
 
-        _ = try await testClient(transport).epics.list(.fields(.summary))
+        _ = try await testClient(transport).epics.list(EpicSummary.self)
 
         expectRequest(transport.requests.first, path: "/api/v4/acme/epics", query: ["fields": fields])
     }
@@ -83,7 +83,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/list.next-page", in: .module))
 
-        let page = try await testClient(transport).epics.list(after: "cursor-two", .fields(.summary))
+        let page = try await testClient(transport).epics.list(after: "cursor-two", EpicSummary.self)
 
         expectRequest(
             transport.requests.first,
@@ -105,7 +105,7 @@ import Testing
                 response: nil
             )
         ) {
-            _ = try await testClient(transport).epics.list(.fields(.summary), limit: limit)
+            _ = try await testClient(transport).epics.list(EpicSummary.self, limit: limit)
         }
 
         #expect(transport.requests.isEmpty)
@@ -116,7 +116,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/list.next-page", in: .module))
 
-        _ = try await testClient(transport).epics.list(.fields(.summary), limit: limit)
+        _ = try await testClient(transport).epics.list(EpicSummary.self, limit: limit)
 
         expectRequest(transport.requests.first, query: ["limit": String(limit), "fields": fields])
     }
@@ -127,7 +127,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/list.missing-id", in: .module))
 
         let error = await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.list(.fields([.name]))
+            _ = try await testClient(transport).epics.list(EpicSummary.self)
         }
 
         guard case .decoding(let location)? = error else {
@@ -143,7 +143,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            _ = try await testClient(transport).epics.list(.fields(.summary))
+            _ = try await testClient(transport).epics.list(EpicSummary.self)
         }
     }
 
@@ -152,7 +152,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 422))
 
         await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
-            _ = try await testClient(transport).epics.list(.fields(.summary))
+            _ = try await testClient(transport).epics.list(EpicSummary.self)
         }
     }
 }

@@ -7,8 +7,8 @@ extension Epics.ByID {
     /// called on `client.epics(id).health(healthID)`, which names the update once, as the path does.
     ///
     /// Every operation takes an ``Epic/Health/Shape`` that says what comes back. With none, it is ``Epic/Health/Slim``.
-    /// Pass `.full` for ``Epic/Health/Full``, or `.fields([...])` for ``Epic/Health/Selection`` with only the fields
-    /// you name. The shape also decides which `fields` the request sends.
+    /// Pass `.full` for ``Epic/Health/Full``, or the type of a model of your own. The shape also decides which
+    /// `fields` the request sends.
     public struct Health: Sendable {
         let client: ShortcutClient
         let epic: Epic.ID
@@ -44,7 +44,7 @@ extension Epics.ByID {
         /// already stands for the first page's limit and order.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each update, such as `.full` or `.fields([.text])`.
+        ///   - shape: What to return for each update, such as `.full`.
         ///   - limit: How many updates a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default applies when
         ///     `nil`.
@@ -111,7 +111,7 @@ extension Epics.ByID {
         /// cursor, so they are never sent again, apart from `fields`.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each update, such as `.full` or `.fields([.text])`.
+        ///   - shape: What to return for each update, such as `.full`.
         ///   - limit: How many updates each page holds, from 1 to 100. A value outside that range makes the sequence
         ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
         ///   - order: How the updates are ordered. The API's default applies when `nil`.
@@ -149,7 +149,7 @@ extension Epics.ByID {
         ///
         /// - Parameters:
         ///   - create: The status, and the text to go with it.
-        ///   - shape: What to return, such as `.full` or `.fields([.createdAt])`.
+        ///   - shape: What to return, such as `.full`.
         /// - Returns: The update that was made.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
         public func create<Model>(
@@ -209,7 +209,7 @@ extension Epics.ByID.Health {
 
         /// The health update.
         ///
-        /// - Parameter shape: What to return, such as `.full` or `.fields([.text])`.
+        /// - Parameter shape: What to return, such as `.full`.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Epic.Health.Shape<Model>) async throws -> Model

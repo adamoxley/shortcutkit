@@ -11,8 +11,8 @@ extension ShortcutClient {
 ///
 /// The workflow itself is read with ``get(_:)``. Its states are listed with ``states``.
 ///
-/// The workflow has no slim form in the API, so ``get()`` returns ``Epic/Workflow/Full``. Pass `.fields([...])` for
-/// ``Epic/Workflow/Selection`` with only the fields you name, or a model type of your own.
+/// The workflow has no slim form in the API, so ``get()`` returns ``Epic/Workflow/Full``. Pass the
+/// type of a model of your own to get only the fields it declares.
 public struct EpicWorkflow: Sendable {
     let client: ShortcutClient
 
@@ -28,7 +28,7 @@ public struct EpicWorkflow: Sendable {
 
     /// The workflow, with its default state and its states.
     ///
-    /// - Parameter shape: What to return, such as `.full` or `.fields([.defaultState])`.
+    /// - Parameter shape: What to return, such as `.full`.
     /// - Throws: ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
     public func get<Model>(_ shape: Epic.Workflow.Shape<Model>) async throws -> Model
     where Model.ID == Epic.Workflow.ID {
@@ -46,8 +46,7 @@ extension EpicWorkflow {
     /// The operations on the epic workflow's states, from ``EpicWorkflow/states``.
     ///
     /// Every operation takes an ``Epic/State/Shape`` that says what comes back. With none, it is ``Epic/State/Slim``.
-    /// Pass `.full` for ``Epic/State/Full``, or `.fields([...])` for ``Epic/State/Selection`` with only the fields you
-    /// name.
+    /// Pass `.full` for ``Epic/State/Full``, or the type of a model of your own.
     public struct States: Sendable {
         let client: ShortcutClient
 
@@ -69,7 +68,7 @@ extension EpicWorkflow {
         /// already stands for the first page's limit and order.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each state, such as `.full` or `.fields([.position])`.
+        ///   - shape: What to return for each state, such as `.full`.
         ///   - limit: How many states a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default applies when
         ///     `nil`.
@@ -135,7 +134,7 @@ extension EpicWorkflow {
         /// cursor, so they are never sent again, apart from `fields`.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each state, such as `.full` or `.fields([.position])`.
+        ///   - shape: What to return for each state, such as `.full`.
         ///   - limit: How many states each page holds, from 1 to 100. A value outside that range makes the sequence
         ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
         ///   - order: How the states are ordered. The API's default applies when `nil`.

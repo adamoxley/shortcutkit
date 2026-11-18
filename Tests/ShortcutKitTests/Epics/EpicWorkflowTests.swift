@@ -46,30 +46,6 @@ import Testing
         }
     }
 
-    @Test func fieldsAsksForOnlyThoseAndEveryPropertyButIDIsOptional() async throws {
-        let transport = MockTransport()
-        transport.script(
-            .init(),
-            reply: .json(
-                #"{"entity":{"id":6001,"default_epic_state":{"id":7000,"name":"To Do","type":"unstarted"}}}"#))
-
-        let workflow = try await testClient(transport).epicWorkflow.get(.fields([.defaultState]))
-
-        #expect(workflow.defaultState?.name == "To Do")
-        #expect(workflow.states == nil)
-        #expect(workflow.createdAt == nil)
-        expectRequest(transport.requests.first, query: ["fields": "id,default_epic_state"])
-    }
-
-    @Test func aWorkflowSelectionFailsWhenARequestedFieldIsMissing() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: .json(#"{"entity":{"id":6001}}"#))
-
-        await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epicWorkflow.get(.fields([.defaultState]))
-        }
-    }
-
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/workflow.ok", in: .module))
@@ -128,29 +104,6 @@ import Testing
 
         await #expect(throws: ShortcutError.self) {
             _ = try await testClient(transport).epicWorkflow.states.list()
-        }
-    }
-
-    @Test func aStateSelectionReadsOnlyWhatWasAskedFor() async throws {
-        let transport = MockTransport()
-        transport.script(
-            .init(),
-            reply: .json(#"{"current_items":1,"total_items":1,"entities":[{"id":7000,"color":null}]}"#))
-
-        let page = try await testClient(transport).epicWorkflow.states.list(.fields([.color]))
-
-        #expect(page.items[0].color == nil)
-        #expect(page.items[0].name == nil)
-        expectRequest(transport.requests.first, query: ["fields": "id,color"])
-    }
-
-    @Test func aStateSelectionFailsWhenARequestedFieldIsMissing() async throws {
-        let transport = MockTransport()
-        transport.script(
-            .init(), reply: .json(#"{"current_items":1,"total_items":1,"entities":[{"id":7000}]}"#))
-
-        await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epicWorkflow.states.list(.fields([.name]))
         }
     }
 

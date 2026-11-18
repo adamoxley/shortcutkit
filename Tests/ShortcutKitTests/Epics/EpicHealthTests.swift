@@ -79,26 +79,6 @@ import Testing
         }
     }
 
-    @Test func fieldsAsksForOnlyThoseAndEveryPropertyButIDIsOptional() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: .json(Self.page(#"{"id":"\#(Self.uuid)","text":null}"#)))
-
-        let page = try await testClient(transport).epics(epic).health.list(.fields([.text]))
-
-        #expect(page.items[0].text == nil)
-        #expect(page.items[0].status == nil)
-        expectRequest(transport.requests.first, query: ["fields": "id,text"])
-    }
-
-    @Test func aSelectionFailsWhenARequestedFieldIsMissing() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: .json(Self.page(#"{"id":"\#(Self.uuid)"}"#)))
-
-        await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics(epic).health.list(.fields([.status]))
-        }
-    }
-
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.list", in: .module))

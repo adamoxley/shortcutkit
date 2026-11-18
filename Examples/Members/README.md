@@ -8,7 +8,7 @@ and imported it.
 |---|---|---|
 | `WhoAmI.swift` | Asking who the token belongs to, and telling a rejected token from a forbidden one | [Get Whoami](https://developer.shortcut.com/api/rest/v4#Get-Whoami) |
 | `ListMembers.swift` | Walking every member with `for try await`, sorting, including disabled members, and paging by hand | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members) |
-| `GetAMember.swift` | Getting one member with `client.members(id)`, the shapes `.full` and `.fields`, and getting an id from an epic | [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
+| `GetAMember.swift` | Getting one member with `client.members(id)`, the shape `.full`, and getting an id from an epic | [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
 | `YourOwnMemberModel.swift` | Defining your own model that declares its fields, and passing its type to `list`, `all` and `get` | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members), [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
 
 The collection operations are called on `client.members`, and an operation on one member is called on
@@ -20,7 +20,6 @@ What an operation returns depends on the shape you pass:
 |---|---|---|
 | nothing, or `.slim` | `Member.Slim`: ID, name and URI | [MemberSlim](https://developer.shortcut.com/api/rest/v4#MemberSlim) |
 | `.full` | `Member.Full`: every field available | [Member](https://developer.shortcut.com/api/rest/v4#Member) |
-| `.fields([...])` | `Member.Selection`: the fields you name | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) and [Member](https://developer.shortcut.com/api/rest/v4#Member) |
 | `MyModel.self` | Your own `FieldsModel` | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) |
 
 Nothing here changes anything: every member operation reads.

@@ -13,8 +13,8 @@ extension ShortcutClient {
 /// `client.epics(id)`, which names the epic once, as the path does.
 ///
 /// Every operation that returns an epic takes an ``Epic/Shape`` that says what comes back. With none, it is
-/// ``Epic/Slim``. Pass `.full` for ``Epic/Full``, or `.fields([...])` for ``Epic/Selection`` with only the fields you
-/// name. The shape also decides which `fields` the request sends.
+/// ``Epic/Slim``. Pass `.full` for ``Epic/Full``, or the type of a model of your own. The shape also decides which `fields` the
+/// request sends.
 public struct Epics: Sendable {
     let client: ShortcutClient
 
@@ -49,7 +49,7 @@ public struct Epics: Sendable {
     /// stands for the first page's limit, order and filter.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each epic, such as `.full` or `.fields([.deadline])`.
+    ///   - shape: What to return for each epic, such as `.full`.
     ///   - limit: How many epics a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the epics are ordered. The API's default applies when `nil`.
@@ -115,7 +115,7 @@ public struct Epics: Sendable {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each epic, such as `.full` or `.fields([.deadline])`.
+    ///   - shape: What to return for each epic, such as `.full`.
     ///   - limit: How many epics each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the epics are ordered. The API's default applies when `nil`.
@@ -194,7 +194,7 @@ extension Epics {
 
         /// The epic.
         ///
-        /// - Parameter shape: What to return, such as `.full` or `.fields([.deadline])`.
+        /// - Parameter shape: What to return, such as `.full`.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Epic.Shape<Model>) async throws -> Model where Model.ID == Epic.ID {
@@ -223,7 +223,7 @@ extension Epics {
         ///
         /// - Parameters:
         ///   - update: What to change. Every field you leave alone stays as it is.
-        ///   - shape: What to return, such as `.full` or `.fields([.deadline])`.
+        ///   - shape: What to return, such as `.full`.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
         public func update<Model>(
             with update: Epic.Update,

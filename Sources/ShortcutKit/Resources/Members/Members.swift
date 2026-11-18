@@ -13,8 +13,7 @@ extension ShortcutClient {
 /// `client.members(id)`, which names the member once, as the path does.
 ///
 /// Every operation takes a ``Member/Shape`` that says what comes back. With none, it is ``Member/Slim``. Pass `.full`
-/// for ``Member/Full``, or `.fields([...])` for ``Member/Selection`` with only the fields you name. The shape also
-/// decides which `fields` the request sends.
+/// for ``Member/Full``, or the type of a model of your own. The shape also decides which `fields` the request sends.
 public struct Members: Sendable {
     let client: ShortcutClient
 
@@ -50,7 +49,7 @@ public struct Members: Sendable {
     /// stands for the first page's limit, order and filter.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each member, such as `.full` or `.fields([.isDisabled])`.
+    ///   - shape: What to return for each member, such as `.full`.
     ///   - limit: How many members a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the members are ordered. The API's default applies when `nil`.
@@ -119,7 +118,7 @@ public struct Members: Sendable {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each member, such as `.full` or `.fields([.isDisabled])`.
+    ///   - shape: What to return for each member, such as `.full`.
     ///   - limit: How many members each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the members are ordered. The API's default applies when `nil`.
@@ -189,7 +188,7 @@ extension Members {
 
         /// The member.
         ///
-        /// - Parameter shape: What to return, such as `.full` or `.fields([.isDisabled])`.
+        /// - Parameter shape: What to return, such as `.full`.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Member.Shape<Model>) async throws -> Model where Model.ID == Member.ID {

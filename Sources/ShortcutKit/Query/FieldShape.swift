@@ -1,7 +1,7 @@
 /// What an operation returns and which fields it asks the API for.
 ///
 /// A resource names its own with a generic alias, such as ``Member/Shape``, and offers the shapes the API supports as
-/// static members, such as `.slim`, `.full` and `.fields([...])`. The result type of the operation follows from the
+/// static members, such as `.slim` and `.full`. The result type of the operation follows from the
 /// shape passed, so `client.members(id).get(.full)` returns a ``Member/Full``.
 public struct FieldShape<Model: Identifiable & Decodable & Sendable, Field: QueryField>: Sendable {
     package let fields: Fields<Field>

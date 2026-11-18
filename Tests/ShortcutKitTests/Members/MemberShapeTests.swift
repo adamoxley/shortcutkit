@@ -62,19 +62,6 @@ import Testing
         }
     }
 
-    @Test func fieldsAsksForOnlyThoseAndEveryPropertyButIDIsOptional() async throws {
-        let transport = MockTransport()
-        transport.script(
-            .init(),
-            reply: .json(#"{"entity":{"id":"00000000-0000-4000-8000-000000000001","disabled":false}}"#))
-
-        let member = try await testClient(transport).members(id).get(.fields([.isDisabled]))
-
-        #expect(member.isDisabled == false)
-        #expect(member.name == nil)
-        expectRequest(transport.requests.first, query: ["fields": "id,disabled"])
-    }
-
     @Test func aNullEmailIsNilOnFull() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
@@ -163,11 +150,10 @@ import Testing
         let ids: [Member.ID] = [
             try await member.get().id,
             try await member.get(.full).id,
-            try await member.get(.fields([.name])).id,
             try await member.get(NamesOnly.self).id,
         ]
 
-        #expect(ids == Array(repeating: id, count: 4))
+        #expect(ids == Array(repeating: id, count: 3))
     }
 
     @Test func theBuiltInModelsDeclareTheirFields() {
