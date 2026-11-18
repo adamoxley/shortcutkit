@@ -37,16 +37,16 @@ extension Epic.Health {
         public let updatedAt: Date
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Epic.Health.ID.self, forKey: .id)
-            status = try container.decode(Status.self, forKey: .status)
-            text = try container.decodeIfPresent(String.self, forKey: .text)
-            author = try container.decode(Member.Slim.self, forKey: .author)
-            objective = try container.decodeIfPresent(Objective.Slim.self, forKey: .objective)
-            epic = try container.decodeIfPresent(Epic.Slim.self, forKey: .epic)
-            createdAt = try container.decode(Date.self, forKey: .createdAt)
-            updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+            id = try container.decode(Field.id)
+            status = try container.decode(Field.status)
+            text = try container.decode(Field.text)
+            author = try container.decode(Field.author)
+            objective = try container.decode(Field.objective)
+            epic = try container.decode(Field.epic)
+            createdAt = try container.decode(Field.createdAt)
+            updatedAt = try container.decode(Field.updatedAt)
         }
     }
 }

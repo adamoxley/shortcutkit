@@ -2,23 +2,25 @@ import Foundation
 import ShortcutKit
 import Testing
 
-private enum Colour: String, QueryField, CodingKey {
-    case id, name, hue
+private enum Colour: FieldNamespace {
+    static let id = FieldDescriptor<Colour, Int>("id")
+    static let name = FieldDescriptor<Colour, String>("name")
+    static let hue = FieldDescriptor<Colour, String>("hue")
 }
 
 private struct Swatch: FieldsModel {
     static var fields: Fields<Colour> {
-        [.hue]
+        Fields(Colour.hue)
     }
 
     let id: Int
     let hue: String
 
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Colour.self)
+        let container = try FieldContainer<Colour>(decoder)
 
-        id = try container.decode(Int.self, forKey: .id)
-        hue = try container.decode(String.self, forKey: .hue)
+        id = try container.decode(Colour.id)
+        hue = try container.decode(Colour.hue)
     }
 }
 
@@ -30,9 +32,9 @@ private struct Swatch: FieldsModel {
     }
 
     @Test func aShapeFromFieldsAsksForExactlyThoseWithIDFirst() {
-        let shape = FieldShape<Swatch, Colour>(fields: [.hue, .name])
+        let shape = FieldShape<Swatch, Colour>(fields: Fields(Colour.hue, Colour.name))
 
-        #expect(shape.fields.names == ["id", "name", "hue"])
+        #expect(shape.fields.names == ["id", "hue", "name"])
     }
 
     @Test func allAsksForNoFieldsSoTheAPIReturnsEverything() {

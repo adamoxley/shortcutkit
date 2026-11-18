@@ -3,36 +3,45 @@ import ShortcutKit
 import Testing
 
 @Suite struct FieldsTests {
-    private enum Field: String, QueryField {
-        case id, name, description, owners
-        case epicState = "epic_state"
+    private enum Field: FieldNamespace {
+        static let id = FieldDescriptor<Field, Int>("id")
+        static let name = FieldDescriptor<Field, String>("name")
+        static let description = FieldDescriptor<Field, String?>("description")
+        static let owners = FieldDescriptor<Field, [String]>("owners")
+        static let epicState = FieldDescriptor<Field, String>("epic_state")
     }
 
-    @Test func aSelectionAsksForIDFirstAndTheRestInDeclarationOrder() {
-        let fields: Fields<Field> = [.owners, .name]
+    @Test func aSelectionAsksForIDFirstAndTheRestInTheOrderGiven() {
+        let fields = Fields<Field>(Field.owners, Field.name)
 
-        #expect(fields.names == ["id", "name", "owners"])
-        #expect(fields.queryItem == URLQueryItem(name: "fields", value: "id,name,owners"))
+        #expect(fields.names == ["id", "owners", "name"])
+        #expect(fields.queryItem == URLQueryItem(name: "fields", value: "id,owners,name"))
     }
 
     @Test func idIsAddedWhenNotNamedAndNotRepeatedWhenNamed() {
-        let without: Fields<Field> = [.name]
-        let with: Fields<Field> = [.id, .name]
+        let without = Fields<Field>(Field.name)
+        let with = Fields<Field>(Field.id, Field.name)
 
         #expect(without.names == ["id", "name"])
         #expect(with.names == ["id", "name"])
     }
 
-    @Test func aFieldIsSentUnderTheNameTheAPIUses() {
-        let fields: Fields<Field> = [.epicState]
+    @Test func aFieldNamedTwiceIsSentOnce() {
+        #expect(Fields<Field>(Field.name, Field.name).names == ["id", "name"])
+    }
 
-        #expect(fields.names == ["id", "epic_state"])
+    @Test func aFieldIsSentUnderTheNameTheAPIUses() {
+        #expect(Fields<Field>(Field.epicState).names == ["id", "epic_state"])
+    }
+
+    @Test func fieldsOfDifferentValueTypesCanBeAskedForTogether() {
+        let fields = Fields<Field>(Field.name, Field.description, Field.owners)
+
+        #expect(fields.names == ["id", "name", "description", "owners"])
     }
 
     @Test func anEmptySelectionAsksForOnlyTheID() {
-        let fields = Fields<Field>([])
-
-        #expect(fields.names == ["id"])
+        #expect(Fields<Field>().names == ["id"])
     }
 
     @Test func allLeavesTheParameterOut() {
@@ -40,29 +49,11 @@ import Testing
 
         #expect(fields.names == nil)
         #expect(fields.queryItem == nil)
+        #expect(fields.queryItems.isEmpty)
     }
 
-    @Test func everyFieldOfAnEnumCanBeAskedFor() {
-        let fields = Fields(Field.allCases)
-
-        #expect(fields.names == ["id", "name", "description", "owners", "epic_state"])
-    }
-
-    @Test func addingFieldsGivesAWiderSelection() {
-        let fields = Fields<Field>([.name]).adding(.owners, .epicState)
-
-        #expect(fields.names == ["id", "name", "owners", "epic_state"])
-    }
-
-    @Test func addingToAllStaysAll() {
-        #expect(Fields<Field>.all.adding(.name) == .all)
-    }
-
-    @Test func twoSelectionsOfTheSameFieldsAreEqualWhateverTheOrder() {
-        let first: Fields<Field> = [.name, .owners]
-        let second: Fields<Field> = [.owners, .name]
-
-        #expect(first == second)
-        #expect(first != .all)
+    @Test func twoSelectionsAreEqualWhenTheyAskForTheSameFieldsInTheSameOrder() {
+        #expect(Fields<Field>(Field.name, Field.owners) == Fields<Field>(Field.name, Field.owners))
+        #expect(Fields<Field>(Field.name, Field.owners) != .all)
     }
 }

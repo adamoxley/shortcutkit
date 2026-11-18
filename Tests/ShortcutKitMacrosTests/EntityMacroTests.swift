@@ -24,14 +24,14 @@ import Testing
                     let emailAddress: String?
 
                     static var fields: Fields<Member.Field> {
-                        [.name, .emailAddress]
+                        Fields(Member.Field.name, Member.Field.emailAddress)
                     }
 
                     init(from decoder: any Decoder) throws {
-                        let container = try decoder.container(keyedBy: Member.Field.self)
-                        self.id = try container.decode(Member.ID.self, forKey: .id)
-                        self.name = try container.decode(String.self, forKey: .name)
-                        self.emailAddress = try container.decodeIfPresent(String.self, forKey: .emailAddress)
+                        let container = try FieldContainer<Member.Field>(decoder)
+                        self.id = try container.decode(Member.Field.id)
+                        self.name = try container.decode(Member.Field.name)
+                        self.emailAddress = try container.decode(Member.Field.emailAddress)
                     }
                 }
                 """,
@@ -75,12 +75,12 @@ import Testing
                     let label: String = "x"
 
                     static var fields: Fields<Member.Field> {
-                        []
+                        Fields()
                     }
 
                     init(from decoder: any Decoder) throws {
-                        let container = try decoder.container(keyedBy: Member.Field.self)
-                        self.id = try container.decode(Member.ID.self, forKey: .id)
+                        let container = try FieldContainer<Member.Field>(decoder)
+                        self.id = try container.decode(Member.Field.id)
                     }
                 }
                 """,

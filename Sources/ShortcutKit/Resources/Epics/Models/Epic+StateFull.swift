@@ -37,16 +37,16 @@ extension Epic.State {
         public let updatedAt: Date
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Epic.State.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            description = try container.decode(String.self, forKey: .description)
-            color = try container.decodeIfPresent(String.self, forKey: .color)
-            position = try container.decode(Int.self, forKey: .position)
-            type = try container.decode(Kind.self, forKey: .type)
-            createdAt = try container.decode(Date.self, forKey: .createdAt)
-            updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+            id = try container.decode(Field.id)
+            name = try container.decode(Field.name)
+            description = try container.decode(Field.description)
+            color = try container.decode(Field.color)
+            position = try container.decode(Field.position)
+            type = try container.decode(Field.type)
+            createdAt = try container.decode(Field.createdAt)
+            updatedAt = try container.decode(Field.updatedAt)
         }
     }
 }

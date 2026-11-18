@@ -164,17 +164,17 @@ import Testing
 
 /// A model a consumer defines for itself: it declares its fields and decodes them with the SDK's field enum.
 private struct NamesOnly: FieldsModel {
-    static var fields: Fields<Member.Field> { [.name, .mentionName] }
+    static var fields: Fields<Member.Field> { Fields(Member.Field.name, Member.Field.mentionName) }
 
     let id: Member.ID
     let name: String
     let mentionName: String
 
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Member.Field.self)
+        let container = try FieldContainer<Member.Field>(decoder)
 
-        id = try container.decode(Member.ID.self, forKey: .id)
-        name = try container.decode(String.self, forKey: .name)
-        mentionName = try container.decode(String.self, forKey: .mentionName)
+        id = try container.decode(Member.Field.id)
+        name = try container.decode(Member.Field.name)
+        mentionName = try container.decode(Member.Field.mentionName)
     }
 }

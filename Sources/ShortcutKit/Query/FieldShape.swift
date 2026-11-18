@@ -3,7 +3,7 @@
 /// A resource names its own with a generic alias, such as ``Member/Shape``, and offers the shapes the API supports as
 /// static members, such as `.slim` and `.full`. The result type of the operation follows from the
 /// shape passed, so `client.members(id).get(.full)` returns a ``Member/Full``.
-public struct FieldShape<Model: Identifiable & Decodable & Sendable, Field: QueryField>: Sendable {
+public struct FieldShape<Model: Identifiable & Decodable & Sendable, Field: FieldNamespace>: Sendable {
     package let fields: Fields<Field>
 
     /// A shape that asks for `fields` and decodes the response into `Model`.

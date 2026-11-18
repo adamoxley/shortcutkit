@@ -9,7 +9,7 @@ extension Epic {
     /// out fails to decode, and so does the page that holds it.
     public struct Slim: FieldsModel, Hashable {
         public static var fields: Fields<Epic.Field> {
-            [.name, .appURL, .uri]
+            Fields(Field.name, Field.appURL, Field.uri)
         }
 
         /// The epic's identifier.
@@ -32,12 +32,12 @@ extension Epic {
         }
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Epic.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            appURL = try container.decode(URL.self, forKey: .appURL)
-            uri = try container.decode(URL.self, forKey: .uri)
+            id = try container.decode(Field.id)
+            name = try container.decode(Field.name)
+            appURL = try container.decode(Field.appURL)
+            uri = try container.decode(Field.uri)
         }
     }
 }

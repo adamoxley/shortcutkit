@@ -68,8 +68,8 @@ import Testing
     }
 
     @Test func aFieldIsSentUnderTheNameTheAPIUses() {
-        let fields: Fields<Member.Field> = [.disabled, .emailAddress]
+        let fields = Fields(Member.Field.disabled, Member.Field.emailAddress)
 
-        #expect(fields.names == ["id", "email_address", "disabled"])
+        #expect(fields.names == ["id", "disabled", "email_address"])
     }
 }

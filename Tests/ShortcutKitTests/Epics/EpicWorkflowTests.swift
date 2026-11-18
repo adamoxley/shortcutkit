@@ -168,29 +168,29 @@ import Testing
 }
 
 private struct WorkflowDates: FieldsModel {
-    static var fields: Fields<Epic.Workflow.Field> { [.updatedAt] }
+    static var fields: Fields<Epic.Workflow.Field> { Fields(Epic.Workflow.Field.updatedAt) }
 
     let id: Epic.Workflow.ID
     let updatedAt: Date
 
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Epic.Workflow.Field.self)
+        let container = try FieldContainer<Epic.Workflow.Field>(decoder)
 
-        id = try container.decode(Epic.Workflow.ID.self, forKey: .id)
-        updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        id = try container.decode(Epic.Workflow.Field.id)
+        updatedAt = try container.decode(Epic.Workflow.Field.updatedAt)
     }
 }
 
 private struct StatePosition: FieldsModel {
-    static var fields: Fields<Epic.State.Field> { [.position] }
+    static var fields: Fields<Epic.State.Field> { Fields(Epic.State.Field.position) }
 
     let id: Epic.State.ID
     let position: Int
 
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Epic.State.Field.self)
+        let container = try FieldContainer<Epic.State.Field>(decoder)
 
-        id = try container.decode(Epic.State.ID.self, forKey: .id)
-        position = try container.decode(Int.self, forKey: .position)
+        id = try container.decode(Epic.State.Field.id)
+        position = try container.decode(Epic.State.Field.position)
     }
 }

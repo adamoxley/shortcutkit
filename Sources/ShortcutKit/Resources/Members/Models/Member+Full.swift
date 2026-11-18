@@ -44,18 +44,18 @@ extension Member {
         public let teams: EmbeddedList<Team.Slim>
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Member.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            mentionName = try container.decode(String.self, forKey: .mentionName)
-            emailAddress = try container.decodeIfPresent(String.self, forKey: .emailAddress)
-            role = try container.decode(Role.self, forKey: .role)
-            disabled = try container.decode(Bool.self, forKey: .disabled)
-            createdAt = try container.decode(Date.self, forKey: .createdAt)
-            updatedAt = try container.decode(Date.self, forKey: .updatedAt)
-            uri = try container.decode(URL.self, forKey: .uri)
-            teams = try container.decode(EmbeddedList<Team.Slim>.self, forKey: .teams)
+            id = try container.decode(Field.id)
+            name = try container.decode(Field.name)
+            mentionName = try container.decode(Field.mentionName)
+            emailAddress = try container.decode(Field.emailAddress)
+            role = try container.decode(Field.role)
+            disabled = try container.decode(Field.disabled)
+            createdAt = try container.decode(Field.createdAt)
+            updatedAt = try container.decode(Field.updatedAt)
+            uri = try container.decode(Field.uri)
+            teams = try container.decode(Field.teams)
         }
     }
 }

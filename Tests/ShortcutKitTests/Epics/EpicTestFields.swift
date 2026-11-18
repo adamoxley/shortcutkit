@@ -45,3 +45,10 @@ struct EpicDetail {
     let labels: EmbeddedList<Label.Slim>?
     let teams: EmbeddedList<Team.Slim>?
 }
+
+/// Just an epic's name, for a test that needs a model that fails only because an item has no `id`.
+@Entity(Epic.Field.self)
+struct EpicName {
+    let id: Epic.ID
+    let name: String
+}

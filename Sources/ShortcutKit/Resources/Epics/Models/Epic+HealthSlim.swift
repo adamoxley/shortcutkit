@@ -10,7 +10,7 @@ extension Epic.Health {
     /// leaves one out fails to decode, and so does the epic or page that holds it.
     public struct Slim: FieldsModel, Hashable {
         public static var fields: Fields<Epic.Health.Field> {
-            [.status, .createdAt, .updatedAt]
+            Fields(Field.status, Field.createdAt, Field.updatedAt)
         }
 
         /// The update's identifier.
@@ -33,12 +33,12 @@ extension Epic.Health {
         }
 
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: Field.self)
+            let container = try FieldContainer<Field>(decoder)
 
-            id = try container.decode(Epic.Health.ID.self, forKey: .id)
-            status = try container.decode(Status.self, forKey: .status)
-            createdAt = try container.decode(Date.self, forKey: .createdAt)
-            updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+            id = try container.decode(Field.id)
+            status = try container.decode(Field.status)
+            createdAt = try container.decode(Field.createdAt)
+            updatedAt = try container.decode(Field.updatedAt)
         }
     }
 }

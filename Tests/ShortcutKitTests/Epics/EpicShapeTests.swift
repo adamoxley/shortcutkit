@@ -173,17 +173,17 @@ import Testing
 
 /// A model a consumer defines for itself: it declares its fields and decodes them with the SDK's field enum.
 private struct NameAndDeadline: FieldsModel {
-    static var fields: Fields<Epic.Field> { [.name, .deadline] }
+    static var fields: Fields<Epic.Field> { Fields(Epic.Field.name, Epic.Field.deadline) }
 
     let id: Epic.ID
     let name: String
     let deadline: Date?
 
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: Epic.Field.self)
+        let container = try FieldContainer<Epic.Field>(decoder)
 
-        id = try container.decode(Epic.ID.self, forKey: .id)
-        name = try container.decode(String.self, forKey: .name)
-        deadline = try container.decodeIfPresent(Date.self, forKey: .deadline)
+        id = try container.decode(Epic.Field.id)
+        name = try container.decode(Epic.Field.name)
+        deadline = try container.decode(Epic.Field.deadline)
     }
 }

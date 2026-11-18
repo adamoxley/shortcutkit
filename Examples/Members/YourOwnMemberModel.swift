@@ -3,8 +3,8 @@ import ShortcutKit
 
 /// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and a
 /// decoder that reads each one. A property is a field of the resource, so a name that isn't a `Member.Field` doesn't
-/// compile. An optional property reads `nil` when the API leaves the field out or sends null, and any other property
-/// throws when the field is missing. It must have an `id` of type `Member.ID`, which every request asks for.
+/// compile. Its type is the field's type, so `emailAddress` is a `String?` because the API allows it to be null, and
+/// declaring it as a `String` doesn't compile. It must have an `id` of type `Member.ID`, which every request asks for.
 @Entity(Member.Field.self)
 struct MemberContact {
     let id: Member.ID
