@@ -36,7 +36,7 @@ import Testing
         )
     }
 
-    @Test func fullHoldsNonOptionalValuesAndLeavesTheFieldsParameterOut() async throws {
+    @Test func fullHoldsNonOptionalValuesAndAsksForEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.list", in: .module))
 
@@ -50,7 +50,8 @@ import Testing
         #expect(page.items[1].text == nil)
         #expect(page.items[1].objective == nil)
         #expect(page.items[1].epic == nil)
-        expectRequest(transport.requests.first, query: [:])
+        expectRequest(
+            transport.requests.first, query: ["fields": "id,status,text,author,objective,epic,created_at,updated_at"])
     }
 
     @Test func fullFailsWhenTheResponseLeavesOutAField() async throws {
@@ -182,7 +183,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/epics/101/epic-healths/00000000-0000-4000-8000-000000000a01",
-            query: [:]
+            query: ["fields": "id,status,text,author,objective,epic,created_at,updated_at"]
         )
     }
 
@@ -239,7 +240,8 @@ import Testing
 
         #expect(update.text == "Back on schedule.")
         #expect(update.author.name == "Ada Example")
-        expectRequest(transport.requests.first, query: [:])
+        expectRequest(
+            transport.requests.first, query: ["fields": "id,status,text,author,objective,epic,created_at,updated_at"])
     }
 
     @Test func anUpdateWithNoTextLeavesTheTextKeyOut() async throws {

@@ -17,7 +17,7 @@ extension FieldShape where Model == Member.Slim, Field == Member.Field {
 }
 
 extension FieldShape where Model == Member.Full, Field == Member.Field {
-    /// Every field. The request leaves `fields` out, so the API returns all of them.
+    /// Every field. The request names all of them in `fields`.
     public static var full: Self {
         Self(Member.Full.self)
     }

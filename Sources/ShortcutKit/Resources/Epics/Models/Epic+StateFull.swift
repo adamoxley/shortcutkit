@@ -6,12 +6,9 @@ extension Epic.State {
     /// The V4 spec marks `color` nullable, so it is the only optional property. A response that leaves any other field
     /// out fails to decode. Its ``type`` is unknown-safe.
     ///
-    /// The request leaves `fields` out, so the API returns every field.
-    public struct Full: FieldsModel, Equatable {
-        public static var fields: Fields<Epic.State.Field> {
-            .all
-        }
-
+    /// The request names every field in ``Epic/State/Field``.
+    @Entity(Epic.State.Field.self)
+    public struct Full: Equatable {
         /// The state's identifier.
         public let id: Epic.State.ID
 
@@ -35,18 +32,5 @@ extension Epic.State {
 
         /// When the state last changed.
         public let updatedAt: Date
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            name = try container.decode(Field.name)
-            description = try container.decode(Field.description)
-            color = try container.decode(Field.color)
-            position = try container.decode(Field.position)
-            type = try container.decode(Field.type)
-            createdAt = try container.decode(Field.createdAt)
-            updatedAt = try container.decode(Field.updatedAt)
-        }
     }
 }

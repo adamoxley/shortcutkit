@@ -8,11 +8,8 @@ extension Epic.State {
     ///
     /// The V4 spec requires every one of these on `EpicStateSlim`, so they are read strictly. A slim state that leaves
     /// one out fails to decode, and so does the epic or page that holds it.
-    public struct Slim: FieldsModel, Hashable {
-        public static var fields: Fields<Epic.State.Field> {
-            Fields(Field.name, Field.type)
-        }
-
+    @Entity(Epic.State.Field.self)
+    public struct Slim: Hashable {
         /// The state's identifier.
         public let id: Epic.State.ID
 
@@ -26,14 +23,6 @@ extension Epic.State {
             self.id = id
             self.name = name
             self.type = type
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            name = try container.decode(Field.name)
-            type = try container.decode(Field.type)
         }
     }
 }

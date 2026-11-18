@@ -54,13 +54,18 @@ import Testing
             transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name,app_url,uri"])
     }
 
-    @Test func allLeavesTheFieldsParameterOutSoTheAPIReturnsEveryField() async throws {
+    @Test func allAsksForEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
         _ = try await testClient(transport).epics(Epic.ID(101)).get(.full)
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/epics/101", query: [:])
+        expectRequest(
+            transport.requests.first, path: "/api/v4/acme/epics/101",
+            query: [
+                "fields":
+                    everyEpicField
+            ])
     }
 
     @Test func aMissingEpicMapsToNotFound() async throws {

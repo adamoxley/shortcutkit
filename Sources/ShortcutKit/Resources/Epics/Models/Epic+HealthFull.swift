@@ -6,12 +6,9 @@ extension Epic.Health {
     /// The V4 spec marks `text`, `objective` and `epic` nullable, so they are the only optional properties. A response
     /// that leaves any other field out fails to decode.
     ///
-    /// The request leaves `fields` out, so the API returns every field.
-    public struct Full: FieldsModel, Equatable {
-        public static var fields: Fields<Epic.Health.Field> {
-            .all
-        }
-
+    /// The request names every field in ``Epic/Health/Field``.
+    @Entity(Epic.Health.Field.self)
+    public struct Full: Equatable {
         /// The update's identifier.
         public let id: Epic.Health.ID
 
@@ -35,18 +32,5 @@ extension Epic.Health {
 
         /// When the update was last changed.
         public let updatedAt: Date
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            status = try container.decode(Field.status)
-            text = try container.decode(Field.text)
-            author = try container.decode(Field.author)
-            objective = try container.decode(Field.objective)
-            epic = try container.decode(Field.epic)
-            createdAt = try container.decode(Field.createdAt)
-            updatedAt = try container.decode(Field.updatedAt)
-        }
     }
 }

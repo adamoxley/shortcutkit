@@ -24,7 +24,7 @@ import Testing
     /// nullable, and leaving `fields` out returns all of them.
     /// Observed: a live workspace returned every property on its only member, so a member with no email was not seen.
     /// Discrepancy: the fixture is written from the spec shape and not recorded.
-    @Test func fullHoldsNonOptionalValuesAndLeavesTheFieldsParameterOut() async throws {
+    @Test func fullHoldsNonOptionalValuesAndAsksForEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
@@ -40,7 +40,9 @@ import Testing
         #expect(createdAt.timeIntervalSince1970 > 0)
         #expect(teams.first?.name == "Platform")
         #expect(member.emailAddress == "ada@example.test")
-        expectRequest(transport.requests.first, query: [:])
+        expectRequest(
+            transport.requests.first,
+            query: ["fields": "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams"])
     }
 
     @Test func fullFailsWhenTheResponseLeavesOutAField() async throws {
@@ -158,7 +160,11 @@ import Testing
 
     @Test func theBuiltInModelsDeclareTheirFields() {
         #expect(Member.Slim.fields.names == ["id", "name", "uri"])
-        #expect(Member.Full.fields.names == nil)
+        #expect(
+            Member.Full.fields.names
+                == "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams".split(
+                    separator: ","
+                ).map(String.init))
     }
 }
 

@@ -29,7 +29,8 @@ import Testing
         #expect(workflow.epicStates.items[1].color == nil)
         #expect(workflow.epicStates.items[2].type == .unknown("paused"))
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow", query: [:])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow",
+            query: ["fields": "id,default_epic_state,epic_states,created_at,updated_at"])
     }
 
     @Test func theWorkflowFailsWhenTheResponseLeavesOutAField() async throws {
@@ -84,7 +85,7 @@ import Testing
             query: ["fields": slimStateFields])
     }
 
-    @Test func aFullStateHoldsNonOptionalValuesAndLeavesTheFieldsParameterOut() async throws {
+    @Test func aFullStateHoldsNonOptionalValuesAndAsksForEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/states.first-page", in: .module))
 
@@ -94,7 +95,9 @@ import Testing
         #expect(position == 1)
         #expect(page.items[0].color == "#cccccc")
         #expect(page.items[1].color == nil)
-        expectRequest(transport.requests.first, query: [:])
+        expectRequest(
+            transport.requests.first, query: ["fields": "id,name,description,color,position,type,created_at,updated_at"]
+        )
     }
 
     @Test func aSlimStateFailsWhenTheResponseLeavesOutAField() async throws {

@@ -7,11 +7,8 @@ extension Epic {
     ///
     /// The V4 spec requires every one of these on `EpicSlim`, so they are read strictly. A slim epic that leaves one
     /// out fails to decode, and so does the page that holds it.
-    public struct Slim: FieldsModel, Hashable {
-        public static var fields: Fields<Epic.Field> {
-            Fields(Field.name, Field.appURL, Field.uri)
-        }
-
+    @Entity(Epic.Field.self)
+    public struct Slim: Hashable {
         /// The epic's identifier.
         public let id: Epic.ID
 
@@ -29,15 +26,6 @@ extension Epic {
             self.name = name
             self.appURL = appURL
             self.uri = uri
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            name = try container.decode(Field.name)
-            appURL = try container.decode(Field.appURL)
-            uri = try container.decode(Field.uri)
         }
     }
 }

@@ -7,13 +7,10 @@ extension Epic {
     /// `completedAtOverride`, `deadline`, `externalID`, `plannedStartDate`, `requester`, `startedAt` and
     /// `startedAtOverride`. A response that leaves any other field out fails to decode.
     ///
-    /// The request leaves `fields` out, so the API returns every field. The ones ``Epic/Field`` does not name, such as
-    /// `entity_type`, are ignored. The embedded lists hold the first few items only: read a list's total for the count.
-    public struct Full: FieldsModel, Equatable {
-        public static var fields: Fields<Epic.Field> {
-            .all
-        }
-
+    /// The request names every field in ``Epic/Field``, so the API leaves out any field that is not in it, such as
+    /// `entity_type`. The embedded lists hold the first few items only: read a list's total for the count.
+    @Entity(Epic.Field.self)
+    public struct Full: Equatable {
         /// The epic's identifier.
         public let id: Epic.ID
 
@@ -100,39 +97,5 @@ extension Epic {
 
         /// The teams mentioned in the epic.
         public let mentionedTeams: EmbeddedList<Team.Slim>
-
-        public init(from decoder: any Decoder) throws {
-            let container = try FieldContainer<Field>(decoder)
-
-            id = try container.decode(Field.id)
-            name = try container.decode(Field.name)
-            description = try container.decode(Field.description)
-            epicState = try container.decode(Field.epicState)
-            healths = try container.decode(Field.healths)
-            stories = try container.decode(Field.stories)
-            owners = try container.decode(Field.owners)
-            followers = try container.decode(Field.followers)
-            comments = try container.decode(Field.comments)
-            objectives = try container.decode(Field.objectives)
-            updatedAt = try container.decode(Field.updatedAt)
-            completedAt = try container.decode(Field.completedAt)
-            appURL = try container.decode(Field.appURL)
-            archived = try container.decode(Field.archived)
-            started = try container.decode(Field.started)
-            completed = try container.decode(Field.completed)
-            deadline = try container.decode(Field.deadline)
-            plannedStartDate = try container.decode(Field.plannedStartDate)
-            startedAt = try container.decode(Field.startedAt)
-            requester = try container.decode(Field.requester)
-            labels = try container.decode(Field.labels)
-            teams = try container.decode(Field.teams)
-            uri = try container.decode(Field.uri)
-            externalID = try container.decode(Field.externalID)
-            createdAt = try container.decode(Field.createdAt)
-            startedAtOverride = try container.decode(Field.startedAtOverride)
-            completedAtOverride = try container.decode(Field.completedAtOverride)
-            mentionedMembers = try container.decode(Field.mentionedMembers)
-            mentionedTeams = try container.decode(Field.mentionedTeams)
-        }
     }
 }

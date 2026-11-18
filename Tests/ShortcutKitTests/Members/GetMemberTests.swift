@@ -57,13 +57,15 @@ import Testing
         expectRequest(transport.requests.first, query: ["fields": "id,name,uri"])
     }
 
-    @Test func allLeavesTheFieldsParameterOut() async throws {
+    @Test func allAsksForEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
         _ = try await testClient(transport).members(id).get(.full)
 
-        expectRequest(transport.requests.first, query: [:])
+        expectRequest(
+            transport.requests.first,
+            query: ["fields": "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams"])
     }
 
     @Test func aMissingMemberMapsToNotFound() async throws {

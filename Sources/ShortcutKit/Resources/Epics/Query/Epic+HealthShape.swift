@@ -17,7 +17,7 @@ extension FieldShape where Model == Epic.Health.Slim, Field == Epic.Health.Field
 }
 
 extension FieldShape where Model == Epic.Health.Full, Field == Epic.Health.Field {
-    /// Every field. The request leaves `fields` out, so the API returns all of them.
+    /// Every field. The request names all of them in `fields`.
     public static var full: Self {
         Self(Epic.Health.Full.self)
     }

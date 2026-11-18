@@ -23,7 +23,7 @@ import Testing
 
     /// Spec: `Epic` declares no required fields, but all but eight are not nullable, and leaving `fields` out returns
     /// all of them.
-    @Test func fullHoldsNonOptionalValuesAndLeavesTheFieldsParameterOut() async throws {
+    @Test func fullHoldsNonOptionalValuesAndAsksForEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
@@ -43,7 +43,12 @@ import Testing
         #expect(epic.epicState.type == .started)
         #expect(epic.deadline == nil)
         #expect(epic.requester == nil)
-        expectRequest(transport.requests.first, query: [:])
+        expectRequest(
+            transport.requests.first,
+            query: [
+                "fields":
+                    everyEpicField
+            ])
     }
 
     @Test func fullFailsWhenTheResponseLeavesOutAField() async throws {
@@ -133,7 +138,12 @@ import Testing
         #expect(full.started == true)
         #expect(mine.name == "Launch the new onboarding")
         expectRequest(transport.requests[0], query: ["fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: [:])
+        expectRequest(
+            transport.requests[1],
+            query: [
+                "fields":
+                    everyEpicField
+            ])
         expectRequest(transport.requests[2], query: ["fields": "id,name,deadline"])
     }
 
@@ -153,7 +163,10 @@ import Testing
 
     @Test func theBuiltInModelsDeclareTheirFields() {
         #expect(Epic.Slim.fields.names == ["id", "name", "app_url", "uri"])
-        #expect(Epic.Full.fields.names == nil)
+        #expect(
+            Epic.Full.fields.names
+                == everyEpicField
+                .split(separator: ",").map(String.init))
     }
 
     private func scriptedPages() -> MockTransport {
