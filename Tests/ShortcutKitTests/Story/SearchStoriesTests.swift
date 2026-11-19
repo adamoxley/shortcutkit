@@ -12,7 +12,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
         let page = try await testClient(transport).stories.search(
-            Story.Search(.owner("adam"), .progress(.started)), limit: 25)
+            .owner("adam"), .progress(.started), limit: 25)
 
         expectRequest(
             transport.requests.first,
@@ -51,7 +51,7 @@ import Testing
             reply: try .fixture("stories/search.page-3", in: .module))
 
         var ids: [Int] = []
-        for try await story in testClient(transport).stories.all(matching: Story.Search(.raw("label:launch")), limit: 1) {
+        for try await story in testClient(transport).stories.all(matching: [.raw("label:launch")], limit: 1) {
             ids.append(story.id.rawValue)
         }
 
@@ -68,22 +68,73 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
-        let page = try await testClient(transport).stories.search(Story.Search(.owner("adam")), SearchedStory.self)
+        let page = try await testClient(transport).stories.search([.owner("adam")], SearchedStory.self)
 
         expectRequest(transport.requests.first, query: ["query": "owner:adam", "fields": "id,name"])
         #expect(page.items.first?.name == "Story 6001")
     }
 
-    @Test func buildingASearchSendsNothingAndLeavesTheOriginalUnchanged() {
+    @Test func filtersKeptInAnArrayAreSentAsWritten() async throws {
         let transport = MockTransport()
-        _ = testClient(transport)
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+        let filters: [Story.SearchFilter] = [.owner("adam"), .progress(.done)]
 
-        let owned = Story.Search(.owner("adam"))
-        let started = owned.and(.progress(.started))
+        _ = try await testClient(transport).stories.search(filters)
 
-        #expect(owned.filters == [.owner("adam")])
-        #expect(started.filters == [.owner("adam"), .progress(.started)])
+        expectRequest(
+            transport.requests.first, query: ["query": "owner:adam is:done", "fields": "id,name,app_url,uri"])
+    }
+
+    @Test func aFilterCanBeNegatedAndNegatingItAgainGivesTheOriginalBack() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+
+        _ = try await testClient(transport).stories.search(
+            .not(.progress(.started)), .not(.not(.owner("adam"))), .not(.raw("has:comment")))
+
+        expectRequest(
+            transport.requests.first,
+            query: ["query": "-is:started owner:adam -has:comment", "fields": "id,name,app_url,uri"])
+    }
+
+    @Test func freeTextIsSentAsAQuotedPhraseSoItCannotAddAnOperator() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+
+        _ = try await testClient(transport).stories.search(.text("welcome owner:bob"))
+
+        expectRequest(
+            transport.requests.first,
+            query: ["query": "\"welcome owner:bob\"", "fields": "id,name,app_url,uri"])
+    }
+
+    @Test(arguments: [("", "free text must not be empty"), ("say \"hi\"", "must not contain a double quote")])
+    func freeTextThatCannotBeSentThrowsBeforeAnythingIsSent(words: String, reason: String) async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)
+        ) {
+            _ = try await testClient(transport).stories.search(.text(words))
+        }
+
         #expect(transport.requests.isEmpty)
+    }
+
+    /// The SDK sends a raw filter as written and does not read it, so the one thing it checks is that it is not empty.
+    @Test func aRawFilterIsSentAsWrittenNextToTypedFilters() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+
+        _ = try await testClient(transport).stories.search(.owner("adam"), .raw("label:\"in review\""))
+
+        expectRequest(
+            transport.requests.first,
+            query: ["query": "owner:adam label:\"in review\"", "fields": "id,name,app_url,uri"])
+    }
+
+    @Test func theFilterListsTheOperatorsItAccepts() {
+        #expect(Story.SearchFilter.operators == ["owner", "progress", "completed"])
     }
 
     @Test func aSearchWithNoFiltersThrowsBeforeAnythingIsSent() async throws {
@@ -93,7 +144,7 @@ import Testing
             throws: ShortcutError.validation(
                 fields: [.init(name: "query", reason: "a search needs at least one filter")], response: nil)
         ) {
-            _ = try await testClient(transport).stories.search(Story.Search())
+            _ = try await testClient(transport).stories.search()
         }
 
         #expect(transport.requests.isEmpty)
@@ -111,7 +162,7 @@ import Testing
                         reason: "an owner's mention name must not be empty or contain whitespace")
                 ], response: nil)
         ) {
-            _ = try await testClient(transport).stories.search(Story.Search(.owner(mention)))
+            _ = try await testClient(transport).stories.search(.owner(mention))
         }
 
         #expect(transport.requests.isEmpty)
@@ -124,7 +175,7 @@ import Testing
             throws: ShortcutError.validation(
                 fields: [.init(name: "query[1]", reason: "a raw filter must not be empty")], response: nil)
         ) {
-            _ = try await testClient(transport).stories.search(Story.Search(.progress(.started), .raw("")))
+            _ = try await testClient(transport).stories.search(.progress(.started), .raw(""))
         }
 
         #expect(transport.requests.isEmpty)
@@ -138,7 +189,7 @@ import Testing
             throws: ShortcutError.validation(
                 fields: [.init(name: "limit", reason: "must be between 1 and 100")], response: nil)
         ) {
-            _ = try await testClient(transport).stories.search(Story.Search(.owner("adam")), limit: limit)
+            _ = try await testClient(transport).stories.search(.owner("adam"), limit: limit)
         }
 
         #expect(transport.requests.isEmpty)
@@ -148,15 +199,16 @@ import Testing
         let transport = MockTransport()
 
         await #expect(throws: ShortcutError.self) {
-            for try await _ in testClient(transport).stories.all(matching: Story.Search()) {}
+            for try await _ in testClient(transport).stories.all(matching: []) {}
         }
 
         #expect(transport.requests.isEmpty)
     }
 
     @Test(arguments: [
-        (Story.Filter.progress(.started), "is:started"),
+        (Story.SearchFilter.progress(.started), "is:started"),
         (.progress(.unstarted), "is:unstarted"),
+        (.progress(.done), "is:done"),
         (.owner("adam"), "owner:adam"),
         (.completed(.from(CalendarDay(year: 2026, month: 1, day: 5))), "completed:2026-01-05..*"),
         (.completed(.through(CalendarDay(year: 2026, month: 12, day: 31))), "completed:*..2026-12-31"),
@@ -165,11 +217,11 @@ import Testing
             "completed:2026-01-05..2026-02-01"
         ),
     ])
-    func eachFilterRendersItsOperator(filter: Story.Filter, operator: String) async throws {
+    func eachFilterRendersItsOperator(filter: Story.SearchFilter, operator: String) async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
-        _ = try await testClient(transport).stories.search(Story.Search(filter))
+        _ = try await testClient(transport).stories.search(filter)
 
         expectRequest(transport.requests.first, query: ["query": `operator`, "fields": "id,name,app_url,uri"])
     }
@@ -184,9 +236,9 @@ import Testing
         utc.timeZone = try #require(TimeZone(identifier: "UTC"))
         let since = CalendarDay(Date(timeIntervalSince1970: 1_762_300_800), in: utc)  // 2025-11-05T00:00:00Z
 
-        let started = Story.Search(.owner("adam"), .progress(.started))
-        let unstarted = Story.Search(.owner("adam"), .progress(.unstarted))
-        let completed = Story.Search(.owner("adam"), .completed(.from(since)))
+        let started: [Story.SearchFilter] = [.owner("adam"), .progress(.started)]
+        let unstarted: [Story.SearchFilter] = [.owner("adam"), .progress(.unstarted)]
+        let completed: [Story.SearchFilter] = [.owner("adam"), .completed(.from(since))]
 
         for search in [started, unstarted, completed] {
             _ = try await testClient(transport).stories.search(search, DashboardCard.self, limit: 100)

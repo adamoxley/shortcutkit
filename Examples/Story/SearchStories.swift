@@ -2,9 +2,10 @@ import Foundation
 import ShortcutKit
 
 /// Finds the stories a member owns that have been started. Each filter renders to its search operator, here
-/// `owner:adam is:started`, so you never write the operator yourself. Building the search sends nothing.
+/// `owner:adam is:started`, so you never write the operator yourself. A story search accepts only the operators
+/// `Story.SearchFilter` has, so one it doesn't support, such as `.requester`, doesn't compile.
 func printAMembersStartedStories(mention: String, with client: ShortcutClient) async throws {
-    let search = Story.Search(.owner(mention), .progress(.started))
+    let search: [Story.SearchFilter] = [.owner(mention), .progress(.started)]
 
     for try await story in client.stories.all(matching: search) {
         print("#\(story.id)  \(story.name)")
@@ -18,9 +19,8 @@ func printStoriesCompletedThisWeek(with client: ShortcutClient) async throws {
     calendar.timeZone = TimeZone(identifier: "Europe/London") ?? .current
 
     let weekAgo = calendar.date(byAdding: .day, value: -7, to: .now) ?? .now
-    let search = Story.Search(.completed(.from(CalendarDay(weekAgo, in: calendar))))
-
-    let page = try await client.stories.search(search, .full, limit: 50)
+    let page = try await client.stories.search(
+        [.completed(.from(CalendarDay(weekAgo, in: calendar)))], .full, limit: 50)
 
     for story in page.items {
         print("#\(story.id)  \(story.name)  [\(story.workflowState.name)]")
@@ -28,11 +28,11 @@ func printStoriesCompletedThisWeek(with client: ShortcutClient) async throws {
 }
 
 /// Filters combine with AND, so one search cannot ask for "started or recently completed". Run two and combine what
-/// they return. `.and(_:)` makes a new search and leaves the original as it was.
+/// they return. A search is an array of filters, so one is built from another with `+`.
 func printStartedAndRecentlyCompleted(mention: String, with client: ShortcutClient) async throws {
-    let mine = Story.Search(.owner(mention))
-    let started = mine.and(.progress(.started))
-    let completed = mine.and(.completed(.from(CalendarDay(year: 2026, month: 11, day: 1))))
+    let mine: [Story.SearchFilter] = [.owner(mention)]
+    let started = mine + [.progress(.started)]
+    let completed = mine + [.completed(.from(CalendarDay(year: 2026, month: 11, day: 1)))]
 
     for search in [started, completed] {
         for try await story in client.stories.all(matching: search) {
@@ -41,18 +41,25 @@ func printStartedAndRecentlyCompleted(mention: String, with client: ShortcutClie
     }
 }
 
-/// Uses an operator the SDK doesn't model. A raw filter is added to the query as written. It is unverified and
-/// unsupported: the SDK doesn't read it, and an empty one throws `.validation` before anything is sent.
-func printStoriesWithALabel(_ label: String, with client: ShortcutClient) async throws {
-    let search = Story.Search(.raw("label:\"\(label)\""))
+/// Negates a filter, and searches free text. `.text` is sent as a quoted phrase, so it can't add an operator.
+func printStoriesNotStartedThatMentionAnEmail(with client: ShortcutClient) async throws {
+    let page = try await client.stories.search(.not(.progress(.started)), .text("welcome email"))
 
-    for try await story in client.stories.all(matching: search) {
+    for story in page.items {
+        print("#\(story.id)  \(story.name)")
+    }
+}
+
+/// Uses an operator the SDK doesn't model. A raw filter is added to the query as written, and the SDK doesn't read
+/// it, so Shortcut's search operator documentation is the reference. An empty one throws `.validation`.
+func printStoriesWithALabel(_ label: String, with client: ShortcutClient) async throws {
+    for try await story in client.stories.all(matching: [.raw("label:\"\(label)\"")]) {
         print("#\(story.id)  \(story.name)")
     }
 }
 
 /// Pages by hand. A later page takes only the cursor, because it already stands for the search and the limit.
-func printASearchAPageAtATime(_ search: Story.Search, with client: ShortcutClient) async throws {
+func printASearchAPageAtATime(_ search: [Story.SearchFilter], with client: ShortcutClient) async throws {
     var page = try await client.stories.search(search, limit: 25)
 
     while true {
