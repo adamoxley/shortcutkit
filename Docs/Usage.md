@@ -186,6 +186,6 @@ The observer callback may run on any thread. If it updates UI state, hand that w
 
 ## Examples
 
-Runnable, commented [member examples](../Examples/Members) cover `whoami`, listing, getting one member, shapes and your
+Runnable, commented [member examples](../Examples/Member) cover `whoami`, listing, getting one member, shapes and your
 own models.
 
