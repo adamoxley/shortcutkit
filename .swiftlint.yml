@@ -144,16 +144,16 @@ custom_rules:
     message: "A file in Requests/ is named for the request it holds, such as GetEpicRequest.swift."
     severity: error
 
-  members_files_are_grouped_by_role:
-    name: "Members folder layout"
-    included: ".*/Sources/ShortcutKit/Resources/Members/(?!(?:Member|Members)\\.swift$)[^/]+\\.swift$"
+  member_files_are_grouped_by_role:
+    name: "Member folder layout"
+    included: ".*/Sources/ShortcutKit/Resources/Member/(?!(?:Member|Members)\\.swift$)[^/]+\\.swift$"
     regex: "\\A[\\s\\S]"
-    message: "Resources/Members/ holds Member.swift, Members.swift and the Models, Query and Requests folders. Put this file in one of them."
+    message: "Resources/Member/ holds Member.swift, Members.swift and the Models, Query and Requests folders. Put this file in one of them."
     severity: error
 
-  epics_files_are_grouped_by_role:
-    name: "Epics folder layout"
-    included: ".*/Sources/ShortcutKit/Resources/Epics/(?!(?:Epic|Epics|Epics\\+[A-Za-z]+)\\.swift$)[^/]+\\.swift$"
+  epic_files_are_grouped_by_role:
+    name: "Epic folder layout"
+    included: ".*/Sources/ShortcutKit/Resources/Epic/(?!(?:Epic|Epics|Epics\\+[A-Za-z]+)\\.swift$)[^/]+\\.swift$"
     regex: "\\A[\\s\\S]"
-    message: "Resources/Epics/ holds Epic.swift, Epics.swift, an Epics+<Area>.swift file for the operations of a part of an epic, and the Models, Query, Body and Requests folders. Put this file in one of them."
+    message: "Resources/Epic/ holds Epic.swift, Epics.swift, an Epics+<Area>.swift file for the operations of a part of an epic, and the Models, Query, Body and Requests folders. Put this file in one of them."
     severity: error
