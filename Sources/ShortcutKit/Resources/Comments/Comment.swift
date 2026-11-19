@@ -11,7 +11,8 @@ public enum Comment {
     ///
     /// The V4 spec requires every field of `CommentSlim` but allows null for `id`, `text`, `app_url` and `uri`, which
     /// is how a deleted comment arrives. Those four are optional, and `deleted` is not.
-    public struct Slim: Decodable, Sendable, Hashable {
+    @Entity(Comment.Field.self)
+    public struct Slim: Hashable {
         /// The comment's identifier, or `nil` when the comment was deleted.
         public let id: Comment.ID?
 
@@ -33,22 +34,6 @@ public enum Comment {
             self.deleted = deleted
             self.appURL = appURL
             self.uri = uri
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case id, text, uri
-            case deleted = "deleted"
-            case appURL = "app_url"
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-
-            id = try container.decodeIfPresent(Comment.ID.self, forKey: .id)
-            text = try container.decodeIfPresent(String.self, forKey: .text)
-            deleted = try container.decode(Bool.self, forKey: .deleted)
-            appURL = try container.decodeIfPresent(URL.self, forKey: .appURL)
-            uri = try container.decodeIfPresent(URL.self, forKey: .uri)
         }
     }
 }
