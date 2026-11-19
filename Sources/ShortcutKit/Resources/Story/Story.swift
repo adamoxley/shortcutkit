@@ -6,7 +6,7 @@ public enum Story {
     public typealias ID = Identifier<Story, Int>
 
     /// What kind of work a story is, from the spec's `story_type`.
-    public enum Kind: String, Hashable, Sendable, Decodable {
+    public enum Kind: String, Hashable, Sendable, Codable {
         case feature
         case bug
         case chore
