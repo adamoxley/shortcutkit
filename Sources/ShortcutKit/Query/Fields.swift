@@ -22,11 +22,11 @@ public struct Fields<Field: FieldNamespace>: Sendable, Hashable {
     }
 
     /// - Parameter fields: The fields to ask for. `id` is always added.
-    public init<each Value>(_ fields: repeat FieldDescriptor<Field, each Value>) {
+    public init(_ fields: any FieldRequest<Field>...) {
         var names: [String] = []
 
-        for field in repeat each fields {
-            names.append(field.name)
+        for field in fields {
+            names.append(contentsOf: field.names)
         }
 
         requested = names.reduce(into: []) { unique, name in
