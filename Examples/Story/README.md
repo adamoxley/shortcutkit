@@ -1,0 +1,24 @@
+# Story examples
+
+How to use ShortcutKit's story operations. Each file is one task, written as it would be in your own code, so they
+assume you have already added ShortcutKit to your package or project as a dependency and imported it.
+
+| File | Shows |
+|---|---|
+| `GetAStory.swift` | Getting one story with `client.stories(id)` in each shape, and handling one that doesn't exist |
+| `CreateAStory.swift` | Creating a story from one typed value: the required fields, then a checklist, links and a position |
+| `UpdateAStory.swift` | Changing, clearing, moving and adding to fields in one typed update |
+| `DeleteAStory.swift` | Deleting an archived story, and forcing the deletion of one that isn't |
+| `YourOwnStoryModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
+
+Nothing here changes anything unless you call a create, update or delete function.
+
+`create` is called on `client.stories`, and an operation on one story is called on `client.stories(id)`.
+
+What an operation returns depends on the shape you pass:
+
+| You pass | You get |
+|---|---|
+| nothing, or `.slim` | `Story.Slim`: id, name, app URL and URI |
+| `.full` | `Story.Full`: every field, optional only where the API allows null |
+| `MyModel.self` | your own model that conforms to `FieldsModel` |
