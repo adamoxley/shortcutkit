@@ -4,7 +4,7 @@ import CompilerPluginSupport
 import PackageDescription
 
 let package = Package(
-    name: "ShortcutKit",
+    name: "shortcut-kit",
     platforms: [
         .iOS(.v26),
         .macOS("27.0"),
