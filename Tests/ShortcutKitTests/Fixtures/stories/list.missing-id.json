@@ -1,0 +1,13 @@
+{
+  "current_items": 2,
+  "total_items": 2,
+  "entities": [
+    {
+      "id": 5001,
+      "name": "Has an id"
+    },
+    {
+      "name": "Has no id"
+    }
+  ]
+}

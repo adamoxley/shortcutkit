@@ -5,6 +5,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 
 | File | Shows |
 |---|---|
+| `ListStories.swift` | Walking every story with `for try await`, choosing a shape, order and ids, and paging by hand |
 | `GetAStory.swift` | Getting one story with `client.stories(id)` in each shape, and handling one that doesn't exist |
 | `CreateAStory.swift` | Creating a story from one typed value: the required fields, then a checklist, links and a position |
 | `UpdateAStory.swift` | Changing, clearing, moving and adding to fields in one typed update |
@@ -13,7 +14,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 
 Nothing here changes anything unless you call a create, update or delete function.
 
-`create` is called on `client.stories`, and an operation on one story is called on `client.stories(id)`.
+The collection operations (`list`, `all`, `create`) are called on `client.stories`, and an operation on one story is called on `client.stories(id)`.
 
 What an operation returns depends on the shape you pass:
 
