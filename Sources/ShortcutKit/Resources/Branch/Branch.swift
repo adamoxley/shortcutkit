@@ -11,7 +11,8 @@ public enum Branch {
     ///
     /// The V4 spec requires every one of these on `BranchSlim`, so they are read strictly. A slim branch that
     /// leaves one out fails to decode, and so does the item that holds it.
-    public struct Slim: Decodable, Sendable, Hashable {
+    @Entity(Branch.Field.self)
+    public struct Slim: Hashable {
         /// The branch's identifier.
         public let id: Branch.ID
 
@@ -25,18 +26,6 @@ public enum Branch {
             self.id = id
             self.name = name
             self.uri = uri
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case id, name, uri
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-
-            id = try container.decode(Branch.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            uri = try container.decode(URL.self, forKey: .uri)
         }
     }
 }

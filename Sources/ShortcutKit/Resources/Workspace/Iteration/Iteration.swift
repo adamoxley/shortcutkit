@@ -11,7 +11,8 @@ public enum Iteration {
     ///
     /// The V4 spec requires every one of these on `IterationSlim`, so they are read strictly. A slim iteration that
     /// leaves one out fails to decode, and so does the item that holds it.
-    public struct Slim: Decodable, Sendable, Hashable {
+    @Entity(Iteration.Field.self)
+    public struct Slim: Hashable {
         /// The iteration's identifier.
         public let id: Iteration.ID
 
@@ -29,20 +30,6 @@ public enum Iteration {
             self.name = name
             self.appURL = appURL
             self.uri = uri
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case id, name, uri
-            case appURL = "app_url"
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-
-            id = try container.decode(Iteration.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            appURL = try container.decode(URL.self, forKey: .appURL)
-            uri = try container.decode(URL.self, forKey: .uri)
         }
     }
 }

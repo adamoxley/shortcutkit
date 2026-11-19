@@ -11,7 +11,8 @@ public enum Commit {
     ///
     /// The V4 spec requires every one of these on `CommitSlim`, so they are read strictly. A slim commit that
     /// leaves one out fails to decode, and so does the item that holds it.
-    public struct Slim: Decodable, Sendable, Hashable {
+    @Entity(Commit.Field.self)
+    public struct Slim: Hashable {
         /// The commit's identifier.
         public let id: Commit.ID
 
@@ -25,18 +26,6 @@ public enum Commit {
             self.id = id
             self.message = message
             self.uri = uri
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case id, message, uri
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-
-            id = try container.decode(Commit.ID.self, forKey: .id)
-            message = try container.decode(String.self, forKey: .message)
-            uri = try container.decode(URL.self, forKey: .uri)
         }
     }
 }

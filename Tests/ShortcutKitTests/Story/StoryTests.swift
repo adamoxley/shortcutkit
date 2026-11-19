@@ -79,7 +79,7 @@ import Testing
         #expect(story.customFieldValues.items.first?.field.name == "Priority")
         #expect(story.customFieldValues.items.first?.value == "High")
         #expect(story.externalLinks.items.first?.value.absoluteString == "https://example.com/issues/42")
-        #expect(story.storyLinks.items.first?.verb == "blocks")
+        #expect(story.storyLinks.items.first?.verb == .blocks)
         #expect(story.storyLinks.items.first?.object.id == Story.ID(5002))
         #expect(story.subTaskStories.items.first?.id == Story.ID(5003))
         #expect(story.mentionedMembers.items.isEmpty)

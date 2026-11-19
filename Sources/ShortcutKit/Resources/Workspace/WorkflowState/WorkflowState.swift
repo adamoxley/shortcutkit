@@ -11,7 +11,8 @@ public enum WorkflowState {
     ///
     /// The V4 spec requires every one of these on `WorkflowStateSlim`, so they are read strictly. A slim workflow state that
     /// leaves one out fails to decode, and so does the item that holds it.
-    public struct Slim: Decodable, Sendable, Hashable {
+    @Entity(WorkflowState.Field.self)
+    public struct Slim: Hashable {
         /// The workflow state's identifier.
         public let id: WorkflowState.ID
 
@@ -29,20 +30,6 @@ public enum WorkflowState {
             self.name = name
             self.workflowName = workflowName
             self.uri = uri
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case id, name, uri
-            case workflowName = "workflow_name"
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-
-            id = try container.decode(WorkflowState.ID.self, forKey: .id)
-            name = try container.decode(String.self, forKey: .name)
-            workflowName = try container.decode(String.self, forKey: .workflowName)
-            uri = try container.decode(URL.self, forKey: .uri)
         }
     }
 }
