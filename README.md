@@ -23,10 +23,10 @@ Add ShortcutKit to your package:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/adamoxley/shortcut-kit.git", branch: "main")
+    .package(url: "https://github.com/adamoxley/shortcutkit.git", branch: "main")
 ],
 targets: [
-    .target(name: "YourTarget", dependencies: [.product(name: "ShortcutKit", package: "shortcut-kit")])
+    .target(name: "YourTarget", dependencies: [.product(name: "ShortcutKit", package: "shortcutkit")])
 ]
 ```
 
