@@ -1,0 +1,238 @@
+import Foundation
+import ShortcutKit
+import Testing
+
+@Suite struct SearchStoriesTests {
+    /// Spec: `GET /api/v4/{workspace-slug}/stories/search`, operation `searchStories`, which pages with
+    /// `next_page_url` and takes `query`, `limit`, `cursor` and `fields`.
+    /// Observed: Fixtures/stories/search.page-1, -2 and -3, written from the spec shape and not recorded.
+    /// Discrepancy: not yet checked against a live response, so how the API reads each operator is not confirmed.
+    @Test func aFirstPageSendsTheQueryTheLimitAndTheSelectedFields() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+
+        let page = try await testClient(transport).stories.search(
+            Story.Search(.owner("adam"), .progress(.started)), limit: 25)
+
+        expectRequest(
+            transport.requests.first,
+            method: "GET",
+            path: "/api/v4/acme/stories/search",
+            query: ["query": "owner:adam is:started", "limit": "25", "fields": "id,name,app_url,uri"]
+        )
+        #expect(page.items.map(\.id.rawValue) == [6001])
+        #expect(page.nextCursor == "cursor-two")
+    }
+
+    @Test func aNextPageCarriesOnlyTheCursorAndTheFields() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-2", in: .module))
+
+        let page = try await testClient(transport).stories.search(after: "cursor-two")
+
+        expectRequest(
+            transport.requests.first,
+            path: "/api/v4/acme/stories/search",
+            query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"]
+        )
+        #expect(page.items.map(\.id.rawValue) == [6002])
+    }
+
+    @Test func aThreePageSearchYieldsEveryMatchInOrder() async throws {
+        let transport = MockTransport()
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor") != true }),
+            reply: try .fixture("stories/search.page-1", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=cursor-two") == true }),
+            reply: try .fixture("stories/search.page-2", in: .module))
+        transport.script(
+            .init(where: { $0.url?.query?.contains("cursor=cursor-three") == true }),
+            reply: try .fixture("stories/search.page-3", in: .module))
+
+        var ids: [Int] = []
+        for try await story in testClient(transport).stories.all(matching: Story.Search(.raw("label:launch")), limit: 1) {
+            ids.append(story.id.rawValue)
+        }
+
+        #expect(ids == [6001, 6002, 6003])
+        #expect(transport.requests.count == 3)
+        expectRequest(
+            transport.requests[0],
+            query: ["query": "label:launch", "limit": "1", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": "id,name,app_url,uri"])
+    }
+
+    @Test func aModelOfYourOwnSelectsItsFields() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+
+        let page = try await testClient(transport).stories.search(Story.Search(.owner("adam")), SearchedStory.self)
+
+        expectRequest(transport.requests.first, query: ["query": "owner:adam", "fields": "id,name"])
+        #expect(page.items.first?.name == "Story 6001")
+    }
+
+    @Test func buildingASearchSendsNothingAndLeavesTheOriginalUnchanged() {
+        let transport = MockTransport()
+        _ = testClient(transport)
+
+        let owned = Story.Search(.owner("adam"))
+        let started = owned.and(.progress(.started))
+
+        #expect(owned.filters == [.owner("adam")])
+        #expect(started.filters == [.owner("adam"), .progress(.started)])
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test func aSearchWithNoFiltersThrowsBeforeAnythingIsSent() async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "query", reason: "a search needs at least one filter")], response: nil)
+        ) {
+            _ = try await testClient(transport).stories.search(Story.Search())
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test(arguments: ["", "ada lovelace", "ada\tlovelace"])
+    func anOwnerWithNoNameOrWhitespaceThrowsBeforeAnythingIsSent(mention: String) async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [
+                    .init(
+                        name: "query[0]",
+                        reason: "an owner's mention name must not be empty or contain whitespace")
+                ], response: nil)
+        ) {
+            _ = try await testClient(transport).stories.search(Story.Search(.owner(mention)))
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test func anEmptyRawFilterThrowsBeforeAnythingIsSentAndNamesItsPosition() async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "query[1]", reason: "a raw filter must not be empty")], response: nil)
+        ) {
+            _ = try await testClient(transport).stories.search(Story.Search(.progress(.started), .raw("")))
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test(arguments: [0, 101])
+    func aLimitOutsideTheRangeThrowsBeforeAnythingIsSent(limit: Int) async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "limit", reason: "must be between 1 and 100")], response: nil)
+        ) {
+            _ = try await testClient(transport).stories.search(Story.Search(.owner("adam")), limit: limit)
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test func aSequenceOfAnInvalidSearchThrowsWhenReadAndSendsNothing() async throws {
+        let transport = MockTransport()
+
+        await #expect(throws: ShortcutError.self) {
+            for try await _ in testClient(transport).stories.all(matching: Story.Search()) {}
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test(arguments: [
+        (Story.Filter.progress(.started), "is:started"),
+        (.progress(.unstarted), "is:unstarted"),
+        (.owner("adam"), "owner:adam"),
+        (.completed(.from(CalendarDay(year: 2026, month: 1, day: 5))), "completed:2026-01-05..*"),
+        (.completed(.through(CalendarDay(year: 2026, month: 12, day: 31))), "completed:*..2026-12-31"),
+        (
+            .completed(.between(CalendarDay(year: 2026, month: 1, day: 5), CalendarDay(year: 2026, month: 2, day: 1))),
+            "completed:2026-01-05..2026-02-01"
+        ),
+    ])
+    func eachFilterRendersItsOperator(filter: Story.Filter, operator: String) async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
+
+        _ = try await testClient(transport).stories.search(Story.Search(filter))
+
+        expectRequest(transport.requests.first, query: ["query": `operator`, "fields": "id,name,app_url,uri"])
+    }
+
+    /// The shortcut app finds a member's stories with `owner:<mention> is:started`, `is:unstarted` and
+    /// `completed:<day>..*`, with the day read in UTC and a card's fields selected. The same search is built here.
+    @Test func theSearchesTheShortcutAppRunsAreExpressibleWithItsFields() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: .json(#"{"entities":[]}"#))
+
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let since = CalendarDay(Date(timeIntervalSince1970: 1_762_300_800), in: utc)  // 2025-11-05T00:00:00Z
+
+        let started = Story.Search(.owner("adam"), .progress(.started))
+        let unstarted = Story.Search(.owner("adam"), .progress(.unstarted))
+        let completed = Story.Search(.owner("adam"), .completed(.from(since)))
+
+        for search in [started, unstarted, completed] {
+            _ = try await testClient(transport).stories.search(search, DashboardCard.self, limit: 100)
+        }
+
+        let cardFields = "id,name,story_type,workflow_state,epic,deadline,estimate,custom_field_values,checklist_items,team,updated_at"
+        let queries = ["owner:adam is:started", "owner:adam is:unstarted", "owner:adam completed:2025-11-05..*"]
+
+        for (request, query) in zip(transport.requests, queries) {
+            expectRequest(
+                request, path: "/api/v4/acme/stories/search",
+                query: ["query": query, "limit": "100", "fields": cardFields])
+        }
+    }
+
+    @Test func theSameInstantIsOnDifferentDaysInDifferentTimeZones() throws {
+        let instant = Date(timeIntervalSince1970: 1_767_225_600 + 23 * 3600)  // 2026-01-01 23:00 UTC
+
+        var london = Calendar(identifier: .gregorian)
+        london.timeZone = try #require(TimeZone(identifier: "Europe/London"))
+
+        var tokyo = Calendar(identifier: .gregorian)
+        tokyo.timeZone = try #require(TimeZone(identifier: "Asia/Tokyo"))
+
+        #expect(CalendarDay(instant, in: london).description == "2026-01-01")
+        #expect(CalendarDay(instant, in: tokyo).description == "2026-01-02")
+    }
+}
+
+@Entity(Story.Field.self)
+private struct SearchedStory {
+    let id: Story.ID
+    let name: String
+}
+
+@Entity(Story.Field.self)
+private struct DashboardCard {
+    let id: Story.ID
+    let name: String
+    let storyType: Story.Kind
+    let workflowState: WorkflowState.Slim
+    let epic: Epic.Slim?
+    let deadline: Date?
+    let estimate: Int?
+    let customFieldValues: EmbeddedList<CustomFieldValue.Slim>
+    let checklistItems: EmbeddedList<ChecklistItem.Slim>
+    let team: Team.Slim?
+    let updatedAt: Date
+}

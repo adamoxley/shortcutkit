@@ -1,0 +1,14 @@
+{
+  "current_items": 1,
+  "current_page": 3,
+  "total_items": 3,
+  "total_pages": 3,
+  "entities": [
+    {
+      "id": 6003,
+      "name": "Story 6003",
+      "app_url": "https://app.shortcut.com/acme/story/6003",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/6003"
+    }
+  ]
+}
