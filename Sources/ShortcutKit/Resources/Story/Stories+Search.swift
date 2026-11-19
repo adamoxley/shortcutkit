@@ -108,12 +108,6 @@ extension Stories {
         _ shape: Story.Shape<Model>,
         limit: Int?
     ) throws -> PageRequest<Model> where Model.ID == Story.ID {
-        var parameters = [URLQueryItem(name: "query", value: try SearchQuery.render(filters))]
-
-        if let limit {
-            parameters.append(try Limit(limit).queryItem)
-        }
-
-        return PageRequest(path: "/stories/search", parameters: parameters, fields: shape.fields.queryItem)
+        try .search(path: "/stories/search", filters: filters, limit: limit, fields: shape.fields.queryItem)
     }
 }

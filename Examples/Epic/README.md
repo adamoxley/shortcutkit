@@ -7,6 +7,7 @@ you have already added ShortcutKit to your package or project as a dependency an
 |---|---|
 | `CreateAClient.swift` | Making a client, observing its requests, and giving it a transport of your own |
 | `HandleErrors.swift` | Every way a call can fail, and what each case means |
+| `SearchEpics.swift` | Describing an epic search with typed filters, running it a page at a time or all at once |
 | `ListEpics.swift` | Walking every epic with `for try await`, choosing a shape, and paging by hand |
 | `GetAnEpic.swift` | Getting one epic with `client.epics(id)` in each shape, and handling one that doesn't exist |
 | `UpdateAnEpic.swift` | Changing, clearing and adding to fields in one typed update |

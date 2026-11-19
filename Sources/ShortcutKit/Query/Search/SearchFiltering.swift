@@ -64,3 +64,27 @@ package enum SearchQuery {
         return filters.map(\.term.rendered).joined(separator: " ")
     }
 }
+
+extension PageRequest {
+    /// The request for the first page of a search: the filters' `query`, the `limit` if there is one, and `fields`.
+    ///
+    /// - Parameters:
+    ///   - path: The path of the search, such as `/stories/search`.
+    ///   - filters: What to find. See ``SearchQuery/render(_:)`` for what is rejected.
+    ///   - limit: How many items a page holds, from 1 to 100.
+    ///   - fields: The `fields` query item of the selection.
+    package static func search<Filter: SearchFiltering>(
+        path: String,
+        filters: [Filter],
+        limit: Int?,
+        fields: URLQueryItem?
+    ) throws -> PageRequest {
+        var parameters = [URLQueryItem(name: "query", value: try SearchQuery.render(filters))]
+
+        if let limit {
+            parameters.append(try Limit(limit).queryItem)
+        }
+
+        return PageRequest(path: path, parameters: parameters, fields: fields)
+    }
+}

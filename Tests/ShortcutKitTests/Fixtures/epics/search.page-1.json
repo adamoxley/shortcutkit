@@ -1,0 +1,15 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 3,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics/search?cursor=cursor-two",
+  "entities": [
+    {
+      "id": 301,
+      "name": "Epic 301",
+      "app_url": "https://app.shortcut.com/acme/epic/301",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/301"
+    }
+  ]
+}
