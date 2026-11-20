@@ -9,9 +9,9 @@ import ShortcutKit
 /// `JSONValue` list, because its shape depends on the attribute.
 func printTheHistory(of id: Story.ID, with client: ShortcutClient) async throws {
     for try await change in client.stories(id).history.all() {
-        print(
-            "\(change.timestamp.formatted())  \(change.attribute.rawValue)  +\(change.adds.count) -\(change.removes.count)"
-        )
+        let counts = "+\(change.adds.count) -\(change.removes.count)"
+
+        print("\(change.timestamp.formatted())  \(change.attribute.rawValue)  \(counts)")
     }
 }
 
