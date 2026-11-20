@@ -1,0 +1,110 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments?cursor=comment-cursor-two",
+  "entities": [
+    {
+      "entity_type": "comment",
+      "id": 6001,
+      "text": "Ready for review.",
+      "deleted": false,
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "created_at": "2026-11-12T10:00:00Z",
+      "updated_at": "2026-11-12T10:00:00Z",
+      "parent_comment": null,
+      "position": 1,
+      "reactions": {
+        "entity_type": "list",
+        "current_items": 1,
+        "total_items": 1,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6001/reactions",
+        "entities": [
+          {
+            "entity_type": "reaction:slim",
+            "id": "00000000-0000-4000-8000-000000000c01",
+            "emoji": ":tada:",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6001/reactions/00000000-0000-4000-8000-000000000c01"
+          }
+        ]
+      },
+      "story": {
+        "entity_type": "story:slim",
+        "id": 5001,
+        "name": "Add a welcome step",
+        "app_url": "https://app.shortcut.com/acme/story/5001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001"
+      },
+      "app_url": "https://app.shortcut.com/acme/story/5001#activity-6001",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6001",
+      "external_id": null,
+      "mentioned_members": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6001/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6001/mentioned-teams",
+        "entities": []
+      }
+    },
+    {
+      "entity_type": "comment",
+      "id": null,
+      "text": null,
+      "deleted": true,
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "created_at": "2026-11-12T10:00:00Z",
+      "updated_at": "2026-11-12T10:00:00Z",
+      "parent_comment": null,
+      "position": 2,
+      "reactions": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6003/reactions",
+        "entities": []
+      },
+      "story": {
+        "entity_type": "story:slim",
+        "id": 5001,
+        "name": "Add a welcome step",
+        "app_url": "https://app.shortcut.com/acme/story/5001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001"
+      },
+      "app_url": null,
+      "uri": null,
+      "external_id": null,
+      "mentioned_members": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6003/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/comments/6003/mentioned-teams",
+        "entities": []
+      }
+    }
+  ]
+}
