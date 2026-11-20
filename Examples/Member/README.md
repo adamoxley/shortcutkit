@@ -9,8 +9,7 @@ and imported it.
 | `WhoAmI.swift` | Asking who the token belongs to, and telling a rejected token from a forbidden one | [Get Whoami](https://developer.shortcut.com/api/rest/v4#Get-Whoami) |
 | `ListMembers.swift` | Walking every member with `for try await`, sorting, including disabled members, and paging by hand | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members) |
 | `GetAMember.swift` | Getting one member with `client.members(id)`, the shape `.full`, and getting an id from an epic | [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
-| `RenameFieldsInMemberModel.swift` | Giving the properties of your own model names of your own with `@Key`, and what the compiler still checks | [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
-| `YourOwnMemberModel.swift` | Defining your own model that declares its fields, and passing its type to `list`, `all` and `get` | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members), [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
+| `YourOwnMemberModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `list`, `all` and `get` | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members), [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
 
 The collection operations are called on `client.members`, and an operation on one member is called on
 `client.members(id)`.
