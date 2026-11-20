@@ -1,0 +1,23 @@
+# Iteration examples
+
+How to use ShortcutKit's iteration operations. Each file is one task, written as it would be in your own code, so they
+assume you have already added ShortcutKit to your package or project as a dependency and imported it.
+
+| File | Shows |
+|---|---|
+| `ListIterations.swift` | Walking every iteration with `for try await`, choosing a shape and order, and paging by hand |
+| `ManageAnIteration.swift` | Getting, creating, updating and deleting one iteration |
+| `YourOwnIterationModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
+
+Nothing here changes anything unless you call a create, update or delete function.
+
+The collection operations (`list`, `all`, `create`) are called on `client.iterations`, and an operation on one
+iteration is called on `client.iterations(id)`.
+
+What an operation returns depends on the shape you pass:
+
+| You pass | You get |
+|---|---|
+| nothing, or `.slim` | `Iteration.Slim`: id, name, app URL and URI |
+| `.full` | `Iteration.Full`: every field, optional only where the API allows null |
+| `MyModel.self` | your own model that conforms to `FieldsModel` |
