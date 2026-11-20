@@ -11,6 +11,7 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `ListEpics.swift` | Walking every epic with `for try await`, choosing a shape, and paging by hand |
 | `GetAnEpic.swift` | Getting one epic with `client.epics(id)` in each shape, and handling one that doesn't exist |
 | `UpdateAnEpic.swift` | Changing, clearing and adding to fields in one typed update |
+| `CreateAndDeleteAnEpic.swift` | Creating an epic from one typed value, in each shape, and deleting one |
 | `YourOwnEpicModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `update` |
 | `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
@@ -20,7 +21,7 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `EpicWorkflow.swift` | Reading the workflow and its states in each shape, walking and paging the states |
 | `YourOwnWorkflowModel.swift` | Defining your own models for the workflow and its states |
 
-Nothing here changes anything unless you call an update, a health function or a comment function.
+Nothing here changes anything unless you call a create, update, delete, health or comment function.
 
 The collection operations are called on `client.epics`, and an operation on one epic is called on `client.epics(id)`.
 
