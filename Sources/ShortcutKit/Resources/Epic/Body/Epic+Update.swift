@@ -10,6 +10,7 @@ extension Epic {
     /// it and remove from it.
     ///
     /// The API rejects a label key, and the update does not offer one.
+    @UpdateFields
     public struct Update: Sendable {
         /// Archives or unarchives the epic.
         public var archived: Mutation<Bool>
@@ -53,38 +54,6 @@ extension Epic {
         /// The teams the epic belongs to.
         public var teamIDs: CollectionMutation<Team.ID>
 
-        public init(
-            archived: Mutation<Bool> = .unchanged,
-            completedAtOverride: NullableMutation<Date> = .unchanged,
-            deadline: NullableMutation<Date> = .unchanged,
-            description: Mutation<String> = .unchanged,
-            epicStateID: Mutation<Epic.State.ID> = .unchanged,
-            externalID: Mutation<String> = .unchanged,
-            name: Mutation<String> = .unchanged,
-            plannedStartDate: NullableMutation<Date> = .unchanged,
-            requestedByID: Mutation<Member.ID> = .unchanged,
-            startedAtOverride: NullableMutation<Date> = .unchanged,
-            followerIDs: CollectionMutation<Member.ID> = .unchanged,
-            objectiveIDs: CollectionMutation<Objective.ID> = .unchanged,
-            ownerIDs: CollectionMutation<Member.ID> = .unchanged,
-            teamIDs: CollectionMutation<Team.ID> = .unchanged
-        ) {
-            self.archived = archived
-            self.completedAtOverride = completedAtOverride
-            self.deadline = deadline
-            self.description = description
-            self.epicStateID = epicStateID
-            self.externalID = externalID
-            self.name = name
-            self.plannedStartDate = plannedStartDate
-            self.requestedByID = requestedByID
-            self.startedAtOverride = startedAtOverride
-            self.followerIDs = followerIDs
-            self.objectiveIDs = objectiveIDs
-            self.ownerIDs = ownerIDs
-            self.teamIDs = teamIDs
-        }
-
         /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
@@ -102,24 +71,6 @@ extension Epic {
             }
 
             return fields
-        }
-
-        /// Writes the changed fields under the keys the API uses, and nothing else.
-        func write(to body: inout UpdateBody) throws {
-            try body.write(archived, as: "archived")
-            try body.write(completedAtOverride, as: "completed_at_override")
-            try body.write(deadline, as: "deadline")
-            try body.write(description, as: "description")
-            try body.write(epicStateID, as: "epic_state_id")
-            try body.write(externalID, as: "external_id")
-            try body.write(name, as: "name")
-            try body.write(plannedStartDate, as: "planned_start_date")
-            try body.write(requestedByID, as: "requested_by_id")
-            try body.write(startedAtOverride, as: "started_at_override")
-            try body.write(followerIDs, as: "follower_ids")
-            try body.write(objectiveIDs, as: "objective_ids")
-            try body.write(ownerIDs, as: "owner_ids")
-            try body.write(teamIDs, as: "team_ids")
         }
     }
 }

@@ -7,6 +7,7 @@ extension Objective {
     /// This covers every field the V4 update accepts, and no other. A field the API can clear uses
     /// ``NullableMutation``, and any other field uses ``Mutation``, which has no way to clear it. A list of categories,
     /// owners or teams uses ``CollectionMutation``, which can replace the list, add to it and remove from it.
+    @UpdateFields
     public struct Update: Sendable {
         /// Archives or unarchives the objective.
         public var archived: Mutation<Bool>
@@ -35,28 +36,6 @@ extension Objective {
         /// The teams the objective belongs to.
         public var teamIDs: CollectionMutation<Team.ID>
 
-        public init(
-            archived: Mutation<Bool> = .unchanged,
-            completedAtOverride: NullableMutation<Date> = .unchanged,
-            description: Mutation<String> = .unchanged,
-            name: Mutation<String> = .unchanged,
-            startedAtOverride: NullableMutation<Date> = .unchanged,
-            state: Mutation<State> = .unchanged,
-            categoryIDs: CollectionMutation<Category.ID> = .unchanged,
-            ownerIDs: CollectionMutation<Member.ID> = .unchanged,
-            teamIDs: CollectionMutation<Team.ID> = .unchanged
-        ) {
-            self.archived = archived
-            self.completedAtOverride = completedAtOverride
-            self.description = description
-            self.name = name
-            self.startedAtOverride = startedAtOverride
-            self.state = state
-            self.categoryIDs = categoryIDs
-            self.ownerIDs = ownerIDs
-            self.teamIDs = teamIDs
-        }
-
         /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
@@ -70,19 +49,6 @@ extension Objective {
             }
 
             return fields
-        }
-
-        /// Writes the changed fields under the keys the API uses, and nothing else.
-        func write(to body: inout UpdateBody) throws {
-            try body.write(archived, as: "archived")
-            try body.write(completedAtOverride, as: "completed_at_override")
-            try body.write(description, as: "description")
-            try body.write(name, as: "name")
-            try body.write(startedAtOverride, as: "started_at_override")
-            try body.write(state, as: "state")
-            try body.write(categoryIDs, as: "category_ids")
-            try body.write(ownerIDs, as: "owner_ids")
-            try body.write(teamIDs, as: "team_ids")
         }
     }
 }
