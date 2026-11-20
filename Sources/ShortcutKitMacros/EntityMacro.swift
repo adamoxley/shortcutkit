@@ -97,6 +97,6 @@ struct MacroError: Error, CustomStringConvertible {
 @main
 struct ShortcutKitMacrosPlugin: CompilerPlugin {
     let providingMacros: [any Macro.Type] = [
-        EntityMacro.self, SearchFiltersMacro.self, UpdateFieldsMacro.self, CreateFieldsMacro.self,
+        EntityMacro.self, SearchFiltersMacro.self, UpdateFieldsMacro.self, CreateFieldsMacro.self, KeyMacro.self,
     ]
 }

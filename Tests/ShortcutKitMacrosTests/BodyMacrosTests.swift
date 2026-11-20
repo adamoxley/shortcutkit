@@ -93,6 +93,71 @@ import Testing
         )
     }
 
+    @Test func aKeyNamesTheWireKeyOfAPropertyWhoseKeyIsNotItsNameInSnakeCase() {
+        assertMacroExpansion(
+            """
+            @CreateFields
+            struct Assignment: Encodable {
+                @Key("field_id") var field: CustomField.ID
+                @Key("value_id") var value: CustomFieldValue.ID
+                var note: String?
+            }
+            """,
+            expandedSource: """
+                struct Assignment: Encodable {
+                    var field: CustomField.ID
+                    var value: CustomFieldValue.ID
+                    var note: String?
+
+                    init(
+                        field: CustomField.ID,
+                        value: CustomFieldValue.ID,
+                        note: String? = nil
+                    ) {
+                        self.field = field
+                        self.value = value
+                        self.note = note
+                    }
+
+                    private enum CodingKeys: String, CodingKey {
+                        case field = "field_id"
+                        case value = "value_id"
+                        case note
+                    }
+                }
+                """,
+            macros: macros.merging(["Key": KeyMacro.self]) { $1 }
+        )
+    }
+
+    @Test func aKeyIsReadByAnUpdateToo() {
+        assertMacroExpansion(
+            """
+            @UpdateFields
+            struct Update {
+                @Key("display_name") var title: Mutation<String>
+            }
+            """,
+            expandedSource: """
+                struct Update {
+                    var title: Mutation<String>
+
+                    init(
+                        title: Mutation<String> = .unchanged
+                    ) {
+                        self.title = title
+                    }
+
+                    /// Writes the changed fields under the keys the API uses, and nothing else.
+                    func write(to body: inout UpdateBody) throws {
+                        try body.write(title, as: "display_name")
+                    }
+                }
+                """,
+            macros: macros.merging(["Key": KeyMacro.self]) { $1 }
+        )
+    }
+
     @Test func aStaticPropertyAComputedPropertyAndALetAreNotFields() {
         assertMacroExpansion(
             """

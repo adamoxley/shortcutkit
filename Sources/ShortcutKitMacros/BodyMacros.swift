@@ -8,10 +8,29 @@ private struct BodyProperty {
     let type: String
     let isOptional: Bool
 
-    /// The key the API uses: the name in snake_case, with an `ID` or `IDs` ending written as `_id` or `_ids`.
-    var key: String {
-        snakeCase(name)
+    /// The key the API uses: the one named by `@Key("...")`, or else the name in snake_case, with an `ID` or `IDs`
+    /// ending written as `_id` or `_ids`.
+    let key: String
+}
+
+/// The text of `@Key("field_id")` on a property, or `nil` when it has none.
+private func keyOverride(of variable: VariableDeclSyntax) -> String? {
+    for attribute in variable.attributes {
+        guard
+            case .attribute(let attribute) = attribute,
+            attribute.attributeName.trimmedDescription == "Key",
+            let arguments = attribute.arguments?.as(LabeledExprListSyntax.self),
+            let literal = arguments.first?.expression.as(StringLiteralExprSyntax.self),
+            literal.segments.count == 1,
+            case .stringSegment(let segment)? = literal.segments.first
+        else {
+            continue
+        }
+
+        return segment.content.text
     }
+
+    return nil
 }
 
 /// The stored properties of a body: a `var` with a type, no default value and no accessors, that is not static.
@@ -31,7 +50,11 @@ private func properties(of declaration: some DeclGroupSyntax) -> [BodyProperty] 
             return nil
         }
 
-        return BodyProperty(name: name, type: type.trimmedDescription, isOptional: type.is(OptionalTypeSyntax.self))
+        return BodyProperty(
+            name: name,
+            type: type.trimmedDescription,
+            isOptional: type.is(OptionalTypeSyntax.self),
+            key: keyOverride(of: variable) ?? snakeCase(name))
     }
 }
 

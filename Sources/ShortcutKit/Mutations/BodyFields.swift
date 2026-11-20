@@ -34,3 +34,18 @@ public macro UpdateFields() = #externalMacro(module: "ShortcutKitMacros", type: 
 /// endings written as `_id` and `_ids`. A property whose key is not its name in snake_case cannot use the macro.
 @attached(member, names: named(init), named(CodingKeys))
 public macro CreateFields() = #externalMacro(module: "ShortcutKitMacros", type: "CreateFieldsMacro")
+
+/// Names the key a property is sent under, when it is not the property's name in snake_case.
+///
+/// ```swift
+/// @CreateFields
+/// public struct Assignment: Encodable, Sendable {
+///     @Key("field_id") public var field: CustomField.ID
+///     @Key("value_id") public var value: CustomFieldValue.ID
+/// }
+/// ```
+///
+/// It writes nothing itself: `@CreateFields` and `@UpdateFields` read it. The key is the API's name for the field,
+/// written as a string literal.
+@attached(peer)
+public macro Key(_ name: String) = #externalMacro(module: "ShortcutKitMacros", type: "KeyMacro")
