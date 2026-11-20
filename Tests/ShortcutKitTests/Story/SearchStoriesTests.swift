@@ -134,7 +134,14 @@ import Testing
     }
 
     @Test func theFilterListsTheOperatorsItAccepts() {
-        #expect(Story.SearchFilter.operators == ["owner", "progress", "completed"])
+        #expect(
+            Story.SearchFilter.operators == [
+                "id", "storyType", "estimate", "state", "progress", "team", "label", "epic", "objective", "workflow",
+                "iteration", "owner", "requester", "title", "description", "comment", "has", "pullRequest", "branch", "commit",
+                "externalLink", "externalID", "skillSet", "productArea", "technicalArea", "priority", "severity",
+                "created", "updated", "completed", "moved", "started", "due", "archived", "unestimated", "blocked",
+                "blocker", "overdue",
+            ])
     }
 
     @Test func aSearchWithNoFiltersThrowsBeforeAnythingIsSent() async throws {
@@ -159,7 +166,7 @@ import Testing
                 fields: [
                     .init(
                         name: "query[0]",
-                        reason: "an owner's mention name must not be empty or contain whitespace")
+                        reason: "a mention name must not be empty or contain whitespace")
                 ], response: nil)
         ) {
             _ = try await testClient(transport).stories.search(.owner(mention))

@@ -57,8 +57,12 @@ package enum SearchQuery {
             filter.term.problem.map { ShortcutError.Field(name: "query[\(index)]", reason: $0) }
         }
 
-        guard problems.isEmpty else {
-            throw ShortcutError.validation(fields: problems, response: nil)
+        let types = filters.filter { $0.term.operatorName == "type" && !$0.term.isNegated }.count
+
+        guard problems.isEmpty, types <= 1 else {
+            let only = types > 1 ? [ShortcutError.Field(name: "query", reason: "only one type filter is allowed")] : []
+
+            throw ShortcutError.validation(fields: problems + only, response: nil)
         }
 
         return filters.map(\.term.rendered).joined(separator: " ")

@@ -3,12 +3,12 @@ extension Iteration {
     /// AND.
     ///
     /// ```swift
-    /// let page = try await client.iterations.search(.text("sprint"), .not(.text("draft")))
+    /// let page = try await client.iterations.search(.title("sprint"), .team("Growth"))
     /// ```
     ///
-    /// An iteration search has the three filters every search has, `text`, `not` and `raw`, and no operators of its own
-    /// yet. Shortcut documents `title:` and `team:` for iterations, and none of the operators the SDK types so far, such
-    /// as `owner` and `progress`, so none is offered here.
-    @SearchFilters()
+    /// Besides `text`, `not` and `raw`, which every search filter has, an iteration search accepts the operators
+    /// Shortcut's [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) article gives
+    /// iterations: `id`, `team` and `title`. See ``SearchOperators`` for what each does.
+    @SearchFilters(.id, .team, .title)
     public struct SearchFilter: Sendable, Hashable {}
 }

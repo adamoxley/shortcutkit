@@ -40,6 +40,44 @@ import Testing
         )
     }
 
+    @Test func itWritesAStaticPropertyForEachFlagAndTypesTheIdWithTheResourcesOwnIdentifier() {
+        assertMacroExpansion(
+            """
+            @SearchFilters(.id, flags: .archived, .blocked)
+            struct SearchFilter: Sendable, Hashable {}
+            """,
+            expandedSource: """
+                struct SearchFilter: Sendable, Hashable {
+
+                    public let term: SearchTerm
+
+                    public init(_ term: SearchTerm) {
+                        self.term = term
+                    }
+
+                    /// The operators this filter accepts, besides the ones every filter has.
+                    public static let operators: [String] = ["id", "archived", "blocked"]
+
+                    /// The `id` operator. See ``SearchOperators/EntityID``.
+                    public static func id(_ value: ID) -> Self {
+                        Self(SearchOperators.EntityID.term(for: value.rawValue))
+                    }
+
+                    /// The `archived` flag. See ``SearchFlags/Archived``.
+                    public static var archived: Self {
+                        Self(SearchFlags.Archived.term)
+                    }
+
+                    /// The `blocked` flag. See ``SearchFlags/Blocked``.
+                    public static var blocked: Self {
+                        Self(SearchFlags.Blocked.term)
+                    }
+                }
+                """,
+            macros: macros
+        )
+    }
+
     @Test func anOperatorNamedWithoutALeadingDotIsRejected() {
         assertMacroExpansion(
             """
