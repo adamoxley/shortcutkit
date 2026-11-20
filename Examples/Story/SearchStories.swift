@@ -74,3 +74,21 @@ func printASearchAPageAtATime(_ search: [Story.SearchFilter], with client: Short
         page = try await client.stories.search(after: cursor)
     }
 }
+
+/// Combines many typed operators. Names that are one word are written as they are, and a name with spaces says it is
+/// exact. `.has` takes what a story has, and a flag such as `.blocked` takes nothing. `.due` also accepts `.tomorrow`.
+func printBlockedBugsDueSoon(with client: ShortcutClient) async throws {
+    let search: [Story.SearchFilter] = [
+        .storyType(.bug),
+        .team(.exactly("Growth")),
+        .epic(.exactly("Launch the new onboarding")),
+        .has(.deadline),
+        .due(.between(CalendarDay(year: 2026, month: 11, day: 20), CalendarDay(year: 2026, month: 11, day: 30))),
+        .blocked,
+        .not(.has(.owner)),
+    ]
+
+    for try await story in client.stories.all(matching: search) {
+        print("#\(story.id)  \(story.name)")
+    }
+}

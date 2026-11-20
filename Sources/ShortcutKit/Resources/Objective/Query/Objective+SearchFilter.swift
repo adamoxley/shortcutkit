@@ -3,13 +3,13 @@ extension Objective {
     /// AND.
     ///
     /// ```swift
-    /// let page = try await client.objectives.search(.text("activation"), .not(.text("draft")))
+    /// let page = try await client.objectives.search(.title("activation"), .not(.archived))
     /// ```
     ///
-    /// An objective search has the three filters every search has, `text`, `not` and `raw`, and no operators of its
-    /// own yet. Shortcut documents `title:`, `description:` and `is:archived` for objectives, and none of the
-    /// operators the SDK types so far, such as `owner` and `progress`, so none is offered here. In the Shortcut web
-    /// app, `owner:` finds no objectives.
-    @SearchFilters()
+    /// Besides `text`, `not` and `raw`, which every search filter has, an objective search accepts the operators
+    /// Shortcut's [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) article gives
+    /// objectives: `id`, `title`, `description` and `is:archived`. In the Shortcut web app, `owner:` finds no
+    /// objectives. See ``SearchOperators`` and ``SearchFlags`` for what each does.
+    @SearchFilters(.id, .title, .description, flags: .archived)
     public struct SearchFilter: Sendable, Hashable {}
 }

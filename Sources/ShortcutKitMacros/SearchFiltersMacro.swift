@@ -12,10 +12,20 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
         conformingTo protocols: [TypeSyntax],
         in context: some MacroExpansionContext
     ) throws -> [DeclSyntax] {
-        let names = try operatorNames(of: node)
+        let (names, flags) = try operatorNames(of: node)
 
         let functions = names.map { name -> DeclSyntax in
             let type = name.prefix(1).uppercased() + name.dropFirst()
+
+            // The one operator whose value is not fixed: `id` takes the identifier of the resource it searches.
+            if name == "id" {
+                return """
+                    /// The `id` operator. See ``SearchOperators/EntityID``.
+                    public static func id(_ value: ID) -> Self {
+                        Self(SearchOperators.EntityID.term(for: value.rawValue))
+                    }
+                    """
+            }
 
             return """
                 /// The `\(raw: name)` operator. See ``SearchOperators/\(raw: type)``.
@@ -25,7 +35,18 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
                 """
         }
 
-        let listed = names.map { "\"\($0)\"" }.joined(separator: ", ")
+        let properties = flags.map { name -> DeclSyntax in
+            let type = name.prefix(1).uppercased() + name.dropFirst()
+
+            return """
+                /// The `\(raw: name)` flag. See ``SearchFlags/\(raw: type)``.
+                public static var \(raw: name): Self {
+                    Self(SearchFlags.\(raw: type).term)
+                }
+                """
+        }
+
+        let listed = (names + flags).map { "\"\($0)\"" }.joined(separator: ", ")
 
         return [
             "public let term: SearchTerm",
@@ -34,7 +55,7 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
             /// The operators this filter accepts, besides the ones every filter has.
             public static let operators: [String] = [\(raw: listed)]
             """,
-        ] + functions
+        ] + functions + properties
     }
 
     public static func expansion(
@@ -51,18 +72,27 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
         return [try ExtensionDeclSyntax("extension \(type.trimmed): SearchFiltering {}")]
     }
 
-    /// The names from `@SearchFilters(.owner, .progress)`.
-    private static func operatorNames(of node: AttributeSyntax) throws -> [String] {
+    /// The operator names and the flag names from `@SearchFilters(.owner, .progress, flags: .archived)`.
+    private static func operatorNames(of node: AttributeSyntax) throws -> (names: [String], flags: [String]) {
         guard let arguments = node.arguments?.as(LabeledExprListSyntax.self) else {
-            return []
+            return ([], [])
         }
 
-        return try arguments.map { argument in
+        var names: [String] = []
+        var flags: [String] = []
+
+        for argument in arguments {
             guard let member = argument.expression.as(MemberAccessExprSyntax.self), member.base == nil else {
                 throw MacroError("Name each operator with a leading dot, such as `@SearchFilters(.owner)`.")
             }
 
-            return member.declName.baseName.text
+            if argument.label?.text == "flags" || !flags.isEmpty {
+                flags.append(member.declName.baseName.text)
+            } else {
+                names.append(member.declName.baseName.text)
+            }
         }
+
+        return (names, flags)
     }
 }

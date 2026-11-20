@@ -6,6 +6,9 @@ public struct SearchTerm: Sendable, Hashable {
     /// The operator and its value, as written in the query: `owner:adam`.
     package let text: String
 
+    /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, such as free text.
+    package let operatorName: String?
+
     /// Whether the term is negated with a leading `-`.
     package let isNegated: Bool
 
@@ -13,8 +16,9 @@ public struct SearchTerm: Sendable, Hashable {
     /// before anything is sent.
     package let problem: String?
 
-    package init(_ text: String, problem: String? = nil, isNegated: Bool = false) {
+    package init(_ text: String, operatorName: String? = nil, problem: String? = nil, isNegated: Bool = false) {
         self.text = text
+        self.operatorName = operatorName
         self.problem = problem
         self.isNegated = isNegated
     }
@@ -26,7 +30,7 @@ public struct SearchTerm: Sendable, Hashable {
 
     /// The term with its negation flipped, so negating a negated term gives the original back.
     package func negated() -> Self {
-        Self(text, problem: problem, isNegated: !isNegated)
+        Self(text, operatorName: operatorName, problem: problem, isNegated: !isNegated)
     }
 
     /// A value quoted for the query, or the reason it cannot be: a double quote inside a quoted value is not known to

@@ -48,24 +48,3 @@ public struct CalendarDay: Sendable, Hashable, Comparable, CustomStringConvertib
         (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }
 }
-
-/// A span of calendar days, which may be open at either end.
-public enum CalendarDayRange: Sendable, Hashable {
-    /// From one day to another.
-    case between(CalendarDay, CalendarDay)
-
-    /// From a day onwards, with no end.
-    case from(CalendarDay)
-
-    /// Up to a day, with no start.
-    case through(CalendarDay)
-
-    /// The range as the search operators write it: `a..b`, `a..*` or `*..b`.
-    package var text: String {
-        switch self {
-        case .between(let start, let end): "\(start)..\(end)"
-        case .from(let start): "\(start)..*"
-        case .through(let end): "*..\(end)"
-        }
-    }
-}
