@@ -5,7 +5,7 @@ import Foundation
 /// Shortcut's search operators take days written as `yyyy-MM-dd`, with nothing that says which time zone the day is
 /// in. A day is therefore not an instant, and the SDK never converts one into the other behind your back. To get the
 /// day an instant falls on, say which calendar and time zone to read it in with ``init(_:in:)``.
-public struct CalendarDay: Sendable, Hashable, Comparable, CustomStringConvertible {
+public struct CalendarDay: Sendable, Hashable, Comparable, CustomStringConvertible, Encodable {
     public let year: Int
     public let month: Int
     public let day: Int
@@ -36,6 +36,12 @@ public struct CalendarDay: Sendable, Hashable, Comparable, CustomStringConvertib
     /// The day as `yyyy-MM-dd`.
     public var description: String {
         String(format: "%04d-%02d-%02d", year, month, day)
+    }
+
+    /// Encodes the day as `yyyy-MM-dd`.
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(description)
     }
 
     public static func < (lhs: Self, rhs: Self) -> Bool {
