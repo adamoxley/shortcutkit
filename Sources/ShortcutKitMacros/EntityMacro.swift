@@ -36,12 +36,14 @@ public struct EntityMacro: MemberMacro, ExtensionMacro {
             requested.append(field(property))
         }
 
+        let requestedList = requested.joined(separator: ", ")
+
         let reads = properties.map { "self.\($0.name) = try container.decode(\(field($0)))" }
             .joined(separator: "\n    ")
 
         return [
             """
-            \(raw: access)static var fields: Fields<\(raw: fieldType)> { Fields(\(raw: requested.joined(separator: ", "))) }
+            \(raw: access)static var fields: Fields<\(raw: fieldType)> { Fields(\(raw: requestedList)) }
             """,
             """
             \(raw: access)init(from decoder: any Decoder) throws {
