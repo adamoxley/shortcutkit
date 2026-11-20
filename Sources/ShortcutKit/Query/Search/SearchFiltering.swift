@@ -1,0 +1,66 @@
+import Foundation
+
+/// A filter of one kind of search, such as ``Story/SearchFilter``. The `@SearchFilters` macro writes each one.
+///
+/// Every search filter has the three below, whatever it is searching. The operators that only some searches accept,
+/// such as `owner`, are written onto the filters of the searches that accept them, so a search cannot be given an
+/// operator it does not support.
+public protocol SearchFiltering: Sendable, Hashable {
+    var term: SearchTerm { get }
+
+    init(_ term: SearchTerm)
+}
+
+extension SearchFiltering {
+    /// Stories, epics or whatever is searched that match words in their title, description or comments.
+    ///
+    /// The words are sent as one quoted phrase. A phrase that is empty or has a double quote in it makes the search
+    /// throw ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    public static func text(_ words: String) -> Self {
+        let quoted = SearchTerm.quoted(words)
+        let isBlank = words.allSatisfy(\.isWhitespace)
+
+        return Self(SearchTerm(quoted.text, problem: isBlank ? "free text must not be empty" : quoted.problem))
+    }
+
+    /// Matches what the filter does not: `.not(.owner("adam"))` is `-owner:adam`.
+    ///
+    /// Negating a negated filter gives the original back. The API's documentation says any operator can be negated, but
+    /// the SDK has not checked each one.
+    public static func not(_ filter: Self) -> Self {
+        Self(filter.term.negated())
+    }
+
+    /// A query term the SDK does not model, added to the query as written, such as `label:"in review"`.
+    ///
+    /// The SDK does not read the text and does not check it, so it cannot say what it does: Shortcut's
+    /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) are the reference. An
+    /// empty one makes the search throw ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    public static func raw(_ query: String) -> Self {
+        Self(SearchTerm(query, problem: query.allSatisfy(\.isWhitespace) ? "a raw filter must not be empty" : nil))
+    }
+}
+
+/// Renders the filters of a search, and checks them.
+package enum SearchQuery {
+    /// The `query` the API receives: the filters' terms joined by a space.
+    ///
+    /// - Throws: ``ShortcutError/validation(fields:response:)`` for a search with no filters, or naming each filter
+    ///   that cannot be sent.
+    package static func render<Filter: SearchFiltering>(_ filters: [Filter]) throws -> String {
+        guard !filters.isEmpty else {
+            throw ShortcutError.validation(
+                fields: [.init(name: "query", reason: "a search needs at least one filter")], response: nil)
+        }
+
+        let problems = filters.enumerated().compactMap { index, filter in
+            filter.term.problem.map { ShortcutError.Field(name: "query[\(index)]", reason: $0) }
+        }
+
+        guard problems.isEmpty else {
+            throw ShortcutError.validation(fields: problems, response: nil)
+        }
+
+        return filters.map(\.term.rendered).joined(separator: " ")
+    }
+}

@@ -5,6 +5,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 
 | File | Shows |
 |---|---|
+| `SearchStories.swift` | Describing a search with typed filters, running it a page at a time or all at once, and combining searches |
 | `ListStories.swift` | Walking every story with `for try await`, choosing a shape, order and ids, and paging by hand |
 | `GetAStory.swift` | Getting one story with `client.stories(id)` in each shape, and handling one that doesn't exist |
 | `CreateAStory.swift` | Creating a story from one typed value: the required fields, then a checklist, links and a position |
