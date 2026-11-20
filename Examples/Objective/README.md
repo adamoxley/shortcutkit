@@ -5,6 +5,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 
 | File | Shows |
 |---|---|
+| `SearchObjectives.swift` | Searching objectives by words, leaving some out, and walking every match |
 | `ListObjectives.swift` | Walking every objective with `for try await`, choosing a shape and whether archived ones count, and paging by hand |
 | `ManageAnObjective.swift` | Getting, creating, updating and deleting one objective |
 | `YourOwnObjectiveModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |

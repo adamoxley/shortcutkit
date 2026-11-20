@@ -1,0 +1,15 @@
+{
+  "current_items": 1,
+  "current_page": 2,
+  "total_items": 3,
+  "total_pages": 3,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/objectives/search?cursor=cursor-three",
+  "entities": [
+    {
+      "id": 1002,
+      "name": "Objective 1002",
+      "app_url": "https://app.shortcut.com/acme/milestone/1002",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/1002"
+    }
+  ]
+}
