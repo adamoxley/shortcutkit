@@ -11,7 +11,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `CreateAStory.swift` | Creating a story from one typed value: the required fields, then a checklist, links and a position |
 | `UpdateAStory.swift` | Changing, clearing, moving and adding to fields in one typed update |
 | `DeleteAStory.swift` | Deleting an archived story, and forcing the deletion of one that isn't |
-| `YourOwnStoryModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
+| `YourOwnStoryModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `get`, `create` and `update` |
 
 Nothing here changes anything unless you call a create, update or delete function.
 

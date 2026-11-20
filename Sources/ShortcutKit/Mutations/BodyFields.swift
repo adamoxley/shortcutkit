@@ -49,3 +49,20 @@ public macro CreateFields() = #externalMacro(module: "ShortcutKitMacros", type: 
 /// written as a string literal.
 @attached(peer)
 public macro Key(_ name: String) = #externalMacro(module: "ShortcutKitMacros", type: "KeyMacro")
+
+/// Names the field of the resource that a model's property reads, when the property is not named after it.
+///
+/// ```swift
+/// @Entity(Member.Field.self)
+/// struct Contact {
+///     let id: Member.ID
+///     @Key(Member.Field.mentionName) let handle: String
+/// }
+/// ```
+///
+/// The argument is a field of the resource's field enum, so a field that does not exist does not compile, and the
+/// property's type is checked against the field's type, as for a property named after its field. `id` is always read
+/// from the field `id`, so it cannot have a `@Key`. It writes nothing itself: `@Entity` reads it.
+@attached(peer)
+public macro Key<Field: FieldNamespace, Value: Decodable & Sendable>(_ field: FieldDescriptor<Field, Value>) =
+    #externalMacro(module: "ShortcutKitMacros", type: "KeyMacro")

@@ -15,21 +15,35 @@ public struct EntityMacro: MemberMacro, ExtensionMacro {
         in context: some MacroExpansionContext
     ) throws -> [DeclSyntax] {
         let fieldType = try fieldEnum(of: node)
-        let properties = declaration.memberBlock.members.compactMap(property(of:))
+        let properties = try declaration.memberBlock.members.compactMap(property(of:))
         let access = declaration.modifiers.contains { $0.name.tokenKind == .keyword(.public) } ? "public " : ""
 
-        guard properties.contains(where: { $0 == "id" }) else {
+        guard let identifier = properties.first(where: { $0.name == "id" }) else {
             throw MacroError("A model needs an `id` property, because every request asks for it.")
         }
 
-        let others = properties.filter { $0 != "id" }.map { "\(fieldType).\($0)" }.joined(separator: ", ")
+        guard identifier.field == nil else {
+            throw MacroError("`id` is always read from the field `id`, so it cannot have a `@Key`.")
+        }
 
-        let reads = properties.map { "self.\($0) = try container.decode(\(fieldType).\($0))" }
+        // Each property reads the field it names with `@Key`, or else the field of its own name.
+        func field(_ property: EntityProperty) -> String {
+            property.field ?? "\(fieldType).\(property.name)"
+        }
+
+        var requested: [String] = []
+        for property in properties where property.name != "id" && !requested.contains(field(property)) {
+            requested.append(field(property))
+        }
+
+        let requestedList = requested.joined(separator: ", ")
+
+        let reads = properties.map { "self.\($0.name) = try container.decode(\(field($0)))" }
             .joined(separator: "\n    ")
 
         return [
             """
-            \(raw: access)static var fields: Fields<\(raw: fieldType)> { Fields(\(raw: others)) }
+            \(raw: access)static var fields: Fields<\(raw: fieldType)> { Fields(\(raw: requestedList)) }
             """,
             """
             \(raw: access)init(from decoder: any Decoder) throws {
@@ -68,8 +82,8 @@ public struct EntityMacro: MemberMacro, ExtensionMacro {
         return base.trimmedDescription
     }
 
-    /// The name of a stored property that has a type and no default value.
-    private static func property(of member: MemberBlockItemSyntax) -> String? {
+    /// A stored property that has a type and no default value, and the field its `@Key` names, if it has one.
+    private static func property(of member: MemberBlockItemSyntax) throws -> EntityProperty? {
         guard
             let variable = member.decl.as(VariableDeclSyntax.self),
             !variable.modifiers.contains(where: { $0.name.tokenKind == .keyword(.static) }),
@@ -77,13 +91,41 @@ public struct EntityMacro: MemberMacro, ExtensionMacro {
             let binding = variable.bindings.first,
             binding.accessorBlock == nil,
             binding.initializer == nil,
-            binding.typeAnnotation != nil
+            binding.typeAnnotation != nil,
+            let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text
         else {
             return nil
         }
 
-        return binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text
+        return EntityProperty(name: name, field: try keyedField(of: variable))
     }
+
+    /// The field in `@Key(Member.Field.mentionName)`, as written, or `nil` when the property has no `@Key`.
+    private static func keyedField(of variable: VariableDeclSyntax) throws -> String? {
+        for attribute in variable.attributes {
+            guard
+                case .attribute(let attribute) = attribute,
+                attribute.attributeName.trimmedDescription == "Key",
+                let argument = attribute.arguments?.as(LabeledExprListSyntax.self)?.first?.expression
+            else {
+                continue
+            }
+
+            guard !argument.is(StringLiteralExprSyntax.self) else {
+                throw MacroError(
+                    "A model's `@Key` names a field, such as `@Key(Member.Field.mentionName)`, not a string.")
+            }
+
+            return argument.trimmedDescription
+        }
+
+        return nil
+    }
+}
+
+private struct EntityProperty {
+    let name: String
+    let field: String?
 }
 
 struct MacroError: Error, CustomStringConvertible {
