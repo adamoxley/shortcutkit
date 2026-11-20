@@ -17,6 +17,7 @@ public struct Page<Item: Decodable & Sendable>: Decodable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case items = "entities"
+        case changes
         case total = "total_items"
         case nextPageURL = "next_page_url"
     }
@@ -24,7 +25,12 @@ public struct Page<Item: Decodable & Sendable>: Decodable, Sendable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        items = (try container.decodeIfPresent([Item].self, forKey: .items)) ?? []
+        // A story's history names its list `changes`; every other list names it `entities`.
+        if let entities = try container.decodeIfPresent([Item].self, forKey: .items) {
+            items = entities
+        } else {
+            items = try container.decodeIfPresent([Item].self, forKey: .changes) ?? []
+        }
         total = container.lenient(.total)
         nextCursor = try Self.cursor(in: container)
     }
