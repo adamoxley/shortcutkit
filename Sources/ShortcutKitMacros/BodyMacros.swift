@@ -1,3 +1,4 @@
+import Foundation
 import SwiftSyntax
 import SwiftSyntaxBuilder
 import SwiftSyntaxMacros
@@ -63,32 +64,10 @@ private func accessPrefix(of declaration: some DeclGroupSyntax) -> String {
 }
 
 /// `fooID` as `foo_id`, `fileIDs` as `file_ids` and `storyType` as `story_type`.
+///
+/// An underscore goes between a lowercase letter or digit and a capital, so an `ID` or `IDs` ending stays whole.
 func snakeCase(_ name: String) -> String {
-    let characters = Array(name)
-    var result = ""
-    var index = 0
-
-    while index < characters.count {
-        let character = characters[index]
-
-        let isID = character == "I" && index + 1 < characters.count && characters[index + 1] == "D"
-        let afterID = index + 2 < characters.count ? characters[index + 2] : nil
-        let endsAcronym =
-            afterID == nil || afterID == "s" && index + 3 == characters.count || afterID?.isUppercase == true
-
-        if isID && endsAcronym {
-            result += "_id"
-            index += 2
-        } else if character.isUppercase {
-            result += (result.isEmpty ? "" : "_") + character.lowercased()
-            index += 1
-        } else {
-            result.append(character)
-            index += 1
-        }
-    }
-
-    return result
+    name.replacingOccurrences(of: "([a-z0-9])([A-Z])", with: "$1_$2", options: .regularExpression).lowercased()
 }
 
 /// `@UpdateFields` writes an update's `init` and the `write(to:)` that sends only the fields that changed.
