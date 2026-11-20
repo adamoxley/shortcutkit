@@ -9,8 +9,8 @@ extension Epics.ByID {
     /// }
     /// ```
     ///
-    /// To combine the epic with other conditions, search with the typed `.epic` filter instead: see
-    /// ``Stories/search(_:limit:)``.
+    /// To combine an epic with other conditions, search with the typed `.epic` filter instead: see
+    /// ``Stories/search(_:limit:)``. It matches the epic's name, not its id, so use this when you hold the id.
     public var stories: EpicStories {
         EpicStories(client: client, epic: self.id)
     }

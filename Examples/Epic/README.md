@@ -16,6 +16,7 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
 | `EpicComments.swift` | Posting a comment or a reply, walking and paging comments and replies, getting, editing and deleting one |
 | `YourOwnCommentModel.swift` | Defining your own model that declares its fields, and passing its type to `all` and `create` |
+| `EpicStories.swift` | Walking and paging the stories in an epic, choosing a shape, and searching them instead |
 | `EpicWorkflow.swift` | Reading the workflow and its states in each shape, walking and paging the states |
 | `YourOwnWorkflowModel.swift` | Defining your own models for the workflow and its states |
 
