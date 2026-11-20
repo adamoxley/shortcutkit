@@ -10,6 +10,7 @@ extension Iteration {
     /// ```
     ///
     /// This covers every field the V4 create accepts, and no other.
+    @CreateFields
     public struct Create: Encodable, Sendable {
         /// The iteration's name, 1 to 256 characters.
         public var name: String
@@ -28,30 +29,6 @@ extension Iteration {
 
         /// The teams the iteration belongs to.
         public var teamIDs: [Team.ID]?
-
-        public init(
-            name: String,
-            startDate: CalendarDay,
-            endDate: CalendarDay,
-            description: String? = nil,
-            followerIDs: [Member.ID]? = nil,
-            teamIDs: [Team.ID]? = nil
-        ) {
-            self.name = name
-            self.startDate = startDate
-            self.endDate = endDate
-            self.description = description
-            self.followerIDs = followerIDs
-            self.teamIDs = teamIDs
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case name, description
-            case startDate = "start_date"
-            case endDate = "end_date"
-            case followerIDs = "follower_ids"
-            case teamIDs = "team_ids"
-        }
 
         /// The fields whose value breaks a limit the spec states, so the iteration is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {

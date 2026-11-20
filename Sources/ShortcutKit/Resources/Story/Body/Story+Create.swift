@@ -9,6 +9,7 @@ extension Story {
     /// ```
     ///
     /// This covers every field the V4 create accepts, and no other.
+    @CreateFields
     public struct Create: Encodable, Sendable {
         /// The story's name, 1 to 512 characters.
         public var name: String
@@ -81,81 +82,6 @@ extension Story {
 
         /// The team the story belongs to.
         public var teamID: Team.ID?
-
-        public init(
-            name: String,
-            workflowStateID: WorkflowState.ID,
-            archived: Bool? = nil,
-            checklistItems: [ChecklistItem.Create]? = nil,
-            customFieldValues: [CustomFieldValue.Assignment]? = nil,
-            deadline: Date? = nil,
-            description: String? = nil,
-            epicID: Epic.ID? = nil,
-            estimate: Int? = nil,
-            externalID: String? = nil,
-            externalLinks: [URL]? = nil,
-            fileIDs: [File.ID]? = nil,
-            followerIDs: [Member.ID]? = nil,
-            iterationID: Iteration.ID? = nil,
-            labelIDs: [Label.ID]? = nil,
-            linkedFileIDs: [LinkedFile.ID]? = nil,
-            ownerIDs: [Member.ID]? = nil,
-            parentStoryID: Story.ID? = nil,
-            projectID: Project.ID? = nil,
-            requesterID: Member.ID? = nil,
-            setPosition: Position? = nil,
-            storyLinks: [Link]? = nil,
-            storyType: Kind? = nil,
-            teamID: Team.ID? = nil
-        ) {
-            self.name = name
-            self.workflowStateID = workflowStateID
-            self.archived = archived
-            self.checklistItems = checklistItems
-            self.customFieldValues = customFieldValues
-            self.deadline = deadline
-            self.description = description
-            self.epicID = epicID
-            self.estimate = estimate
-            self.externalID = externalID
-            self.externalLinks = externalLinks
-            self.fileIDs = fileIDs
-            self.followerIDs = followerIDs
-            self.iterationID = iterationID
-            self.labelIDs = labelIDs
-            self.linkedFileIDs = linkedFileIDs
-            self.ownerIDs = ownerIDs
-            self.parentStoryID = parentStoryID
-            self.projectID = projectID
-            self.requesterID = requesterID
-            self.setPosition = setPosition
-            self.storyLinks = storyLinks
-            self.storyType = storyType
-            self.teamID = teamID
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case name, archived, deadline, description, estimate
-            case workflowStateID = "workflow_state_id"
-            case checklistItems = "checklist_items"
-            case customFieldValues = "custom_field_values"
-            case epicID = "epic_id"
-            case externalID = "external_id"
-            case externalLinks = "external_links"
-            case fileIDs = "file_ids"
-            case followerIDs = "follower_ids"
-            case iterationID = "iteration_id"
-            case labelIDs = "label_ids"
-            case linkedFileIDs = "linked_file_ids"
-            case ownerIDs = "owner_ids"
-            case parentStoryID = "parent_story_id"
-            case projectID = "project_id"
-            case requesterID = "requester_id"
-            case setPosition = "set_position"
-            case storyLinks = "story_links"
-            case storyType = "story_type"
-            case teamID = "team_id"
-        }
 
         /// The fields whose value breaks a limit the spec states, so the story is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {

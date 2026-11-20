@@ -9,6 +9,7 @@ extension Objective {
     /// ```
     ///
     /// This covers every field the V4 create accepts, and no other.
+    @CreateFields
     public struct Create: Encodable, Sendable {
         /// The objective's name, 1 to 256 characters.
         public var name: String
@@ -33,35 +34,6 @@ extension Objective {
 
         /// The teams the objective belongs to.
         public var teamIDs: [Team.ID]?
-
-        public init(
-            name: String,
-            categoryIDs: [Category.ID]? = nil,
-            completedAtOverride: Date? = nil,
-            description: String? = nil,
-            ownerIDs: [Member.ID]? = nil,
-            startedAtOverride: Date? = nil,
-            state: State? = nil,
-            teamIDs: [Team.ID]? = nil
-        ) {
-            self.name = name
-            self.categoryIDs = categoryIDs
-            self.completedAtOverride = completedAtOverride
-            self.description = description
-            self.ownerIDs = ownerIDs
-            self.startedAtOverride = startedAtOverride
-            self.state = state
-            self.teamIDs = teamIDs
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case name, description, state
-            case categoryIDs = "category_ids"
-            case completedAtOverride = "completed_at_override"
-            case ownerIDs = "owner_ids"
-            case startedAtOverride = "started_at_override"
-            case teamIDs = "team_ids"
-        }
 
         /// The fields whose value breaks a limit the spec states, so the objective is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
