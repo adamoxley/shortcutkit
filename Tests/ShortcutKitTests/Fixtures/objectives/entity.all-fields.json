@@ -1,0 +1,96 @@
+{
+  "entity": {
+    "id": 901,
+    "name": "Grow activation",
+    "description": "Make onboarding the best part of the product.",
+    "state": "in progress",
+    "archived": false,
+    "started": true,
+    "started_at": "2026-11-01T09:00:00Z",
+    "started_at_override": null,
+    "completed": false,
+    "completed_at": null,
+    "completed_at_override": null,
+    "created_at": "2026-10-01T09:00:00Z",
+    "updated_at": "2026-11-05T12:00:00Z",
+    "app_url": "https://app.shortcut.com/acme/milestone/901",
+    "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/901",
+    "categories": [
+      {
+        "entity_type": "category:slim",
+        "id": 31,
+        "name": "Growth",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/categories/31"
+      }
+    ],
+    "epics": {
+      "current_items": 1,
+      "total_items": 4,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/list",
+      "entities": [
+        {
+          "entity_type": "epic:slim",
+          "id": 101,
+          "name": "Launch the new onboarding",
+          "app_url": "https://app.shortcut.com/acme/epic/101",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+        }
+      ]
+    },
+    "healths": {
+      "current_items": 1,
+      "total_items": 2,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/list",
+      "entities": [
+        {
+          "entity_type": "health:slim",
+          "id": "00000000-0000-4000-8000-0000000000f1",
+          "status": "At Risk",
+          "created_at": "2026-11-02T09:00:00Z",
+          "updated_at": "2026-11-02T09:00:00Z",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/objective-healths/1"
+        }
+      ]
+    },
+    "key_results": {
+      "current_items": 1,
+      "total_items": 1,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/list",
+      "entities": [
+        {
+          "entity_type": "key-result:slim",
+          "id": "00000000-0000-4000-8000-0000000000e1",
+          "name": "Raise activation to 60%",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/key-results/00000000-0000-4000-8000-0000000000e1"
+        }
+      ]
+    },
+    "owners": {
+      "current_items": 1,
+      "total_items": 2,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/list",
+      "entities": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "Ada Example",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    "teams": {
+      "current_items": 1,
+      "total_items": 1,
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/list",
+      "entities": [
+        {
+          "entity_type": "team:slim",
+          "id": "00000000-0000-4000-8000-0000000000a1",
+          "name": "Growth",
+          "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-0000000000a1",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-0000000000a1"
+        }
+      ]
+    }
+  }
+}
