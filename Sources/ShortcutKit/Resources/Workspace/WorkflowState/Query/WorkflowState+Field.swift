@@ -15,7 +15,7 @@ extension WorkflowState {
         public static let numStories = FieldDescriptor<Field, Int>("num_stories")
         public static let numStoryTemplates = FieldDescriptor<Field, Int>("num_story_templates")
         public static let position = FieldDescriptor<Field, Int>("position")
-        public static let type = FieldDescriptor<Field, String>("type")
+        public static let type = FieldDescriptor<Field, WorkflowState.Kind>("type")
         public static let updatedAt = FieldDescriptor<Field, Date>("updated_at")
         public static let verb = FieldDescriptor<Field, String?>("verb")
         public static let workflow = FieldDescriptor<Field, Workflow.Slim>("workflow")

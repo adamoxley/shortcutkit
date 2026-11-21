@@ -1,0 +1,49 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/workflow-states?cursor=state-cursor-two",
+  "entities": [
+    {
+      "color": "#cccccc",
+      "created_at": "2026-11-01T09:00:00Z",
+      "description": "A description.",
+      "entity_type": "workflow-state",
+      "id": 500000328,
+      "name": "Backlog",
+      "num_stories": 4,
+      "num_story_templates": 102,
+      "position": 0,
+      "type": "backlog",
+      "updated_at": "2026-11-01T09:00:00Z",
+      "verb": "backlog",
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 500000327,
+        "name": "Standard",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000328"
+      }
+    },
+    {
+      "color": null,
+      "created_at": "2026-11-02T09:00:00Z",
+      "description": "A description.",
+      "entity_type": "workflow-state",
+      "id": 500000329,
+      "name": "To Do",
+      "num_stories": 0,
+      "num_story_templates": 105,
+      "position": 1,
+      "type": "unstarted",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "verb": null,
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 106,
+        "name": "Name 2",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000329"
+      }
+    }
+  ]
+}
