@@ -9,12 +9,12 @@ extension Epics.ByID.Comments {
         let epic: Epic.ID
         let comment: Comment.ID
 
-        /// One page of the replies, as ``EpicComment/Slim`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of the replies, as ``EpicComment/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil
-        ) async throws -> Page<EpicComment.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<EpicComment.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of the replies, the first or a later one.
@@ -38,9 +38,9 @@ extension Epics.ByID.Comments {
             try await list(FieldShape<Model, EpicComment.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``EpicComment/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<EpicComment.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``EpicComment/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<EpicComment.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of replies that follows one.
@@ -61,12 +61,12 @@ extension Epics.ByID.Comments {
             try await list(after: cursor, FieldShape<Model, EpicComment.Field>(model))
         }
 
-        /// Every reply, as ``EpicComment/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every reply, as ``EpicComment/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil
-        ) -> PageSequence<EpicComment.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<EpicComment.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every reply, fetched a page at a time as the sequence is read.

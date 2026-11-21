@@ -20,8 +20,8 @@ extension Epics.ByID {
     /// `list` and `all` return the epic's top-level comments. The replies to a comment are read through
     /// ``Epics/ByID/Comments/ByID/replies``.
     ///
-    /// Every operation takes an ``EpicComment/Shape`` that says what comes back. With none, it is
-    /// ``EpicComment/Slim``. Pass `.full` for ``EpicComment/Full``, or the type of a model of your own.
+    /// Every operation returns a ``EpicComment/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Comments: Sendable {
         let client: ShortcutClient
         let epic: Epic.ID
@@ -37,14 +37,14 @@ extension Epics.ByID {
 
         // MARK: - List
 
-        /// One page of the epic's top-level comments, as ``EpicComment/Slim`` values. Options are as in
+        /// One page of the epic's top-level comments, as ``EpicComment/Full`` values. Options are as in
         /// ``list(_:limit:order:ids:)``.
         public func list(
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) async throws -> Page<EpicComment.Slim> {
-            try await list(.slim, limit: limit, order: order, ids: ids)
+        ) async throws -> Page<EpicComment.Full> {
+            try await list(.full, limit: limit, order: order, ids: ids)
         }
 
         /// One page of the epic's top-level comments, the first or a later one.
@@ -53,7 +53,7 @@ extension Epics.ByID {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each comment, such as `.full`.
+        ///   - shape: What to return for each comment.
         ///   - limit: How many comments a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the comments are ordered. The API's default applies when `nil`.
@@ -78,9 +78,9 @@ extension Epics.ByID {
             try await list(FieldShape<Model, EpicComment.Field>(model), limit: limit, order: order, ids: ids)
         }
 
-        /// The page of ``EpicComment/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<EpicComment.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``EpicComment/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<EpicComment.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of comments that follows one.
@@ -107,14 +107,14 @@ extension Epics.ByID {
 
         // MARK: - All
 
-        /// Every top-level comment of the epic, as ``EpicComment/Slim`` values. Options are as in
+        /// Every top-level comment of the epic, as ``EpicComment/Full`` values. Options are as in
         /// ``all(_:limit:order:ids:)``.
         public func all(
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) -> PageSequence<EpicComment.Slim> {
-            all(.slim, limit: limit, order: order, ids: ids)
+        ) -> PageSequence<EpicComment.Full> {
+            all(.full, limit: limit, order: order, ids: ids)
         }
 
         /// Every top-level comment of the epic, fetched a page at a time as the sequence is read.
@@ -148,9 +148,9 @@ extension Epics.ByID {
 
         // MARK: - Create
 
-        /// Posts a comment, or a reply, on the epic and returns it as an ``EpicComment/Slim``. See ``create(_:_:)``.
-        public func create(_ create: EpicComment.Create) async throws -> EpicComment.Slim {
-            try await self.create(create, .slim)
+        /// Posts a comment, or a reply, on the epic and returns it as a ``EpicComment/Full``. See ``create(_:_:)``.
+        public func create(_ create: EpicComment.Create) async throws -> EpicComment.Full {
+            try await self.create(create, .full)
         }
 
         /// Posts a comment, or a reply, on the epic.
@@ -160,7 +160,7 @@ extension Epics.ByID {
         ///
         /// - Parameters:
         ///   - create: The text, and the comment it replies to if it is a reply.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic, and
         ///   ``ShortcutError/validation(fields:response:)`` when the reply is to a reply, which the API rejects.
         public func create<Model>(
@@ -237,16 +237,16 @@ extension Epics.ByID.Comments {
             Replies(client: client, epic: epic, comment: id)
         }
 
-        /// The comment, as an ``EpicComment/Slim``.
+        /// The comment, as a ``EpicComment/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such comment.
-        public func get() async throws -> EpicComment.Slim {
-            try await get(.slim)
+        public func get() async throws -> EpicComment.Full {
+            try await get(.full)
         }
 
         /// The comment.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such comment, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: EpicComment.Shape<Model>) async throws -> Model
@@ -261,9 +261,9 @@ extension Epics.ByID.Comments {
             try await get(FieldShape<Model, EpicComment.Field>(model))
         }
 
-        /// Updates the comment and returns it as an ``EpicComment/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: EpicComment.Update) async throws -> EpicComment.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the comment and returns it as a ``EpicComment/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: EpicComment.Update) async throws -> EpicComment.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the comment and returns it as it is afterwards.

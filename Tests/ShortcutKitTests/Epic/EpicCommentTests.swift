@@ -4,7 +4,6 @@ import Testing
 
 @Suite struct EpicCommentTests {
     private let epic = Epic.ID(101)
-    private let slimFields = "id,text,deleted,author,created_at,updated_at,parent_comment"
     private let fullFields =
         "id,text,deleted,author,created_at,updated_at,parent_comment,comments,epic,app_url,uri,external_id,"
         + "mentioned_members,mentioned_teams"
@@ -18,7 +17,7 @@ import Testing
     /// Observed: Fixtures/epics/comments.list.json, written from the spec shape and not recorded. Its second comment is
     /// deleted, which is how the spec's null `id` and `text` arrive.
     /// Discrepancy: not yet checked against a live response.
-    @Test func withNoShapeGivenTheListIsSlimAndACommentCanBeDeleted() async throws {
+    @Test func withNoShapeGivenTheListIsFullAndACommentCanBeDeleted() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comments.list", in: .module))
 
@@ -34,7 +33,7 @@ import Testing
         #expect(page.items[1].deleted)
         #expect(page.items[1].id == nil)
         #expect(page.items[1].text == nil)
-        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": slimFields])
+        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndAsksForAllOfThem() async throws {
@@ -66,13 +65,13 @@ import Testing
         transport.script(.init(), reply: try .fixture("epics/comments.list", in: .module))
 
         _ = try await testClient(transport).epics(epic).comments.list(
-            limit: 5, order: .descending(.createdAt), ids: [Comment.ID(7001), Comment.ID(7003)])
+            limit: 5, order: .descending(.createdAt), ids: [ShortcutKit.Comment.ID(7001), ShortcutKit.Comment.ID(7003)])
 
         expectRequest(
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "created_at", "order_dir": "desc", "ids": "7001,7003",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -88,7 +87,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: path,
-            query: ["cursor": "comment-cursor-two", "fields": slimFields]
+            query: ["cursor": "comment-cursor-two", "fields": fullFields]
         )
     }
 
@@ -108,8 +107,8 @@ import Testing
 
         #expect(count == 2)
         #expect(transport.requests.count == 2)
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "comment-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "comment-cursor-two", "fields": fullFields])
     }
 
     @Test(arguments: [0, 101])
@@ -148,7 +147,8 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.replies", in: .module))
 
-        let page = try await testClient(transport).epics(epic).comments(Comment.ID(7001)).replies.list(limit: 1)
+        let page = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).replies.list(
+            limit: 1)
 
         #expect(page.items[0].parentComment?.id?.rawValue == 7001)
         #expect(page.nextCursor == "reply-cursor-two")
@@ -156,7 +156,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "\(path)/7001/comments",
-            query: ["limit": "1", "fields": slimFields]
+            query: ["limit": "1", "fields": fullFields]
         )
     }
 
@@ -164,13 +164,13 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.replies", in: .module))
 
-        _ = try await testClient(transport).epics(epic).comments(Comment.ID(7001)).replies.list(
+        _ = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).replies.list(
             after: "reply-cursor-two")
 
         expectRequest(
             transport.requests.first,
             path: "\(path)/7001/comments",
-            query: ["cursor": "reply-cursor-two", "fields": slimFields]
+            query: ["cursor": "reply-cursor-two", "fields": fullFields]
         )
     }
 
@@ -184,7 +184,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.entity", in: .module))
 
-        let comment = try await testClient(transport).epics(epic).comments(Comment.ID(7001)).get(.full)
+        let comment = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).get(.full)
 
         #expect(comment.text == "Ready for review.")
         expectRequest(
@@ -196,7 +196,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            _ = try await testClient(transport).epics(epic).comments(Comment.ID(1)).get()
+            _ = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(1)).get()
         }
     }
 
@@ -217,7 +217,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: path,
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"text":"Ready for review."}"#
         )
@@ -230,7 +230,8 @@ import Testing
         let author = Member.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000001")!)
 
         let reply = try await testClient(transport).epics(epic).comments.create(
-            .init(text: "Thanks.", authorID: author, externalID: "ext-1", parentCommentID: Comment.ID(7001)),
+            .init(
+                text: "Thanks.", authorID: author, externalID: "ext-1", parentCommentID: ShortcutKit.Comment.ID(7001)),
             .full)
 
         expectRequest(
@@ -252,7 +253,7 @@ import Testing
 
         await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
             _ = try await testClient(transport).epics(epic).comments.create(
-                .init(text: "Too deep.", parentCommentID: Comment.ID(7002)))
+                .init(text: "Too deep.", parentCommentID: ShortcutKit.Comment.ID(7002)))
         }
     }
 
@@ -283,14 +284,14 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.entity", in: .module))
 
-        _ = try await testClient(transport).epics(epic).comments(Comment.ID(7001)).update(
+        _ = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).update(
             with: .init(text: .set("Edited.")))
 
         expectRequest(
             transport.requests.first,
             method: "PATCH",
             path: "\(path)/7001",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"text":"Edited."}"#
         )
@@ -300,7 +301,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.entity", in: .module))
 
-        _ = try await testClient(transport).epics(epic).comments(Comment.ID(7001)).update(with: .init())
+        _ = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).update(with: .init())
 
         expectRequest(transport.requests.first, json: "{}")
     }
@@ -312,7 +313,7 @@ import Testing
             throws: ShortcutError.validation(
                 fields: [.init(name: "text", reason: "must be at most 100,000 characters")], response: nil)
         ) {
-            _ = try await testClient(transport).epics(epic).comments(Comment.ID(7001)).update(
+            _ = try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).update(
                 with: .init(text: .set(String(repeating: "a", count: 100_001))))
         }
 
@@ -329,7 +330,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())
 
-        try await testClient(transport).epics(epic).comments(Comment.ID(7001)).delete()
+        try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(7001)).delete()
 
         expectRequest(transport.requests.first, method: "DELETE", path: "\(path)/7001", query: [:])
     }
@@ -339,7 +340,7 @@ import Testing
         transport.script(.init(), reply: .json("{}", status: 404))
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
-            try await testClient(transport).epics(epic).comments(Comment.ID(1)).delete()
+            try await testClient(transport).epics(epic).comments(ShortcutKit.Comment.ID(1)).delete()
         }
     }
 }

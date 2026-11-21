@@ -20,8 +20,8 @@ extension Stories.ByID {
     /// `list` and `all` return the story's top-level comments. The replies to a comment are read through
     /// ``Stories/ByID/Comments/ByID/replies``.
     ///
-    /// Every operation takes an ``Comment/Shape`` that says what comes back. With none, it is
-    /// ``Comment/Slim``. Pass `.full` for ``Comment/Full``, or the type of a model of your own.
+    /// Every operation returns a ``StoryComment/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Comments: Sendable {
         let client: ShortcutClient
         let story: Story.ID
@@ -37,14 +37,14 @@ extension Stories.ByID {
 
         // MARK: - List
 
-        /// One page of the story's top-level comments, as ``Comment/Slim`` values. Options are as in
+        /// One page of the story's top-level comments, as ``StoryComment/Full`` values. Options are as in
         /// ``list(_:limit:order:ids:)``.
         public func list(
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil,
+            order: Order<StoryComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) async throws -> Page<Comment.Slim> {
-            try await list(.slim, limit: limit, order: order, ids: ids)
+        ) async throws -> Page<StoryComment.Full> {
+            try await list(.full, limit: limit, order: order, ids: ids)
         }
 
         /// One page of the story's top-level comments, the first or a later one.
@@ -53,16 +53,16 @@ extension Stories.ByID {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each comment, such as `.full`.
+        ///   - shape: What to return for each comment.
         ///   - limit: How many comments a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the comments are ordered. The API's default applies when `nil`.
         ///   - ids: Only these comments are listed. An empty list throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         public func list<Model>(
-            _ shape: Comment.Shape<Model>,
+            _ shape: StoryComment.Shape<Model>,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil,
+            order: Order<StoryComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
         ) async throws -> Page<Model> where Model.ID == Comment.ID? {
             try await client.perform(try firstPage(shape, limit: limit, order: order, ids: ids))
@@ -72,15 +72,15 @@ extension Stories.ByID {
         public func list<Model: FieldsModel>(
             _ model: Model.Type,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil,
+            order: Order<StoryComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) async throws -> Page<Model> where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await list(FieldShape<Model, Comment.Field>(model), limit: limit, order: order, ids: ids)
+        ) async throws -> Page<Model> where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await list(FieldShape<Model, StoryComment.Field>(model), limit: limit, order: order, ids: ids)
         }
 
-        /// The page of ``Comment/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Comment.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``StoryComment/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<StoryComment.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of comments that follows one.
@@ -90,7 +90,7 @@ extension Stories.ByID {
         ///   - shape: What to return for each comment. Use the shape the first page used.
         public func list<Model>(
             after cursor: String,
-            _ shape: Comment.Shape<Model>
+            _ shape: StoryComment.Shape<Model>
         ) async throws -> Page<Model> where Model.ID == Comment.ID? {
             let first: PageRequest<Model> = try firstPage(shape, limit: nil, order: nil, ids: nil)
 
@@ -101,20 +101,20 @@ extension Stories.ByID {
         public func list<Model: FieldsModel>(
             after cursor: String,
             _ model: Model.Type
-        ) async throws -> Page<Model> where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await list(after: cursor, FieldShape<Model, Comment.Field>(model))
+        ) async throws -> Page<Model> where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await list(after: cursor, FieldShape<Model, StoryComment.Field>(model))
         }
 
         // MARK: - All
 
-        /// Every top-level comment of the story, as ``Comment/Slim`` values. Options are as in
+        /// Every top-level comment of the story, as ``StoryComment/Full`` values. Options are as in
         /// ``all(_:limit:order:ids:)``.
         public func all(
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil,
+            order: Order<StoryComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) -> PageSequence<Comment.Slim> {
-            all(.slim, limit: limit, order: order, ids: ids)
+        ) -> PageSequence<StoryComment.Full> {
+            all(.full, limit: limit, order: order, ids: ids)
         }
 
         /// Every top-level comment of the story, fetched a page at a time as the sequence is read.
@@ -122,9 +122,9 @@ extension Stories.ByID {
         /// Iterate it with `for try await`. The options apply to the first request and the pages after it follow by
         /// cursor, so they are never sent again, apart from `fields`.
         public func all<Model>(
-            _ shape: Comment.Shape<Model>,
+            _ shape: StoryComment.Shape<Model>,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil,
+            order: Order<StoryComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
         ) -> PageSequence<Model> where Model.ID == Comment.ID? {
             do {
@@ -140,17 +140,17 @@ extension Stories.ByID {
         public func all<Model: FieldsModel>(
             _ model: Model.Type,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil,
+            order: Order<StoryComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) -> PageSequence<Model> where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            all(FieldShape<Model, Comment.Field>(model), limit: limit, order: order, ids: ids)
+        ) -> PageSequence<Model> where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            all(FieldShape<Model, StoryComment.Field>(model), limit: limit, order: order, ids: ids)
         }
 
         // MARK: - Create
 
-        /// Posts a comment, or a reply, on the story and returns it as an ``Comment/Slim``. See ``create(_:_:)``.
-        public func create(_ create: Comment.Create) async throws -> Comment.Slim {
-            try await self.create(create, .slim)
+        /// Posts a comment, or a reply, on the story and returns it as a ``StoryComment/Full``. See ``create(_:_:)``.
+        public func create(_ create: StoryComment.Create) async throws -> StoryComment.Full {
+            try await self.create(create, .full)
         }
 
         /// Posts a comment, or a reply, on the story.
@@ -160,12 +160,12 @@ extension Stories.ByID {
         ///
         /// - Parameters:
         ///   - create: The text, and the comment it replies to if it is a reply.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story, and
         ///   ``ShortcutError/validation(fields:response:)`` when the reply is to a reply, which the API rejects.
         public func create<Model>(
-            _ create: Comment.Create,
-            _ shape: Comment.Shape<Model>
+            _ create: StoryComment.Create,
+            _ shape: StoryComment.Shape<Model>
         ) async throws -> Model where Model.ID == Comment.ID? {
             let violations = create.violations()
 
@@ -180,16 +180,16 @@ extension Stories.ByID {
 
         /// Posts a comment, or a reply, on the story and returns it as a model that declares its own fields.
         public func create<Model: FieldsModel>(
-            _ create: Comment.Create,
+            _ create: StoryComment.Create,
             _ model: Model.Type
-        ) async throws -> Model where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await self.create(create, FieldShape<Model, Comment.Field>(model))
+        ) async throws -> Model where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await self.create(create, FieldShape<Model, StoryComment.Field>(model))
         }
 
         private func firstPage<Model>(
-            _ shape: Comment.Shape<Model>,
+            _ shape: StoryComment.Shape<Model>,
             limit: Int?,
-            order: Order<Comment.OrderField>?,
+            order: Order<StoryComment.OrderField>?,
             ids: [Comment.ID]?
         ) throws -> PageRequest<Model> where Model.ID == Comment.ID? {
             var parameters: [URLQueryItem] = []
@@ -237,19 +237,19 @@ extension Stories.ByID.Comments {
             Replies(client: client, story: story, comment: id)
         }
 
-        /// The comment, as an ``Comment/Slim``.
+        /// The comment, as a ``StoryComment/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such comment.
-        public func get() async throws -> Comment.Slim {
-            try await get(.slim)
+        public func get() async throws -> StoryComment.Full {
+            try await get(.full)
         }
 
         /// The comment.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such comment, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
-        public func get<Model>(_ shape: Comment.Shape<Model>) async throws -> Model
+        public func get<Model>(_ shape: StoryComment.Shape<Model>) async throws -> Model
         where Model.ID == Comment.ID? {
             try await client.perform(GetCommentRequest<Model>(story: story, comment: id, fields: shape.fields))
                 .entity
@@ -257,13 +257,13 @@ extension Stories.ByID.Comments {
 
         /// The comment, as a model that declares its own fields.
         public func get<Model: FieldsModel>(_ model: Model.Type) async throws -> Model
-        where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await get(FieldShape<Model, Comment.Field>(model))
+        where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await get(FieldShape<Model, StoryComment.Field>(model))
         }
 
-        /// Updates the comment and returns it as an ``Comment/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Comment.Update) async throws -> Comment.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the comment and returns it as a ``StoryComment/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: StoryComment.Update) async throws -> StoryComment.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the comment and returns it as it is afterwards.
@@ -273,8 +273,8 @@ extension Stories.ByID.Comments {
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such comment.
         public func update<Model>(
-            with update: Comment.Update,
-            _ shape: Comment.Shape<Model>
+            with update: StoryComment.Update,
+            _ shape: StoryComment.Shape<Model>
         ) async throws -> Model where Model.ID == Comment.ID? {
             let violations = update.violations()
 
@@ -289,10 +289,10 @@ extension Stories.ByID.Comments {
 
         /// Updates the comment and returns it as a model that declares its own fields.
         public func update<Model: FieldsModel>(
-            with update: Comment.Update,
+            with update: StoryComment.Update,
             _ model: Model.Type
-        ) async throws -> Model where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await self.update(with: update, FieldShape<Model, Comment.Field>(model))
+        ) async throws -> Model where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await self.update(with: update, FieldShape<Model, StoryComment.Field>(model))
         }
 
         /// Deletes the comment.

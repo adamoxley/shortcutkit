@@ -5,7 +5,7 @@ struct GetCommentRequest<Item: Decodable & Sendable>: APIRequest {
 
     let story: Story.ID
     let comment: Comment.ID
-    let fields: Fields<Comment.Field>
+    let fields: Fields<StoryComment.Field>
 
     var method: HTTPMethod { .get }
     var path: String { "/stories/\(story.rawValue)/comments/\(comment.rawValue)" }

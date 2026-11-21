@@ -9,12 +9,12 @@ extension Stories.ByID.Comments {
         let story: Story.ID
         let comment: Comment.ID
 
-        /// One page of the replies, as ``Comment/Slim`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of the replies, as ``StoryComment/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil
-        ) async throws -> Page<Comment.Slim> {
-            try await list(.slim, limit: limit, order: order)
+            order: Order<StoryComment.OrderField>? = nil
+        ) async throws -> Page<StoryComment.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of the replies, the first or a later one.
@@ -22,9 +22,9 @@ extension Stories.ByID.Comments {
         /// A later page, asked for with ``list(after:_:)``, takes no options: the API rejects a cursor sent with any
         /// parameter but `fields`.
         public func list<Model>(
-            _ shape: Comment.Shape<Model>,
+            _ shape: StoryComment.Shape<Model>,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil
+            order: Order<StoryComment.OrderField>? = nil
         ) async throws -> Page<Model> where Model.ID == Comment.ID? {
             try await client.perform(try firstPage(shape, limit: limit, order: order))
         }
@@ -33,20 +33,20 @@ extension Stories.ByID.Comments {
         public func list<Model: FieldsModel>(
             _ model: Model.Type,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil
-        ) async throws -> Page<Model> where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await list(FieldShape<Model, Comment.Field>(model), limit: limit, order: order)
+            order: Order<StoryComment.OrderField>? = nil
+        ) async throws -> Page<Model> where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await list(FieldShape<Model, StoryComment.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``Comment/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Comment.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``StoryComment/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<StoryComment.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of replies that follows one.
         public func list<Model>(
             after cursor: String,
-            _ shape: Comment.Shape<Model>
+            _ shape: StoryComment.Shape<Model>
         ) async throws -> Page<Model> where Model.ID == Comment.ID? {
             let first: PageRequest<Model> = try firstPage(shape, limit: nil, order: nil)
 
@@ -57,23 +57,23 @@ extension Stories.ByID.Comments {
         public func list<Model: FieldsModel>(
             after cursor: String,
             _ model: Model.Type
-        ) async throws -> Page<Model> where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            try await list(after: cursor, FieldShape<Model, Comment.Field>(model))
+        ) async throws -> Page<Model> where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            try await list(after: cursor, FieldShape<Model, StoryComment.Field>(model))
         }
 
-        /// Every reply, as ``Comment/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every reply, as ``StoryComment/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil
-        ) -> PageSequence<Comment.Slim> {
-            all(.slim, limit: limit, order: order)
+            order: Order<StoryComment.OrderField>? = nil
+        ) -> PageSequence<StoryComment.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every reply, fetched a page at a time as the sequence is read.
         public func all<Model>(
-            _ shape: Comment.Shape<Model>,
+            _ shape: StoryComment.Shape<Model>,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil
+            order: Order<StoryComment.OrderField>? = nil
         ) -> PageSequence<Model> where Model.ID == Comment.ID? {
             do {
                 let request: PageRequest<Model> = try firstPage(shape, limit: limit, order: order)
@@ -88,15 +88,15 @@ extension Stories.ByID.Comments {
         public func all<Model: FieldsModel>(
             _ model: Model.Type,
             limit: Int? = nil,
-            order: Order<Comment.OrderField>? = nil
-        ) -> PageSequence<Model> where Model.Field == Comment.Field, Model.ID == Comment.ID? {
-            all(FieldShape<Model, Comment.Field>(model), limit: limit, order: order)
+            order: Order<StoryComment.OrderField>? = nil
+        ) -> PageSequence<Model> where Model.Field == StoryComment.Field, Model.ID == Comment.ID? {
+            all(FieldShape<Model, StoryComment.Field>(model), limit: limit, order: order)
         }
 
         private func firstPage<Model>(
-            _ shape: Comment.Shape<Model>,
+            _ shape: StoryComment.Shape<Model>,
             limit: Int?,
-            order: Order<Comment.OrderField>?
+            order: Order<StoryComment.OrderField>?
         ) throws -> PageRequest<Model> where Model.ID == Comment.ID? {
             var parameters: [URLQueryItem] = []
 

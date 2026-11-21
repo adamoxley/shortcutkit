@@ -5,7 +5,7 @@ struct UpdateCommentRequest<Item: Decodable & Sendable>: APIRequest {
 
     /// The body of the update: the changed fields, written through ``UpdateBody``.
     struct Body: Encodable, Sendable {
-        let update: Comment.Update
+        let update: StoryComment.Update
 
         func encode(to encoder: any Encoder) throws {
             var body = UpdateBody(encoder)
@@ -15,8 +15,8 @@ struct UpdateCommentRequest<Item: Decodable & Sendable>: APIRequest {
 
     let story: Story.ID
     let comment: Comment.ID
-    let update: Comment.Update
-    let fields: Fields<Comment.Field>
+    let update: StoryComment.Update
+    let fields: Fields<StoryComment.Field>
 
     var method: HTTPMethod { .patch(.json(Body(update: update))) }
     var path: String { "/stories/\(story.rawValue)/comments/\(comment.rawValue)" }

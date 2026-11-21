@@ -7,7 +7,7 @@ import Testing
     @Test func eachSlimAsksForItsOwnFields() {
         #expect(Label.Slim.fields.names == ["id", "name", "app_url", "uri"])
         #expect(Team.Slim.fields.names == ["id", "name", "app_url", "uri"])
-        #expect(Comment.Slim.fields.names == ["id", "text", "deleted", "app_url", "uri"])
+        #expect(ShortcutKit.Comment.Slim.fields.names == ["id", "text", "deleted", "app_url", "uri"])
         #expect(Reaction.Slim.fields.names == ["id", "emoji", "uri"])
     }
 

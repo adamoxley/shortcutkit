@@ -39,7 +39,7 @@ import Testing
 
     @Test func aCommentThatWasDeletedHasNullsWhereTheSpecAllowsThem() throws {
         let comment = try decode(
-            Comment.Slim.self, #"{"id":null,"text":null,"deleted":true,"app_url":null,"uri":null}"#)
+            ShortcutKit.Comment.Slim.self, #"{"id":null,"text":null,"deleted":true,"app_url":null,"uri":null}"#)
 
         #expect(comment.deleted)
         #expect(comment.id == nil)
@@ -48,7 +48,7 @@ import Testing
 
     @Test func aCommentThatWasNotDeletedHoldsItsValues() throws {
         let comment = try decode(
-            Comment.Slim.self, #"{"id":42,"text":"Looks good","deleted":false,\#(web)}"#)
+            ShortcutKit.Comment.Slim.self, #"{"id":42,"text":"Looks good","deleted":false,\#(web)}"#)
 
         #expect(comment.id?.rawValue == 42)
         #expect(comment.text == "Looks good")
@@ -56,7 +56,7 @@ import Testing
     }
 
     @Test func aCommentThatLeavesOutDeletedFails() {
-        #expect(throws: DecodingError.self) { try decode(Comment.Slim.self, #"{"id":42,"text":"Hi"}"#) }
+        #expect(throws: DecodingError.self) { try decode(ShortcutKit.Comment.Slim.self, #"{"id":42,"text":"Hi"}"#) }
     }
 
     private func decode<Value: Decodable>(_ type: Value.Type, _ json: String) throws -> Value {

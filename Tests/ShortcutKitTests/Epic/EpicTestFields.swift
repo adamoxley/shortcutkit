@@ -13,7 +13,7 @@ struct EpicSummary {
     let stories: EmbeddedList<Story.Slim>?
     let owners: EmbeddedList<Member.Slim>?
     let followers: EmbeddedList<Member.Slim>?
-    let comments: EmbeddedList<Comment.Slim>?
+    let comments: EmbeddedList<ShortcutKit.Comment.Slim>?
     let objectives: EmbeddedList<Objective.Slim>?
     let updatedAt: Date?
     let completedAt: Date?
@@ -30,7 +30,7 @@ struct EpicDetail {
     let stories: EmbeddedList<Story.Slim>?
     let owners: EmbeddedList<Member.Slim>?
     let followers: EmbeddedList<Member.Slim>?
-    let comments: EmbeddedList<Comment.Slim>?
+    let comments: EmbeddedList<ShortcutKit.Comment.Slim>?
     let objectives: EmbeddedList<Objective.Slim>?
     let updatedAt: Date?
     let completedAt: Date?

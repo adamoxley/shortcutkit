@@ -2,12 +2,11 @@ import Foundation
 import ShortcutKit
 
 // An epic's comments are called on `client.epics(id).comments`, because every comment path carries the epic's id. An
-// operation returns an `EpicComment.Slim` when no shape is given, an `EpicComment.Full` for `.full`, or your own model
-// when you pass its type.
+// operation returns an `EpicComment.Full`, as the API does, or your own model when you pass its type.
 
-/// Posts a comment. It takes one `EpicComment.Create` value, and only the text is needed. With no shape given, the new
-/// comment comes back as an `EpicComment.Slim`.
-func comment(on id: Epic.ID, saying text: String, with client: ShortcutClient) async throws -> EpicComment.Slim {
+/// Posts a comment. It takes one `EpicComment.Create` value, and only the text is needed. The new comment comes back
+/// as an `EpicComment.Full`.
+func comment(on id: Epic.ID, saying text: String, with client: ShortcutClient) async throws -> EpicComment.Full {
     try await client.epics(id).comments.create(.init(text: text))
 }
 
@@ -18,7 +17,7 @@ func reply(
     on id: Epic.ID,
     saying text: String,
     with client: ShortcutClient
-) async throws -> EpicComment.Slim {
+) async throws -> EpicComment.Full {
     try await client.epics(id).comments.create(.init(text: text, parentCommentID: parent))
 }
 
@@ -30,9 +29,9 @@ func printComments(on id: Epic.ID, with client: ShortcutClient) async throws {
     }
 }
 
-/// `.full` returns an `EpicComment.Full`, which has the replies, the epic, the addresses and the mentions as well.
+/// An `EpicComment.Full` has the replies, the epic, the addresses and the mentions as well as the text.
 func printCommentsWithTheirReplies(on id: Epic.ID, with client: ShortcutClient) async throws {
-    for try await comment in client.epics(id).comments.all(.full) {
+    for try await comment in client.epics(id).comments.all() {
         print("\(comment.text ?? "(deleted)")  [\(comment.comments.total) replies]")
     }
 }
@@ -66,7 +65,7 @@ func commentsOnePageAtATime(on id: Epic.ID, with client: ShortcutClient) async t
 /// as the path does. A missing comment throws `.notFound`.
 func showComment(_ commentID: Comment.ID, on id: Epic.ID, with client: ShortcutClient) async throws {
     do {
-        let comment = try await client.epics(id).comments(commentID).get(.full)
+        let comment = try await client.epics(id).comments(commentID).get()
 
         print("\(comment.author.name): \(comment.text ?? "(deleted)")")
     } catch ShortcutError.notFound {

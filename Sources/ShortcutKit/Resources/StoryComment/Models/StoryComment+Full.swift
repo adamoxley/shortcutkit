@@ -1,14 +1,14 @@
 import Foundation
 
-extension Comment {
+extension StoryComment {
     /// A comment on a story with every field the API describes, none of them optional unless the API allows null.
     ///
     /// The V4 spec marks `id`, `text`, `app_url`, `uri`, `external_id` and `parent_comment` nullable, which is how a
     /// deleted comment and a top-level comment arrive, so they are the only optional properties. A response that leaves
     /// any other field out fails to decode.
     ///
-    /// The request names every field in ``Comment/Field``.
-    @Entity(Comment.Field.self)
+    /// The request names every field in ``StoryComment/Field``.
+    @Entity(StoryComment.Field.self)
     public struct Full: Equatable {
         /// The comment's identifier, or `nil` when the comment was deleted.
         public let id: Comment.ID?

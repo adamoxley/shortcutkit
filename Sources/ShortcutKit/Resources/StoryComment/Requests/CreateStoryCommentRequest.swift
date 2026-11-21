@@ -4,8 +4,8 @@ struct CreateCommentRequest<Item: Decodable & Sendable>: APIRequest {
     typealias Response = EntityResponse<Item>
 
     let story: Story.ID
-    let comment: Comment.Create
-    let fields: Fields<Comment.Field>
+    let comment: StoryComment.Create
+    let fields: Fields<StoryComment.Field>
 
     var method: HTTPMethod { .post(.json(comment)) }
     var path: String { "/stories/\(story.rawValue)/comments" }

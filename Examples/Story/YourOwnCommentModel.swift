@@ -4,7 +4,7 @@ import ShortcutKit
 /// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and a
 /// decoder that reads each one. It must have an `id`, which every request asks for. A comment's `id` and `text` are
 /// optional because the API sends null for a comment that was deleted.
-@Entity(Comment.Field.self)
+@Entity(StoryComment.Field.self)
 struct StoryCommentLine {
     let id: Comment.ID?
     let text: String?

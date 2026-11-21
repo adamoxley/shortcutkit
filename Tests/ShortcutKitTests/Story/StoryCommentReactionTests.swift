@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct StoryCommentReactionTests {
     private let story = Story.ID(5001)
-    private let comment = Comment.ID(6001)
+    private let comment = ShortcutKit.Comment.ID(6001)
     private let slimFields = "id,emoji,uri"
     private let fullFields = "id,emoji,author,comment,created_at,uri"
     private let path = "/api/v4/acme/stories/5001/comments/6001/reactions"
