@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "archived": false,
+    "created_at": "2026-11-01T09:00:00Z",
+    "entity_type": "collection",
+    "favorited": true,
+    "id": "00000000-0000-4000-8000-000000000e01",
+    "name": "Engineering",
+    "parent_collection": {
+      "entity_type": "collection:slim",
+      "id": "00000000-0000-4000-8000-000000000a02",
+      "name": "Company",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/collections/00000000-0000-4000-8000-000000000e01"
+    },
+    "uri": "https://api.app.shortcut.com/api/v4/acme/collections/00000000-0000-4000-8000-000000000e01"
+  }
+}
