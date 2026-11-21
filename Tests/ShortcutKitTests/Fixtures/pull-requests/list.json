@@ -1,0 +1,97 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/pull-requests?cursor=pr-cursor-two",
+  "entities": [
+    {
+      "branch": {
+        "entity_type": "branch:slim",
+        "id": 101,
+        "name": "Name 1",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/431"
+      },
+      "closed": false,
+      "created_at": "2026-11-01T09:00:00Z",
+      "draft": true,
+      "entity_type": "pull-request",
+      "external_id": "17",
+      "external_url": "https://git.example.test/acme/web/pull/17",
+      "id": 431,
+      "repository": {
+        "entity_type": "repository:slim",
+        "id": 103,
+        "name": "Name 1",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/431"
+      },
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/pull-request/431",
+            "entity_type": "story:slim",
+            "id": 105,
+            "name": "Name 1",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/431"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/pull-requests/431/items",
+        "total_items": 1
+      },
+      "target_branch": {
+        "entity_type": "branch:slim",
+        "id": 107,
+        "name": "Name 1",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/431"
+      },
+      "title": "Add the login page",
+      "updated_at": "2026-11-01T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/431"
+    },
+    {
+      "branch": {
+        "entity_type": "branch:slim",
+        "id": 108,
+        "name": "Name 2",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/432"
+      },
+      "closed": true,
+      "created_at": "2026-11-02T09:00:00Z",
+      "draft": false,
+      "entity_type": "pull-request",
+      "external_id": "18",
+      "external_url": "https://git.example.test/acme/web/pull/18",
+      "id": 432,
+      "repository": {
+        "entity_type": "repository:slim",
+        "id": 110,
+        "name": "Name 2",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/432"
+      },
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/pull-request/432",
+            "entity_type": "story:slim",
+            "id": 112,
+            "name": "Name 2",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/432"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/pull-requests/432/items",
+        "total_items": 1
+      },
+      "target_branch": {
+        "entity_type": "branch:slim",
+        "id": 114,
+        "name": "Name 2",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/432"
+      },
+      "title": "Fix a typo",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/432"
+    }
+  ]
+}
