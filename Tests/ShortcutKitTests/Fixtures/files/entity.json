@@ -1,0 +1,63 @@
+{
+  "entity": {
+    "content_type": "image/png",
+    "created_at": "2026-11-01T09:00:00Z",
+    "description": "The mockup.",
+    "entity_type": "file",
+    "external_id": "ext-1",
+    "id": 501,
+    "mentioned_members": {
+      "current_items": 1,
+      "entities": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000a03",
+          "name": "Name 1",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/files/501"
+        }
+      ],
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/files/501/items",
+      "total_items": 1
+    },
+    "mentioned_teams": {
+      "current_items": 1,
+      "entities": [
+        {
+          "app_url": "https://app.shortcut.com/acme/file/501",
+          "entity_type": "team:slim",
+          "id": "00000000-0000-4000-8000-000000000a06",
+          "name": "Name 1",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/files/501"
+        }
+      ],
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/files/501/items",
+      "total_items": 1
+    },
+    "name": "mockup.png",
+    "size": 4096,
+    "stories": {
+      "current_items": 1,
+      "entities": [
+        {
+          "app_url": "https://app.shortcut.com/acme/file/501",
+          "entity_type": "story:slim",
+          "id": 109,
+          "name": "Name 1",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/files/501"
+        }
+      ],
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/files/501/items",
+      "total_items": 1
+    },
+    "thumbnail_url": "https://files.example.test/mockup-thumb.png",
+    "updated_at": "2026-11-01T09:00:00Z",
+    "uploader": {
+      "entity_type": "member:slim",
+      "id": "00000000-0000-4000-8000-000000000a0b",
+      "name": "Name 1",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/files/501"
+    },
+    "uri": "https://api.app.shortcut.com/api/v4/acme/files/501",
+    "url": "https://files.example.test/mockup.png"
+  }
+}
