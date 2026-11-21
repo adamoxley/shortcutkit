@@ -1,0 +1,95 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/branches?cursor=branch-cursor-two",
+  "entities": [
+    {
+      "created_at": "2026-11-01T09:00:00Z",
+      "deleted": false,
+      "entity_type": "branch",
+      "external_url": "https://git.example.test/acme/web/tree/login",
+      "id": 411,
+      "name": "feature/sc-1/login",
+      "pull_requests": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "pull-request:slim",
+            "id": 103,
+            "name": "Name 1",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/411/items",
+        "total_items": 1
+      },
+      "repository": {
+        "entity_type": "repository:slim",
+        "id": 105,
+        "name": "Name 1",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
+      },
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/branch/411",
+            "entity_type": "story:slim",
+            "id": 107,
+            "name": "Name 1",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/411/items",
+        "total_items": 1
+      },
+      "updated_at": "2026-11-01T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
+    },
+    {
+      "created_at": "2026-11-02T09:00:00Z",
+      "deleted": true,
+      "entity_type": "branch",
+      "external_url": "https://git.example.test/acme/web/tree/old",
+      "id": 412,
+      "name": "feature/sc-2/old",
+      "pull_requests": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "pull-request:slim",
+            "id": 111,
+            "name": "Name 2",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/branches/412"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/412/items",
+        "total_items": 1
+      },
+      "repository": {
+        "entity_type": "repository:slim",
+        "id": 113,
+        "name": "Name 2",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/branches/412"
+      },
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/branch/412",
+            "entity_type": "story:slim",
+            "id": 115,
+            "name": "Name 2",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/branches/412"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/412/items",
+        "total_items": 1
+      },
+      "updated_at": "2026-11-02T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/branches/412"
+    }
+  ]
+}
