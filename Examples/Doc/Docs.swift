@@ -1,0 +1,35 @@
+import Foundation
+import ShortcutKit
+
+/// Walks every doc with `for try await`. Without a shape each one is a `Doc.Summary`: the doc's own fields, without its
+/// content, because the spec has no slim form of a doc.
+func printEveryDoc(with client: ShortcutClient) async throws {
+    for try await doc in client.docs.all() {
+        print("\(doc.title)  \(doc.uri)")
+    }
+}
+
+/// A get returns no content unless you ask for a format. `.full` has `contentMarkdown` and `contentHTML`, and only the
+/// one you asked for is filled.
+func printADocsContent(_ id: Doc.ID, with client: ShortcutClient) async throws {
+    let doc = try await client.docs(id).get(.full, content: .markdown)
+
+    print(doc.contentMarkdown ?? "No content")
+}
+
+/// Searches doc titles. The query matches fuzzily, and the flags narrow the result.
+func findMyDocs(matching query: String, with client: ShortcutClient) async throws {
+    for try await doc in client.docs.searchAll(query, createdByMe: true) {
+        print(doc.title)
+    }
+}
+
+/// Creates a doc, adds it to a collection, and changes its title. The API has no delete for docs.
+func publishADoc(in collection: Collection.ID, with client: ShortcutClient) async throws {
+    let doc = try await client.docs.create(
+        .init(title: "Runbook", content: "# Steps", collectionIDs: [collection], contentFormat: .markdown)
+    )
+
+    _ = try await client.docs(doc.id).update(with: .init(title: .set("Runbook v2")))
+    try await client.docs(doc.id).remove(from: collection)
+}

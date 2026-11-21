@@ -143,3 +143,10 @@ extension Collection {
         }
     }
 }
+
+extension Docs.ByID {
+    /// The collections the doc belongs to. See ``Collection/Listing``.
+    public var collections: Collection.Listing {
+        Collection.Listing(client: client, path: "/documents/\(self.id.rawValue.uuidString.lowercased())/collections")
+    }
+}
