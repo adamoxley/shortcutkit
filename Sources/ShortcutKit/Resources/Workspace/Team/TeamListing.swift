@@ -172,3 +172,10 @@ extension Members.ByID {
         Team.Listing(client: client, path: "/members/\(self.id.rawValue.uuidString.lowercased())/teams")
     }
 }
+
+extension Workflows.ByID {
+    /// The teams that use the workflow. See ``Team/Listing``.
+    public var teams: Team.Listing {
+        Team.Listing(client: client, path: "/workflows/\(self.id.rawValue)/teams")
+    }
+}
