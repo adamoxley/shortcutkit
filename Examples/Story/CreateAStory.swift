@@ -3,11 +3,11 @@ import ShortcutKit
 
 // A story is created from one `Story.Create` value. The API needs a name and the workflow state the story starts in.
 // Every other field is optional, and a field you leave `nil` is left out of the request. The new story comes back as a
-// `Story.Slim`, or in the shape you pass after the value, such as `.full`.
+// `Story.Full`.
 
 /// The least a story needs.
 func createStory(named name: String, in state: WorkflowState.ID, with client: ShortcutClient) async throws
-    -> Story.Slim
+    -> Story.Full
 {
     try await client.stories.create(.init(name: name, workflowStateID: state))
 }
@@ -20,7 +20,7 @@ func createFeature(
     epic: Epic.ID,
     owner: Member.ID,
     with client: ShortcutClient
-) async throws -> Story.Slim {
+) async throws -> Story.Full {
     try await client.stories.create(
         .init(
             name: name,
@@ -44,7 +44,7 @@ func createBlocker(
     blocking other: Story.ID,
     in state: WorkflowState.ID,
     with client: ShortcutClient
-) async throws -> Story.Slim {
+) async throws -> Story.Full {
     try await client.stories.create(
         .init(
             name: name,
@@ -54,7 +54,7 @@ func createBlocker(
         ))
 }
 
-/// Gets the new story back in another shape, passed after the value. `.full` returns a `Story.Full`.
+/// Gets the new story back in another shape, passed after the value. Each is a `Story.Full`.
 func createAndReadBack(named name: String, in state: WorkflowState.ID, with client: ShortcutClient) async throws
     -> Story.Full
 {

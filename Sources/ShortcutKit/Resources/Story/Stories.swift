@@ -13,7 +13,7 @@ extension ShortcutClient {
 /// the story once, as the path does.
 ///
 /// Every operation that returns a story takes a ``Story/Shape`` that says what comes back. With none, it is
-/// ``Story/Slim``. Pass `.full` for ``Story/Full``, or the type of a model of your own. The shape also decides which
+/// ``Story/Full``. Pass `.full` for ``Story/Full``, or the type of a model of your own. The shape also decides which
 /// `fields` the request sends.
 public struct Stories: Sendable {
     let client: ShortcutClient
@@ -29,9 +29,9 @@ public struct Stories: Sendable {
         ByID(client: client, id: id)
     }
 
-    /// Creates a story and returns it as a ``Story/Slim``. See ``create(_:_:)``.
-    public func create(_ story: Story.Create) async throws -> Story.Slim {
-        try await create(story, .slim)
+    /// Creates a story and returns it as a ``Story/Full``. See ``create(_:_:)``.
+    public func create(_ story: Story.Create) async throws -> Story.Full {
+        try await create(story, .full)
     }
 
     /// Creates a story and returns it as it is afterwards.
@@ -41,7 +41,7 @@ public struct Stories: Sendable {
     ///
     /// - Parameters:
     ///   - story: The story to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ story: Story.Create,
         _ shape: Story.Shape<Model>
@@ -70,16 +70,16 @@ extension Stories {
         let client: ShortcutClient
         let id: Story.ID
 
-        /// The story, as a ``Story/Slim``.
+        /// The story, as a ``Story/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story.
-        public func get() async throws -> Story.Slim {
-            try await get(.slim)
+        public func get() async throws -> Story.Full {
+            try await get(.full)
         }
 
         /// The story.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Story.Shape<Model>) async throws -> Model where Model.ID == Story.ID {
@@ -96,9 +96,9 @@ extension Stories {
             try await get(FieldShape<Model, Story.Field>(model))
         }
 
-        /// Updates the story and returns it as a ``Story/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Story.Update) async throws -> Story.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the story and returns it as a ``Story/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Story.Update) async throws -> Story.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the story and returns it as it is afterwards.
@@ -108,7 +108,7 @@ extension Stories {
         ///
         /// - Parameters:
         ///   - update: What to change. Every field you leave alone stays as it is.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story.
         public func update<Model>(
             with update: Story.Update,

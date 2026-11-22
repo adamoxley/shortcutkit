@@ -1,20 +1,20 @@
 import Foundation
 
 extension Stories {
-    /// One page of the stories a search finds, as ``Story/Slim`` values.
+    /// One page of the stories a search finds, as ``Story/Full`` values.
     ///
     /// ```swift
     /// let page = try await client.stories.search(.owner("adam"), .progress(.started))
     /// ```
     ///
     /// Options are as in ``search(_:_:limit:)``.
-    public func search(_ filters: Story.SearchFilter..., limit: Int? = nil) async throws -> Page<Story.Slim> {
-        try await search(filters, .slim, limit: limit)
+    public func search(_ filters: Story.SearchFilter..., limit: Int? = nil) async throws -> Page<Story.Full> {
+        try await search(filters, .full, limit: limit)
     }
 
-    /// One page of the stories a search finds, as ``Story/Slim`` values, from filters you keep in an array.
-    public func search(_ filters: [Story.SearchFilter], limit: Int? = nil) async throws -> Page<Story.Slim> {
-        try await search(filters, .slim, limit: limit)
+    /// One page of the stories a search finds, as ``Story/Full`` values, from filters you keep in an array.
+    public func search(_ filters: [Story.SearchFilter], limit: Int? = nil) async throws -> Page<Story.Full> {
+        try await search(filters, .full, limit: limit)
     }
 
     /// One page of the stories a search finds, the first or a later one.
@@ -26,7 +26,7 @@ extension Stories {
     /// - Parameters:
     ///   - filters: What to find, combined with AND. No filters, or an invalid one, throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
-    ///   - shape: What to return for each story, such as `.full`.
+    ///   - shape: What to return for each story.
     ///   - limit: How many stories a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     /// - Returns: The stories on the page, and the cursor for the next page if there is one.
@@ -47,9 +47,9 @@ extension Stories {
         try await search(filters, FieldShape<Model, Story.Field>(model), limit: limit)
     }
 
-    /// The page of ``Story/Slim`` values that follows one page of a search.
-    public func search(after cursor: String) async throws -> Page<Story.Slim> {
-        try await search(after: cursor, .slim)
+    /// The page of ``Story/Full`` values that follows one page of a search.
+    public func search(after cursor: String) async throws -> Page<Story.Full> {
+        try await search(after: cursor, .full)
     }
 
     /// The page of a search that follows one.
@@ -71,9 +71,9 @@ extension Stories {
         try await search(after: cursor, FieldShape<Model, Story.Field>(model))
     }
 
-    /// Every story a search finds, as ``Story/Slim`` values. Options are as in ``all(matching:_:limit:)``.
-    public func all(matching filters: [Story.SearchFilter], limit: Int? = nil) -> PageSequence<Story.Slim> {
-        all(matching: filters, .slim, limit: limit)
+    /// Every story a search finds, as ``Story/Full`` values. Options are as in ``all(matching:_:limit:)``.
+    public func all(matching filters: [Story.SearchFilter], limit: Int? = nil) -> PageSequence<Story.Full> {
+        all(matching: filters, .full, limit: limit)
     }
 
     /// Every story a search finds, fetched a page at a time as the sequence is read.

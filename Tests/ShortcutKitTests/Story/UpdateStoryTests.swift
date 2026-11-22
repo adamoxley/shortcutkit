@@ -23,7 +23,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/stories/5001",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyStoryField],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Renamed"}"#
         )

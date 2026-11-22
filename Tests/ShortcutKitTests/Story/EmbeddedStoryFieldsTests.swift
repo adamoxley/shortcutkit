@@ -3,7 +3,7 @@ import Testing
 
 /// Each slim model an embedded list holds is written with `@Entity`, so the fields it asks for are the ones it reads.
 @Suite struct EmbeddedStoryFieldsTests {
-    @Test func eachEmbeddedSlimAsksForItsOwnFields() {
+    @Test func eachEmbeddedFullAsksForItsOwnFields() {
         #expect(Branch.Slim.fields.names == ["id", "name", "uri"])
         #expect(ChecklistItem.Slim.fields.names == ["id", "description", "uri"])
         #expect(Commit.Slim.fields.names == ["id", "message", "uri"])

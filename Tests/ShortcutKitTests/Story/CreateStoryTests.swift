@@ -24,7 +24,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/stories",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyStoryField],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Draft the welcome email","workflow_state_id":500000330}"#
         )
