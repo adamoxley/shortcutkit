@@ -31,20 +31,20 @@ Built is the audit's count of spec routes the SDK has. Live reads are the SDK's 
 |---|---|---|---|---|---|
 | Epics | 16 / 32 | bulk create ⏳(PR #68), bulk update and delete, bulk comments (3), mentioned members and teams (4), followers, owners, objectives, stats | ✅ get, list, stories, comments, health, labels, teams | ✅ create, update (set, clear, archive), delete, comments (create, update, reply, delete), health create, bulk create. ⚠️ delete needs the epic archived, fixed in PR #72 | — |
 | Stories | 26 / 50 | bulk (3 routes × 3 collections), mentioned lists (6), followers, owners, custom-field-values, external-links, iterations, sub-task-stories, delete a reaction | ✅ get, list, comments, checklist, history, links, labels | ✅ create (with owners, estimate, deadline, parent), update (set, clear), delete (`force`), comments (create, update, reply, delete), reactions (create, delete), checklist items (create, update, delete) | — |
-| Objectives | 6 / 17 | bulk, owners, epics, key-results, healths (3) | ✅ get, list, teams, categories | ⏳ update and delete not run, because the one objective is the sandbox itself | 🚫 key results and strategic objectives (paid plan) |
+| Objectives | 6 / 17 | bulk, owners, epics, key-results, healths (3) | ✅ get, list, teams, categories | ✅ create, update, delete (on a temporary objective) | 🚫 key results and strategic objectives (paid plan) |
 | Iterations | 5 / 17 | bulk, mentioned (2), followers, labels, stories, associated-teams, current | ✅ get, list, teams | ✅ create, update, delete | — |
 | Labels | 5 / 10 | bulk, the epics and stories of a label | ✅ get, list | ✅ create, update (clear a description with an empty string), delete | — |
 | Categories | 6 / 9 | bulk | ✅ list (empty) | ✅ create, update, delete | — |
-| Custom fields | 5 / 7 | bulk update and delete | ⚠️ list and get fail until PR #69 | ⏳ | 🚫 advanced custom field types (paid plan) |
+| Custom fields | 5 / 7 | bulk update and delete | ✅ list and get once PR #69 is in | ✅ update `enabled` and restore. ⚠️ the API refuses to change a Shortcut-defined field's name or description (422), and has no create | 🚫 advanced custom field types (paid plan) |
 | Members | 3 / 6 | bulk update, the member's stories, update a member | ✅ get, list, teams | ⏳ | — |
-| Teams | 7 / 9 | bulk create and update | ✅ get, list, members, stories, workflows | ⏳ | 🚫 more than one team (free plan) |
+| Teams | 7 / 9 | bulk create and update | ✅ get, list, members, stories, workflows | ✅ create, update (restored). ⚠️ the API has no delete, so the team the check made stays | — |
 | Workflows and states | 9 / 9 | — | ✅ get, list, states, state stories. ⚠️ workflow stories answers 500 | ⏳ | 🚫 more than one workflow (free plan) |
-| Projects | 6 / 7 | — | ✅ list (empty) | ⏳ | — |
+| Projects | 6 / 7 | — | ✅ list (empty) | ✅ create, update, delete | — |
 | Story links | 5 / 8 | bulk | ⚠️ get, create and update fail until PR #70 | ✅ create, update, delete once PR #70 is in | — |
-| Linked files | 6 / 11 | bulk, mentioned (2) | ✅ list (empty) | ⏳ | needs files or links to exist first |
+| Linked files | 6 / 11 | bulk, mentioned (2) | ✅ list (empty) | ✅ create, update, delete | — |
 | Files | 4 / 8 | upload, bulk delete, mentioned (2) | ✅ list (empty) | ⏳ | upload isn't built, and the SDK has no upload yet |
 | Collections | 5 / 5 | — | ✅ get, list | ✅ create, favorite, unfavorite. ⚠️ the API has no delete | — |
-| Docs | 9 / 10 | bulk create | ✅ get (markdown and html), list, collections, followers | ✅ create, update. ⚠️ the API has no delete. Add to and remove from a collection not run | — |
+| Docs | 9 / 10 | bulk create | ✅ get (markdown and html), list, collections, followers | ✅ create, update, add to and remove from a collection. ⚠️ the API has no delete | — |
 | Epic workflow | 2 / 2 | — | ✅ | ➖ | — |
 | Repositories, branches, commits, pull requests | 15 / 15 | — | ✅ list (all empty) | ➖ | 🚫 needs a linked GitHub repository. Use the paid workspace, with the `shortcutsdk` repo linked |
 | Key results | 0 / 3 | all | ➖ | ➖ | 🚫 paid plan |
@@ -76,6 +76,9 @@ What the live API did that the spec, or the SDK, didn't expect.
 | 15 | `DELETE /epics/{id}`, `/stories/{id}` | `force` overrides the archived check | 422 "Cannot delete a non-archived Epic" (or Story) without it | ✅ story delete had `force`. Epic delete gets it in PR #72 |
 | 16 | `POST` and `PATCH /story-links` | no query parameters | 400 `disallowed-key` to `fields` | ⚠️ SDK sent `fields`. Fixed in PR #70 with the get |
 | 17 | `DELETE /documents/{id}`, `/collections/{id}` | no such route | 404 | ➖ docs and collections can't be deleted through the API, so the sandbox keeps the ones the checks create |
+| 19 | `POST /teams` | nothing | creates a second team although the free plan lists one team | ➖ the plan limit isn't enforced through the API. No delete route, so the sandbox keeps it |
+| 20 | `PATCH /custom-fields/{id}` | name and description are updatable | 422 "The name and description of a Shortcut-defined Custom Field can not be updated" | ➖ document |
+| 21 | `PATCH /stories/{id}` with `parent_story_id` | nothing | 422 for a sub-task as the parent, and for a story with sub-tasks | ✅ documented on `Story.Update.parentStoryID`. Creating a sub-task now has its own route, PR #73 |
 | 18 | `POST /stories` with a subtask as parent | nothing | 422 "parent_story_id is not a valid parent; it is a Sub-Task" | ➖ same as finding 5, now seen through the SDK |
 
 ## How the checks were run
@@ -88,7 +91,7 @@ Check these on the paid workspace.
 
 - Linked repositories, branches, commits and pull requests. Link the `shortcutsdk` repo to the workspace, then open a branch and a pull request against a story.
 - Key results and strategic objectives.
-- More than one team or workflow, and the routes that list a team's or workflow's other resources with more than one result.
+- More than one workflow. A second team could be created on the free plan, so more than one team is testable.
 - Advanced custom field types.
 - Behaviour at the real workspace's size: paging over thousands of items, and the two slow story routes in findings 9 and 10.
 
@@ -100,4 +103,5 @@ Check these on the paid workspace.
 | #69 | read custom field values without a field |
 | #70 | don't send fields on story link routes |
 | #72 | add force to epic delete |
+| #73 | subtask create, `parentStoryID` removed from story create |
 | #71 | this board |
