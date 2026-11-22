@@ -96,7 +96,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"message":"Nope"}"#, status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: "Nope"))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "GET", path: "/api/v4/acme/resource", status: 404, message: "Nope"))
+        ) {
             _ = try await makeClient(transport).perform(GetResourceRequest())
         }
     }
@@ -107,7 +110,11 @@ import Testing
 
         let error = try await failure(of: makeClient(transport))
 
-        #expect(error == .rateLimited(RateLimit(retryAfter: .seconds(7)), response: .init(status: 429, message: nil)))
+        #expect(
+            error
+                == .rateLimited(
+                    RateLimit(retryAfter: .seconds(7)),
+                    response: .init(method: "GET", path: "/api/v4/acme/resource", status: 429, message: nil)))
     }
 
     private func makeClient(_ transport: MockTransport) -> ShortcutClient {

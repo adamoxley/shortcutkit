@@ -121,10 +121,16 @@ import Testing
         let unprocessable = MockTransport()
         unprocessable.script(.init(), reply: .json("{}", status: 422))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "GET", path: "/api/v4/acme/members", status: 404, message: nil))
+        ) {
             _ = try await testClient(notFound).members.list()
         }
-        await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: nil, response: .init(method: "GET", path: "/api/v4/acme/members", status: 422, message: nil))
+        ) {
             _ = try await testClient(unprocessable).members.list()
         }
     }

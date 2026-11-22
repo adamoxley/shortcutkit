@@ -64,7 +64,9 @@ private struct SampleItem: Decodable, Equatable, Sendable {
         #expect(try await iterator.next()?.id == 1)
         #expect(try await iterator.next()?.id == 2)
 
-        await #expect(throws: ShortcutError.server(.init(status: 500, message: "down"))) {
+        await #expect(
+            throws: ShortcutError.server(.init(method: "GET", path: "/api/v4/acme/items", status: 500, message: "down"))
+        ) {
             _ = try await iterator.next()
         }
 

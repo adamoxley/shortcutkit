@@ -73,7 +73,10 @@ import Testing
 
         var ids: [Int] = []
 
-        await #expect(throws: ShortcutError.server(.init(status: 500, message: "down"))) {
+        await #expect(
+            throws: ShortcutError.server(
+                .init(method: "GET", path: "/api/v4/acme/stories", status: 500, message: "down"))
+        ) {
             for try await story in testClient(transport).stories.all() {
                 ids.append(story.id.rawValue)
             }

@@ -195,7 +195,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "PATCH", path: "/api/v4/acme/epics/999", status: 404, message: nil))
+        ) {
             _ = try await testClient(transport).epics(Epic.ID(999)).update(with: .init(name: .set("x")))
         }
     }
@@ -204,7 +207,11 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 422))
 
-        await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: nil, response: .init(method: "PATCH", path: "/api/v4/acme/epics/101", status: 422, message: nil)
+            )
+        ) {
             _ = try await testClient(transport).epics(Epic.ID(101)).update(with: .init(name: .set("x")))
         }
     }

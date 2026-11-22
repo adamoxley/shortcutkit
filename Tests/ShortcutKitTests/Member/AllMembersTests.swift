@@ -53,7 +53,10 @@ import Testing
 
         var count = 0
 
-        await #expect(throws: ShortcutError.server(.init(status: 500, message: "down"))) {
+        await #expect(
+            throws: ShortcutError.server(
+                .init(method: "GET", path: "/api/v4/acme/members", status: 500, message: "down"))
+        ) {
             for try await _ in testClient(transport).members.all() {
                 count += 1
             }

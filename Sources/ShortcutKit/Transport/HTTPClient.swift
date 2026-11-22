@@ -52,7 +52,7 @@ package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable 
         let urlRequest = try buildURLRequest(from: request)
         let (data, response) = try await session.data(for: urlRequest)
 
-        try validate(response, body: data)
+        try validate(response, body: data, for: urlRequest)
 
         return try decoder.decode(R.Response.self, from: data)
     }
@@ -63,7 +63,7 @@ package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable 
         let urlRequest = try buildURLRequest(from: request)
         let (data, response) = try await session.data(for: urlRequest)
 
-        try validate(response, body: data)
+        try validate(response, body: data, for: urlRequest)
     }
 
     private func buildURLRequest<R: APIRequest>(from request: R) throws -> URLRequest {
@@ -132,7 +132,7 @@ package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable 
         return "\(normalizedPrefix)/\(requestPath)"
     }
 
-    private func validate(_ response: URLResponse, body: Data) throws {
+    private func validate(_ response: URLResponse, body: Data, for request: URLRequest) throws {
         guard let httpResponse = response as? HTTPURLResponse else {
             throw HTTPClientError.invalidResponse
         }
@@ -144,6 +144,8 @@ package struct HTTPClient: Sendable, CustomStringConvertible, CustomReflectable 
             break
         default:
             throw HTTPFailure(
+                method: request.httpMethod ?? "",
+                path: request.url?.path ?? "",
                 status: httpResponse.statusCode,
                 body: body,
                 headers: httpResponse.httpResponse?.headerFields ?? [:]

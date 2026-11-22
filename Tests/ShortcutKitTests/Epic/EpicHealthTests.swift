@@ -200,7 +200,12 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(
+                    method: "GET", path: "/api/v4/acme/epics/101/epic-healths/00000000-0000-4000-8000-000000000a01",
+                    status: 404, message: nil))
+        ) {
             _ = try await testClient(transport).epics(epic).health(firstHealth).get()
         }
     }
@@ -272,7 +277,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "POST", path: "/api/v4/acme/epics/999/epic-healths", status: 404, message: nil))
+        ) {
             _ = try await testClient(transport).epics(Epic.ID(999)).health.create(.init(status: .onTrack))
         }
     }
