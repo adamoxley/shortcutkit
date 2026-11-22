@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.branches(id).pullRequests` and `.stories`.
 ///
 /// Every operation that returns a branch takes a ``Branch/Shape`` that says what comes back. With none, it is
-/// ``Branch/Slim``. Pass `.full` for ``Branch/Full``, or the type of a model of your own.
+/// ``Branch/Full``. Pass `.full` for ``Branch/Full``, or the type of a model of your own.
 public struct Branches: Sendable {
     let client: ShortcutClient
 
@@ -35,12 +35,12 @@ public struct Branches: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's branches, as ``Branch/Slim`` values. See ``Branch/Listing``.
+    /// One page of the workspace's branches, as ``Branch/Full`` values. See ``Branch/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Branch.OrderField>? = nil,
         deleted: Branch.DeletedFilter? = nil
-    ) async throws -> Page<Branch.Slim> {
+    ) async throws -> Page<Branch.Full> {
         try await listing.list(limit: limit, order: order, deleted: deleted)
     }
 
@@ -64,8 +64,8 @@ public struct Branches: Sendable {
         try await listing.list(model, limit: limit, order: order, deleted: deleted)
     }
 
-    /// The page of ``Branch/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Branch.Slim> {
+    /// The page of ``Branch/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Branch.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -87,12 +87,12 @@ public struct Branches: Sendable {
 
     // MARK: - All
 
-    /// Every branch in the workspace, as ``Branch/Slim`` values. See ``Branch/Listing/all(_:limit:order:deleted:)``.
+    /// Every branch in the workspace, as ``Branch/Full`` values. See ``Branch/Listing/all(_:limit:order:deleted:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Branch.OrderField>? = nil,
         deleted: Branch.DeletedFilter? = nil
-    ) -> PageSequence<Branch.Slim> {
+    ) -> PageSequence<Branch.Full> {
         listing.all(limit: limit, order: order, deleted: deleted)
     }
 
@@ -123,16 +123,16 @@ extension Branches {
         let client: ShortcutClient
         let id: Branch.ID
 
-        /// The branch, as a ``Branch/Slim``.
+        /// The branch, as a ``Branch/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such branch.
-        public func get() async throws -> Branch.Slim {
-            try await get(.slim)
+        public func get() async throws -> Branch.Full {
+            try await get(.full)
         }
 
         /// The branch.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such branch, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Branch.Shape<Model>) async throws -> Model where Model.ID == Branch.ID {

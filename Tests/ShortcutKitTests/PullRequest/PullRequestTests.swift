@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct PullRequestTests {
-    private let slimFields = "id,title,closed,draft,external_id,external_url,created_at,updated_at,uri"
     private let fullFields =
         "id,title,closed,draft,external_id,external_url,"
         + "branch,target_branch,repository,created_at,updated_at,uri,stories"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`exclude_closed`, `include_closed`) and `fields`, and answers a page of `PullRequest`. No field is nullable. The `PullRequest` schema has a `title` and no `name`.
     /// Observed: Fixtures/pull-requests/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("pull-requests/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.title) == ["Add the login page", "Fix a typo"])
         #expect(page.nextCursor == "pr-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/pull-requests", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/pull-requests", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -52,7 +51,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "created_at", "order_dir": "asc", "filter": "include_closed",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -67,7 +66,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/pull-requests",
-            query: ["cursor": "pr-cursor-two", "fields": slimFields]
+            query: ["cursor": "pr-cursor-two", "fields": fullFields]
         )
     }
 
@@ -86,8 +85,8 @@ import Testing
         }
 
         #expect(names == ["Add the login page", "Fix a typo"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "pr-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "pr-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -127,7 +126,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/repositories/401/pull-requests",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -144,7 +143,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/branches/411/pull-requests",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -161,7 +160,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/stories/5001/pull-requests",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -204,7 +203,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/pull-requests/431/stories",
-            query: ["limit": "5", "filter": "include_archived", "fields": "id,name,app_url,uri"]
+            query: ["limit": "5", "filter": "include_archived", "fields": everyStoryField]
         )
     }
 

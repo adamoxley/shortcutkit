@@ -8,18 +8,18 @@ extension Commit {
     /// let ofStory = try await client.stories(id).commits.all()            // a story's commits
     /// ```
     ///
-    /// Every operation takes a ``Commit/Shape`` that says what comes back. With none, it is ``Commit/Slim``. Pass `.full`
-    /// for ``Commit/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Commit/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of commits, as ``Commit/Slim`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of commits, as ``Commit/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Commit.OrderField>? = nil
-        ) async throws -> Page<Commit.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<Commit.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of commits, the first or a later one.
@@ -28,7 +28,7 @@ extension Commit {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each commit, such as `.full`.
+        ///   - shape: What to return for each commit.
         ///   - limit: How many commits a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the commits are ordered. The API's default applies when `nil`.
@@ -50,9 +50,9 @@ extension Commit {
             try await list(FieldShape<Model, Commit.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``Commit/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Commit.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Commit/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Commit.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of commits that follows one.
@@ -77,12 +77,12 @@ extension Commit {
             try await list(after: cursor, FieldShape<Model, Commit.Field>(model))
         }
 
-        /// Every commit, as ``Commit/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every commit, as ``Commit/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Commit.OrderField>? = nil
-        ) -> PageSequence<Commit.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<Commit.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every commit, fetched a page at a time as the sequence is read.

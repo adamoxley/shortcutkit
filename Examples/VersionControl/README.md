@@ -15,7 +15,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `Repository.Slim`, `Branch.Slim` or `Commit.Slim`: id, the name or message, and the URI |
-| nothing, for pull requests | `PullRequest.Summary`: the pull request's own fields, with its `title` |
-| `.full` | the `Full` model of the type: every field the spec describes |
+| nothing, or `.full` | `Repository.Full`, `Branch.Full`, `Commit.Full` or `PullRequest.Full`: every field the spec describes |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

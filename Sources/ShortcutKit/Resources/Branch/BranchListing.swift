@@ -8,19 +8,19 @@ extension Branch {
     /// let ofStory = try await client.stories(id).branches.all()           // a story's branches
     /// ```
     ///
-    /// Every operation takes a ``Branch/Shape`` that says what comes back. With none, it is ``Branch/Slim``. Pass `.full`
-    /// for ``Branch/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Branch/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of branches, as ``Branch/Slim`` values. Options are as in ``list(_:limit:order:deleted:)``.
+        /// One page of branches, as ``Branch/Full`` values. Options are as in ``list(_:limit:order:deleted:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Branch.OrderField>? = nil,
             deleted: Branch.DeletedFilter? = nil
-        ) async throws -> Page<Branch.Slim> {
-            try await list(.slim, limit: limit, order: order, deleted: deleted)
+        ) async throws -> Page<Branch.Full> {
+            try await list(.full, limit: limit, order: order, deleted: deleted)
         }
 
         /// One page of branches, the first or a later one.
@@ -29,7 +29,7 @@ extension Branch {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each branch, such as `.full`.
+        ///   - shape: What to return for each branch.
         ///   - limit: How many branches a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the branches are ordered. The API's default applies when `nil`.
@@ -54,9 +54,9 @@ extension Branch {
             try await list(FieldShape<Model, Branch.Field>(model), limit: limit, order: order, deleted: deleted)
         }
 
-        /// The page of ``Branch/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Branch.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Branch/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Branch.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of branches that follows one.
@@ -81,13 +81,13 @@ extension Branch {
             try await list(after: cursor, FieldShape<Model, Branch.Field>(model))
         }
 
-        /// Every branch, as ``Branch/Slim`` values. Options are as in ``all(_:limit:order:deleted:)``.
+        /// Every branch, as ``Branch/Full`` values. Options are as in ``all(_:limit:order:deleted:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Branch.OrderField>? = nil,
             deleted: Branch.DeletedFilter? = nil
-        ) -> PageSequence<Branch.Slim> {
-            all(.slim, limit: limit, order: order, deleted: deleted)
+        ) -> PageSequence<Branch.Full> {
+            all(.full, limit: limit, order: order, deleted: deleted)
         }
 
         /// Every branch, fetched a page at a time as the sequence is read.

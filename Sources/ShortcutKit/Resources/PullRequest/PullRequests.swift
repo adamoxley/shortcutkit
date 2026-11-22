@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.pullRequests(id).stories`.
 ///
 /// Every operation that returns a pull request takes a ``PullRequest/Shape`` that says what comes back. With none, it is
-/// ``PullRequest/Summary``. Pass `.full` for ``PullRequest/Full``, or the type of a model of your own.
+/// ``PullRequest/Full``. Pass `.full` for ``PullRequest/Full``, or the type of a model of your own.
 public struct PullRequests: Sendable {
     let client: ShortcutClient
 
@@ -35,12 +35,12 @@ public struct PullRequests: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's pull requests, as ``PullRequest/Summary`` values. See ``PullRequest/Listing``.
+    /// One page of the workspace's pull requests, as ``PullRequest/Full`` values. See ``PullRequest/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<PullRequest.OrderField>? = nil,
         closed: PullRequest.ClosedFilter? = nil
-    ) async throws -> Page<PullRequest.Summary> {
+    ) async throws -> Page<PullRequest.Full> {
         try await listing.list(limit: limit, order: order, closed: closed)
     }
 
@@ -64,8 +64,8 @@ public struct PullRequests: Sendable {
         try await listing.list(model, limit: limit, order: order, closed: closed)
     }
 
-    /// The page of ``PullRequest/Summary`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<PullRequest.Summary> {
+    /// The page of ``PullRequest/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<PullRequest.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -87,12 +87,12 @@ public struct PullRequests: Sendable {
 
     // MARK: - All
 
-    /// Every pull request in the workspace, as ``PullRequest/Summary`` values. See ``PullRequest/Listing/all(_:limit:order:closed:)``.
+    /// Every pull request in the workspace, as ``PullRequest/Full`` values. See ``PullRequest/Listing/all(_:limit:order:closed:)``.
     public func all(
         limit: Int? = nil,
         order: Order<PullRequest.OrderField>? = nil,
         closed: PullRequest.ClosedFilter? = nil
-    ) -> PageSequence<PullRequest.Summary> {
+    ) -> PageSequence<PullRequest.Full> {
         listing.all(limit: limit, order: order, closed: closed)
     }
 
@@ -123,16 +123,16 @@ extension PullRequests {
         let client: ShortcutClient
         let id: PullRequest.ID
 
-        /// The pull request, as a ``PullRequest/Summary``.
+        /// The pull request, as a ``PullRequest/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such pull request.
-        public func get() async throws -> PullRequest.Summary {
-            try await get(.summary)
+        public func get() async throws -> PullRequest.Full {
+            try await get(.full)
         }
 
         /// The pull request.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such pull request, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: PullRequest.Shape<Model>) async throws -> Model

@@ -8,19 +8,19 @@ extension PullRequest {
     /// let ofStory = try await client.stories(id).pullRequests.all()       // a story's pull requests
     /// ```
     ///
-    /// Every operation takes a ``PullRequest/Shape`` that says what comes back. With none, it is ``PullRequest/Summary``. Pass `.full`
-    /// for ``PullRequest/Full``, or the type of a model of your own.
+    /// Every operation returns a ``PullRequest/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of pull requests, as ``PullRequest/Summary`` values. Options are as in ``list(_:limit:order:closed:)``.
+        /// One page of pull requests, as ``PullRequest/Full`` values. Options are as in ``list(_:limit:order:closed:)``.
         public func list(
             limit: Int? = nil,
             order: Order<PullRequest.OrderField>? = nil,
             closed: PullRequest.ClosedFilter? = nil
-        ) async throws -> Page<PullRequest.Summary> {
-            try await list(.summary, limit: limit, order: order, closed: closed)
+        ) async throws -> Page<PullRequest.Full> {
+            try await list(.full, limit: limit, order: order, closed: closed)
         }
 
         /// One page of pull requests, the first or a later one.
@@ -29,7 +29,7 @@ extension PullRequest {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each pull request, such as `.full`.
+        ///   - shape: What to return for each pull request.
         ///   - limit: How many pull requests a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the pull requests are ordered. The API's default applies when `nil`.
@@ -54,9 +54,9 @@ extension PullRequest {
             try await list(FieldShape<Model, PullRequest.Field>(model), limit: limit, order: order, closed: closed)
         }
 
-        /// The page of ``PullRequest/Summary`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<PullRequest.Summary> {
-            try await list(after: cursor, .summary)
+        /// The page of ``PullRequest/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<PullRequest.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of pull requests that follows one.
@@ -81,13 +81,13 @@ extension PullRequest {
             try await list(after: cursor, FieldShape<Model, PullRequest.Field>(model))
         }
 
-        /// Every pull request, as ``PullRequest/Summary`` values. Options are as in ``all(_:limit:order:closed:)``.
+        /// Every pull request, as ``PullRequest/Full`` values. Options are as in ``all(_:limit:order:closed:)``.
         public func all(
             limit: Int? = nil,
             order: Order<PullRequest.OrderField>? = nil,
             closed: PullRequest.ClosedFilter? = nil
-        ) -> PageSequence<PullRequest.Summary> {
-            all(.summary, limit: limit, order: order, closed: closed)
+        ) -> PageSequence<PullRequest.Full> {
+            all(.full, limit: limit, order: order, closed: closed)
         }
 
         /// Every pull request, fetched a page at a time as the sequence is read.

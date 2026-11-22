@@ -1,10 +1,10 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every repository the workspace has connected. Without a shape each one is a `Repository.Slim`. The version
+/// Walks every repository the workspace has connected. Each one is a `Repository.Full`. The version
 /// control routes are read-only.
 func printEveryRepository(with client: ShortcutClient) async throws {
-    for try await repository in client.repositories.all(.full) {
+    for try await repository in client.repositories.all() {
         print("\(repository.fullName)  \(repository.pullRequests.total) pull requests")
     }
 }
@@ -26,8 +26,8 @@ func printTheActivity(of repository: Repository.ID, with client: ShortcutClient)
 }
 
 /// A story's branches, commits and pull requests are listed on that story, and the stories of a branch, commit or pull
-/// request on `stories` of it. A pull request's default model is `PullRequest.Summary`, because the spec's pull request
-/// has a `title` where `PullRequest.Slim` has a `name`.
+/// request on `stories` of it. A pull request's default model is `PullRequest.Full`, because the spec's pull request
+/// has a `title` where `PullRequest.Full` has a `name`.
 func printTheWork(on story: Story.ID, with client: ShortcutClient) async throws {
     for try await request in client.stories(story).pullRequests.all() {
         print("\(request.title)  \(request.externalURL)")

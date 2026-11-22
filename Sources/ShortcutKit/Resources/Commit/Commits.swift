@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.commits(id).stories`.
 ///
 /// Every operation that returns a commit takes a ``Commit/Shape`` that says what comes back. With none, it is
-/// ``Commit/Slim``. Pass `.full` for ``Commit/Full``, or the type of a model of your own.
+/// ``Commit/Full``. Pass `.full` for ``Commit/Full``, or the type of a model of your own.
 public struct Commits: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct Commits: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's commits, as ``Commit/Slim`` values. See ``Commit/Listing``.
+    /// One page of the workspace's commits, as ``Commit/Full`` values. See ``Commit/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Commit.OrderField>? = nil
-    ) async throws -> Page<Commit.Slim> {
+    ) async throws -> Page<Commit.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct Commits: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``Commit/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Commit.Slim> {
+    /// The page of ``Commit/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Commit.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct Commits: Sendable {
 
     // MARK: - All
 
-    /// Every commit in the workspace, as ``Commit/Slim`` values. See ``Commit/Listing/all(_:limit:order:)``.
+    /// Every commit in the workspace, as ``Commit/Full`` values. See ``Commit/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Commit.OrderField>? = nil
-    ) -> PageSequence<Commit.Slim> {
+    ) -> PageSequence<Commit.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -117,16 +117,16 @@ extension Commits {
         let client: ShortcutClient
         let id: Commit.ID
 
-        /// The commit, as a ``Commit/Slim``.
+        /// The commit, as a ``Commit/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such commit.
-        public func get() async throws -> Commit.Slim {
-            try await get(.slim)
+        public func get() async throws -> Commit.Full {
+            try await get(.full)
         }
 
         /// The commit.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such commit, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Commit.Shape<Model>) async throws -> Model where Model.ID == Commit.ID {

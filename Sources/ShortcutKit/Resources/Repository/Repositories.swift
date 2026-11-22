@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.repositories(id).branches`, `.commits` and `.pullRequests`.
 ///
 /// Every operation that returns a repository takes a ``Repository/Shape`` that says what comes back. With none, it is
-/// ``Repository/Slim``. Pass `.full` for ``Repository/Full``, or the type of a model of your own.
+/// ``Repository/Full``. Pass `.full` for ``Repository/Full``, or the type of a model of your own.
 public struct Repositories: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct Repositories: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's repositories, as ``Repository/Slim`` values. See ``Repository/Listing``.
+    /// One page of the workspace's repositories, as ``Repository/Full`` values. See ``Repository/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Repository.OrderField>? = nil
-    ) async throws -> Page<Repository.Slim> {
+    ) async throws -> Page<Repository.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct Repositories: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``Repository/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Repository.Slim> {
+    /// The page of ``Repository/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Repository.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct Repositories: Sendable {
 
     // MARK: - All
 
-    /// Every repository in the workspace, as ``Repository/Slim`` values. See ``Repository/Listing/all(_:limit:order:)``.
+    /// Every repository in the workspace, as ``Repository/Full`` values. See ``Repository/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Repository.OrderField>? = nil
-    ) -> PageSequence<Repository.Slim> {
+    ) -> PageSequence<Repository.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -117,16 +117,16 @@ extension Repositories {
         let client: ShortcutClient
         let id: Repository.ID
 
-        /// The repository, as a ``Repository/Slim``.
+        /// The repository, as a ``Repository/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such repository.
-        public func get() async throws -> Repository.Slim {
-            try await get(.slim)
+        public func get() async throws -> Repository.Full {
+            try await get(.full)
         }
 
         /// The repository.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such repository, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Repository.Shape<Model>) async throws -> Model where Model.ID == Repository.ID {
