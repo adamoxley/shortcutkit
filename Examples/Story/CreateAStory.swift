@@ -60,3 +60,15 @@ func createAndReadBack(named name: String, in state: WorkflowState.ID, with clie
 {
     try await client.stories.create(.init(name: name, workflowStateID: state), .full)
 }
+
+/// Creates a sub-task of a story. The parent is named once, in the path, and the sub-task takes the same fields as any
+/// story. The API rejects a sub-task as a parent, and a story that has sub-tasks becoming a sub-task, with
+/// `.validation`. Read a sub-task's parent from `parentStory`, and a parent's sub-tasks from `subTaskStories`.
+func createASubtask(
+    of parent: Story.ID,
+    named name: String,
+    in state: WorkflowState.ID,
+    with client: ShortcutClient
+) async throws -> Story.Full {
+    try await client.stories(parent).subtasks.create(.init(name: name, workflowStateID: state))
+}

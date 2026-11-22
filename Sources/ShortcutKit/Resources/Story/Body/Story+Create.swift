@@ -62,9 +62,6 @@ extension Story {
         /// The story's owners.
         public var ownerIDs: [Member.ID]?
 
-        /// The story this one is a sub-task of.
-        public var parentStoryID: Story.ID?
-
         /// The project the story belongs to.
         public var projectID: Project.ID?
 
