@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// with `client.collections(id).favorite()` and `.unfavorite()`.
 ///
 /// Every operation that returns a collection takes a ``Collection/Shape`` that says what comes back. With none, it is
-/// ``Collection/Slim``. Pass `.full` for ``Collection/Full``, or the type of a model of your own.
+/// ``Collection/Full``. Pass `.full` for ``Collection/Full``, or the type of a model of your own.
 public struct Collections: Sendable {
     let client: ShortcutClient
 
@@ -35,12 +35,12 @@ public struct Collections: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's collections, as ``Collection/Slim`` values. See ``Collection/Listing``.
+    /// One page of the workspace's collections, as ``Collection/Full`` values. See ``Collection/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Collection.OrderField>? = nil,
         filter: Collection.Filter? = nil
-    ) async throws -> Page<Collection.Slim> {
+    ) async throws -> Page<Collection.Full> {
         try await listing.list(limit: limit, order: order, filter: filter)
     }
 
@@ -64,8 +64,8 @@ public struct Collections: Sendable {
         try await listing.list(model, limit: limit, order: order, filter: filter)
     }
 
-    /// The page of ``Collection/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Collection.Slim> {
+    /// The page of ``Collection/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Collection.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -87,12 +87,12 @@ public struct Collections: Sendable {
 
     // MARK: - All
 
-    /// Every collection in the workspace, as ``Collection/Slim`` values. See ``Collection/Listing/all(_:limit:order:filter:)``.
+    /// Every collection in the workspace, as ``Collection/Full`` values. See ``Collection/Listing/all(_:limit:order:filter:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Collection.OrderField>? = nil,
         filter: Collection.Filter? = nil
-    ) -> PageSequence<Collection.Slim> {
+    ) -> PageSequence<Collection.Full> {
         listing.all(limit: limit, order: order, filter: filter)
     }
 
@@ -118,9 +118,9 @@ public struct Collections: Sendable {
 
     // MARK: - Create
 
-    /// Creates a collection and returns it as a ``Collection/Slim``. See ``create(_:_:)``.
-    public func create(_ collection: Collection.Create) async throws -> Collection.Slim {
-        try await create(collection, .slim)
+    /// Creates a collection and returns it as a ``Collection/Full``. See ``create(_:_:)``.
+    public func create(_ collection: Collection.Create) async throws -> Collection.Full {
+        try await create(collection, .full)
     }
 
     /// Creates a collection and returns it as it is afterwards.
@@ -130,7 +130,7 @@ public struct Collections: Sendable {
     ///
     /// - Parameters:
     ///   - collection: The collection to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ collection: Collection.Create,
         _ shape: Collection.Shape<Model>
@@ -160,16 +160,16 @@ extension Collections {
         let client: ShortcutClient
         let id: Collection.ID
 
-        /// The collection, as a ``Collection/Slim``.
+        /// The collection, as a ``Collection/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such collection.
-        public func get() async throws -> Collection.Slim {
-            try await get(.slim)
+        public func get() async throws -> Collection.Full {
+            try await get(.full)
         }
 
         /// The collection.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such collection, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Collection.Shape<Model>) async throws -> Model where Model.ID == Collection.ID {
@@ -182,10 +182,10 @@ extension Collections {
             try await get(FieldShape<Model, Collection.Field>(model))
         }
 
-        /// Marks the collection as a favorite of the current member and returns it as a ``Collection/Slim``. See
+        /// Marks the collection as a favorite of the current member and returns it as a ``Collection/Full``. See
         /// ``favorite(_:)``.
-        public func favorite() async throws -> Collection.Slim {
-            try await favorite(.slim)
+        public func favorite() async throws -> Collection.Full {
+            try await favorite(.full)
         }
 
         /// Marks the collection as a favorite of the current member and returns it as it is afterwards.

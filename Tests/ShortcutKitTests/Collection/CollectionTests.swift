@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct CollectionTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,archived,"
         + "favorited,parent_collection,created_at,uri"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`exclude_archived`, `include_archived`, `favorited`) and `fields`, and answers a page of `Collection`. `parent_collection` is not marked nullable, but a top-level collection has no parent.
     /// Observed: Fixtures/collections/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("collections/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["Engineering", "Design"])
         #expect(page.nextCursor == "collection-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/collections", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/collections", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -51,7 +50,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "created_at", "order_dir": "desc", "filter": "include_archived",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -66,7 +65,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/collections",
-            query: ["cursor": "collection-cursor-two", "fields": slimFields]
+            query: ["cursor": "collection-cursor-two", "fields": fullFields]
         )
     }
 
@@ -85,8 +84,8 @@ import Testing
         }
 
         #expect(names == ["Engineering", "Design"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "collection-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "collection-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -161,7 +160,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["filter": name, "fields": "id,name,uri"]
+            query: ["filter": name, "fields": fullFields]
         )
     }
 }

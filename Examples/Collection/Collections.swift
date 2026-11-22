@@ -2,9 +2,9 @@ import Foundation
 import ShortcutKit
 
 /// Walks every collection with `for try await`, which fetches a page at a time as you read. Without a shape each one is
-/// a `Collection.Slim`. Archived collections are left out unless you ask for them.
+/// a `Collection.Full`. Archived collections are left out unless you ask for them.
 func printEveryCollection(with client: ShortcutClient) async throws {
-    for try await collection in client.collections.all(.full, order: .ascending(.name), filter: .includeArchived) {
+    for try await collection in client.collections.all(order: .ascending(.name), filter: .includeArchived) {
         print("\(collection.name)\(collection.favorited ? "  (favorite)" : "")")
     }
 }
@@ -17,7 +17,7 @@ func printMyFavorites(with client: ShortcutClient) async throws {
 }
 
 /// Creates a collection from one typed value. Only the name is needed, and a parent collection nests the new one.
-func createACollection(under parent: Collection.ID?, with client: ShortcutClient) async throws -> Collection.Slim {
+func createACollection(under parent: Collection.ID?, with client: ShortcutClient) async throws -> Collection.Full {
     try await client.collections.create(.init(name: "Engineering", parentCollectionID: parent))
 }
 

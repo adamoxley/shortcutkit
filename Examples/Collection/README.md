@@ -19,6 +19,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `Collection.Slim`: id, name and URI |
-| `.full` | `Collection.Full`: every field, with the parent collection optional |
+| nothing, or `.full` | `Collection.Full`: every field, with the parent collection optional |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

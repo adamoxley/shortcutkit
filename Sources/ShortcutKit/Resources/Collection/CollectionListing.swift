@@ -8,19 +8,19 @@ extension Collection {
     /// let mine = try await client.collections.list(filter: .favorited)     // the ones you favorited
     /// ```
     ///
-    /// Every operation takes a ``Collection/Shape`` that says what comes back. With none, it is ``Collection/Slim``. Pass `.full`
-    /// for ``Collection/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Collection/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of collections, as ``Collection/Slim`` values. Options are as in ``list(_:limit:order:filter:)``.
+        /// One page of collections, as ``Collection/Full`` values. Options are as in ``list(_:limit:order:filter:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Collection.OrderField>? = nil,
             filter: Collection.Filter? = nil
-        ) async throws -> Page<Collection.Slim> {
-            try await list(.slim, limit: limit, order: order, filter: filter)
+        ) async throws -> Page<Collection.Full> {
+            try await list(.full, limit: limit, order: order, filter: filter)
         }
 
         /// One page of collections, the first or a later one.
@@ -29,7 +29,7 @@ extension Collection {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each collection, such as `.full`.
+        ///   - shape: What to return for each collection.
         ///   - limit: How many collections a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the collections are ordered. The API's default applies when `nil`.
@@ -54,9 +54,9 @@ extension Collection {
             try await list(FieldShape<Model, Collection.Field>(model), limit: limit, order: order, filter: filter)
         }
 
-        /// The page of ``Collection/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Collection.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Collection/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Collection.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of collections that follows one.
@@ -81,13 +81,13 @@ extension Collection {
             try await list(after: cursor, FieldShape<Model, Collection.Field>(model))
         }
 
-        /// Every collection, as ``Collection/Slim`` values. Options are as in ``all(_:limit:order:filter:)``.
+        /// Every collection, as ``Collection/Full`` values. Options are as in ``all(_:limit:order:filter:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Collection.OrderField>? = nil,
             filter: Collection.Filter? = nil
-        ) -> PageSequence<Collection.Slim> {
-            all(.slim, limit: limit, order: order, filter: filter)
+        ) -> PageSequence<Collection.Full> {
+            all(.full, limit: limit, order: order, filter: filter)
         }
 
         /// Every collection, fetched a page at a time as the sequence is read.

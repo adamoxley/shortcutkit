@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct CollectionWriteTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,archived,"
         + "favorited,parent_collection,created_at,uri"
@@ -26,7 +25,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/collections",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Engineering"}"#
         )
