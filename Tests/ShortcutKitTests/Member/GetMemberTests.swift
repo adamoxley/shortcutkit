@@ -48,13 +48,13 @@ import Testing
         expectRequest(transport.requests.first, path: "/api/v4/acme/members/abcdef01-0000-4000-8000-00000000000a")
     }
 
-    @Test func withNoFieldsGivenOnlyTheBasicOnesAreAskedFor() async throws {
+    @Test func withNoFieldsGivenEveryFieldIsAskedFor() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
         _ = try await testClient(transport).members(id).get()
 
-        expectRequest(transport.requests.first, query: ["fields": "id,name,uri"])
+        expectRequest(transport.requests.first, query: ["fields": everyMemberField])
     }
 
     @Test func allAsksForEveryField() async throws {

@@ -30,14 +30,14 @@ import Testing
         #expect(page.items.last?.emailAddress == nil)
     }
 
-    @Test func withNoFieldsGivenOnlyTheBasicOnesAreAskedFor() async throws {
+    @Test func withNoFieldsGivenEveryFieldIsAskedFor() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
 
         _ = try await testClient(transport).members.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/members", query: ["fields": "id,name,uri"])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/members", query: ["fields": everyMemberField])
     }
 
     @Test func aFirstPageSendsItsOptionsAndTheSelectedFields() async throws {

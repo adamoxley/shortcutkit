@@ -1,8 +1,7 @@
 import Foundation
 import ShortcutKit
 
-/// Prints every member's name. With no shape given, a member is a `Member.Slim`: an id, a name and the member's address in the API.
-/// None of them is optional.
+/// Prints every member's name. A member is a `Member.Full`, and only `emailAddress` can be missing.
 func listMemberNames(with client: ShortcutClient) async throws {
     for try await member in client.members.all(order: .ascending(.name)) {
         print(member.name)
@@ -11,7 +10,7 @@ func listMemberNames(with client: ShortcutClient) async throws {
 
 /// Lists members with every field available, including members who have been disabled.
 func listMembersWithDetails(with client: ShortcutClient) async throws {
-    let members = client.members.all(.full, limit: 100, order: .descending(.name), disabled: .include)
+    let members = client.members.all(limit: 100, order: .descending(.name), disabled: .include)
 
     for try await member in members {
         let state = member.disabled ? "disabled" : "active"
