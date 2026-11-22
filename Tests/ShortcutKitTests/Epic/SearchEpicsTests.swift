@@ -17,7 +17,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/epics/search",
-            query: ["query": "owner:adam is:started", "limit": "25", "fields": "id,name,app_url,uri"]
+            query: ["query": "owner:adam is:started", "limit": "25", "fields": everyEpicField]
         )
         #expect(page.items.map(\.id.rawValue) == [301])
         #expect(page.nextCursor == "cursor-two")
@@ -32,7 +32,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/epics/search",
-            query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"]
+            query: ["cursor": "cursor-two", "fields": everyEpicField]
         )
         #expect(page.items.map(\.id.rawValue) == [302])
     }
@@ -57,9 +57,9 @@ import Testing
         #expect(ids == [301, 302, 303])
         #expect(transport.requests.count == 3)
         expectRequest(
-            transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": "id,name,app_url,uri"])
+            transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": everyEpicField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyEpicField])
+        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": everyEpicField])
     }
 
     @Test func aModelOfYourOwnSelectsItsFields() async throws {

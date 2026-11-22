@@ -3,8 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct EpicWorkflowTests {
-    private let slimStateFields = "id,name,type"
-
     // MARK: - The workflow
 
     /// Spec: `GET /api/v4/{workspace-slug}/epic-workflow` answers `{"entity": {...}}` with the workflow's states
@@ -12,7 +10,7 @@ import Testing
     /// Observed: Fixtures/epics/workflow.ok.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response. The state `type` values are unconfirmed, and the fixture's
     /// `paused` is invented to show that an unrecognised type decodes to `.unknown`.
-    @Test func theWorkflowHasNoSlimFormSoNoShapeGivesFull() async throws {
+    @Test func theWorkflowHasNoFullFormSoNoShapeGivesFull() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/workflow.ok", in: .module))
 
@@ -68,7 +66,7 @@ import Testing
 
     // MARK: - The states
 
-    @Test func withNoShapeGivenAPageOfStatesIsSlimAsTheAPIDefinesIt() async throws {
+    @Test func withNoShapeGivenAPageOfStatesIsFullAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/states.first-page", in: .module))
 
@@ -82,7 +80,7 @@ import Testing
         #expect(page.nextCursor == "states-cursor-two")
         expectRequest(
             transport.requests.first, method: "GET", path: "/api/v4/acme/epic-workflow/states",
-            query: ["fields": slimStateFields])
+            query: ["fields": everyEpicStateField])
     }
 
     @Test func aFullStateHoldsNonOptionalValuesAndAsksForEveryField() async throws {
@@ -100,7 +98,7 @@ import Testing
         )
     }
 
-    @Test func aSlimStateFailsWhenTheResponseLeavesOutAField() async throws {
+    @Test func aFullStateFailsWhenTheResponseLeavesOutAField() async throws {
         let transport = MockTransport()
         transport.script(
             .init(), reply: .json(#"{"current_items":1,"total_items":1,"entities":[{"id":7000,"name":"To Do"}]}"#))
@@ -128,7 +126,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["limit": "10", "order_by": "position", "order_dir": "asc", "fields": slimStateFields]
+            query: ["limit": "10", "order_by": "position", "order_dir": "asc", "fields": everyEpicStateField]
         )
     }
 
@@ -141,7 +139,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/epic-workflow/states",
-            query: ["cursor": "states-cursor-two", "fields": slimStateFields]
+            query: ["cursor": "states-cursor-two", "fields": everyEpicStateField]
         )
     }
 

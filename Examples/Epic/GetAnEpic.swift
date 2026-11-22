@@ -5,7 +5,7 @@ import ShortcutKit
 /// so an `Epic.ID` can't be passed where a `Story.ID` is expected.
 func showEpic(_ number: Int, with client: ShortcutClient) async throws {
     do {
-        let epic = try await client.epics(Epic.ID(number)).get(.full)  // Epic.Full: every field
+        let epic = try await client.epics(Epic.ID(number)).get()  // Epic.Full: every field
 
         let deadline = epic.deadline?.formatted(date: .abbreviated, time: .omitted) ?? "none"
         let owners = epic.owners.items.map(\.name).joined(separator: ", ")
@@ -23,8 +23,7 @@ func showEpic(_ number: Int, with client: ShortcutClient) async throws {
     }
 }
 
-/// The smallest form, for when only the name is needed. With no shape, the result is an `Epic.Slim`: an id, a name, and the epic's
-/// addresses on the web and in the API.
+/// Reads one field of the epic. To ask the API for only the fields you need, pass a model of your own.
 func epicName(_ id: Epic.ID, with client: ShortcutClient) async throws -> String {
     try await client.epics(id).get().name
 }

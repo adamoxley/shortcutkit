@@ -44,14 +44,14 @@ import Testing
             transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101", query: ["fields": detailFields])
     }
 
-    @Test func withNoShapeGivenOnlyTheSlimFieldsAreAskedFor() async throws {
+    @Test func withNoShapeGivenOnlyTheFullFieldsAreAskedFor() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))
 
         _ = try await testClient(transport).epics(Epic.ID(101)).get()
 
         expectRequest(
-            transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": "id,name,app_url,uri"])
+            transport.requests.first, path: "/api/v4/acme/epics/101", query: ["fields": everyEpicField])
     }
 
     @Test func allAsksForEveryField() async throws {

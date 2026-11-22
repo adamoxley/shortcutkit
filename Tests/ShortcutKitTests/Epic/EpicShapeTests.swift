@@ -8,7 +8,7 @@ import Testing
     /// Spec: `EpicSlim` requires `app_url`, `entity_type`, `id`, `name` and `uri`.
     /// Observed: a live workspace returned every `Epic` property on all 59 of its epics.
     /// Discrepancy: the fixture is written from the spec shape and not recorded.
-    @Test func withNoShapeGivenTheResultIsSlimAsTheAPIDefinesIt() async throws {
+    @Test func withNoShapeGivenTheResultIsFullAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/entity.all-fields", in: .module))
 
@@ -18,7 +18,7 @@ import Testing
         #expect(name == "Launch the new onboarding")
         #expect(epic.appURL.absoluteString == "https://app.shortcut.com/acme/epic/101")
         #expect(epic.uri.absoluteString == "https://api.app.shortcut.com/api/v4/acme/epics/101")
-        expectRequest(transport.requests.first, query: ["fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests.first, query: ["fields": everyEpicField])
     }
 
     /// Spec: `Epic` declares no required fields, but all but eight are not nullable, and leaving `fields` out returns
@@ -65,7 +65,7 @@ import Testing
         }
     }
 
-    @Test func aPageOfSlimsPagesByCursorWithTheShapesFields() async throws {
+    @Test func aPageOfFullsPagesByCursorWithTheShapesFields() async throws {
         let transport = scriptedPages()
 
         let client = testClient(transport)
@@ -74,15 +74,20 @@ import Testing
 
         #expect(first.items.map(\.name) == ["Launch the new onboarding", "Tidy the backlog"])
         #expect(second.items.map(\.id.rawValue) == [103])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": everyEpicField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyEpicField])
     }
 
     @Test func aFullPageFailsAsAWholeWhenAnEpicLeavesOutAField() async throws {
-        let transport = scriptedPages()
+        let transport = MockTransport()
+        transport.script(
+            .init(),
+            reply: .json(
+                #"{"current_items":1,"current_page":1,"total_items":1,"total_pages":1,"entities":[{"id":101,"name":"Launch"}]}"#
+            ))
 
         await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).epics.list(.full)
+            _ = try await testClient(transport).epics.list()
         }
     }
 
@@ -137,7 +142,7 @@ import Testing
         #expect(slim.name == "Launch the new onboarding")
         #expect(full.started == true)
         #expect(mine.name == "Launch the new onboarding")
-        expectRequest(transport.requests[0], query: ["fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[0], query: ["fields": everyEpicField])
         expectRequest(
             transport.requests[1],
             query: [

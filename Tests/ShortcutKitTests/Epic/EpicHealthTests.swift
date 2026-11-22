@@ -4,7 +4,6 @@ import Testing
 
 @Suite struct EpicHealthTests {
     private let epic = Epic.ID(101)
-    private let slimFields = "id,status,created_at,updated_at"
     private let firstHealth = Epic.Health.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000a01")!)
 
     // MARK: - List
@@ -14,7 +13,7 @@ import Testing
     /// Observed: Fixtures/epics/health.list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response. The fixture's `Paused` status is invented to show that
     /// an unrecognised value decodes to `.unknown`.
-    @Test func withNoShapeGivenTheListIsSlimAsTheAPIDefinesIt() async throws {
+    @Test func withNoShapeGivenTheListIsFullAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.list", in: .module))
 
@@ -32,7 +31,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/epics/101/epic-healths",
-            query: ["fields": slimFields]
+            query: ["fields": everyEpicHealthField]
         )
     }
 
@@ -98,7 +97,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["limit": "5", "order_by": "created_at", "order_dir": "desc", "fields": slimFields]
+            query: ["limit": "5", "order_by": "created_at", "order_dir": "desc", "fields": everyEpicHealthField]
         )
     }
 
@@ -110,7 +109,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["order_by": "updated_at", "order_dir": "asc", "fields": slimFields])
+            query: ["order_by": "updated_at", "order_dir": "asc", "fields": everyEpicHealthField])
     }
 
     @Test func aNextPageSendsOnlyTheCursorAndTheFields() async throws {
@@ -123,7 +122,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/epics/101/epic-healths",
-            query: ["cursor": "health-cursor-two", "fields": slimFields]
+            query: ["cursor": "health-cursor-two", "fields": everyEpicHealthField]
         )
     }
 
@@ -136,7 +135,7 @@ import Testing
             .init(where: { $0.url?.query?.contains("cursor=health-cursor-two") == true }),
             reply: .json(
                 Self.page(
-                    #"{"id":"\#(Self.uuid)","status":"On Track","created_at":"2026-11-10T09:30:00Z","updated_at":"2026-11-10T09:30:00Z"}"#
+                    Self.completeHealth
                 )))
 
         var ids: [UUID] = []
@@ -146,8 +145,8 @@ import Testing
 
         #expect(ids.count == 3)
         #expect(transport.requests.count == 2)
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "health-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": everyEpicHealthField])
+        expectRequest(transport.requests[1], query: ["cursor": "health-cursor-two", "fields": everyEpicHealthField])
     }
 
     @Test(arguments: [0, -1, 101])
@@ -187,14 +186,14 @@ import Testing
         )
     }
 
-    @Test func gettingOneUpdateWithNoShapeIsSlim() async throws {
+    @Test func gettingOneUpdateWithNoShapeIsFull() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module))
 
         let update = try await testClient(transport).epics(epic).health(firstHealth).get()
 
         #expect(update.status == .onTrack)
-        expectRequest(transport.requests.first, query: ["fields": slimFields])
+        expectRequest(transport.requests.first, query: ["fields": everyEpicHealthField])
     }
 
     @Test func aMissingUpdateMapsToNotFound() async throws {
@@ -212,7 +211,7 @@ import Testing
     /// and answers 201 with `{"entity": {...}}`.
     /// Observed: Fixtures/epics/health.created.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func creatingAnUpdateSendsTheBodyAndReturnsItSlim() async throws {
+    @Test func creatingAnUpdateSendsTheBodyAndReturnsItFull() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))
 
@@ -223,7 +222,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/epics/101/epic-healths",
-            query: ["fields": slimFields],
+            query: ["fields": everyEpicHealthField],
             headers: ["Content-Type": "application/json"],
             json: #"{"status":"On Track","text":"Back on schedule."}"#
         )
@@ -281,6 +280,15 @@ import Testing
     // MARK: - Helpers
 
     private static let uuid = "00000000-0000-4000-8000-000000000a01"
+
+    private static let author =
+        #"{"id":"00000000-0000-4000-8000-000000000001","name":"Ada Example","uri":"https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"}"#
+
+    /// A health update with every field the full model reads.
+    private static var completeHealth: String {
+        #"{"id":"\#(uuid)","status":"On Track","text":null,"author":\#(author),"objective":null,"epic":null,"#
+            + #""created_at":"2026-11-10T09:30:00Z","updated_at":"2026-11-10T09:30:00Z"}"#
+    }
 
     private static func page(_ item: String) -> String {
         #"{"current_items":1,"total_items":1,"entities":[\#(item)]}"#
