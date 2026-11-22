@@ -14,22 +14,22 @@ extension Projects.ByID {
 
     /// The operations on the members in one project, from ``Projects/ByID/followers``.
     ///
-    /// Every operation takes a ``Member/Shape`` that says what comes back. With none, it is ``Member/Slim``. Pass `.full`
-    /// for ``Member/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Member/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct ProjectFollowers: Sendable {
         let client: ShortcutClient
         let project: Project.ID
 
         // MARK: - List
 
-        /// One page of the project's members, as ``Member/Slim`` values. Options are as in
+        /// One page of the project's members, as ``Member/Full`` values. Options are as in
         /// ``list(_:limit:order:disabled:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Member.OrderField>? = nil,
             disabled: Member.DisabledFilter? = nil
-        ) async throws -> Page<Member.Slim> {
-            try await list(.slim, limit: limit, order: order, disabled: disabled)
+        ) async throws -> Page<Member.Full> {
+            try await list(.full, limit: limit, order: order, disabled: disabled)
         }
 
         /// One page of the project's members, the first or a later one.
@@ -38,7 +38,7 @@ extension Projects.ByID {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each member, such as `.full`.
+        ///   - shape: What to return for each member.
         ///   - limit: How many members a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the members are ordered. The API's default applies when `nil`.
@@ -63,9 +63,9 @@ extension Projects.ByID {
             try await list(FieldShape<Model, Member.Field>(model), limit: limit, order: order, disabled: disabled)
         }
 
-        /// The page of ``Member/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Member.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Member/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Member.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of members that follows one.
@@ -92,13 +92,13 @@ extension Projects.ByID {
 
         // MARK: - All
 
-        /// Every member in the project, as ``Member/Slim`` values. Options are as in ``all(_:limit:order:disabled:)``.
+        /// Every member in the project, as ``Member/Full`` values. Options are as in ``all(_:limit:order:disabled:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Member.OrderField>? = nil,
             disabled: Member.DisabledFilter? = nil
-        ) -> PageSequence<Member.Slim> {
-            all(.slim, limit: limit, order: order, disabled: disabled)
+        ) -> PageSequence<Member.Full> {
+            all(.full, limit: limit, order: order, disabled: disabled)
         }
 
         /// Every member in the project, fetched a page at a time as the sequence is read.

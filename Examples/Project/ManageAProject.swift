@@ -1,16 +1,16 @@
 import Foundation
 import ShortcutKit
 
-/// Gets one project. Without a shape it is a `Project.Slim`. A missing project throws `.notFound`.
+/// Gets one project. It is a `Project.Full`. A missing project throws `.notFound`.
 func printAProject(_ id: Project.ID, with client: ShortcutClient) async throws {
-    let project = try await client.projects(id).get(.full)
+    let project = try await client.projects(id).get()
 
     print("\(project.name): \(project.description ?? "No description")")
 }
 
 /// Creates a project from one typed value. Only the name is needed. A color is `#` and six hex digits, and one that
 /// isn't throws `.validation` before anything is sent.
-func createAProject(with client: ShortcutClient) async throws -> Project.Slim {
+func createAProject(with client: ShortcutClient) async throws -> Project.Full {
     try await client.projects.create(.init(name: "Billing", abbreviation: "BIL", color: "#6515dd", iterationLength: 2))
 }
 

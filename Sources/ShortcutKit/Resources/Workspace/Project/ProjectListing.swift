@@ -8,19 +8,19 @@ extension Project {
     /// let ofWorkflow = try await client.workflows(id).projects.all()    // a workflow's projects
     /// ```
     ///
-    /// Every operation takes a ``Project/Shape`` that says what comes back. With none, it is ``Project/Slim``. Pass `.full`
-    /// for ``Project/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Project/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of projects, as ``Project/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
+        /// One page of projects, as ``Project/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Project.OrderField>? = nil,
             archived: Project.ArchivedFilter? = nil
-        ) async throws -> Page<Project.Slim> {
-            try await list(.slim, limit: limit, order: order, archived: archived)
+        ) async throws -> Page<Project.Full> {
+            try await list(.full, limit: limit, order: order, archived: archived)
         }
 
         /// One page of projects, the first or a later one.
@@ -29,7 +29,7 @@ extension Project {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each project, such as `.full`.
+        ///   - shape: What to return for each project.
         ///   - limit: How many projects a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the projects are ordered. The API's default applies when `nil`.
@@ -54,9 +54,9 @@ extension Project {
             try await list(FieldShape<Model, Project.Field>(model), limit: limit, order: order, archived: archived)
         }
 
-        /// The page of ``Project/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Project.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Project/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Project.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of projects that follows one.
@@ -81,13 +81,13 @@ extension Project {
             try await list(after: cursor, FieldShape<Model, Project.Field>(model))
         }
 
-        /// Every project, as ``Project/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every project, as ``Project/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Project.OrderField>? = nil,
             archived: Project.ArchivedFilter? = nil
-        ) -> PageSequence<Project.Slim> {
-            all(.slim, limit: limit, order: order, archived: archived)
+        ) -> PageSequence<Project.Full> {
+            all(.full, limit: limit, order: order, archived: archived)
         }
 
         /// Every project, fetched a page at a time as the sequence is read.

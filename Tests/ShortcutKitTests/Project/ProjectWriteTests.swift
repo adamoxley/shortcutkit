@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct ProjectWriteTests {
-    private let slimFields = "id,name,app_url,uri"
     private let fullFields =
         "id,name,description,abbreviation,archived,color,external_id,iteration_length,show_thermometer,"
         + "days_to_thermometer,start_time,workflow,created_at,updated_at,app_url,uri,followers,stories"
@@ -27,7 +26,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/projects",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Billing"}"#
         )
@@ -94,7 +93,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/projects/301",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"archived":true,"name":"Payments","show_thermometer":true}"#
         )

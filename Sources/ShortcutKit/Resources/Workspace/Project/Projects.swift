@@ -15,7 +15,7 @@ extension ShortcutClient {
 /// `client.workflows(id).projects`.
 ///
 /// Every operation that returns a project takes a ``Project/Shape`` that says what comes back. With none, it is
-/// ``Project/Slim``. Pass `.full` for ``Project/Full``, or the type of a model of your own.
+/// ``Project/Full``. Pass `.full` for ``Project/Full``, or the type of a model of your own.
 public struct Projects: Sendable {
     let client: ShortcutClient
 
@@ -36,12 +36,12 @@ public struct Projects: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's projects, as ``Project/Slim`` values. See ``Project/Listing``.
+    /// One page of the workspace's projects, as ``Project/Full`` values. See ``Project/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Project.OrderField>? = nil,
         archived: Project.ArchivedFilter? = nil
-    ) async throws -> Page<Project.Slim> {
+    ) async throws -> Page<Project.Full> {
         try await listing.list(limit: limit, order: order, archived: archived)
     }
 
@@ -65,8 +65,8 @@ public struct Projects: Sendable {
         try await listing.list(model, limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Project/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Project.Slim> {
+    /// The page of ``Project/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Project.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -88,12 +88,12 @@ public struct Projects: Sendable {
 
     // MARK: - All
 
-    /// Every project in the workspace, as ``Project/Slim`` values. See ``Project/Listing/all(_:limit:order:archived:)``.
+    /// Every project in the workspace, as ``Project/Full`` values. See ``Project/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Project.OrderField>? = nil,
         archived: Project.ArchivedFilter? = nil
-    ) -> PageSequence<Project.Slim> {
+    ) -> PageSequence<Project.Full> {
         listing.all(limit: limit, order: order, archived: archived)
     }
 
@@ -119,9 +119,9 @@ public struct Projects: Sendable {
 
     // MARK: - Create
 
-    /// Creates a project and returns it as a ``Project/Slim``. See ``create(_:_:)``.
-    public func create(_ project: Project.Create) async throws -> Project.Slim {
-        try await create(project, .slim)
+    /// Creates a project and returns it as a ``Project/Full``. See ``create(_:_:)``.
+    public func create(_ project: Project.Create) async throws -> Project.Full {
+        try await create(project, .full)
     }
 
     /// Creates a project and returns it as it is afterwards.
@@ -131,7 +131,7 @@ public struct Projects: Sendable {
     ///
     /// - Parameters:
     ///   - project: The project to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ project: Project.Create,
         _ shape: Project.Shape<Model>
@@ -160,16 +160,16 @@ extension Projects {
         let client: ShortcutClient
         let id: Project.ID
 
-        /// The project, as a ``Project/Slim``.
+        /// The project, as a ``Project/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such project.
-        public func get() async throws -> Project.Slim {
-            try await get(.slim)
+        public func get() async throws -> Project.Full {
+            try await get(.full)
         }
 
         /// The project.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such project, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Project.Shape<Model>) async throws -> Model where Model.ID == Project.ID {
@@ -182,9 +182,9 @@ extension Projects {
             try await get(FieldShape<Model, Project.Field>(model))
         }
 
-        /// Updates the project and returns it as a ``Project/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Project.Update) async throws -> Project.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the project and returns it as a ``Project/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Project.Update) async throws -> Project.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the project and returns it as it is afterwards.

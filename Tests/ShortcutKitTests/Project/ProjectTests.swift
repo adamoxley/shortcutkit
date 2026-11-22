@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct ProjectTests {
-    private let slimFields = "id,name,app_url,uri"
     private let fullFields =
         "id,name,description,abbreviation,archived,color,external_id,iteration_length,show_thermometer,"
         + "days_to_thermometer,start_time,workflow,created_at,updated_at,app_url,uri,followers,stories"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`exclude_archived`, `include_archived`) and `fields`, and answers a page of `Project`. `abbreviation`, `color`, `days_to_thermometer`, `description`, `external_id` and `start_time` are nullable.
     /// Observed: Fixtures/projects/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("projects/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["Billing", "Growth"])
         #expect(page.nextCursor == "project-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/projects", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/projects", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -54,7 +53,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "updated_at", "order_dir": "desc", "filter": "include_archived",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -69,7 +68,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/projects",
-            query: ["cursor": "project-cursor-two", "fields": slimFields]
+            query: ["cursor": "project-cursor-two", "fields": fullFields]
         )
     }
 
@@ -88,8 +87,8 @@ import Testing
         }
 
         #expect(names == ["Billing", "Growth"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "project-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "project-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -129,7 +128,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/workflows/500000327/projects",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -178,7 +177,7 @@ import Testing
             path: "/api/v4/acme/projects/301/followers",
             query: [
                 "limit": "5", "order_by": "name", "order_dir": "asc", "filter": "include_disabled",
-                "fields": "id,name,uri",
+                "fields": everyMemberField,
             ]
         )
     }
@@ -192,7 +191,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/projects/301/stories",
-            query: ["limit": "5", "filter": "include_archived", "fields": "id,name,app_url,uri"]
+            query: ["limit": "5", "filter": "include_archived", "fields": everyStoryField]
         )
     }
 

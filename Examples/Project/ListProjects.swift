@@ -1,18 +1,17 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every project with `for try await`, which fetches a page at a time as you read. Without a shape each one is a
-/// `Project.Slim`. Archived projects are left out unless you ask for them.
+/// Walks every project with `for try await`, which fetches a page at a time as you read. Each one is a `Project.Full`. Archived projects are left out unless you ask for them.
 func printEveryProject(with client: ShortcutClient) async throws {
     for try await project in client.projects.all() {
         print("#\(project.id)  \(project.name)")
     }
 }
 
-/// `.full` returns a `Project.Full`, whose embedded lists hold the first few followers and stories: read a list's total
+/// Each is a `Project.Full`, whose embedded lists hold the first few followers and stories: read a list's total
 /// for the count.
 func printEveryProjectWithItsSize(with client: ShortcutClient) async throws {
-    let projects = client.projects.all(.full, limit: 50, order: .descending(.updatedAt), archived: .include)
+    let projects = client.projects.all(limit: 50, order: .descending(.updatedAt), archived: .include)
 
     for try await project in projects {
         print("\(project.name)  \(project.stories.total) stories, \(project.followers.total) followers")
