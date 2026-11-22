@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "color": "#cccccc",
+    "created_at": "2026-11-01T09:00:00Z",
+    "description": "A description.",
+    "entity_type": "workflow-state",
+    "id": 500000328,
+    "name": "Backlog",
+    "num_stories": 4,
+    "num_story_templates": 102,
+    "position": 0,
+    "type": "backlog",
+    "updated_at": "2026-11-01T09:00:00Z",
+    "verb": "backlog",
+    "workflow": {
+      "entity_type": "workflow:slim",
+      "id": 500000327,
+      "name": "Standard",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000328"
+    }
+  }
+}
