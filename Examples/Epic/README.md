@@ -14,10 +14,12 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `YourOwnEpicModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `update` |
 | `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
+| `EpicComments.swift` | Posting a comment or a reply, walking and paging comments and replies, getting, editing and deleting one |
+| `YourOwnCommentModel.swift` | Defining your own model that declares its fields, and passing its type to `all` and `create` |
 | `EpicWorkflow.swift` | Reading the workflow and its states in each shape, walking and paging the states |
 | `YourOwnWorkflowModel.swift` | Defining your own models for the workflow and its states |
 
-Nothing here changes anything unless you call an update or a health function.
+Nothing here changes anything unless you call an update, a health function or a comment function.
 
 The collection operations are called on `client.epics`, and an operation on one epic is called on `client.epics(id)`.
 

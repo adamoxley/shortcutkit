@@ -1,0 +1,62 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "total_items": 2,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments/7001/comments?cursor=reply-cursor-two",
+  "entities": [
+    {
+      "entity_type": "comment",
+      "id": 7002,
+      "text": "Agreed.",
+      "deleted": false,
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "created_at": "2026-11-12T10:00:00Z",
+      "updated_at": "2026-11-12T10:00:00Z",
+      "parent_comment": {
+        "entity_type": "comment:slim",
+        "id": 7001,
+        "text": "Ready for review.",
+        "deleted": false,
+        "app_url": "https://app.shortcut.com/acme/epic/101#activity-7001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments/7001"
+      },
+      "comments": {
+        "entity_type": "comment:slim:list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments/7002/comments",
+        "entities": []
+      },
+      "epic": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "app_url": "https://app.shortcut.com/acme/epic/101#activity-7002",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments/7002",
+      "external_id": null,
+      "mentioned_members": {
+        "entity_type": "comment:slim:list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments/7002/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "entity_type": "comment:slim:list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/comments/7002/mentioned-teams",
+        "entities": []
+      }
+    }
+  ]
+}
