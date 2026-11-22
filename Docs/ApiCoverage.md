@@ -29,22 +29,22 @@ Built is the audit's count of spec routes the SDK has. Live reads are the SDK's 
 
 | Resource | Built / spec | Missing in the SDK | Live reads | Live writes (SDK) | Blocked on the sandbox |
 |---|---|---|---|---|---|
-| Epics | 16 / 32 | bulk create ⏳(PR #68), bulk update and delete, bulk comments (3), mentioned members and teams (4), followers, owners, objectives, stats | ✅ get, list, stories, comments, health, labels, teams | ⏳ | — |
-| Stories | 26 / 50 | bulk (3 routes × 3 collections), mentioned lists (6), followers, owners, custom-field-values, external-links, iterations, sub-task-stories, delete a reaction | ✅ get, list, comments, checklist, history, links, labels | ⏳ | — |
-| Objectives | 6 / 17 | bulk, owners, epics, key-results, healths (3) | ✅ get, list, teams, categories | ⏳ | 🚫 key results and strategic objectives (paid plan) |
-| Iterations | 5 / 17 | bulk, mentioned (2), followers, labels, stories, associated-teams, current | ✅ get, list, teams | ⏳ | — |
-| Labels | 5 / 10 | bulk, the epics and stories of a label | ✅ get, list | ⏳ | — |
-| Categories | 6 / 9 | bulk | ✅ list (empty) | ⏳ | — |
+| Epics | 16 / 32 | bulk create ⏳(PR #68), bulk update and delete, bulk comments (3), mentioned members and teams (4), followers, owners, objectives, stats | ✅ get, list, stories, comments, health, labels, teams | ✅ create, update (set, clear, archive), delete, comments (create, update, reply, delete), health create, bulk create. ⚠️ delete needs the epic archived, fixed in PR #72 | — |
+| Stories | 26 / 50 | bulk (3 routes × 3 collections), mentioned lists (6), followers, owners, custom-field-values, external-links, iterations, sub-task-stories, delete a reaction | ✅ get, list, comments, checklist, history, links, labels | ✅ create (with owners, estimate, deadline, parent), update (set, clear), delete (`force`), comments (create, update, reply, delete), reactions (create, delete), checklist items (create, update, delete) | — |
+| Objectives | 6 / 17 | bulk, owners, epics, key-results, healths (3) | ✅ get, list, teams, categories | ⏳ update and delete not run, because the one objective is the sandbox itself | 🚫 key results and strategic objectives (paid plan) |
+| Iterations | 5 / 17 | bulk, mentioned (2), followers, labels, stories, associated-teams, current | ✅ get, list, teams | ✅ create, update, delete | — |
+| Labels | 5 / 10 | bulk, the epics and stories of a label | ✅ get, list | ✅ create, update (clear a description with an empty string), delete | — |
+| Categories | 6 / 9 | bulk | ✅ list (empty) | ✅ create, update, delete | — |
 | Custom fields | 5 / 7 | bulk update and delete | ⚠️ list and get fail until PR #69 | ⏳ | 🚫 advanced custom field types (paid plan) |
 | Members | 3 / 6 | bulk update, the member's stories, update a member | ✅ get, list, teams | ⏳ | — |
 | Teams | 7 / 9 | bulk create and update | ✅ get, list, members, stories, workflows | ⏳ | 🚫 more than one team (free plan) |
 | Workflows and states | 9 / 9 | — | ✅ get, list, states, state stories. ⚠️ workflow stories answers 500 | ⏳ | 🚫 more than one workflow (free plan) |
 | Projects | 6 / 7 | — | ✅ list (empty) | ⏳ | — |
-| Story links | 5 / 8 | bulk | ⚠️ get fails until PR #70 | ⏳ | — |
+| Story links | 5 / 8 | bulk | ⚠️ get, create and update fail until PR #70 | ✅ create, update, delete once PR #70 is in | — |
 | Linked files | 6 / 11 | bulk, mentioned (2) | ✅ list (empty) | ⏳ | needs files or links to exist first |
 | Files | 4 / 8 | upload, bulk delete, mentioned (2) | ✅ list (empty) | ⏳ | upload isn't built, and the SDK has no upload yet |
-| Collections | 5 / 5 | — | ✅ get, list | ⏳ | — |
-| Docs | 9 / 10 | bulk create | ✅ get (markdown and html), list, collections, followers | ⏳ | — |
+| Collections | 5 / 5 | — | ✅ get, list | ✅ create, favorite, unfavorite. ⚠️ the API has no delete | — |
+| Docs | 9 / 10 | bulk create | ✅ get (markdown and html), list, collections, followers | ✅ create, update. ⚠️ the API has no delete. Add to and remove from a collection not run | — |
 | Epic workflow | 2 / 2 | — | ✅ | ➖ | — |
 | Repositories, branches, commits, pull requests | 15 / 15 | — | ✅ list (all empty) | ➖ | 🚫 needs a linked GitHub repository. Use the paid workspace, with the `shortcutsdk` repo linked |
 | Key results | 0 / 3 | all | ➖ | ➖ | 🚫 paid plan |
@@ -73,6 +73,14 @@ What the live API did that the spec, or the SDK, didn't expect.
 | 12 | every entity | no `entity_type` | `entity_type` on every entity and embedded entity | ✅ ignored on purpose |
 | 13 | every full entity | no required properties listed | every property present, except finding 1 | ➖ the SDK's rule that a property is required unless nullable held everywhere else |
 | 14 | `WorkflowState.Slim` | no `type` | no `type` | ➖ a consumer has to read the full state for its kind |
+| 15 | `DELETE /epics/{id}`, `/stories/{id}` | `force` overrides the archived check | 422 "Cannot delete a non-archived Epic" (or Story) without it | ✅ story delete had `force`. Epic delete gets it in PR #72 |
+| 16 | `POST` and `PATCH /story-links` | no query parameters | 400 `disallowed-key` to `fields` | ⚠️ SDK sent `fields`. Fixed in PR #70 with the get |
+| 17 | `DELETE /documents/{id}`, `/collections/{id}` | no such route | 404 | ➖ docs and collections can't be deleted through the API, so the sandbox keeps the ones the checks create |
+| 18 | `POST /stories` with a subtask as parent | nothing | 422 "parent_story_id is not a valid parent; it is a Sub-Task" | ➖ same as finding 5, now seen through the SDK |
+
+## How the checks were run
+
+Read checks run every list and get route the SDK has against the sandbox, with the SDK itself. Write checks run create, update and delete through the SDK on things the checks make (named `SDK Sandbox sdkw …`) and remove them again. The tools are throwaway and live outside the repository, and a token is never stored in it. Requests go out at under 80 a minute.
 
 ## Not testable on the sandbox
 
@@ -90,4 +98,6 @@ Check these on the paid workspace.
 |---|---|
 | #68 | epic bulk create |
 | #69 | read custom field values without a field |
-| #70 | don't send fields when getting a story link |
+| #70 | don't send fields on story link routes |
+| #72 | add force to epic delete |
+| #71 | this board |
