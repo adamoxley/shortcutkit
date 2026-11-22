@@ -1,10 +1,9 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every category with `for try await`, which fetches a page at a time as you read. Without a shape each one is a
-/// `ShortcutKit.Category.Slim`. Archived categories are left out unless you ask for them.
+/// Walks every category with `for try await`, which fetches a page at a time as you read. Each one is a `ShortcutKit.Category.Full`. Archived categories are left out unless you ask for them.
 func printEveryCategory(with client: ShortcutClient) async throws {
-    for try await category in client.categories.all(.full, order: .ascending(.name), archived: .include) {
+    for try await category in client.categories.all(order: .ascending(.name), archived: .include) {
         print("\(category.name)  \(category.color ?? "no color")\(category.archived ? "  (archived)" : "")")
     }
 }
@@ -19,7 +18,7 @@ func printTheObjectives(in category: ShortcutKit.Category.ID, with client: Short
 
 /// Creates a category from one typed value. Only the name is needed. A color is `#` and six hex digits, and one that
 /// isn't throws `.validation` before anything is sent.
-func createACategory(with client: ShortcutClient) async throws -> ShortcutKit.Category.Slim {
+func createACategory(with client: ShortcutClient) async throws -> ShortcutKit.Category.Full {
     try await client.categories.create(.init(name: "Growth", color: "#6515dd"))
 }
 

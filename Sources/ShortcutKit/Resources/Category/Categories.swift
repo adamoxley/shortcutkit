@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.categories(id).objectives`, and an objective's categories on `client.objectives(id).categories`.
 ///
 /// Every operation that returns a category takes a ``Category/Shape`` that says what comes back. With none, it is
-/// ``Category/Slim``. Pass `.full` for ``Category/Full``, or the type of a model of your own.
+/// ``Category/Full``. Pass `.full` for ``Category/Full``, or the type of a model of your own.
 public struct Categories: Sendable {
     let client: ShortcutClient
 
@@ -35,12 +35,12 @@ public struct Categories: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's categories, as ``Category/Slim`` values. See ``Category/Listing``.
+    /// One page of the workspace's categories, as ``Category/Full`` values. See ``Category/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Category.OrderField>? = nil,
         archived: Category.ArchivedFilter? = nil
-    ) async throws -> Page<Category.Slim> {
+    ) async throws -> Page<Category.Full> {
         try await listing.list(limit: limit, order: order, archived: archived)
     }
 
@@ -64,8 +64,8 @@ public struct Categories: Sendable {
         try await listing.list(model, limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Category/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Category.Slim> {
+    /// The page of ``Category/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Category.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -87,12 +87,12 @@ public struct Categories: Sendable {
 
     // MARK: - All
 
-    /// Every category in the workspace, as ``Category/Slim`` values. See ``Category/Listing/all(_:limit:order:archived:)``.
+    /// Every category in the workspace, as ``Category/Full`` values. See ``Category/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Category.OrderField>? = nil,
         archived: Category.ArchivedFilter? = nil
-    ) -> PageSequence<Category.Slim> {
+    ) -> PageSequence<Category.Full> {
         listing.all(limit: limit, order: order, archived: archived)
     }
 
@@ -118,9 +118,9 @@ public struct Categories: Sendable {
 
     // MARK: - Create
 
-    /// Creates a category and returns it as a ``Category/Slim``. See ``create(_:_:)``.
-    public func create(_ category: Category.Create) async throws -> Category.Slim {
-        try await create(category, .slim)
+    /// Creates a category and returns it as a ``Category/Full``. See ``create(_:_:)``.
+    public func create(_ category: Category.Create) async throws -> Category.Full {
+        try await create(category, .full)
     }
 
     /// Creates a category and returns it as it is afterwards.
@@ -130,7 +130,7 @@ public struct Categories: Sendable {
     ///
     /// - Parameters:
     ///   - category: The category to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ category: Category.Create,
         _ shape: Category.Shape<Model>
@@ -159,16 +159,16 @@ extension Categories {
         let client: ShortcutClient
         let id: Category.ID
 
-        /// The category, as a ``Category/Slim``.
+        /// The category, as a ``Category/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such category.
-        public func get() async throws -> Category.Slim {
-            try await get(.slim)
+        public func get() async throws -> Category.Full {
+            try await get(.full)
         }
 
         /// The category.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such category, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Category.Shape<Model>) async throws -> Model where Model.ID == Category.ID {
@@ -181,9 +181,9 @@ extension Categories {
             try await get(FieldShape<Model, Category.Field>(model))
         }
 
-        /// Updates the category and returns it as a ``Category/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Category.Update) async throws -> Category.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the category and returns it as a ``Category/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Category.Update) async throws -> Category.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the category and returns it as it is afterwards.

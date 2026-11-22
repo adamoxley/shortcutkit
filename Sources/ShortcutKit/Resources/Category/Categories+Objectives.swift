@@ -14,8 +14,8 @@ extension Categories.ByID {
 
     /// The operations on the objectives in one category, from ``Categories/ByID/objectives``.
     ///
-    /// Every operation takes a ``Objective/Shape`` that says what comes back. With none, it is ``Objective/Slim``. Pass `.full`
-    /// for ``Objective/Full``, or the type of a model of your own.
+    /// Every operation returns an ``Objective/Slim``, as the API does for a category's objectives. Pass the type of a
+    /// model of your own to ask for other fields.
     public struct CategoryObjectives: Sendable {
         let client: ShortcutClient
         let category: Category.ID
@@ -44,7 +44,7 @@ extension Categories.ByID {
         ///   - order: How the objectives are ordered. The API's default applies when `nil`.
         ///   - archived: Whether archived objectives are included. They are left out when `nil`.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such category.
-        public func list<Model>(
+        func list<Model>(
             _ shape: Objective.Shape<Model>,
             limit: Int? = nil,
             order: Order<Objective.OrderField>? = nil,
@@ -73,7 +73,7 @@ extension Categories.ByID {
         /// - Parameters:
         ///   - cursor: The ``Page/nextCursor`` of the previous page.
         ///   - shape: What to return for each objective. Use the shape the first page used.
-        public func list<Model>(
+        func list<Model>(
             after cursor: String,
             _ shape: Objective.Shape<Model>
         ) async throws -> Page<Model> where Model.ID == Objective.ID {
@@ -105,7 +105,7 @@ extension Categories.ByID {
         ///
         /// Iterate it with `for try await`. The options apply to the first request and the pages after it follow by
         /// cursor, so they are never sent again, apart from `fields`.
-        public func all<Model>(
+        func all<Model>(
             _ shape: Objective.Shape<Model>,
             limit: Int? = nil,
             order: Order<Objective.OrderField>? = nil,

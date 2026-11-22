@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct CategoryWriteTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,archived,color,"
         + "external_id,created_at,updated_at,uri"
@@ -25,7 +24,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/categories",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Growth"}"#
         )
@@ -81,7 +80,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/categories/201",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"archived":true,"name":"Acquisition"}"#
         )

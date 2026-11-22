@@ -8,19 +8,19 @@ extension Category {
     /// let ofObjective = try await client.objectives(id).categories.all()  // an objective's categories
     /// ```
     ///
-    /// Every operation takes a ``Category/Shape`` that says what comes back. With none, it is ``Category/Slim``. Pass `.full`
-    /// for ``Category/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Category/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of categories, as ``Category/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
+        /// One page of categories, as ``Category/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Category.OrderField>? = nil,
             archived: Category.ArchivedFilter? = nil
-        ) async throws -> Page<Category.Slim> {
-            try await list(.slim, limit: limit, order: order, archived: archived)
+        ) async throws -> Page<Category.Full> {
+            try await list(.full, limit: limit, order: order, archived: archived)
         }
 
         /// One page of categories, the first or a later one.
@@ -29,7 +29,7 @@ extension Category {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each category, such as `.full`.
+        ///   - shape: What to return for each category.
         ///   - limit: How many categories a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the categories are ordered. The API's default applies when `nil`.
@@ -54,9 +54,9 @@ extension Category {
             try await list(FieldShape<Model, Category.Field>(model), limit: limit, order: order, archived: archived)
         }
 
-        /// The page of ``Category/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Category.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Category/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Category.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of categories that follows one.
@@ -81,13 +81,13 @@ extension Category {
             try await list(after: cursor, FieldShape<Model, Category.Field>(model))
         }
 
-        /// Every category, as ``Category/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every category, as ``Category/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Category.OrderField>? = nil,
             archived: Category.ArchivedFilter? = nil
-        ) -> PageSequence<Category.Slim> {
-            all(.slim, limit: limit, order: order, archived: archived)
+        ) -> PageSequence<Category.Full> {
+            all(.full, limit: limit, order: order, archived: archived)
         }
 
         /// Every category, fetched a page at a time as the sequence is read.
