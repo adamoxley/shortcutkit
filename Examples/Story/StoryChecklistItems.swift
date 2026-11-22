@@ -2,12 +2,11 @@ import Foundation
 import ShortcutKit
 
 // A story's checklist items are called on `client.stories(id).checklistItems`, because every item path carries the
-// story's id. An operation returns a `ChecklistItem.Slim` when no shape is given, a `ChecklistItem.Full` for `.full`, or
-// your own model when you pass its type.
+// story's id. An operation returns a `ChecklistItem.Full`, as the API does, or your own model when you pass its type.
 
 /// Adds an item. It takes one `ChecklistItem.Create` value, and only the description is needed. Where it goes defaults
 /// to the end of the checklist.
-func addItem(_ description: String, to id: Story.ID, with client: ShortcutClient) async throws -> ChecklistItem.Slim {
+func addItem(_ description: String, to id: Story.ID, with client: ShortcutClient) async throws -> ChecklistItem.Full {
     try await client.stories(id).checklistItems.create(.init(description: description))
 }
 
@@ -16,16 +15,16 @@ func addItemFirst(_ description: String, to id: Story.ID, with client: ShortcutC
     _ = try await client.stories(id).checklistItems.create(.init(description: description, setPosition: .first))
 }
 
-/// Walks the story's checklist in order. The pages are fetched as the loop advances. `.full` returns a
-/// `ChecklistItem.Full`, which says whether each item is done and when.
+/// Walks the story's checklist in order. The pages are fetched as the loop advances. Each item is a
+/// `ChecklistItem.Full`, which says whether it is done and when.
 func printTheChecklist(of id: Story.ID, with client: ShortcutClient) async throws {
-    for try await item in client.stories(id).checklistItems.all(.full, order: .ascending(.position)) {
+    for try await item in client.stories(id).checklistItems.all(order: .ascending(.position)) {
         print("[\(item.completed ? "x" : " ")] \(item.description)")
     }
 }
 
 /// One page at a time, for when you decide when the next page is fetched. A later page takes only the cursor, because
-/// the cursor already stands for the first page's limit and order, so pass the shape the first page used.
+/// the cursor already stands for the first page's limit and order, so it takes none of them again.
 func checklistOnePageAtATime(of id: Story.ID, with client: ShortcutClient) async throws {
     var page = try await client.stories(id).checklistItems.list(limit: 10)
 
@@ -46,7 +45,7 @@ func checklistOnePageAtATime(of id: Story.ID, with client: ShortcutClient) async
 /// as the path does. A missing item throws `.notFound`.
 func showItem(_ itemID: ChecklistItem.ID, of id: Story.ID, with client: ShortcutClient) async throws {
     do {
-        let item = try await client.stories(id).checklistItems(itemID).get(.full)
+        let item = try await client.stories(id).checklistItems(itemID).get()
 
         print("\(item.description): \(item.completed ? "done" : "to do")")
     } catch ShortcutError.notFound {

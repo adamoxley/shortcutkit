@@ -4,7 +4,6 @@ import Testing
 
 @Suite struct StoryChecklistItemTests {
     private let story = Story.ID(5001)
-    private let slimFields = "id,description,uri"
     private let fullFields =
         "id,description,completed,completed_at,created_at,updated_at,position,story,uri,external_id,"
         + "mentioned_members,mentioned_teams"
@@ -17,7 +16,7 @@ import Testing
     /// `ChecklistItem`. `completed_at`, `external_id` and `updated_at` are nullable.
     /// Observed: Fixtures/stories/checklist-items.list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/checklist-items.list", in: .module))
 
@@ -26,7 +25,7 @@ import Testing
         #expect(page.items.map(\.description) == ["Write the tests", "Ship it"])
         #expect(page.total == 3)
         #expect(page.nextCursor == "item-cursor-two")
-        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": slimFields])
+        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndANullDateIsNil() async throws {
@@ -65,7 +64,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "position", "order_dir": "desc", "ids": "8001,8002",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -77,7 +76,7 @@ import Testing
 
         _ = try await testClient(transport).stories(story).checklistItems.list(after: "item-cursor-two")
 
-        expectRequest(transport.requests.first, path: path, query: ["cursor": "item-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests.first, path: path, query: ["cursor": "item-cursor-two", "fields": fullFields])
     }
 
     @Test func allWalksEveryPageSendingOnlyTheCursorAfterTheFirst() async throws {
@@ -95,8 +94,8 @@ import Testing
         }
 
         #expect(count == 2)
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "item-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "item-cursor-two", "fields": fullFields])
     }
 
     @Test(arguments: [0, 101])
@@ -167,7 +166,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: path,
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"description":"Write the tests"}"#
         )
@@ -228,7 +227,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "\(path)/8001",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"completed":true,"set_position":{"position":"first"}}"#
         )

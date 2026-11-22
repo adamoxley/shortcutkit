@@ -18,8 +18,8 @@ extension Stories.ByID {
     /// operation on one checklist item is called on `client.stories(id).checklistItems(checklistItemID)`, which names
     /// the item once, as the path does.
     ///
-    /// Every operation takes a ``ChecklistItem/Shape`` that says what comes back. With none, it is
-    /// ``ChecklistItem/Slim``. Pass `.full` for ``ChecklistItem/Full``, or the type of a model of your own.
+    /// Every operation returns a ``ChecklistItem/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct ChecklistItems: Sendable {
         let client: ShortcutClient
         let story: Story.ID
@@ -35,14 +35,14 @@ extension Stories.ByID {
 
         // MARK: - List
 
-        /// One page of the story's checklist items, as ``ChecklistItem/Slim`` values. Options are as in
+        /// One page of the story's checklist items, as ``ChecklistItem/Full`` values. Options are as in
         /// ``list(_:limit:order:ids:)``.
         public func list(
             limit: Int? = nil,
             order: Order<ChecklistItem.OrderField>? = nil,
             ids: [ChecklistItem.ID]? = nil
-        ) async throws -> Page<ChecklistItem.Slim> {
-            try await list(.slim, limit: limit, order: order, ids: ids)
+        ) async throws -> Page<ChecklistItem.Full> {
+            try await list(.full, limit: limit, order: order, ids: ids)
         }
 
         /// One page of the story's checklist items, the first or a later one.
@@ -51,7 +51,7 @@ extension Stories.ByID {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each checklist item, such as `.full`.
+        ///   - shape: What to return for each checklist item.
         ///   - limit: How many checklistItems a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the checklistItems are ordered. The API's default applies when `nil`.
@@ -76,9 +76,9 @@ extension Stories.ByID {
             try await list(FieldShape<Model, ChecklistItem.Field>(model), limit: limit, order: order, ids: ids)
         }
 
-        /// The page of ``ChecklistItem/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<ChecklistItem.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``ChecklistItem/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<ChecklistItem.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of checklistItems that follows one.
@@ -105,14 +105,14 @@ extension Stories.ByID {
 
         // MARK: - All
 
-        /// Every checklist item of the story, as ``ChecklistItem/Slim`` values. Options are as in
+        /// Every checklist item of the story, as ``ChecklistItem/Full`` values. Options are as in
         /// ``all(_:limit:order:ids:)``.
         public func all(
             limit: Int? = nil,
             order: Order<ChecklistItem.OrderField>? = nil,
             ids: [ChecklistItem.ID]? = nil
-        ) -> PageSequence<ChecklistItem.Slim> {
-            all(.slim, limit: limit, order: order, ids: ids)
+        ) -> PageSequence<ChecklistItem.Full> {
+            all(.full, limit: limit, order: order, ids: ids)
         }
 
         /// Every checklist item of the story, fetched a page at a time as the sequence is read.
@@ -146,9 +146,9 @@ extension Stories.ByID {
 
         // MARK: - Create
 
-        /// Adds a checklist item to the story and returns it as a ``ChecklistItem/Slim``. See ``create(_:_:)``.
-        public func create(_ create: ChecklistItem.Create) async throws -> ChecklistItem.Slim {
-            try await self.create(create, .slim)
+        /// Adds a checklist item to the story and returns it as a ``ChecklistItem/Full``. See ``create(_:_:)``.
+        public func create(_ create: ChecklistItem.Create) async throws -> ChecklistItem.Full {
+            try await self.create(create, .full)
         }
 
         /// Adds a checklist item to the story.
@@ -158,7 +158,7 @@ extension Stories.ByID {
         ///
         /// - Parameters:
         ///   - create: The item's text, and optionally whether it is done, an external id and where it goes.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story.
         public func create<Model>(
             _ create: ChecklistItem.Create,
@@ -225,16 +225,16 @@ extension Stories.ByID.ChecklistItems {
         let story: Story.ID
         let id: ChecklistItem.ID
 
-        /// The checklist item, as a ``ChecklistItem/Slim``.
+        /// The checklist item, as a ``ChecklistItem/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such checklist item.
-        public func get() async throws -> ChecklistItem.Slim {
-            try await get(.slim)
+        public func get() async throws -> ChecklistItem.Full {
+            try await get(.full)
         }
 
         /// The checklist item.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such checklist item, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: ChecklistItem.Shape<Model>) async throws -> Model
@@ -251,9 +251,9 @@ extension Stories.ByID.ChecklistItems {
             try await get(FieldShape<Model, ChecklistItem.Field>(model))
         }
 
-        /// Updates the checklist item and returns it as a ``ChecklistItem/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: ChecklistItem.Update) async throws -> ChecklistItem.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the checklist item and returns it as a ``ChecklistItem/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: ChecklistItem.Update) async throws -> ChecklistItem.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the checklist item and returns it as it is afterwards.
