@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct TeamTests {
-    private let slimFields = "id,name,app_url,uri"
     private let fullFields =
         "id,name,description,archived,mention_name,color,color_key,card_aging_mode,"
         + "card_aging_threshold_days,default_workflow,created_at,updated_at,app_url,uri,members,workflows"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`exclude_archived`, `include_archived`) and `fields`, and answers a page of `Team`. `card_aging_mode`, `card_aging_threshold_days`, `color`, `color_key` and `mention_name` are nullable.
     /// Observed: Fixtures/teams/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["Platform", "Design"])
         #expect(page.nextCursor == "team-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/teams", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/teams", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -54,7 +53,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "name", "order_dir": "asc", "filter": "include_archived",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -69,7 +68,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/teams",
-            query: ["cursor": "team-cursor-two", "fields": slimFields]
+            query: ["cursor": "team-cursor-two", "fields": fullFields]
         )
     }
 
@@ -88,8 +87,8 @@ import Testing
         }
 
         #expect(names == ["Platform", "Design"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "team-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "team-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -129,7 +128,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/epics/101/teams",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -146,7 +145,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/iterations/7/teams",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -163,7 +162,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/objectives/9/teams",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -182,7 +181,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/members/00000000-0000-4000-8000-000000000001/teams",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -235,7 +234,7 @@ import Testing
             path: "/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01/members",
             query: [
                 "limit": "5", "order_by": "name", "order_dir": "asc", "filter": "include_disabled",
-                "fields": "id,name,uri",
+                "fields": everyMemberField,
             ]
         )
     }
@@ -249,7 +248,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01/stories",
-            query: ["limit": "5", "filter": "include_archived", "fields": "id,name,app_url,uri"]
+            query: ["limit": "5", "filter": "include_archived", "fields": everyStoryField]
         )
     }
 

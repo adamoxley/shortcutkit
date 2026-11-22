@@ -1,18 +1,17 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every team with `for try await`, which fetches a page at a time as you read. Without a shape each one is a
-/// `Team.Slim`. Archived teams are left out unless you ask for them.
+/// Walks every team with `for try await`, which fetches a page at a time as you read. Each one is a `Team.Full`. Archived teams are left out unless you ask for them.
 func printEveryTeam(with client: ShortcutClient) async throws {
     for try await team in client.teams.all() {
         print("\(team.name)  \(team.appURL)")
     }
 }
 
-/// Chooses a shape, an order and whether archived teams count. `.full` returns a `Team.Full`, whose embedded lists
+/// Chooses an order and whether archived teams count. Each is a `Team.Full`, whose embedded lists
 /// hold the first few members and workflows: read a list's total for the count.
 func printEveryTeamWithItsSize(with client: ShortcutClient) async throws {
-    let teams = client.teams.all(.full, limit: 50, order: .ascending(.name), archived: .include)
+    let teams = client.teams.all(limit: 50, order: .ascending(.name), archived: .include)
 
     for try await team in teams {
         print("@\(team.mentionName ?? "-")  \(team.members.total) members, \(team.workflows.total) workflows")

@@ -15,7 +15,7 @@ extension ShortcutClient {
 /// member are listed on `teams` of that resource.
 ///
 /// Every operation that returns a team takes a ``Team/Shape`` that says what comes back. With none, it is
-/// ``Team/Slim``. Pass `.full` for ``Team/Full``, or the type of a model of your own.
+/// ``Team/Full``. Pass `.full` for ``Team/Full``, or the type of a model of your own.
 public struct Teams: Sendable {
     let client: ShortcutClient
 
@@ -36,12 +36,12 @@ public struct Teams: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's teams, as ``Team/Slim`` values. See ``Team/Listing``.
+    /// One page of the workspace's teams, as ``Team/Full`` values. See ``Team/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Team.OrderField>? = nil,
         archived: Team.ArchivedFilter? = nil
-    ) async throws -> Page<Team.Slim> {
+    ) async throws -> Page<Team.Full> {
         try await listing.list(limit: limit, order: order, archived: archived)
     }
 
@@ -65,8 +65,8 @@ public struct Teams: Sendable {
         try await listing.list(model, limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Team/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Team.Slim> {
+    /// The page of ``Team/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Team.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -88,12 +88,12 @@ public struct Teams: Sendable {
 
     // MARK: - All
 
-    /// Every team in the workspace, as ``Team/Slim`` values. See ``Team/Listing/all(_:limit:order:archived:)``.
+    /// Every team in the workspace, as ``Team/Full`` values. See ``Team/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Team.OrderField>? = nil,
         archived: Team.ArchivedFilter? = nil
-    ) -> PageSequence<Team.Slim> {
+    ) -> PageSequence<Team.Full> {
         listing.all(limit: limit, order: order, archived: archived)
     }
 
@@ -119,9 +119,9 @@ public struct Teams: Sendable {
 
     // MARK: - Create
 
-    /// Creates a team and returns it as a ``Team/Slim``. See ``create(_:_:)``.
-    public func create(_ team: Team.Create) async throws -> Team.Slim {
-        try await create(team, .slim)
+    /// Creates a team and returns it as a ``Team/Full``. See ``create(_:_:)``.
+    public func create(_ team: Team.Create) async throws -> Team.Full {
+        try await create(team, .full)
     }
 
     /// Creates a team and returns it as it is afterwards.
@@ -131,7 +131,7 @@ public struct Teams: Sendable {
     ///
     /// - Parameters:
     ///   - team: The team to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ team: Team.Create,
         _ shape: Team.Shape<Model>
@@ -160,16 +160,16 @@ extension Teams {
         let client: ShortcutClient
         let id: Team.ID
 
-        /// The team, as a ``Team/Slim``.
+        /// The team, as a ``Team/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such team.
-        public func get() async throws -> Team.Slim {
-            try await get(.slim)
+        public func get() async throws -> Team.Full {
+            try await get(.full)
         }
 
         /// The team.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such team, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Team.Shape<Model>) async throws -> Model where Model.ID == Team.ID {
@@ -182,9 +182,9 @@ extension Teams {
             try await get(FieldShape<Model, Team.Field>(model))
         }
 
-        /// Updates the team and returns it as a ``Team/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Team.Update) async throws -> Team.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the team and returns it as a ``Team/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Team.Update) async throws -> Team.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the team and returns it as it is afterwards.

@@ -18,6 +18,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `Team.Slim`: id, name, app URL and URI |
-| `.full` | `Team.Full`: every field, optional only where the API allows null |
+| nothing, or `.full` | `Team.Full`: every field, optional only where the API allows null |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

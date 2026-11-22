@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct TeamWriteTests {
-    private let slimFields = "id,name,app_url,uri"
     private let fullFields =
         "id,name,description,archived,mention_name,color,color_key,card_aging_mode,"
         + "card_aging_threshold_days,default_workflow,created_at,updated_at,app_url,uri,members,workflows"
@@ -27,7 +26,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/teams",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"mention_name":"platform","name":"Platform","workflow_ids":[500]}"#
         )
@@ -97,7 +96,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"archived":true,"name":"Core"}"#
         )

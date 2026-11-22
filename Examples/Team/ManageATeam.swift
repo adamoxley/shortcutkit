@@ -1,9 +1,9 @@
 import Foundation
 import ShortcutKit
 
-/// Gets one team. Without a shape it is a `Team.Slim`. A missing team throws `.notFound`.
+/// Gets one team. It is a `Team.Full`. A missing team throws `.notFound`.
 func printATeam(_ id: Team.ID, with client: ShortcutClient) async throws {
-    let team = try await client.teams(id).get(.full)
+    let team = try await client.teams(id).get()
 
     print("\(team.name): \(team.description)")
     print(team.defaultWorkflow.map { "Default workflow \($0.name)" } ?? "No default workflow")
@@ -11,7 +11,7 @@ func printATeam(_ id: Team.ID, with client: ShortcutClient) async throws {
 
 /// Creates a team from one typed value. A name, a mention name and at least one workflow are needed. A name or mention
 /// name outside the API's limits throws `.validation` before anything is sent.
-func createATeam(workflow: Workflow.ID, with client: ShortcutClient) async throws -> Team.Slim {
+func createATeam(workflow: Workflow.ID, with client: ShortcutClient) async throws -> Team.Full {
     try await client.teams.create(
         .init(name: "Platform", mentionName: "platform", workflowIDs: [workflow], colorKey: .blue)
     )

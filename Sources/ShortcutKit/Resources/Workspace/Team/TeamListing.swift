@@ -9,19 +9,19 @@ extension Team {
     /// let ofMember = try await client.members(id).teams.all()      // a member's teams
     /// ```
     ///
-    /// Every operation takes a ``Team/Shape`` that says what comes back. With none, it is ``Team/Slim``. Pass `.full`
-    /// for ``Team/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Team/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of teams, as ``Team/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
+        /// One page of teams, as ``Team/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Team.OrderField>? = nil,
             archived: Team.ArchivedFilter? = nil
-        ) async throws -> Page<Team.Slim> {
-            try await list(.slim, limit: limit, order: order, archived: archived)
+        ) async throws -> Page<Team.Full> {
+            try await list(.full, limit: limit, order: order, archived: archived)
         }
 
         /// One page of teams, the first or a later one.
@@ -30,7 +30,7 @@ extension Team {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each team, such as `.full`.
+        ///   - shape: What to return for each team.
         ///   - limit: How many teams a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the teams are ordered. The API's default applies when `nil`.
@@ -55,9 +55,9 @@ extension Team {
             try await list(FieldShape<Model, Team.Field>(model), limit: limit, order: order, archived: archived)
         }
 
-        /// The page of ``Team/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Team.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Team/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Team.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of teams that follows one.
@@ -82,13 +82,13 @@ extension Team {
             try await list(after: cursor, FieldShape<Model, Team.Field>(model))
         }
 
-        /// Every team, as ``Team/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every team, as ``Team/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Team.OrderField>? = nil,
             archived: Team.ArchivedFilter? = nil
-        ) -> PageSequence<Team.Slim> {
-            all(.slim, limit: limit, order: order, archived: archived)
+        ) -> PageSequence<Team.Full> {
+            all(.full, limit: limit, order: order, archived: archived)
         }
 
         /// Every team, fetched a page at a time as the sequence is read.
