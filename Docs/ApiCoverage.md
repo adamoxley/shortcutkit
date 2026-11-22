@@ -29,20 +29,20 @@ Built is the audit's count of spec routes the SDK has. Live reads are the SDK's 
 
 | Resource | Built / spec | Missing in the SDK | Live reads | Live writes (SDK) | Blocked on the sandbox |
 |---|---|---|---|---|---|
-| Epics | 16 / 32 | bulk create ⏳(PR #68), bulk update and delete, bulk comments (3), mentioned members and teams (4), followers, owners, objectives, stats | ✅ get, list, stories, comments, health, labels, teams | ✅ create, update (set, clear, archive), delete, comments (create, update, reply, delete), health create, bulk create. ⚠️ delete needs the epic archived, fixed in PR #72 | — |
+| Epics | 16 / 32 | bulk update and delete, bulk comments (3), mentioned members and teams (4), followers, owners, objectives, stats | ✅ get, list, stories, comments, health, labels, teams | ✅ create, update (set, clear, archive), delete, comments (create, update, reply, delete), health create, bulk create (PR #68). ⚠️ delete needs the epic archived, fixed in PR #72 | — |
 | Stories | 26 / 50 | bulk (3 routes × 3 collections), mentioned lists (6), followers, owners, custom-field-values, external-links, iterations, sub-task-stories, delete a reaction | ✅ get, list, comments, checklist, history, links, labels | ✅ create (with owners, estimate, deadline, parent), update (set, clear), delete (`force`), comments (create, update, reply, delete), reactions (create, delete), checklist items (create, update, delete) | — |
 | Objectives | 6 / 17 | bulk, owners, epics, key-results, healths (3) | ✅ get, list, teams, categories | ✅ create, update, delete (on a temporary objective) | 🚫 key results and strategic objectives (paid plan) |
 | Iterations | 5 / 17 | bulk, mentioned (2), followers, labels, stories, associated-teams, current | ✅ get, list, teams | ✅ create, update, delete | — |
 | Labels | 5 / 10 | bulk, the epics and stories of a label | ✅ get, list | ✅ create, update (clear a description with an empty string), delete | — |
 | Categories | 6 / 9 | bulk | ✅ list (empty) | ✅ create, update, delete | — |
 | Custom fields | 5 / 7 | bulk update and delete | ✅ list and get once PR #69 is in | ✅ update `enabled` and restore. ⚠️ the API refuses to change a Shortcut-defined field's name or description (422), and has no create | 🚫 advanced custom field types (paid plan) |
-| Members | 3 / 6 | bulk update, the member's stories, update a member | ✅ get, list, teams | ⏳ | — |
+| Members | 3 / 6 | bulk update, the member's stories, update a member | ✅ get, list, teams | ➖ the SDK has no member write routes yet | — |
 | Teams | 7 / 9 | bulk create and update | ✅ get, list, members, stories, workflows | ✅ create, update (restored). ⚠️ the API has no delete, so the team the check made stays | — |
-| Workflows and states | 9 / 9 | — | ✅ get, list, states, state stories. ⚠️ workflow stories answers 500 | ⏳ | 🚫 more than one workflow (free plan) |
+| Workflows and states | 9 / 9 | — | ✅ get, list, states, state stories. ⚠️ workflow stories answers 500 | ➖ the spec has no workflow writes | 🚫 more than one workflow (free plan) |
 | Projects | 6 / 7 | — | ✅ list (empty) | ✅ create, update, delete | — |
 | Story links | 5 / 8 | bulk | ⚠️ get, create and update fail until PR #70 | ✅ create, update, delete once PR #70 is in | — |
 | Linked files | 6 / 11 | bulk, mentioned (2) | ✅ list (empty) | ✅ create, update, delete | — |
-| Files | 4 / 8 | upload, bulk delete, mentioned (2) | ✅ list (empty) | ⏳ | upload isn't built, and the SDK has no upload yet |
+| Files | 4 / 8 | upload, bulk delete, mentioned (2) | ✅ list (empty) | ➖ the SDK has no file writes yet | upload isn't built |
 | Collections | 5 / 5 | — | ✅ get, list | ✅ create, favorite, unfavorite. ⚠️ the API has no delete | — |
 | Docs | 9 / 10 | bulk create | ✅ get (markdown and html), list, collections, followers | ✅ create, update, add to and remove from a collection. ⚠️ the API has no delete | — |
 | Epic workflow | 2 / 2 | — | ✅ | ➖ | — |
@@ -61,7 +61,7 @@ What the live API did that the spec, or the SDK, didn't expect.
 |---|---|---|---|---|
 | 1 | `GET /custom-fields`, `/custom-fields/{id}` | a value has a `field` | a value inside its own field has no `field` and no `color_key` | ⚠️ fails to decode. Fixed in PR #69 |
 | 2 | `GET /story-links/{id}` | no `fields` parameter | 400 `{"errors":{"fields":"disallowed-key"}}` to any `fields` | ⚠️ SDK sent one. Fixed in PR #70 |
-| 3 | `POST /epics/bulk` with one invalid item | nothing | 400 (not 422), nothing created, body names the item (`errors.epics[1].name`) | ⏳ maps to `.validation` with `fields: nil`. Parsing the body is a follow-up |
+| 3 | `POST /epics/bulk` with one invalid item | nothing | 400 (not 422), nothing created, body names the item (`errors.epics[1].name`) | ➖ maps to `.validation`. The SDK checks the documented limits first, so this item never reaches the API. The body's `errors` isn't documented, so it isn't parsed |
 | 4 | `POST /epics/bulk` | a paged answer, 10 by default | 10 on the first page, `next_page_url` is `GET /epics?cursor=…` and returns the rest | ✅ SDK sends `limit` equal to the count |
 | 5 | `POST /stories` with a subtask as parent | nothing | 422 "it is a Sub-Task" | ➖ document |
 | 6 | `POST /epics/{id}/comments/{cid}/comments` | a route | 404 | ✅ the SDK replies with `POST /epics/{id}/comments` and `parent_comment_id`, which works |
