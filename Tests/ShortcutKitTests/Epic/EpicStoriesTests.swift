@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct EpicStoriesTests {
-    private let slimFields = "id,name,app_url,uri"
     private let path = "/api/v4/acme/epics/101/stories"
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/stories` takes `limit`, `cursor`, `order_by`
@@ -12,14 +11,14 @@ import Testing
     /// Observed: Fixtures/stories/list.first-page.json is used as the response, written from the spec shape and not
     /// recorded.
     /// Discrepancy: not yet checked against a live response. The route has no `ids` parameter, so none is offered.
-    @Test func theListIsSlimByDefaultAndAsksForTheEpicsStories() async throws {
+    @Test func theListIsFullByDefaultAndAsksForTheEpicsStories() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/list.first-page", in: .module))
 
         let page = try await testClient(transport).epics(Epic.ID(101)).stories.list()
 
         #expect(!page.items.isEmpty)
-        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": slimFields])
+        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": everyStoryField])
     }
 
     @Test func theListRequestSendsItsOptionsAndTheFields() async throws {
@@ -33,7 +32,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "position", "order_dir": "desc", "filter": "include_archived",
-                "fields": slimFields,
+                "fields": everyStoryField,
             ]
         )
     }
@@ -55,7 +54,7 @@ import Testing
 
         _ = try await testClient(transport).epics(Epic.ID(101)).stories.list(after: "cursor-two")
 
-        expectRequest(transport.requests.first, path: path, query: ["cursor": "cursor-two", "fields": slimFields])
+        expectRequest(transport.requests.first, path: path, query: ["cursor": "cursor-two", "fields": everyStoryField])
     }
 
     @Test func allWalksEveryPageSendingOnlyTheCursorAfterTheFirst() async throws {
@@ -73,8 +72,8 @@ import Testing
         }
 
         #expect(ids == [5001, 5002, 5003])
-        expectRequest(transport.requests[0], path: path, query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], path: path, query: ["cursor": "cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], path: path, query: ["limit": "2", "fields": everyStoryField])
+        expectRequest(transport.requests[1], path: path, query: ["cursor": "cursor-two", "fields": everyStoryField])
     }
 
     @Test func aMissingEpicMapsToNotFound() async throws {

@@ -2,7 +2,7 @@ import Foundation
 import ShortcutKit
 
 // The stories in an epic are called on `client.epics(id).stories`, because the path carries the epic's id. An operation
-// returns a `Story.Slim` when no shape is given, a `Story.Full` for `.full`, or your own model when you pass its type.
+// returns a `Story.Full`, as the API does, or your own model when you pass its type.
 
 /// Walks every story in the epic. The pages are fetched as the loop advances. Archived stories are left out unless you
 /// ask for them.
@@ -12,10 +12,10 @@ func printEveryStory(in id: Epic.ID, with client: ShortcutClient) async throws {
     }
 }
 
-/// Chooses a shape, an order and whether archived stories count. `.full` returns a `Story.Full` for each. A limit
-/// outside 1 to 100 throws `.validation` before anything is sent.
+/// Chooses an order and whether archived stories count. Each story is a `Story.Full`. A limit outside 1 to 100 throws
+/// `.validation` before anything is sent.
 func printEveryStoryWithItsLabels(in id: Epic.ID, with client: ShortcutClient) async throws {
-    let stories = client.epics(id).stories.all(.full, limit: 50, order: .ascending(.position), archived: .include)
+    let stories = client.epics(id).stories.all(limit: 50, order: .ascending(.position), archived: .include)
 
     for try await story in stories {
         print("#\(story.id)  \(story.name)  \(story.labels.items.map(\.name).joined(separator: ", "))")
@@ -23,7 +23,7 @@ func printEveryStoryWithItsLabels(in id: Epic.ID, with client: ShortcutClient) a
 }
 
 /// One page at a time. A later page takes only the cursor, because the cursor already stands for the first page's
-/// options, so pass the shape the first page used.
+/// options, so it takes none of them again.
 func storiesOnePageAtATime(in id: Epic.ID, with client: ShortcutClient) async throws {
     var page = try await client.epics(id).stories.list(limit: 25)
 
