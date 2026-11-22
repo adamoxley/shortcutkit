@@ -22,7 +22,7 @@ public struct Docs: Sendable {
     /// The operations on one doc.
     ///
     /// ```swift
-    /// let doc = try await client.docs(id).get(.full)
+    /// let doc = try await client.docs(id).get(content: .markdown)
     /// ```
     ///
     /// - Parameter id: The doc. Take it from a list or from a value that holds it.
@@ -160,23 +160,26 @@ extension Docs {
         let client: ShortcutClient
         let id: Doc.ID
 
-        /// The doc, as a ``Doc/Summary``.
+        /// The doc, as a ``Doc/Full`` with its content in the format asked for. See ``get(_:content:)``.
         ///
+        /// - Parameter content: The format to include the doc's content in. Only that format's property is filled.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such doc.
-        public func get() async throws -> Doc.Summary {
-            try await get(.summary)
+        public func get(content: Doc.ContentFormat) async throws -> Doc.Full {
+            try await get(.full, content: content)
         }
 
         /// The doc.
         ///
+        /// The API returns no content unless a format is named, so a get always names one.
+        ///
         /// - Parameters:
         ///   - shape: What to return, such as `.full`.
-        ///   - content: The format to include the doc's content in. Without it, the response has no content.
+        ///   - content: The format to include the doc's content in. Only that format's property is filled.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such doc, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(
             _ shape: Doc.Shape<Model>,
-            content: Doc.ContentFormat? = nil
+            content: Doc.ContentFormat
         ) async throws -> Model where Model.ID == Doc.ID {
             try await client.perform(GetDocRequest<Model>(id: id, content: content, fields: shape.fields)).entity
         }
@@ -184,7 +187,7 @@ extension Docs {
         /// The doc, as a model that declares its own fields.
         public func get<Model: FieldsModel>(
             _ model: Model.Type,
-            content: Doc.ContentFormat? = nil
+            content: Doc.ContentFormat
         ) async throws -> Model where Model.Field == Doc.Field, Model.ID == Doc.ID {
             try await get(FieldShape<Model, Doc.Field>(model), content: content)
         }

@@ -9,10 +9,10 @@ func printEveryDoc(with client: ShortcutClient) async throws {
     }
 }
 
-/// A get returns no content unless you ask for a format. `.full` has `contentMarkdown` and `contentHTML`, and only the
-/// one you asked for is filled.
+/// A get names the format to read the content in, `.markdown` or `.html`, because the API returns no content without
+/// one. A `Doc.Full` has `contentMarkdown` and `contentHTML`, and only the one you asked for is filled.
 func printADocsContent(_ id: Doc.ID, with client: ShortcutClient) async throws {
-    let doc = try await client.docs(id).get(.full, content: .markdown)
+    let doc = try await client.docs(id).get(content: .markdown)
 
     print(doc.contentMarkdown ?? "No content")
 }

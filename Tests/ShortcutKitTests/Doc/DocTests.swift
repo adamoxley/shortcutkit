@@ -122,12 +122,13 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))
 
-        let doc = try await testClient(transport).docs(Self.id).get(.full)
+        let doc = try await testClient(transport).docs(Self.id).get(content: .html)
 
         #expect(doc.title == "Runbook")
         expectRequest(
             transport.requests.first, method: "GET",
-            path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01", query: ["fields": fullFields])
+            path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01",
+            query: ["content_format": "html", "fields": fullFields])
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {
@@ -136,7 +137,7 @@ import Testing
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
             _ = try await testClient(transport).docs(Doc.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000f09")!))
-                .get()
+                .get(content: .markdown)
         }
     }
 
@@ -144,8 +145,10 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/documents/{doc-public-id}` takes `content_format` (`markdown`, `html`).
     /// Without it, the response has no content. `content_html` and `content_markdown` are nullable.
-    /// Observed: Fixtures/docs/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Observed: a live get with no `content_format` returned neither, `markdown` returned only `content_markdown` and
+    /// `html` only `content_html`. Fixtures/docs/entity.json is written from the spec shape and not recorded.
+    /// Discrepancy: the spec's `content_markdown` text says it is present when `content_format` is omitted, which the
+    /// live API does not do. A get therefore always names a format.
     @Test func aGetCanAskForTheContentInAFormat() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))
