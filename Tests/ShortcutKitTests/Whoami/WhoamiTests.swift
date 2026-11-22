@@ -80,7 +80,9 @@ import Testing
 
         await #expect(
             throws: ShortcutError.forbidden(
-                .init(status: 403, message: "This token is not permitted to use this workspace.")
+                .init(
+                    method: "GET", path: "/api/v4/whoami", status: 403,
+                    message: "This token is not permitted to use this workspace.")
             )
         ) {
             _ = try await testClient(transport).whoami()

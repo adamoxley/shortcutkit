@@ -36,6 +36,8 @@ struct ErrorMapper: Sendable {
 
     private func map(_ failure: HTTPFailure) -> ShortcutError {
         let response = ShortcutError.Response(
+            method: failure.method,
+            path: failure.path,
             status: failure.status,
             message: ServerMessage.extract(from: failure.body, token: identity.token)
         )

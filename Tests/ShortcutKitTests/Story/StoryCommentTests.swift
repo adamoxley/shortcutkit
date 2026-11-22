@@ -197,7 +197,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "GET", path: "/api/v4/acme/stories/5001/comments/1", status: 404, message: nil))
+        ) {
             _ = try await testClient(transport).stories(story).comments(ShortcutKit.Comment.ID(1)).get()
         }
     }
@@ -253,7 +256,11 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 422))
 
-        await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: nil,
+                response: .init(method: "POST", path: "/api/v4/acme/stories/5001/comments", status: 422, message: nil))
+        ) {
             _ = try await testClient(transport).stories(story).comments.create(
                 .init(text: "Too deep.", parentCommentID: ShortcutKit.Comment.ID(6002)))
         }
@@ -341,7 +348,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "DELETE", path: "/api/v4/acme/stories/5001/comments/1", status: 404, message: nil))
+        ) {
             try await testClient(transport).stories(story).comments(ShortcutKit.Comment.ID(1)).delete()
         }
     }

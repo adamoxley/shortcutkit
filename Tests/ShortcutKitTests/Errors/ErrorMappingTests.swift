@@ -12,34 +12,61 @@ import Testing
 
         let error = try await failure(of: client)
 
-        #expect(error == .unauthorized(identity: client.identity.id, response: .init(status: 401, message: nil)))
+        #expect(
+            error == .unauthorized(identity: client.identity.id, response: Self.response(status: 401, message: nil)))
         #expect(!"\(error)".contains(Self.token))
     }
 
     @Test func a403IsForbiddenAndNotUnauthorized() async throws {
-        #expect(try await failure(of: makeClient(statusCode: 403)) == .forbidden(.init(status: 403, message: nil)))
+        #expect(
+            try await failure(of: makeClient(statusCode: 403)) == .forbidden(Self.response(status: 403, message: nil)))
     }
 
     @Test func a404IsNotFound() async throws {
-        #expect(try await failure(of: makeClient(statusCode: 404)) == .notFound(.init(status: 404, message: nil)))
+        #expect(
+            try await failure(of: makeClient(statusCode: 404)) == .notFound(Self.response(status: 404, message: nil)))
     }
 
     @Test(arguments: [400, 422])
     func a400Or422IsValidation(status: Int) async throws {
         let error = try await failure(of: makeClient(statusCode: status))
 
-        #expect(error == .validation(fields: nil, response: .init(status: status, message: nil)))
+        #expect(error == .validation(fields: nil, response: Self.response(status: status, message: nil)))
     }
 
     @Test(arguments: [500, 502, 503, 599])
     func a5xxIsServer(status: Int) async throws {
-        #expect(try await failure(of: makeClient(statusCode: status)) == .server(.init(status: status, message: nil)))
+        #expect(
+            try await failure(of: makeClient(statusCode: status))
+                == .server(Self.response(status: status, message: nil)))
     }
 
     @Test(arguments: [301, 402, 409, 418])
     func anyOtherStatusIsUnexpected(status: Int) async throws {
         #expect(
-            try await failure(of: makeClient(statusCode: status)) == .unexpected(.init(status: status, message: nil)))
+            try await failure(of: makeClient(statusCode: status))
+                == .unexpected(Self.response(status: status, message: nil)))
+    }
+
+    @Test func theRequestIsNamedWithoutItsQueryOrTheToken() async throws {
+        let client = makeClient(statusCode: 404)
+
+        do {
+            _ = try await client.perform(
+                GetResourceRequest(queryItems: [URLQueryItem(name: "cursor", value: "secret-cursor")]))
+            Issue.record("Expected a throw")
+        } catch let error as ShortcutError {
+            guard case .notFound(let response) = error else {
+                Issue.record("Expected notFound")
+                return
+            }
+
+            #expect(response.method == "GET")
+            #expect(response.path == "/api/v4/acme/resource")
+            #expect("\(error)" == "not found (GET /api/v4/acme/resource, HTTP 404)")
+            #expect(!"\(error)".contains("secret-cursor"))
+            #expect(!"\(error)".contains(Self.token))
+        }
     }
 
     // MARK: - Server text
@@ -47,7 +74,7 @@ import Testing
     @Test func theMessageComesFromTheBody() async throws {
         let client = makeClient(statusCode: 404, body: #"{"message":"Story not found"}"#)
 
-        #expect(try await failure(of: client) == .notFound(.init(status: 404, message: "Story not found")))
+        #expect(try await failure(of: client) == .notFound(Self.response(status: 404, message: "Story not found")))
     }
 
     @Test func aTokenAndBearerTextInTheMessageAreRedacted() async throws {
@@ -70,7 +97,7 @@ import Testing
         let message = String(String(repeating: "word ", count: 52).prefix(256))
         let client = makeClient(statusCode: 403, body: #"{"message":"\#(message)"}"#)
 
-        #expect(try await failure(of: client) == .forbidden(.init(status: 403, message: message)))
+        #expect(try await failure(of: client) == .forbidden(Self.response(status: 403, message: message)))
     }
 
     @Test func aLongerMessageIsCutAndMarked() async throws {
@@ -210,6 +237,11 @@ import Testing
     }
 
     // MARK: - Helpers
+
+    /// What a failure of ``GetResourceRequest`` answers with.
+    private static func response(status: Int, message: String?) -> ShortcutError.Response {
+        .init(method: "GET", path: "/api/v4/acme/resource", status: status, message: message)
+    }
 
     private func makeClient(statusCode: Int, body: String = "") -> ShortcutClient {
         makeClient(transport: MockHTTPSession(data: Data(body.utf8), statusCode: statusCode))

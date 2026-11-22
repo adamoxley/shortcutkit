@@ -100,7 +100,12 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(
+                    method: "PUT", path: "/api/v4/acme/collections/00000000-0000-4000-8000-000000000e01/favorite",
+                    status: 404, message: nil))
+        ) {
             _ = try await testClient(transport).collections(Self.id).favorite()
         }
     }

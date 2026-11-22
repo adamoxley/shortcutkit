@@ -8,7 +8,11 @@ import Testing
 
         let error = try await failure(of: client)
 
-        #expect(error == .rateLimited(RateLimit(retryAfter: .seconds(30)), response: .init(status: 429, message: nil)))
+        #expect(
+            error
+                == .rateLimited(
+                    RateLimit(retryAfter: .seconds(30)),
+                    response: .init(method: "GET", path: "/api/v4/acme/resource", status: 429, message: nil)))
     }
 
     @Test func a429WithNoRetryAfterGivesNoWait() async throws {
@@ -16,7 +20,11 @@ import Testing
 
         let error = try await failure(of: client)
 
-        #expect(error == .rateLimited(RateLimit(retryAfter: nil), response: .init(status: 429, message: nil)))
+        #expect(
+            error
+                == .rateLimited(
+                    RateLimit(retryAfter: nil),
+                    response: .init(method: "GET", path: "/api/v4/acme/resource", status: 429, message: nil)))
     }
 
     @Test(arguments: ["soon", "-5", "", "Wed, 21 Oct 2026 07:28:00 GMT"])
@@ -40,7 +48,7 @@ import Testing
             return
         }
 
-        #expect(response == .init(status: 429, message: "Slow down"))
+        #expect(response == .init(method: "GET", path: "/api/v4/acme/resource", status: 429, message: "Slow down"))
     }
 
     @Test func aRejectedWriteIsSentExactlyOnce() async throws {

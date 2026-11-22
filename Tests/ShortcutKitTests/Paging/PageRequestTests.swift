@@ -99,7 +99,10 @@ private struct SampleItem: Decodable, Equatable, Sendable {
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: nil, response: .init(status: 422, message: "cursor must be the only parameter"))
+                fields: nil,
+                response: .init(
+                    method: "GET", path: "/api/v4/acme/items", status: 422, message: "cursor must be the only parameter"
+                ))
         ) {
             _ = try await makeClient(transport).perform(BrokenRequest())
         }

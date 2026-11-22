@@ -120,6 +120,10 @@ do {
 }
 ```
 
+An error that came from an HTTP response carries a `ShortcutError.Response` with the request's `method` and `path`, the
+`status` and the server's `message`. So `"\(error)"` reads `not found (GET /api/v4/acme/stories/5, HTTP 404)`, which says
+which call failed. The path never includes the query, so a cursor or search text isn't in it.
+
 The Shortcut API token passed to `Identity` is kept out of error descriptions and `Observer` events. It is also omitted
 from the client's and identity's debug output.
 

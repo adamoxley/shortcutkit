@@ -59,7 +59,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "GET", path: "/api/v4/acme/epic-workflow", status: 404, message: nil))
+        ) {
             _ = try await testClient(transport).epicWorkflow.get()
         }
     }

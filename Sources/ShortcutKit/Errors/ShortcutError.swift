@@ -7,6 +7,12 @@ import Foundation
 public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// What the API answered with. Present on an error that came from an HTTP response.
     public struct Response: Sendable, Equatable {
+        /// The HTTP method of the request that was answered, such as `GET`.
+        public let method: String
+
+        /// The path of that request, such as `/api/v4/stories/12`. It never includes the query, a header or the token.
+        public let path: String
+
         /// The HTTP status code.
         public let status: Int
 
@@ -14,7 +20,9 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
         /// truncated. It is never the raw body, a header or the request URL. `nil` when the response had none.
         public let message: String?
 
-        public init(status: Int, message: String?) {
+        public init(method: String, path: String, status: Int, message: String?) {
+            self.method = method
+            self.path = path
             self.status = status
             self.message = message
         }
@@ -93,6 +101,6 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
 
     private static func text(of response: Response) -> String {
         let message = response.message.map { ": \($0)" } ?? ""
-        return " (HTTP \(response.status))\(message)"
+        return " (\(response.method) \(response.path), HTTP \(response.status))\(message)"
     }
 }

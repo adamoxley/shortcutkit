@@ -15,7 +15,11 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 422))
 
-        await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: nil, response: .init(method: "PATCH", path: "/api/v4/acme/epics/101", status: 422, message: nil)
+            )
+        ) {
             _ = try await testClient(transport).epics(Epic.ID(101)).update(with: .init())
         }
     }

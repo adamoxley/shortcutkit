@@ -81,7 +81,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "DELETE", path: "/api/v4/acme/story-links/1", status: 404, message: nil))
+        ) {
             try await testClient(transport).storyLinks(StoryLink.ID(1)).delete()
         }
     }

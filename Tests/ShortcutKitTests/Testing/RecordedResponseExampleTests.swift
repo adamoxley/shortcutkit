@@ -40,7 +40,10 @@ import Testing
             configuration: Configuration(transport: transport)
         )
 
-        await #expect(throws: ShortcutError.notFound(.init(status: 404, message: "Resource not found"))) {
+        await #expect(
+            throws: ShortcutError.notFound(
+                .init(method: "GET", path: "/api/v4/acme/resource", status: 404, message: "Resource not found"))
+        ) {
             _ = try await client.perform(GetResourceRequest())
         }
     }

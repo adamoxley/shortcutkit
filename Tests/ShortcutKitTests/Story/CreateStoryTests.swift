@@ -155,7 +155,10 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 422))
 
-        await #expect(throws: ShortcutError.validation(fields: nil, response: .init(status: 422, message: nil))) {
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: nil, response: .init(method: "POST", path: "/api/v4/acme/stories", status: 422, message: nil))
+        ) {
             _ = try await testClient(transport).stories.create(.init(name: "Name", workflowStateID: state))
         }
     }
