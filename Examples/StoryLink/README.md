@@ -16,6 +16,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `StoryLink.Slim`: id, the two stories, the verb and the URI |
-| `.full` | `StoryLink.Full`: the same, with when it was made and last changed |
+| nothing, or `.full` | `StoryLink.Full`: the same, with when it was made and last changed |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

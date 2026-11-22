@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct StoryLinkWriteTests {
-    private let slimFields = "id,subject,verb,object,uri"
     private let fullFields =
         "id,subject,verb,"
         + "object,created_at,updated_at,uri"
@@ -26,7 +25,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/story-links",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"object_story_id":5002,"subject_story_id":5001,"verb":"relates to"}"#
         )
@@ -49,7 +48,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/story-links/701",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"verb":"duplicates"}"#
         )

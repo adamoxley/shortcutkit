@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct StoryLinkTests {
-    private let slimFields = "id,subject,verb,object,uri"
     private let fullFields =
         "id,subject,verb,"
         + "object,created_at,updated_at,uri"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `StoryLink`. No field is nullable.
     /// Observed: Fixtures/story-links/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("story-links/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.subject.id) == [Story.ID(5001), Story.ID(5003)])
         #expect(page.nextCursor == "link-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/story-links", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/story-links", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -49,7 +48,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             query: [
-                "limit": "5", "order_by": "updated_at", "order_dir": "desc", "fields": slimFields,
+                "limit": "5", "order_by": "updated_at", "order_dir": "desc", "fields": fullFields,
             ]
         )
     }
@@ -64,7 +63,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/story-links",
-            query: ["cursor": "link-cursor-two", "fields": slimFields]
+            query: ["cursor": "link-cursor-two", "fields": fullFields]
         )
     }
 
@@ -83,8 +82,8 @@ import Testing
         }
 
         #expect(names == [Story.ID(5001), Story.ID(5003)])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "link-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "link-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -124,7 +123,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/stories/5001/story-links",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -152,6 +151,25 @@ import Testing
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
             _ = try await testClient(transport).storyLinks(StoryLink.ID(1)).get()
         }
+    }
+
+    // MARK: - Verb
+
+    /// Spec: `StoryLinkSlim.verb` is a free string, while `StoryLink.verb` lists `blocks`, `duplicates` and
+    /// `relates to`.
+    /// Observed: a scripted embedded link with a verb the spec does not list.
+    /// Discrepancy: not yet checked against a live response.
+    @Test func aVerbTheSpecDoesNotListDecodesAndEncodesBackUnchanged() throws {
+        let story =
+            #"{"id":1,"name":"A","app_url":"https://app.shortcut.com/acme/story/1","uri":"https://api.app.shortcut.com/api/v4/acme/stories/1"}"#
+        let json =
+            #"{"id":9,"subject":\#(story),"verb":"is blocked by","object":\#(story),"uri":"https://api.app.shortcut.com/api/v4/acme/story-links/9"}"#
+
+        let link = try ResponseDecoder.make().decode(StoryLink.Slim.self, from: Data(json.utf8))
+
+        #expect(link.verb == .unknown("is blocked by"))
+        #expect(link.verb.rawValue == "is blocked by")
+        #expect(StoryLink.Verb(rawValue: "relates to") == .relatesTo)
     }
 }
 

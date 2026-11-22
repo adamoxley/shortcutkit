@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.stories(id).storyLinks`.
 ///
 /// Every operation that returns a story link takes a ``StoryLink/Shape`` that says what comes back. With none, it is
-/// ``StoryLink/Slim``. Pass `.full` for ``StoryLink/Full``, or the type of a model of your own.
+/// ``StoryLink/Full``. Pass `.full` for ``StoryLink/Full``, or the type of a model of your own.
 public struct StoryLinks: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct StoryLinks: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's story links, as ``StoryLink/Slim`` values. See ``StoryLink/Listing``.
+    /// One page of the workspace's story links, as ``StoryLink/Full`` values. See ``StoryLink/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<StoryLink.OrderField>? = nil
-    ) async throws -> Page<StoryLink.Slim> {
+    ) async throws -> Page<StoryLink.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct StoryLinks: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``StoryLink/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<StoryLink.Slim> {
+    /// The page of ``StoryLink/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<StoryLink.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct StoryLinks: Sendable {
 
     // MARK: - All
 
-    /// Every story link in the workspace, as ``StoryLink/Slim`` values. See ``StoryLink/Listing/all(_:limit:order:)``.
+    /// Every story link in the workspace, as ``StoryLink/Full`` values. See ``StoryLink/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<StoryLink.OrderField>? = nil
-    ) -> PageSequence<StoryLink.Slim> {
+    ) -> PageSequence<StoryLink.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -112,9 +112,9 @@ public struct StoryLinks: Sendable {
 
     // MARK: - Create
 
-    /// Creates a story link and returns it as a ``StoryLink/Slim``. See ``create(_:_:)``.
-    public func create(_ storyLink: StoryLink.Create) async throws -> StoryLink.Slim {
-        try await create(storyLink, .slim)
+    /// Creates a story link and returns it as a ``StoryLink/Full``. See ``create(_:_:)``.
+    public func create(_ storyLink: StoryLink.Create) async throws -> StoryLink.Full {
+        try await create(storyLink, .full)
     }
 
     /// Creates a story link and returns it as it is afterwards.
@@ -124,7 +124,7 @@ public struct StoryLinks: Sendable {
     ///
     /// - Parameters:
     ///   - story link: The story link to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ storyLink: StoryLink.Create,
         _ shape: StoryLink.Shape<Model>
@@ -154,16 +154,16 @@ extension StoryLinks {
         let client: ShortcutClient
         let id: StoryLink.ID
 
-        /// The story link, as a ``StoryLink/Slim``.
+        /// The story link, as a ``StoryLink/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story link.
-        public func get() async throws -> StoryLink.Slim {
-            try await get(.slim)
+        public func get() async throws -> StoryLink.Full {
+            try await get(.full)
         }
 
         /// The story link.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story link, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: StoryLink.Shape<Model>) async throws -> Model where Model.ID == StoryLink.ID {
@@ -176,9 +176,9 @@ extension StoryLinks {
             try await get(FieldShape<Model, StoryLink.Field>(model))
         }
 
-        /// Updates the story link and returns it as a ``StoryLink/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: StoryLink.Update) async throws -> StoryLink.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the story link and returns it as a ``StoryLink/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: StoryLink.Update) async throws -> StoryLink.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the story link and returns it as it is afterwards.
