@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// through `client.epics(id).labels` and `client.stories(id).labels`.
 ///
 /// Every operation that returns a label takes a ``Label/Shape`` that says what comes back. With none, it is
-/// ``Label/Slim``. Pass `.full` for ``Label/Full``, or the type of a model of your own.
+/// ``Label/Full``. Pass `.full` for ``Label/Full``, or the type of a model of your own.
 public struct Labels: Sendable {
     let client: ShortcutClient
 
@@ -35,12 +35,12 @@ public struct Labels: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's labels, as ``Label/Slim`` values. See ``Label/Listing``.
+    /// One page of the workspace's labels, as ``Label/Full`` values. See ``Label/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Label.OrderField>? = nil,
         archived: Label.ArchivedFilter? = nil
-    ) async throws -> Page<Label.Slim> {
+    ) async throws -> Page<Label.Full> {
         try await listing.list(limit: limit, order: order, archived: archived)
     }
 
@@ -64,8 +64,8 @@ public struct Labels: Sendable {
         try await listing.list(model, limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Label/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Label.Slim> {
+    /// The page of ``Label/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Label.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -87,12 +87,12 @@ public struct Labels: Sendable {
 
     // MARK: - All
 
-    /// Every label in the workspace, as ``Label/Slim`` values. See ``Label/Listing/all(_:limit:order:archived:)``.
+    /// Every label in the workspace, as ``Label/Full`` values. See ``Label/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Label.OrderField>? = nil,
         archived: Label.ArchivedFilter? = nil
-    ) -> PageSequence<Label.Slim> {
+    ) -> PageSequence<Label.Full> {
         listing.all(limit: limit, order: order, archived: archived)
     }
 
@@ -118,9 +118,9 @@ public struct Labels: Sendable {
 
     // MARK: - Create
 
-    /// Creates a label and returns it as a ``Label/Slim``. See ``create(_:_:)``.
-    public func create(_ label: Label.Create) async throws -> Label.Slim {
-        try await create(label, .slim)
+    /// Creates a label and returns it as a ``Label/Full``. See ``create(_:_:)``.
+    public func create(_ label: Label.Create) async throws -> Label.Full {
+        try await create(label, .full)
     }
 
     /// Creates a label and returns it as it is afterwards.
@@ -130,7 +130,7 @@ public struct Labels: Sendable {
     ///
     /// - Parameters:
     ///   - label: The label to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ label: Label.Create,
         _ shape: Label.Shape<Model>
@@ -159,16 +159,16 @@ extension Labels {
         let client: ShortcutClient
         let id: Label.ID
 
-        /// The label, as a ``Label/Slim``.
+        /// The label, as a ``Label/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such label.
-        public func get() async throws -> Label.Slim {
-            try await get(.slim)
+        public func get() async throws -> Label.Full {
+            try await get(.full)
         }
 
         /// The label.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such label, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Label.Shape<Model>) async throws -> Model where Model.ID == Label.ID {
@@ -181,9 +181,9 @@ extension Labels {
             try await get(FieldShape<Model, Label.Field>(model))
         }
 
-        /// Updates the label and returns it as a ``Label/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Label.Update) async throws -> Label.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the label and returns it as a ``Label/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Label.Update) async throws -> Label.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the label and returns it as it is afterwards.

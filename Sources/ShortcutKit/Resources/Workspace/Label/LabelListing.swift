@@ -9,19 +9,19 @@ extension Label {
     /// let ofStory = try await client.stories(id).labels.all()     // a story's labels
     /// ```
     ///
-    /// Every operation takes a ``Label/Shape`` that says what comes back. With none, it is ``Label/Slim``. Pass `.full`
-    /// for ``Label/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Label/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of labels, as ``Label/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
+        /// One page of labels, as ``Label/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Label.OrderField>? = nil,
             archived: Label.ArchivedFilter? = nil
-        ) async throws -> Page<Label.Slim> {
-            try await list(.slim, limit: limit, order: order, archived: archived)
+        ) async throws -> Page<Label.Full> {
+            try await list(.full, limit: limit, order: order, archived: archived)
         }
 
         /// One page of labels, the first or a later one.
@@ -30,7 +30,7 @@ extension Label {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each label, such as `.full`.
+        ///   - shape: What to return for each label.
         ///   - limit: How many labels a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the labels are ordered. The API's default applies when `nil`.
@@ -55,9 +55,9 @@ extension Label {
             try await list(FieldShape<Model, Label.Field>(model), limit: limit, order: order, archived: archived)
         }
 
-        /// The page of ``Label/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Label.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Label/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Label.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of labels that follows one.
@@ -82,13 +82,13 @@ extension Label {
             try await list(after: cursor, FieldShape<Model, Label.Field>(model))
         }
 
-        /// Every label, as ``Label/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every label, as ``Label/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Label.OrderField>? = nil,
             archived: Label.ArchivedFilter? = nil
-        ) -> PageSequence<Label.Slim> {
-            all(.slim, limit: limit, order: order, archived: archived)
+        ) -> PageSequence<Label.Full> {
+            all(.full, limit: limit, order: order, archived: archived)
         }
 
         /// Every label, fetched a page at a time as the sequence is read.

@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct LabelTests {
-    private let slimFields = "id,name,app_url,uri"
     private let fullFields =
         "id,name,description,color,archived,created_at,updated_at,app_url,uri,external_id,epics,stories"
 
@@ -14,7 +13,7 @@ import Testing
     /// `Label`. `color` and `external_id` are nullable.
     /// Observed: Fixtures/labels/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["design", "bug"])
         #expect(page.nextCursor == "label-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/labels", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/labels", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndANullColorIsNil() async throws {
@@ -51,7 +50,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "name", "order_dir": "asc", "filter": "include_archived",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -66,7 +65,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/labels",
-            query: ["cursor": "label-cursor-two", "fields": slimFields]
+            query: ["cursor": "label-cursor-two", "fields": fullFields]
         )
     }
 
@@ -85,8 +84,8 @@ import Testing
         }
 
         #expect(names == ["design", "bug"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "label-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "label-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -130,7 +129,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/epics/101/labels",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -143,7 +142,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/stories/5001/labels",
-            query: ["cursor": "label-cursor-two", "fields": slimFields]
+            query: ["cursor": "label-cursor-two", "fields": fullFields]
         )
     }
 
@@ -189,7 +188,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/labels",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"design"}"#
         )
@@ -246,7 +245,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/labels/801",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"archived":true,"name":"ux"}"#
         )
