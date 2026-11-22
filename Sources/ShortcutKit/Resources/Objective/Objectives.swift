@@ -13,7 +13,7 @@ extension ShortcutClient {
 /// names the objective once, as the path does.
 ///
 /// Every operation that returns an objective takes an ``Objective/Shape`` that says what comes back. With none, it is
-/// ``Objective/Slim``. Pass `.full` for ``Objective/Full``, or the type of a model of your own. The shape also decides which
+/// ``Objective/Full``. Pass `.full` for ``Objective/Full``, or the type of a model of your own. The shape also decides which
 /// `fields` the request sends.
 public struct Objectives: Sendable {
     let client: ShortcutClient
@@ -29,9 +29,9 @@ public struct Objectives: Sendable {
         ByID(client: client, id: id)
     }
 
-    /// Creates an objective and returns it as a ``Objective/Slim``. See ``create(_:_:)``.
-    public func create(_ objective: Objective.Create) async throws -> Objective.Slim {
-        try await create(objective, .slim)
+    /// Creates an objective and returns it as an ``Objective/Full``. See ``create(_:_:)``.
+    public func create(_ objective: Objective.Create) async throws -> Objective.Full {
+        try await create(objective, .full)
     }
 
     /// Creates an objective and returns it as it is afterwards.
@@ -41,7 +41,7 @@ public struct Objectives: Sendable {
     ///
     /// - Parameters:
     ///   - objective: The objective to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ objective: Objective.Create,
         _ shape: Objective.Shape<Model>
@@ -72,16 +72,16 @@ extension Objectives {
         let client: ShortcutClient
         let id: Objective.ID
 
-        /// The objective, as a ``Objective/Slim``.
+        /// The objective, as an ``Objective/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such objective.
-        public func get() async throws -> Objective.Slim {
-            try await get(.slim)
+        public func get() async throws -> Objective.Full {
+            try await get(.full)
         }
 
         /// The objective.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such objective, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Objective.Shape<Model>) async throws -> Model where Model.ID == Objective.ID {
@@ -98,9 +98,9 @@ extension Objectives {
             try await get(FieldShape<Model, Objective.Field>(model))
         }
 
-        /// Updates the objective and returns it as a ``Objective/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Objective.Update) async throws -> Objective.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the objective and returns it as an ``Objective/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Objective.Update) async throws -> Objective.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the objective and returns it as it is afterwards.
@@ -110,7 +110,7 @@ extension Objectives {
         ///
         /// - Parameters:
         ///   - update: What to change. Every field you leave alone stays as it is.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such objective.
         public func update<Model>(
             with update: Objective.Update,

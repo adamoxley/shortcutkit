@@ -19,6 +19,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `Objective.Slim`: id, name, app URL and URI |
-| `.full` | `Objective.Full`: every field, optional only where the API allows null |
+| nothing, or `.full` | `Objective.Full`: every field, optional only where the API allows null |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

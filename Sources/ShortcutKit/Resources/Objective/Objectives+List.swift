@@ -1,13 +1,13 @@
 import Foundation
 
 extension Objectives {
-    /// One page of objectives, as ``Objective/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
+    /// One page of objectives, as ``Objective/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
     public func list(
         limit: Int? = nil,
         order: Order<Objective.OrderField>? = nil,
         archived: Objective.ArchivedFilter? = nil
-    ) async throws -> Page<Objective.Slim> {
-        try await list(.slim, limit: limit, order: order, archived: archived)
+    ) async throws -> Page<Objective.Full> {
+        try await list(.full, limit: limit, order: order, archived: archived)
     }
 
     /// One page of objectives, the first or a later one.
@@ -17,7 +17,7 @@ extension Objectives {
     /// stands for the first page's limit, order and filter.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each objective, such as `.full`.
+    ///   - shape: What to return for each objective.
     ///   - limit: How many objectives a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the objectives are ordered. The API's default applies when `nil`.
@@ -43,9 +43,9 @@ extension Objectives {
         try await list(FieldShape<Model, Objective.Field>(model), limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Objective/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Objective.Slim> {
-        try await list(after: cursor, .slim)
+    /// The page of ``Objective/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Objective.Full> {
+        try await list(after: cursor, .full)
     }
 
     /// The page of objectives that follows one.
@@ -66,13 +66,13 @@ extension Objectives {
         try await list(after: cursor, FieldShape<Model, Objective.Field>(model))
     }
 
-    /// Every objective, as ``Objective/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+    /// Every objective, as ``Objective/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Objective.OrderField>? = nil,
         archived: Objective.ArchivedFilter? = nil
-    ) -> PageSequence<Objective.Slim> {
-        all(.slim, limit: limit, order: order, archived: archived)
+    ) -> PageSequence<Objective.Full> {
+        all(.full, limit: limit, order: order, archived: archived)
     }
 
     /// Every objective, fetched a page at a time as the sequence is read.
@@ -83,7 +83,7 @@ extension Objectives {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each objective, such as `.full`.
+    ///   - shape: What to return for each objective.
     ///   - limit: How many objectives each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the objectives are ordered. The API's default applies when `nil`.

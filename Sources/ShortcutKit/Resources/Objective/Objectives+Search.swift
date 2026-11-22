@@ -1,20 +1,20 @@
 import Foundation
 
 extension Objectives {
-    /// One page of the objectives a search finds, as ``Objective/Slim`` values.
+    /// One page of the objectives a search finds, as ``Objective/Full`` values.
     ///
     /// ```swift
     /// let page = try await client.objectives.search(.text("onboarding"), .not(.text("draft")))
     /// ```
     ///
     /// Options are as in ``search(_:_:limit:)``.
-    public func search(_ filters: Objective.SearchFilter..., limit: Int? = nil) async throws -> Page<Objective.Slim> {
-        try await search(filters, .slim, limit: limit)
+    public func search(_ filters: Objective.SearchFilter..., limit: Int? = nil) async throws -> Page<Objective.Full> {
+        try await search(filters, .full, limit: limit)
     }
 
-    /// One page of the objectives a search finds, as ``Objective/Slim`` values, from filters you keep in an array.
-    public func search(_ filters: [Objective.SearchFilter], limit: Int? = nil) async throws -> Page<Objective.Slim> {
-        try await search(filters, .slim, limit: limit)
+    /// One page of the objectives a search finds, as ``Objective/Full`` values, from filters you keep in an array.
+    public func search(_ filters: [Objective.SearchFilter], limit: Int? = nil) async throws -> Page<Objective.Full> {
+        try await search(filters, .full, limit: limit)
     }
 
     /// One page of the objectives a search finds, the first or a later one.
@@ -26,7 +26,7 @@ extension Objectives {
     /// - Parameters:
     ///   - filters: What to find, combined with AND. No filters, or an invalid one, throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
-    ///   - shape: What to return for each objective, such as `.full`.
+    ///   - shape: What to return for each objective.
     ///   - limit: How many objectives a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     /// - Returns: The objectives on the page, and the cursor for the next page if there is one.
@@ -47,9 +47,9 @@ extension Objectives {
         try await search(filters, FieldShape<Model, Objective.Field>(model), limit: limit)
     }
 
-    /// The page of ``Objective/Slim`` values that follows one page of a search.
-    public func search(after cursor: String) async throws -> Page<Objective.Slim> {
-        try await search(after: cursor, .slim)
+    /// The page of ``Objective/Full`` values that follows one page of a search.
+    public func search(after cursor: String) async throws -> Page<Objective.Full> {
+        try await search(after: cursor, .full)
     }
 
     /// The page of a search that follows one.
@@ -71,9 +71,9 @@ extension Objectives {
         try await search(after: cursor, FieldShape<Model, Objective.Field>(model))
     }
 
-    /// Every objective a search finds, as ``Objective/Slim`` values. Options are as in ``all(matching:_:limit:)``.
-    public func all(matching filters: [Objective.SearchFilter], limit: Int? = nil) -> PageSequence<Objective.Slim> {
-        all(matching: filters, .slim, limit: limit)
+    /// Every objective a search finds, as ``Objective/Full`` values. Options are as in ``all(matching:_:limit:)``.
+    public func all(matching filters: [Objective.SearchFilter], limit: Int? = nil) -> PageSequence<Objective.Full> {
+        all(matching: filters, .full, limit: limit)
     }
 
     /// Every objective a search finds, fetched a page at a time as the sequence is read.

@@ -45,7 +45,7 @@ import Testing
 
         let page = try await testClient(transport).objectives.list(after: "cursor-two")
 
-        expectRequest(transport.requests.first, query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests.first, query: ["cursor": "cursor-two", "fields": everyObjectiveField])
         #expect(page.items.map(\.id.rawValue) == [903])
         #expect(page.nextCursor == nil)
     }
@@ -81,7 +81,7 @@ import Testing
         #expect(ids == [901, 902, 903])
         expectRequest(
             transport.requests[0],
-            query: ["limit": "2", "filter": "exclude_archived", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+            query: ["limit": "2", "filter": "exclude_archived", "fields": everyObjectiveField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyObjectiveField])
     }
 }

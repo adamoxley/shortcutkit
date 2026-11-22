@@ -2,16 +2,16 @@ extension Objective {
     /// What an objective operation returns and which fields it asks the API for.
     ///
     /// ```swift
-    /// let slim = try await client.objectives(id).get()                  // Objective.Slim
-    /// let full = try await client.objectives(id).get(.full)             // Objective.Full
+    /// let full = try await client.objectives(id).get()                        // Objective.Full
     /// let mine = try await client.objectives(id).get(MyObjective.self)        // your own FieldsModel
     /// ```
     public typealias Shape<Model: Identifiable & Decodable & Sendable> = FieldShape<Model, Objective.Field>
 }
 
 extension FieldShape where Model == Objective.Slim, Field == Objective.Field {
-    /// The API's slim form: an identifier, a name, and the objective's addresses on the web and in the API.
-    public static var slim: Self {
+    /// The API's slim form, which only a category's objectives return: an identifier, a name, and the objective's
+    /// addresses on the web and in the API.
+    static var slim: Self {
         Self(Objective.Slim.self)
     }
 }
