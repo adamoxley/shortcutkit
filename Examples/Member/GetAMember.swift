@@ -1,16 +1,14 @@
 import Foundation
 import ShortcutKit
 
-/// Gets one member. `client.members(id)` names the member once, the way the path does, and the shape you pass to `get`
-/// decides what comes back. An id is its own type, so a `Member.ID` can't be passed where an `Epic.ID` is expected.
+/// Gets one member. `client.members(id)` names the member once, the way the path does, and `get` returns a
+/// `Member.Full`. An id is its own type, so a `Member.ID` can't be passed where an `Epic.ID` is expected.
 func showMember(_ id: Member.ID, with client: ShortcutClient) async throws {
     do {
-        let slim = try await client.members(id).get()  // Member.Slim: id, name and uri
-        let full = try await client.members(id).get(.full)  // Member.Full: every field available
+        let member = try await client.members(id).get()  // Member.Full: every field available
+        let joined = member.createdAt.formatted(date: .abbreviated, time: .omitted)
 
-        let joined = full.createdAt.formatted(date: .abbreviated, time: .omitted)
-
-        print("\(slim.name)  \(full.role.rawValue)  joined \(joined)")
+        print("\(member.name)  \(member.role.rawValue)  joined \(joined)")
     } catch ShortcutError.notFound {
         print("There is no such member.")
     }
@@ -25,7 +23,7 @@ func showTheFirstOwner(of epicID: Epic.ID, with client: ShortcutClient) async th
         return
     }
 
-    let member = try await client.members(owner.id).get(.full)
+    let member = try await client.members(owner.id).get()
 
     print("\(member.name) (\(member.emailAddress ?? "no email"))")
 }

@@ -8,7 +8,7 @@ import Testing
     /// Spec: `MemberSlim` requires `entity_type`, `id`, `name` and `uri`.
     /// Observed: a live workspace embeds members as `member:slim` with `entity_type`, `id`, `name` and `uri`.
     /// Discrepancy: none known.
-    @Test func withNoShapeGivenTheResultIsSlimAsTheAPIDefinesIt() async throws {
+    @Test func withNoShapeGivenTheResultIsFullAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))
 
@@ -17,7 +17,7 @@ import Testing
         let name: String = member.name
         #expect(name == "Ada Example")
         #expect(member.uri.absoluteString.hasPrefix("https://api.app.shortcut.com/api/v4/acme/members/"))
-        expectRequest(transport.requests.first, query: ["fields": "id,name,uri"])
+        expectRequest(transport.requests.first, query: ["fields": everyMemberField])
     }
 
     /// Spec: `Member` declares no required fields, but every property but `email_address` and `agent` is not
@@ -73,7 +73,7 @@ import Testing
         #expect(page.items.map(\.emailAddress) == ["ada@example.test", nil])
     }
 
-    @Test func aPageOfSlimsPagesByCursorWithTheShapesFields() async throws {
+    @Test func aPageOfMembersPagesByCursorWithTheShapesFields() async throws {
         let transport = MockTransport()
         transport.script(
             .init(where: { $0.url?.query?.contains("cursor") != true }),
@@ -87,8 +87,8 @@ import Testing
         let second = try await client.members.list(after: try #require(first.nextCursor))
 
         #expect(second.items.map(\.name) == ["Katherine Example"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": "id,name,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "members-two", "fields": "id,name,uri"])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": everyMemberField])
+        expectRequest(transport.requests[1], query: ["cursor": "members-two", "fields": everyMemberField])
     }
 
     @Test func aConsumersOwnModelDeclaresItsFieldsAndGetDecodesIntoIt() async throws {

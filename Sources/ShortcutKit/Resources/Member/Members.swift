@@ -12,8 +12,8 @@ extension ShortcutClient {
 /// The collection operations (`list`, `all`) are called on `client.members`. An operation on one member is called on
 /// `client.members(id)`, which names the member once, as the path does.
 ///
-/// Every operation takes a ``Member/Shape`` that says what comes back. With none, it is ``Member/Slim``. Pass `.full`
-/// for ``Member/Full``, or the type of a model of your own. The shape also decides which `fields` the request sends.
+/// Every operation returns a ``Member/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields. The shape also decides which `fields` the request sends.
 public struct Members: Sendable {
     let client: ShortcutClient
 
@@ -32,14 +32,14 @@ public struct Members: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's members, as ``Member/Slim`` values. Options are as in
+    /// One page of the workspace's members, as ``Member/Full`` values. Options are as in
     /// ``list(_:limit:order:disabled:)``.
     public func list(
         limit: Int? = nil,
         order: Order<Member.OrderField>? = nil,
         disabled: Member.DisabledFilter? = nil
-    ) async throws -> Page<Member.Slim> {
-        try await list(.slim, limit: limit, order: order, disabled: disabled)
+    ) async throws -> Page<Member.Full> {
+        try await list(.full, limit: limit, order: order, disabled: disabled)
     }
 
     /// One page of the workspace's members, the first or a later one.
@@ -49,7 +49,7 @@ public struct Members: Sendable {
     /// stands for the first page's limit, order and filter.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each member, such as `.full`.
+    ///   - shape: What to return for each member.
     ///   - limit: How many members a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the members are ordered. The API's default applies when `nil`.
@@ -76,9 +76,9 @@ public struct Members: Sendable {
         try await list(FieldShape<Model, Member.Field>(model), limit: limit, order: order, disabled: disabled)
     }
 
-    /// The page of ``Member/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Member.Slim> {
-        try await list(after: cursor, .slim)
+    /// The page of ``Member/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Member.Full> {
+        try await list(after: cursor, .full)
     }
 
     /// The page of members that follows one.
@@ -101,13 +101,13 @@ public struct Members: Sendable {
 
     // MARK: - All
 
-    /// Every member, as ``Member/Slim`` values. Options are as in ``all(_:limit:order:disabled:)``.
+    /// Every member, as ``Member/Full`` values. Options are as in ``all(_:limit:order:disabled:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Member.OrderField>? = nil,
         disabled: Member.DisabledFilter? = nil
-    ) -> PageSequence<Member.Slim> {
-        all(.slim, limit: limit, order: order, disabled: disabled)
+    ) -> PageSequence<Member.Full> {
+        all(.full, limit: limit, order: order, disabled: disabled)
     }
 
     /// Every member, fetched a page at a time as the sequence is read.
@@ -118,7 +118,7 @@ public struct Members: Sendable {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each member, such as `.full`.
+    ///   - shape: What to return for each member.
     ///   - limit: How many members each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the members are ordered. The API's default applies when `nil`.
@@ -179,16 +179,16 @@ extension Members {
         let client: ShortcutClient
         let id: Member.ID
 
-        /// The member, as a ``Member/Slim``.
+        /// The member, as a ``Member/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member.
-        public func get() async throws -> Member.Slim {
-            try await get(.slim)
+        public func get() async throws -> Member.Full {
+            try await get(.full)
         }
 
         /// The member.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Member.Shape<Model>) async throws -> Model where Model.ID == Member.ID {
