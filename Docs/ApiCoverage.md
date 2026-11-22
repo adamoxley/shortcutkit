@@ -76,10 +76,10 @@ What the live API did that the spec, or the SDK, didn't expect.
 | 15 | `DELETE /epics/{id}`, `/stories/{id}` | `force` overrides the archived check | 422 "Cannot delete a non-archived Epic" (or Story) without it | ✅ story delete had `force`. Epic delete gets it in PR #72 |
 | 16 | `POST` and `PATCH /story-links` | no query parameters | 400 `disallowed-key` to `fields` | ⚠️ SDK sent `fields`. Fixed in PR #70 with the get |
 | 17 | `DELETE /documents/{id}`, `/collections/{id}` | no such route | 404 | ➖ docs and collections can't be deleted through the API, so the sandbox keeps the ones the checks create |
+| 18 | `POST /stories` with a subtask as parent | nothing | 422 "parent_story_id is not a valid parent; it is a Sub-Task" | ➖ same as finding 5, now seen through the SDK |
 | 19 | `POST /teams` | nothing | creates a second team although the free plan lists one team | ➖ the plan limit isn't enforced through the API. No delete route, so the sandbox keeps it |
 | 20 | `PATCH /custom-fields/{id}` | name and description are updatable | 422 "The name and description of a Shortcut-defined Custom Field can not be updated" | ➖ document |
 | 21 | `PATCH /stories/{id}` with `parent_story_id` | nothing | 422 for a sub-task as the parent, and for a story with sub-tasks | ✅ documented on `Story.Update.parentStoryID`. Creating a sub-task now has its own route, PR #73 |
-| 18 | `POST /stories` with a subtask as parent | nothing | 422 "parent_story_id is not a valid parent; it is a Sub-Task" | ➖ same as finding 5, now seen through the SDK |
 
 ## How the checks were run
 
