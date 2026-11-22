@@ -22,7 +22,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/objectives",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyObjectiveField],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Grow activation"}"#
         )

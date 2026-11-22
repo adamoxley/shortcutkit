@@ -45,14 +45,14 @@ import Testing
         #expect(objective.state == state)
     }
 
-    @Test func withNoShapeGivenItAsksForASlimObjective() async throws {
+    @Test func withNoShapeGivenItAsksForAFullObjective() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("objectives/entity.all-fields", in: .module))
 
         let objective = try await testClient(transport).objectives(id).get()
 
         expectRequest(
-            transport.requests.first, path: "/api/v4/acme/objectives/901", query: ["fields": "id,name,app_url,uri"])
+            transport.requests.first, path: "/api/v4/acme/objectives/901", query: ["fields": everyObjectiveField])
         #expect(objective.appURL.absoluteString == "https://app.shortcut.com/acme/milestone/901")
     }
 

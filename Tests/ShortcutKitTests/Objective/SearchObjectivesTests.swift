@@ -17,7 +17,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/objectives/search",
-            query: ["query": "\"activation\" -\"draft\"", "limit": "25", "fields": "id,name,app_url,uri"]
+            query: ["query": "\"activation\" -\"draft\"", "limit": "25", "fields": everyObjectiveField]
         )
         #expect(page.items.map(\.id.rawValue) == [1001])
         #expect(page.nextCursor == "cursor-two")
@@ -32,7 +32,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/objectives/search",
-            query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"]
+            query: ["cursor": "cursor-two", "fields": everyObjectiveField]
         )
         #expect(page.items.map(\.id.rawValue) == [1002])
     }
@@ -57,9 +57,9 @@ import Testing
         #expect(ids == [1001, 1002, 1003])
         #expect(transport.requests.count == 3)
         expectRequest(
-            transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": "id,name,app_url,uri"])
+            transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": everyObjectiveField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyObjectiveField])
+        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": everyObjectiveField])
     }
 
     @Test func aModelOfYourOwnSelectsItsFields() async throws {

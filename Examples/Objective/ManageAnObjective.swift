@@ -1,16 +1,16 @@
 import Foundation
 import ShortcutKit
 
-/// Gets one objective. Without a shape it is an `Objective.Slim`. A missing objective throws `.notFound`.
+/// Gets one objective. It is a `Objective.Full`. A missing objective throws `.notFound`.
 func printAnObjective(_ id: Objective.ID, with client: ShortcutClient) async throws {
-    let objective = try await client.objectives(id).get(.full)
+    let objective = try await client.objectives(id).get()
 
     print("\(objective.name) is \(objective.state.rawValue)")
     print(objective.completedAt.map { "Completed \($0)" } ?? "Not completed")
 }
 
 /// Creates an objective from one typed value. Only the name is needed.
-func createAnObjective(with client: ShortcutClient, owner: Member.ID) async throws -> Objective.Slim {
+func createAnObjective(with client: ShortcutClient, owner: Member.ID) async throws -> Objective.Full {
     try await client.objectives.create(
         .init(
             name: "Grow activation",

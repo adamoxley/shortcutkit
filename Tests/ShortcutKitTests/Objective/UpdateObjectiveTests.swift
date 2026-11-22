@@ -22,7 +22,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/objectives/901",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyObjectiveField],
             headers: ["Content-Type": "application/json"],
             json: #"{"state":"done"}"#
         )
