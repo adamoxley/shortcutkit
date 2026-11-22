@@ -19,6 +19,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `Iteration.Slim`: id, name, app URL and URI |
-| `.full` | `Iteration.Full`: every field, optional only where the API allows null |
+| nothing, or `.full` | `Iteration.Full`: every field, optional only where the API allows null |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

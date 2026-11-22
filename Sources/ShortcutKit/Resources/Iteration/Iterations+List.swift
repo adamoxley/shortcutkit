@@ -1,13 +1,13 @@
 import Foundation
 
 extension Iterations {
-    /// One page of iterations, as ``Iteration/Slim`` values. Options are as in ``list(_:limit:order:filter:)``.
+    /// One page of iterations, as ``Iteration/Full`` values. Options are as in ``list(_:limit:order:filter:)``.
     public func list(
         limit: Int? = nil,
         order: Order<Iteration.OrderField>? = nil,
         filter: Iteration.ListFilter? = nil
-    ) async throws -> Page<Iteration.Slim> {
-        try await list(.slim, limit: limit, order: order, filter: filter)
+    ) async throws -> Page<Iteration.Full> {
+        try await list(.full, limit: limit, order: order, filter: filter)
     }
 
     /// One page of iterations, the first or a later one.
@@ -17,7 +17,7 @@ extension Iterations {
     /// stands for the first page's limit, order and filter.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each iteration, such as `.full`.
+    ///   - shape: What to return for each iteration.
     ///   - limit: How many iterations a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the iterations are ordered. The API's default applies when `nil`.
@@ -43,9 +43,9 @@ extension Iterations {
         try await list(FieldShape<Model, Iteration.Field>(model), limit: limit, order: order, filter: filter)
     }
 
-    /// The page of ``Iteration/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Iteration.Slim> {
-        try await list(after: cursor, .slim)
+    /// The page of ``Iteration/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Iteration.Full> {
+        try await list(after: cursor, .full)
     }
 
     /// The page of iterations that follows one.
@@ -66,13 +66,13 @@ extension Iterations {
         try await list(after: cursor, FieldShape<Model, Iteration.Field>(model))
     }
 
-    /// Every iteration, as ``Iteration/Slim`` values. Options are as in ``all(_:limit:order:filter:)``.
+    /// Every iteration, as ``Iteration/Full`` values. Options are as in ``all(_:limit:order:filter:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Iteration.OrderField>? = nil,
         filter: Iteration.ListFilter? = nil
-    ) -> PageSequence<Iteration.Slim> {
-        all(.slim, limit: limit, order: order, filter: filter)
+    ) -> PageSequence<Iteration.Full> {
+        all(.full, limit: limit, order: order, filter: filter)
     }
 
     /// Every iteration, fetched a page at a time as the sequence is read.
@@ -83,7 +83,7 @@ extension Iterations {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each iteration, such as `.full`.
+    ///   - shape: What to return for each iteration.
     ///   - limit: How many iterations each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the iterations are ordered. The API's default applies when `nil`.

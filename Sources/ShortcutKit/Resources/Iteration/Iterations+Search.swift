@@ -1,20 +1,20 @@
 import Foundation
 
 extension Iterations {
-    /// One page of the iterations a search finds, as ``Iteration/Slim`` values.
+    /// One page of the iterations a search finds, as ``Iteration/Full`` values.
     ///
     /// ```swift
     /// let page = try await client.iterations.search(.text("onboarding"), .not(.text("draft")))
     /// ```
     ///
     /// Options are as in ``search(_:_:limit:)``.
-    public func search(_ filters: Iteration.SearchFilter..., limit: Int? = nil) async throws -> Page<Iteration.Slim> {
-        try await search(filters, .slim, limit: limit)
+    public func search(_ filters: Iteration.SearchFilter..., limit: Int? = nil) async throws -> Page<Iteration.Full> {
+        try await search(filters, .full, limit: limit)
     }
 
-    /// One page of the iterations a search finds, as ``Iteration/Slim`` values, from filters you keep in an array.
-    public func search(_ filters: [Iteration.SearchFilter], limit: Int? = nil) async throws -> Page<Iteration.Slim> {
-        try await search(filters, .slim, limit: limit)
+    /// One page of the iterations a search finds, as ``Iteration/Full`` values, from filters you keep in an array.
+    public func search(_ filters: [Iteration.SearchFilter], limit: Int? = nil) async throws -> Page<Iteration.Full> {
+        try await search(filters, .full, limit: limit)
     }
 
     /// One page of the iterations a search finds, the first or a later one.
@@ -26,7 +26,7 @@ extension Iterations {
     /// - Parameters:
     ///   - filters: What to find, combined with AND. No filters, or an invalid one, throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
-    ///   - shape: What to return for each iteration, such as `.full`.
+    ///   - shape: What to return for each iteration.
     ///   - limit: How many iterations a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     /// - Returns: The iterations on the page, and the cursor for the next page if there is one.
@@ -47,9 +47,9 @@ extension Iterations {
         try await search(filters, FieldShape<Model, Iteration.Field>(model), limit: limit)
     }
 
-    /// The page of ``Iteration/Slim`` values that follows one page of a search.
-    public func search(after cursor: String) async throws -> Page<Iteration.Slim> {
-        try await search(after: cursor, .slim)
+    /// The page of ``Iteration/Full`` values that follows one page of a search.
+    public func search(after cursor: String) async throws -> Page<Iteration.Full> {
+        try await search(after: cursor, .full)
     }
 
     /// The page of a search that follows one.
@@ -71,9 +71,9 @@ extension Iterations {
         try await search(after: cursor, FieldShape<Model, Iteration.Field>(model))
     }
 
-    /// Every iteration a search finds, as ``Iteration/Slim`` values. Options are as in ``all(matching:_:limit:)``.
-    public func all(matching filters: [Iteration.SearchFilter], limit: Int? = nil) -> PageSequence<Iteration.Slim> {
-        all(matching: filters, .slim, limit: limit)
+    /// Every iteration a search finds, as ``Iteration/Full`` values. Options are as in ``all(matching:_:limit:)``.
+    public func all(matching filters: [Iteration.SearchFilter], limit: Int? = nil) -> PageSequence<Iteration.Full> {
+        all(matching: filters, .full, limit: limit)
     }
 
     /// Every iteration a search finds, fetched a page at a time as the sequence is read.

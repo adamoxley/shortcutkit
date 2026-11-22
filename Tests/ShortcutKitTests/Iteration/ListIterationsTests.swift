@@ -46,7 +46,7 @@ import Testing
         _ = try await testClient(transport).iterations.list(order: .ascending(field))
 
         expectRequest(
-            transport.requests.first, query: ["order_by": name, "order_dir": "asc", "fields": "id,name,app_url,uri"])
+            transport.requests.first, query: ["order_by": name, "order_dir": "asc", "fields": everyIterationField])
     }
 
     @Test func aNextPageCarriesOnlyTheCursorAndTheFields() async throws {
@@ -55,7 +55,7 @@ import Testing
 
         let page = try await testClient(transport).iterations.list(after: "cursor-two")
 
-        expectRequest(transport.requests.first, query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests.first, query: ["cursor": "cursor-two", "fields": everyIterationField])
         #expect(page.items.map(\.id.rawValue) == [703])
         #expect(page.nextCursor == nil)
     }
@@ -91,8 +91,8 @@ import Testing
         #expect(ids == [701, 702, 703])
         expectRequest(
             transport.requests[0],
-            query: ["limit": "2", "order_by": "start_date", "order_dir": "asc", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+            query: ["limit": "2", "order_by": "start_date", "order_dir": "asc", "fields": everyIterationField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyIterationField])
     }
 
     @Test func aLimitOutsideTheRangeMakesTheSequenceThrowBeforeAnythingIsSent() async throws {
