@@ -4,9 +4,10 @@ struct GetStoryLinkRequest<Item: Decodable & Sendable>: APIRequest {
     typealias Response = EntityResponse<Item>
 
     let id: StoryLink.ID
-    let fields: Fields<StoryLink.Field>
 
     var method: HTTPMethod { .get }
     var path: String { "/story-links/\(id.rawValue)" }
-    var queryItems: [URLQueryItem] { fields.queryItems }
+
+    /// The API takes no `fields` parameter on this route and answers 400 `disallowed-key` to one, so none is sent.
+    var queryItems: [URLQueryItem] { [] }
 }

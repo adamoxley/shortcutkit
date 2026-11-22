@@ -163,11 +163,14 @@ extension StoryLinks {
 
         /// The story link.
         ///
+        /// This route takes no `fields` filter, so the API always answers with the whole story link and the shape's model
+        /// reads the fields it declares.
+        ///
         /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story link, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: StoryLink.Shape<Model>) async throws -> Model where Model.ID == StoryLink.ID {
-            try await client.perform(GetStoryLinkRequest<Model>(id: id, fields: shape.fields)).entity
+            try await client.perform(GetStoryLinkRequest<Model>(id: id)).entity
         }
 
         /// The story link, as a model that declares its own fields.
