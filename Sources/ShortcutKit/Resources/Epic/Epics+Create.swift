@@ -1,9 +1,9 @@
 import Foundation
 
 extension Epics {
-    /// Creates an epic and returns it as an ``Epic/Slim``. See ``create(_:_:)``.
-    public func create(_ epic: Epic.Create) async throws -> Epic.Slim {
-        try await create(epic, .slim)
+    /// Creates an epic and returns it as an ``Epic/Full``. See ``create(_:_:)``.
+    public func create(_ epic: Epic.Create) async throws -> Epic.Full {
+        try await create(epic, .full)
     }
 
     /// Creates an epic and returns it as it is afterwards.
@@ -13,7 +13,7 @@ extension Epics {
     ///
     /// - Parameters:
     ///   - epic: The epic to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ epic: Epic.Create,
         _ shape: Epic.Shape<Model>

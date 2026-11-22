@@ -23,7 +23,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/epics",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyEpicField],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Launch the new onboarding"}"#
         )
