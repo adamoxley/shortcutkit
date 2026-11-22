@@ -17,6 +17,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `File.Slim`: id, name and URI |
-| `.full` | `File.Full`: every field, optional only where the API allows null |
+| nothing, or `.full` | `File.Full`: every field, optional only where the API allows null |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

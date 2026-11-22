@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.files(id).stories`, and a story's files on `client.stories(id).files`.
 ///
 /// Every operation that returns a file takes a ``File/Shape`` that says what comes back. With none, it is
-/// ``File/Slim``. Pass `.full` for ``File/Full``, or the type of a model of your own.
+/// ``File/Full``. Pass `.full` for ``File/Full``, or the type of a model of your own.
 public struct Files: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct Files: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's files, as ``File/Slim`` values. See ``File/Listing``.
+    /// One page of the workspace's files, as ``File/Full`` values. See ``File/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<File.OrderField>? = nil
-    ) async throws -> Page<File.Slim> {
+    ) async throws -> Page<File.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct Files: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``File/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<File.Slim> {
+    /// The page of ``File/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<File.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct Files: Sendable {
 
     // MARK: - All
 
-    /// Every file in the workspace, as ``File/Slim`` values. See ``File/Listing/all(_:limit:order:)``.
+    /// Every file in the workspace, as ``File/Full`` values. See ``File/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<File.OrderField>? = nil
-    ) -> PageSequence<File.Slim> {
+    ) -> PageSequence<File.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -117,16 +117,16 @@ extension Files {
         let client: ShortcutClient
         let id: File.ID
 
-        /// The file, as a ``File/Slim``.
+        /// The file, as a ``File/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such file.
-        public func get() async throws -> File.Slim {
-            try await get(.slim)
+        public func get() async throws -> File.Full {
+            try await get(.full)
         }
 
         /// The file.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such file, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: File.Shape<Model>) async throws -> Model where Model.ID == File.ID {

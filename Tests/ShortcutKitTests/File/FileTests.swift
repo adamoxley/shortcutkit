@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct FileTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,description,content_type,size,external_id,thumbnail_url,"
         + "uploader,created_at,updated_at,uri,url,mentioned_members,mentioned_teams,stories"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `File`. `external_id` and `thumbnail_url` are nullable.
     /// Observed: Fixtures/files/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("files/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["mockup.png", "notes.txt"])
         #expect(page.nextCursor == "file-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/files", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/files", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -51,7 +50,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             query: [
-                "limit": "5", "order_by": "updated_at", "order_dir": "desc", "fields": slimFields,
+                "limit": "5", "order_by": "updated_at", "order_dir": "desc", "fields": fullFields,
             ]
         )
     }
@@ -66,7 +65,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/files",
-            query: ["cursor": "file-cursor-two", "fields": slimFields]
+            query: ["cursor": "file-cursor-two", "fields": fullFields]
         )
     }
 
@@ -85,8 +84,8 @@ import Testing
         }
 
         #expect(names == ["mockup.png", "notes.txt"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "file-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "file-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -126,7 +125,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/stories/5001/files",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -170,7 +169,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/files/501/stories",
-            query: ["limit": "5", "filter": "include_archived", "fields": "id,name,app_url,uri"]
+            query: ["limit": "5", "filter": "include_archived", "fields": everyStoryField]
         )
     }
 
