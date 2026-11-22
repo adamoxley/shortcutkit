@@ -8,18 +8,18 @@ extension LinkedFile {
     /// let ofStory = try await client.stories(id).linkedFiles.all()     // a story's linked files
     /// ```
     ///
-    /// Every operation takes a ``LinkedFile/Shape`` that says what comes back. With none, it is ``LinkedFile/Slim``. Pass `.full`
-    /// for ``LinkedFile/Full``, or the type of a model of your own.
+    /// Every operation returns a ``LinkedFile/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of linked files, as ``LinkedFile/Slim`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of linked files, as ``LinkedFile/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<LinkedFile.OrderField>? = nil
-        ) async throws -> Page<LinkedFile.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<LinkedFile.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of linked files, the first or a later one.
@@ -28,7 +28,7 @@ extension LinkedFile {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each linked file, such as `.full`.
+        ///   - shape: What to return for each linked file.
         ///   - limit: How many linked files a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the linked files are ordered. The API's default applies when `nil`.
@@ -50,9 +50,9 @@ extension LinkedFile {
             try await list(FieldShape<Model, LinkedFile.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``LinkedFile/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<LinkedFile.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``LinkedFile/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<LinkedFile.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of linked files that follows one.
@@ -77,12 +77,12 @@ extension LinkedFile {
             try await list(after: cursor, FieldShape<Model, LinkedFile.Field>(model))
         }
 
-        /// Every linked file, as ``LinkedFile/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every linked file, as ``LinkedFile/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<LinkedFile.OrderField>? = nil
-        ) -> PageSequence<LinkedFile.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<LinkedFile.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every linked file, fetched a page at a time as the sequence is read.

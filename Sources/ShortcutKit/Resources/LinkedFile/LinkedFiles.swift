@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// on `client.linkedFiles(id).stories`, and a story's linked files on `client.stories(id).linkedFiles`.
 ///
 /// Every operation that returns a linked file takes a ``LinkedFile/Shape`` that says what comes back. With none, it is
-/// ``LinkedFile/Slim``. Pass `.full` for ``LinkedFile/Full``, or the type of a model of your own.
+/// ``LinkedFile/Full``. Pass `.full` for ``LinkedFile/Full``, or the type of a model of your own.
 public struct LinkedFiles: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct LinkedFiles: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's linked files, as ``LinkedFile/Slim`` values. See ``LinkedFile/Listing``.
+    /// One page of the workspace's linked files, as ``LinkedFile/Full`` values. See ``LinkedFile/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<LinkedFile.OrderField>? = nil
-    ) async throws -> Page<LinkedFile.Slim> {
+    ) async throws -> Page<LinkedFile.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct LinkedFiles: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``LinkedFile/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<LinkedFile.Slim> {
+    /// The page of ``LinkedFile/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<LinkedFile.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct LinkedFiles: Sendable {
 
     // MARK: - All
 
-    /// Every linked file in the workspace, as ``LinkedFile/Slim`` values. See ``LinkedFile/Listing/all(_:limit:order:)``.
+    /// Every linked file in the workspace, as ``LinkedFile/Full`` values. See ``LinkedFile/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<LinkedFile.OrderField>? = nil
-    ) -> PageSequence<LinkedFile.Slim> {
+    ) -> PageSequence<LinkedFile.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -112,9 +112,9 @@ public struct LinkedFiles: Sendable {
 
     // MARK: - Create
 
-    /// Creates a linked file and returns it as a ``LinkedFile/Slim``. See ``create(_:_:)``.
-    public func create(_ linkedFile: LinkedFile.Create) async throws -> LinkedFile.Slim {
-        try await create(linkedFile, .slim)
+    /// Creates a linked file and returns it as a ``LinkedFile/Full``. See ``create(_:_:)``.
+    public func create(_ linkedFile: LinkedFile.Create) async throws -> LinkedFile.Full {
+        try await create(linkedFile, .full)
     }
 
     /// Creates a linked file and returns it as it is afterwards.
@@ -124,7 +124,7 @@ public struct LinkedFiles: Sendable {
     ///
     /// - Parameters:
     ///   - linked file: The linked file to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ linkedFile: LinkedFile.Create,
         _ shape: LinkedFile.Shape<Model>
@@ -154,16 +154,16 @@ extension LinkedFiles {
         let client: ShortcutClient
         let id: LinkedFile.ID
 
-        /// The linked file, as a ``LinkedFile/Slim``.
+        /// The linked file, as a ``LinkedFile/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such linked file.
-        public func get() async throws -> LinkedFile.Slim {
-            try await get(.slim)
+        public func get() async throws -> LinkedFile.Full {
+            try await get(.full)
         }
 
         /// The linked file.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such linked file, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: LinkedFile.Shape<Model>) async throws -> Model where Model.ID == LinkedFile.ID {
@@ -176,9 +176,9 @@ extension LinkedFiles {
             try await get(FieldShape<Model, LinkedFile.Field>(model))
         }
 
-        /// Updates the linked file and returns it as a ``LinkedFile/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: LinkedFile.Update) async throws -> LinkedFile.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the linked file and returns it as a ``LinkedFile/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: LinkedFile.Update) async throws -> LinkedFile.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the linked file and returns it as it is afterwards.

@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct LinkedFileWriteTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,description,type,content_type,size,thumbnail_url,"
         + "uploader,created_at,updated_at,uri,url,mentioned_members,mentioned_teams,stories"
@@ -27,7 +26,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/linked-files",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: ##"{"name":"Design brief","type":"google","url":"https://docs.example.test/brief"}"##
         )
@@ -92,7 +91,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/linked-files/601",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"description":"Revised.","name":"Brief v2"}"#
         )
