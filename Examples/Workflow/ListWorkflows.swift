@@ -1,8 +1,7 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every workflow with `for try await`, which fetches a page at a time as you read. Without a shape each one is a
-/// `Workflow.Summary`: its own fields, without the embedded lists. The workflow routes are read-only.
+/// Walks every workflow with `for try await`, which fetches a page at a time as you read. Each one is a `Workflow.Full`: its own fields, without the embedded lists. The workflow routes are read-only.
 func printEveryWorkflow(with client: ShortcutClient) async throws {
     for try await workflow in client.workflows.all() {
         print("#\(workflow.id)  \(workflow.name)")
@@ -12,7 +11,7 @@ func printEveryWorkflow(with client: ShortcutClient) async throws {
 /// `.full` adds the default state and the embedded lists of teams and states, which hold the first few items: read a
 /// list's total for the count.
 func printAWorkflowInFull(_ id: Workflow.ID, with client: ShortcutClient) async throws {
-    let workflow = try await client.workflows(id).get(.full)
+    let workflow = try await client.workflows(id).get()
 
     print("\(workflow.name) starts in \(workflow.defaultWorkflowState.name)")
     print("\(workflow.workflowStates.total) states, \(workflow.teams.total) teams")

@@ -8,18 +8,18 @@ extension Workflow {
     /// let ofTeam = try await client.teams(id).workflows.all()          // a team's workflows
     /// ```
     ///
-    /// Every operation takes a ``Workflow/Shape`` that says what comes back. With none, it is ``Workflow/Summary``. Pass `.full`
-    /// for ``Workflow/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Workflow/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of workflows, as ``Workflow/Summary`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of workflows, as ``Workflow/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Workflow.OrderField>? = nil
-        ) async throws -> Page<Workflow.Summary> {
-            try await list(.summary, limit: limit, order: order)
+        ) async throws -> Page<Workflow.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of workflows, the first or a later one.
@@ -28,7 +28,7 @@ extension Workflow {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each workflow, such as `.full`.
+        ///   - shape: What to return for each workflow.
         ///   - limit: How many workflows a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the workflows are ordered. The API's default applies when `nil`.
@@ -50,9 +50,9 @@ extension Workflow {
             try await list(FieldShape<Model, Workflow.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``Workflow/Summary`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Workflow.Summary> {
-            try await list(after: cursor, .summary)
+        /// The page of ``Workflow/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Workflow.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of workflows that follows one.
@@ -77,12 +77,12 @@ extension Workflow {
             try await list(after: cursor, FieldShape<Model, Workflow.Field>(model))
         }
 
-        /// Every workflow, as ``Workflow/Summary`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every workflow, as ``Workflow/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Workflow.OrderField>? = nil
-        ) -> PageSequence<Workflow.Summary> {
-            all(.summary, limit: limit, order: order)
+        ) -> PageSequence<Workflow.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every workflow, fetched a page at a time as the sequence is read.

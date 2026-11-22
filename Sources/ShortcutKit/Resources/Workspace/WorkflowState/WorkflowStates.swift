@@ -13,8 +13,8 @@ extension ShortcutClient {
 /// `client.workflowStates(id)`, which names the workflow state once, as the path does. The states of one workflow are listed on
 /// `client.workflows(id).states`, and the stories in a state on `client.workflowStates(id).stories`.
 ///
-/// Every operation that returns a workflow state takes a ``WorkflowState/Shape`` that says what comes back. With none, it is
-/// ``WorkflowState/Summary``. Pass `.full` for ``WorkflowState/Full``, or the type of a model of your own.
+/// Every operation that returns a workflow state returns a ``WorkflowState/Full``, as the API does. Pass the type of a
+/// model of your own to ask for fewer fields.
 public struct WorkflowStates: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct WorkflowStates: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's workflow states, as ``WorkflowState/Summary`` values. See ``WorkflowState/Listing``.
+    /// One page of the workspace's workflow states, as ``WorkflowState/Full`` values. See ``WorkflowState/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<WorkflowState.OrderField>? = nil
-    ) async throws -> Page<WorkflowState.Summary> {
+    ) async throws -> Page<WorkflowState.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct WorkflowStates: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``WorkflowState/Summary`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<WorkflowState.Summary> {
+    /// The page of ``WorkflowState/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<WorkflowState.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct WorkflowStates: Sendable {
 
     // MARK: - All
 
-    /// Every workflow state in the workspace, as ``WorkflowState/Summary`` values. See ``WorkflowState/Listing/all(_:limit:order:)``.
+    /// Every workflow state in the workspace, as ``WorkflowState/Full`` values. See ``WorkflowState/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<WorkflowState.OrderField>? = nil
-    ) -> PageSequence<WorkflowState.Summary> {
+    ) -> PageSequence<WorkflowState.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -117,16 +117,16 @@ extension WorkflowStates {
         let client: ShortcutClient
         let id: WorkflowState.ID
 
-        /// The workflow state, as a ``WorkflowState/Summary``.
+        /// The workflow state, as a ``WorkflowState/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such workflow state.
-        public func get() async throws -> WorkflowState.Summary {
-            try await get(.summary)
+        public func get() async throws -> WorkflowState.Full {
+            try await get(.full)
         }
 
         /// The workflow state.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such workflow state, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: WorkflowState.Shape<Model>) async throws -> Model

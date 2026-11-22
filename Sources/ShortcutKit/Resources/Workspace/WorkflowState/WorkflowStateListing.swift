@@ -8,18 +8,18 @@ extension WorkflowState {
     /// let ofWorkflow = try await client.workflows(id).states.all()       // a workflow's states
     /// ```
     ///
-    /// Every operation takes a ``WorkflowState/Shape`` that says what comes back. With none, it is ``WorkflowState/Summary``. Pass `.full`
-    /// for ``WorkflowState/Full``, or the type of a model of your own.
+    /// Every operation returns a ``WorkflowState/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of workflow states, as ``WorkflowState/Summary`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of workflow states, as ``WorkflowState/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<WorkflowState.OrderField>? = nil
-        ) async throws -> Page<WorkflowState.Summary> {
-            try await list(.summary, limit: limit, order: order)
+        ) async throws -> Page<WorkflowState.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of workflow states, the first or a later one.
@@ -28,7 +28,7 @@ extension WorkflowState {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each workflow state, such as `.full`.
+        ///   - shape: What to return for each workflow state.
         ///   - limit: How many workflow states a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the workflow states are ordered. The API's default applies when `nil`.
@@ -50,9 +50,9 @@ extension WorkflowState {
             try await list(FieldShape<Model, WorkflowState.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``WorkflowState/Summary`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<WorkflowState.Summary> {
-            try await list(after: cursor, .summary)
+        /// The page of ``WorkflowState/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<WorkflowState.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of workflow states that follows one.
@@ -77,12 +77,12 @@ extension WorkflowState {
             try await list(after: cursor, FieldShape<Model, WorkflowState.Field>(model))
         }
 
-        /// Every workflow state, as ``WorkflowState/Summary`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every workflow state, as ``WorkflowState/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<WorkflowState.OrderField>? = nil
-        ) -> PageSequence<WorkflowState.Summary> {
-            all(.summary, limit: limit, order: order)
+        ) -> PageSequence<WorkflowState.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every workflow state, fetched a page at a time as the sequence is read.

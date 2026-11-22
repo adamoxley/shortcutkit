@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct WorkflowTests {
-    private let slimFields = "id,name,description,auto_assign_owner,created_at,updated_at"
     private let fullFields =
         "id,name,description,auto_assign_owner,"
         + "default_workflow_state,created_at,updated_at,teams,workflow_states"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `Workflow`. `description` is nullable. The `Workflow` schema has no `uri`.
     /// Observed: Fixtures/workflows/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflows/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["Standard", "Design"])
         #expect(page.nextCursor == "workflow-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/workflows", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/workflows", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -50,7 +49,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             query: [
-                "limit": "5", "order_by": "name", "order_dir": "asc", "fields": slimFields,
+                "limit": "5", "order_by": "name", "order_dir": "asc", "fields": fullFields,
             ]
         )
     }
@@ -65,7 +64,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/workflows",
-            query: ["cursor": "workflow-cursor-two", "fields": slimFields]
+            query: ["cursor": "workflow-cursor-two", "fields": fullFields]
         )
     }
 
@@ -84,8 +83,8 @@ import Testing
         }
 
         #expect(names == ["Standard", "Design"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "workflow-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "workflow-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -127,7 +126,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01/workflows",
-            query: ["limit": "2", "fields": slimFields]
+            query: ["limit": "2", "fields": fullFields]
         )
     }
 
@@ -172,7 +171,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/workflows/500000327/teams",
-            query: ["limit": "2", "fields": "id,name,app_url,uri"]
+            query: ["limit": "2", "fields": everyTeamField]
         )
     }
 
@@ -188,7 +187,7 @@ import Testing
             path: "/api/v4/acme/workflows/500000327/stories",
             query: [
                 "limit": "5", "order_by": "updated_at", "order_dir": "desc", "filter": "include_archived",
-                "fields": "id,name,app_url,uri",
+                "fields": everyStoryField,
             ]
         )
     }

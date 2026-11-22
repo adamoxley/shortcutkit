@@ -14,9 +14,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.summary` | `Workflow.Summary` or `WorkflowState.Summary`: the fields of the entity itself, without embedded lists |
-| `.full` | `Workflow.Full` or `WorkflowState.Full`: every field the spec describes |
+| nothing, or `.full` | `Workflow.Full` or `WorkflowState.Full`: every field the spec describes |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |
-
-The spec's `Workflow` and `WorkflowState` have no `uri` (or, for a state, `workflow_name`), so the default is not the
-`Slim` form that other resources embed.
