@@ -1,6 +1,6 @@
 import Foundation
 
-extension Comment {
+extension StoryComment {
     /// A comment to post on a story, or a reply to a comment on it. The API needs the text; everything else is
     /// optional, and a field left `nil` is left out of the request.
     ///

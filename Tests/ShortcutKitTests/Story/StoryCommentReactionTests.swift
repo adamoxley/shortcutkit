@@ -4,8 +4,7 @@ import Testing
 
 @Suite struct StoryCommentReactionTests {
     private let story = Story.ID(5001)
-    private let comment = Comment.ID(6001)
-    private let slimFields = "id,emoji,uri"
+    private let comment = ShortcutKit.Comment.ID(6001)
     private let fullFields = "id,emoji,author,comment,created_at,uri"
     private let path = "/api/v4/acme/stories/5001/comments/6001/reactions"
     private let firstReaction = Reaction.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000c01")!)
@@ -15,7 +14,7 @@ import Testing
     /// `Reaction`.
     /// Observed: Fixtures/stories/comment.reactions.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/comment.reactions", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
 
         #expect(page.items.map(\.emoji) == [":tada:", ":rocket:"])
         #expect(page.nextCursor == "reaction-cursor-two")
-        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": slimFields])
+        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryField() async throws {
@@ -46,7 +45,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["limit": "5", "order_by": "created_at", "order_dir": "desc", "fields": slimFields])
+            query: ["limit": "5", "order_by": "created_at", "order_dir": "desc", "fields": fullFields])
     }
 
     /// Known behaviour: a request that carries a cursor may carry only `cursor` and `fields`, or the API answers 422.
@@ -58,7 +57,7 @@ import Testing
             after: "reaction-cursor-two")
 
         expectRequest(
-            transport.requests.first, path: path, query: ["cursor": "reaction-cursor-two", "fields": slimFields])
+            transport.requests.first, path: path, query: ["cursor": "reaction-cursor-two", "fields": fullFields])
     }
 
     @Test func allWalksEveryPageSendingOnlyTheCursorAfterTheFirst() async throws {
@@ -76,7 +75,7 @@ import Testing
         }
 
         #expect(emoji == [":tada:", ":rocket:"])
-        expectRequest(transport.requests[1], query: ["cursor": "reaction-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[1], query: ["cursor": "reaction-cursor-two", "fields": fullFields])
     }
 
     /// Spec: `POST .../comments/{comment-public-id}/reactions` requires `emoji` and answers 201 with
@@ -94,7 +93,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: path,
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"emoji":":tada:"}"#
         )

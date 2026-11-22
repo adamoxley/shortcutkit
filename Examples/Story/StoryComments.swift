@@ -2,12 +2,11 @@ import Foundation
 import ShortcutKit
 
 // A story's comments are called on `client.stories(id).comments`, because every comment path carries the story's id. An
-// operation returns a `Comment.Slim` when no shape is given, a `Comment.Full` for `.full`, or your own model when you
-// pass its type.
+// operation returns a `StoryComment.Full`, as the API does, or your own model when you pass its type.
 
-/// Posts a comment. It takes one `Comment.Create` value, and only the text is needed. With no shape given, the new
-/// comment comes back as a `Comment.Slim`.
-func comment(on id: Story.ID, saying text: String, with client: ShortcutClient) async throws -> Comment.Slim {
+/// Posts a comment. It takes one `StoryComment.Create` value, and only the text is needed. The new comment comes
+/// back as a `StoryComment.Full`.
+func comment(on id: Story.ID, saying text: String, with client: ShortcutClient) async throws -> StoryComment.Full {
     try await client.stories(id).comments.create(.init(text: text))
 }
 
@@ -18,7 +17,7 @@ func reply(
     on id: Story.ID,
     saying text: String,
     with client: ShortcutClient
-) async throws -> Comment.Slim {
+) async throws -> StoryComment.Full {
     try await client.stories(id).comments.create(.init(text: text, parentCommentID: parent))
 }
 
@@ -30,17 +29,17 @@ func printComments(on id: Story.ID, with client: ShortcutClient) async throws {
     }
 }
 
-/// `.full` returns a `Comment.Full`, which has the author, the dates, the parent comment, the reactions and the mentions
-/// as well. The embedded lists hold the first few items only: read a list's total for the count.
+/// A `StoryComment.Full` has the author, the dates, the parent comment, the reactions and the mentions as well as the
+/// text. The embedded lists hold the first few items only: read a list's total for the count.
 func printCommentsWithTheirAuthors(on id: Story.ID, with client: ShortcutClient) async throws {
-    for try await comment in client.stories(id).comments.all(.full) {
+    for try await comment in client.stories(id).comments.all() {
         print("\(comment.author.name): \(comment.text ?? "(deleted)")  [\(comment.reactions.total) reactions]")
     }
 }
 
 /// The replies to one comment are listed on `replies`. A reply has none of its own.
 func printReplies(to parent: Comment.ID, on id: Story.ID, with client: ShortcutClient) async throws {
-    for try await reply in client.stories(id).comments(parent).replies.all(.full) {
+    for try await reply in client.stories(id).comments(parent).replies.all() {
         print("  \(reply.author.name): \(reply.text ?? "(deleted)")")
     }
 }
@@ -67,7 +66,7 @@ func commentsOnePageAtATime(on id: Story.ID, with client: ShortcutClient) async 
 /// once, as the path does. A missing comment throws `.notFound`.
 func showComment(_ commentID: Comment.ID, on id: Story.ID, with client: ShortcutClient) async throws {
     do {
-        let comment = try await client.stories(id).comments(commentID).get(.full)
+        let comment = try await client.stories(id).comments(commentID).get()
 
         print("\(comment.author.name): \(comment.text ?? "(deleted)")")
     } catch ShortcutError.notFound {

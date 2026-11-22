@@ -1,4 +1,4 @@
-extension Comment {
+extension StoryComment {
     /// The mutations to make to a story comment. Every field starts as ``Mutation/unchanged``, so only the fields you
     /// set are sent.
     ///

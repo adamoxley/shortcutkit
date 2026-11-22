@@ -8,8 +8,8 @@ extension Stories.ByID.Comments.ByID {
     /// try await client.stories(id).comments(commentID).reactions(reaction.id).delete()
     /// ```
     ///
-    /// An operation takes a ``Reaction/Shape``. With none, it returns ``Reaction/Slim``. Pass `.full` for
-    /// ``Reaction/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Reaction/Full``, as the API does. Pass the type of a model of your own to ask for
+    /// fewer fields.
     public var reactions: Reactions {
         Reactions(client: client, story: story, comment: id)
     }
@@ -29,13 +29,13 @@ extension Stories.ByID.Comments.ByID {
 
         // MARK: - List
 
-        /// One page of the comment's reactions, as ``Reaction/Slim`` values. Options are as in
+        /// One page of the comment's reactions, as ``Reaction/Full`` values. Options are as in
         /// ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Reaction.OrderField>? = nil
-        ) async throws -> Page<Reaction.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<Reaction.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of the comment's reactions, the first or a later one.
@@ -44,7 +44,7 @@ extension Stories.ByID.Comments.ByID {
         /// parameter but `fields`.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each reaction, such as `.full`.
+        ///   - shape: What to return for each reaction.
         ///   - limit: How many reactions a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the reactions are ordered. The API's default applies when `nil`.
@@ -65,9 +65,9 @@ extension Stories.ByID.Comments.ByID {
             try await list(FieldShape<Model, Reaction.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``Reaction/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Reaction.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Reaction/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Reaction.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of reactions that follows one. Use the shape the first page used.
@@ -90,12 +90,12 @@ extension Stories.ByID.Comments.ByID {
 
         // MARK: - All
 
-        /// Every reaction to the comment, as ``Reaction/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every reaction to the comment, as ``Reaction/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Reaction.OrderField>? = nil
-        ) -> PageSequence<Reaction.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<Reaction.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every reaction to the comment, fetched a page at a time as the sequence is read.
@@ -124,16 +124,16 @@ extension Stories.ByID.Comments.ByID {
 
         // MARK: - Create
 
-        /// Reacts to the comment and returns the reaction as a ``Reaction/Slim``. See ``create(_:_:)``.
-        public func create(_ create: Reaction.Create) async throws -> Reaction.Slim {
-            try await self.create(create, .slim)
+        /// Reacts to the comment and returns the reaction as a ``Reaction/Full``. See ``create(_:_:)``.
+        public func create(_ create: Reaction.Create) async throws -> Reaction.Full {
+            try await self.create(create, .full)
         }
 
         /// Reacts to the comment.
         ///
         /// - Parameters:
         ///   - create: The emoji, as a short-code.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story or comment.
         public func create<Model>(
             _ create: Reaction.Create,

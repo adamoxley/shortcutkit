@@ -2,8 +2,8 @@ import Foundation
 import ShortcutKit
 
 // A comment's reactions are called on `client.stories(id).comments(commentID).reactions`. An operation returns a
-// `Reaction.Slim` when no shape is given, a `Reaction.Full` for `.full`, or your own model when you pass its type. The
-// emoji travels as the short-code the API uses, such as `:tada:`. The SDK has no emoji lookup.
+// `Reaction.Full`, as the API does, or your own model when you pass its type. The emoji travels as the short-code the
+// API uses, such as `:tada:`. The SDK has no emoji lookup.
 
 /// Reacts to a comment from one `Reaction.Create` value. The new reaction comes back with the id you need to remove it.
 func react(
@@ -11,13 +11,13 @@ func react(
     on id: Story.ID,
     with emoji: String,
     client: ShortcutClient
-) async throws -> Reaction.Slim {
+) async throws -> Reaction.Full {
     try await client.stories(id).comments(commentID).reactions.create(.init(emoji: emoji))
 }
 
-/// Lists who reacted with what. `.full` returns a `Reaction.Full`, which has the author and the date as well.
+/// Lists who reacted with what. A `Reaction.Full` has the author and the date as well as the emoji.
 func printReactions(to commentID: Comment.ID, on id: Story.ID, with client: ShortcutClient) async throws {
-    for try await reaction in client.stories(id).comments(commentID).reactions.all(.full) {
+    for try await reaction in client.stories(id).comments(commentID).reactions.all() {
         print("\(reaction.author.name) reacted with \(reaction.emoji) at \(reaction.createdAt.formatted())")
     }
 }

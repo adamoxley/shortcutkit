@@ -1,6 +1,6 @@
 import Foundation
 
-extension Comment {
+extension StoryComment {
     /// The fields of a comment that a call can ask for.
     ///
     /// Each descriptor holds the API's name for the field and the type of its value, and the models decode with them,
