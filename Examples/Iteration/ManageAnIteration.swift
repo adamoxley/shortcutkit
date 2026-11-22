@@ -1,9 +1,9 @@
 import Foundation
 import ShortcutKit
 
-/// Gets one iteration. Without a shape it is an `Iteration.Slim`. A missing iteration throws `.notFound`.
+/// Gets one iteration. It is a `Iteration.Full`. A missing iteration throws `.notFound`.
 func printAnIteration(_ id: Iteration.ID, with client: ShortcutClient) async throws {
-    let iteration = try await client.iterations(id).get(.full)
+    let iteration = try await client.iterations(id).get()
 
     print("\(iteration.name): \(iteration.startDate) to \(iteration.endDate)")
     print(iteration.description ?? "No description")
@@ -11,7 +11,7 @@ func printAnIteration(_ id: Iteration.ID, with client: ShortcutClient) async thr
 
 /// Creates an iteration from one typed value. A name, a start day and an end day are needed. A day has no time zone,
 /// and is sent as `yyyy-MM-dd`.
-func createAnIteration(with client: ShortcutClient, teams: [Team.ID]) async throws -> Iteration.Slim {
+func createAnIteration(with client: ShortcutClient, teams: [Team.ID]) async throws -> Iteration.Full {
     try await client.iterations.create(
         .init(
             name: "Sprint 12",

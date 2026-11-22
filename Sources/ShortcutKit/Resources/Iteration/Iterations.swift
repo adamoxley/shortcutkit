@@ -13,7 +13,7 @@ extension ShortcutClient {
 /// names the iteration once, as the path does.
 ///
 /// Every operation that returns an iteration takes an ``Iteration/Shape`` that says what comes back. With none, it is
-/// ``Iteration/Slim``. Pass `.full` for ``Iteration/Full``, or the type of a model of your own. The shape also decides which
+/// ``Iteration/Full``. Pass `.full` for ``Iteration/Full``, or the type of a model of your own. The shape also decides which
 /// `fields` the request sends.
 public struct Iterations: Sendable {
     let client: ShortcutClient
@@ -29,9 +29,9 @@ public struct Iterations: Sendable {
         ByID(client: client, id: id)
     }
 
-    /// Creates an iteration and returns it as a ``Iteration/Slim``. See ``create(_:_:)``.
-    public func create(_ iteration: Iteration.Create) async throws -> Iteration.Slim {
-        try await create(iteration, .slim)
+    /// Creates an iteration and returns it as an ``Iteration/Full``. See ``create(_:_:)``.
+    public func create(_ iteration: Iteration.Create) async throws -> Iteration.Full {
+        try await create(iteration, .full)
     }
 
     /// Creates an iteration and returns it as it is afterwards.
@@ -41,7 +41,7 @@ public struct Iterations: Sendable {
     ///
     /// - Parameters:
     ///   - iteration: The iteration to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ iteration: Iteration.Create,
         _ shape: Iteration.Shape<Model>
@@ -72,16 +72,16 @@ extension Iterations {
         let client: ShortcutClient
         let id: Iteration.ID
 
-        /// The iteration, as a ``Iteration/Slim``.
+        /// The iteration, as an ``Iteration/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such iteration.
-        public func get() async throws -> Iteration.Slim {
-            try await get(.slim)
+        public func get() async throws -> Iteration.Full {
+            try await get(.full)
         }
 
         /// The iteration.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such iteration, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Iteration.Shape<Model>) async throws -> Model where Model.ID == Iteration.ID {
@@ -98,9 +98,9 @@ extension Iterations {
             try await get(FieldShape<Model, Iteration.Field>(model))
         }
 
-        /// Updates the iteration and returns it as a ``Iteration/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Iteration.Update) async throws -> Iteration.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the iteration and returns it as an ``Iteration/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Iteration.Update) async throws -> Iteration.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the iteration and returns it as it is afterwards.
@@ -110,7 +110,7 @@ extension Iterations {
         ///
         /// - Parameters:
         ///   - update: What to change. Every field you leave alone stays as it is.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such iteration.
         public func update<Model>(
             with update: Iteration.Update,

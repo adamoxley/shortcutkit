@@ -17,7 +17,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/iterations/search",
-            query: ["query": "\"sprint\" -\"draft\"", "limit": "25", "fields": "id,name,app_url,uri"]
+            query: ["query": "\"sprint\" -\"draft\"", "limit": "25", "fields": everyIterationField]
         )
         #expect(page.items.map(\.id.rawValue) == [801])
         #expect(page.nextCursor == "cursor-two")
@@ -32,7 +32,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/iterations/search",
-            query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"]
+            query: ["cursor": "cursor-two", "fields": everyIterationField]
         )
         #expect(page.items.map(\.id.rawValue) == [802])
     }
@@ -57,9 +57,9 @@ import Testing
         #expect(ids == [801, 802, 803])
         #expect(transport.requests.count == 3)
         expectRequest(
-            transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": "id,name,app_url,uri"])
+            transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": everyIterationField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyIterationField])
+        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": everyIterationField])
     }
 
     @Test func aModelOfYourOwnSelectsItsFields() async throws {

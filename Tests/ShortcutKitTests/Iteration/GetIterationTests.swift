@@ -30,14 +30,14 @@ import Testing
         #expect(iteration.mentionedMembers.items.isEmpty)
     }
 
-    @Test func withNoShapeGivenItAsksForASlimIteration() async throws {
+    @Test func withNoShapeGivenItAsksForAFullIteration() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("iterations/entity.all-fields", in: .module))
 
         let iteration = try await testClient(transport).iterations(id).get()
 
         expectRequest(
-            transport.requests.first, path: "/api/v4/acme/iterations/701", query: ["fields": "id,name,app_url,uri"])
+            transport.requests.first, path: "/api/v4/acme/iterations/701", query: ["fields": everyIterationField])
         #expect(iteration.appURL.absoluteString == "https://app.shortcut.com/acme/iteration/701")
     }
 

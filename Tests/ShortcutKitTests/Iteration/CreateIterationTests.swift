@@ -24,7 +24,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/iterations",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyIterationField],
             headers: ["Content-Type": "application/json"],
             json: #"{"end_date":"2026-11-15","name":"Sprint 12","start_date":"2026-11-02"}"#
         )

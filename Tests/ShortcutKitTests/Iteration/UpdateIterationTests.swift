@@ -22,7 +22,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/iterations/701",
-            query: ["fields": "id,name,app_url,uri"],
+            query: ["fields": everyIterationField],
             headers: ["Content-Type": "application/json"],
             json: #"{"name":"Renamed"}"#
         )
