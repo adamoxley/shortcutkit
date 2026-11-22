@@ -13,7 +13,7 @@ extension ShortcutClient {
 /// `client.epics(id)`, which names the epic once, as the path does.
 ///
 /// Every operation that returns an epic takes an ``Epic/Shape`` that says what comes back. With none, it is
-/// ``Epic/Slim``. Pass `.full` for ``Epic/Full``, or the type of a model of your own. The shape also decides which `fields` the
+/// ``Epic/Full``. Pass `.full` for ``Epic/Full``, or the type of a model of your own. The shape also decides which `fields` the
 /// request sends.
 public struct Epics: Sendable {
     let client: ShortcutClient
@@ -33,13 +33,13 @@ public struct Epics: Sendable {
 
     // MARK: - List
 
-    /// One page of epics, as ``Epic/Slim`` values. Options are as in ``list(_:limit:order:archived:)``.
+    /// One page of epics, as ``Epic/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
     public func list(
         limit: Int? = nil,
         order: Order<Epic.OrderField>? = nil,
         archived: Epic.ArchivedFilter? = nil
-    ) async throws -> Page<Epic.Slim> {
-        try await list(.slim, limit: limit, order: order, archived: archived)
+    ) async throws -> Page<Epic.Full> {
+        try await list(.full, limit: limit, order: order, archived: archived)
     }
 
     /// One page of epics, the first or a later one.
@@ -49,7 +49,7 @@ public struct Epics: Sendable {
     /// stands for the first page's limit, order and filter.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each epic, such as `.full`.
+    ///   - shape: What to return for each epic.
     ///   - limit: How many epics a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the epics are ordered. The API's default applies when `nil`.
@@ -75,9 +75,9 @@ public struct Epics: Sendable {
         try await list(FieldShape<Model, Epic.Field>(model), limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Epic/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Epic.Slim> {
-        try await list(after: cursor, .slim)
+    /// The page of ``Epic/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Epic.Full> {
+        try await list(after: cursor, .full)
     }
 
     /// The page of epics that follows one.
@@ -98,13 +98,13 @@ public struct Epics: Sendable {
         try await list(after: cursor, FieldShape<Model, Epic.Field>(model))
     }
 
-    /// Every epic, as ``Epic/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+    /// Every epic, as ``Epic/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Epic.OrderField>? = nil,
         archived: Epic.ArchivedFilter? = nil
-    ) -> PageSequence<Epic.Slim> {
-        all(.slim, limit: limit, order: order, archived: archived)
+    ) -> PageSequence<Epic.Full> {
+        all(.full, limit: limit, order: order, archived: archived)
     }
 
     /// Every epic, fetched a page at a time as the sequence is read.
@@ -115,7 +115,7 @@ public struct Epics: Sendable {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each epic, such as `.full`.
+    ///   - shape: What to return for each epic.
     ///   - limit: How many epics each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the epics are ordered. The API's default applies when `nil`.
@@ -185,16 +185,16 @@ extension Epics {
             Health(client: client, epic: id)
         }
 
-        /// The epic, as a ``Epic/Slim``.
+        /// The epic, as an ``Epic/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
-        public func get() async throws -> Epic.Slim {
-            try await get(.slim)
+        public func get() async throws -> Epic.Full {
+            try await get(.full)
         }
 
         /// The epic.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Epic.Shape<Model>) async throws -> Model where Model.ID == Epic.ID {
@@ -211,9 +211,9 @@ extension Epics {
             try await get(FieldShape<Model, Epic.Field>(model))
         }
 
-        /// Updates the epic and returns it as a ``Epic/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Epic.Update) async throws -> Epic.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the epic and returns it as an ``Epic/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Epic.Update) async throws -> Epic.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the epic and returns it as it is afterwards.
@@ -223,7 +223,7 @@ extension Epics {
         ///
         /// - Parameters:
         ///   - update: What to change. Every field you leave alone stays as it is.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
         public func update<Model>(
             with update: Epic.Update,

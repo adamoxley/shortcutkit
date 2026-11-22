@@ -2,12 +2,11 @@ import Foundation
 import ShortcutKit
 
 // The epic workflow belongs to the workspace, not to any one epic, so it is called on `client.epicWorkflow` and its
-// states on `client.epicWorkflow.states`. The workflow has no slim form in the API, so with no shape given it returns an
-// `Epic.Workflow.Full`. A state returns an `Epic.State.Slim` when no shape is given, an `Epic.State.Full` for `.full`,
-// or your own model when you pass its type.
+// states on `client.epicWorkflow.states`. The workflow returns an `Epic.Workflow.Full` and a state an `Epic.State.Full`, as
+// the API does, or your own model when you pass its type.
 
-/// Prints the states an epic can be in, in workflow order. With no shape given, a state is an `Epic.State.Slim`: an id,
-/// a name and a type, none of them optional.
+/// Prints the states an epic can be in, in workflow order. Each state is an `Epic.State.Full`, with its name, type and
+/// position.
 func listEpicStates(with client: ShortcutClient) async throws {
     let workflow = try await client.epicWorkflow.get()
     print("New epics start in: \(workflow.defaultEpicState.name)")
@@ -26,10 +25,10 @@ func listEpicStates(with client: ShortcutClient) async throws {
     }
 }
 
-/// `.full` returns an `Epic.State.Full`, which has the position, the description and the dates as well. Only `color` is
+/// Each is a `Epic.State.Full`, which has the position, the description and the dates as well. Only `color` is
 /// optional, because the API allows null there.
 func printStatePositions(with client: ShortcutClient) async throws {
-    for try await state in client.epicWorkflow.states.all(.full, order: .ascending(.position)) {
+    for try await state in client.epicWorkflow.states.all(order: .ascending(.position)) {
         print("\(state.position). \(state.name)  \(state.color ?? "no colour")")
     }
 }

@@ -60,13 +60,13 @@ import Testing
         )
     }
 
-    @Test func withNoShapeGivenAListAsksForASlimEpic() async throws {
+    @Test func withNoShapeGivenAListAsksForAFullEpic() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/list.first-page", in: .module))
 
         _ = try await testClient(transport).epics.list()
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/epics", query: ["fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests.first, path: "/api/v4/acme/epics", query: ["fields": everyEpicField])
     }
 
     @Test func withNoOptionsOnlyTheFieldsAreSent() async throws {

@@ -2,9 +2,9 @@ import Foundation
 import ShortcutKit
 
 /// Prints one line per epic, walking every page. A `for try await` loop is all it takes: there is no cursor to manage.
-/// `.full` returns an `Epic.Full`: every field, optional only where the API allows null.
+/// Each is a `Epic.Full`: every field, optional only where the API allows null.
 func listEpics(with client: ShortcutClient) async throws {
-    for try await epic in client.epics.all(.full, limit: 50, order: .descending(.updatedAt)) {
+    for try await epic in client.epics.all(limit: 50, order: .descending(.updatedAt)) {
         let owners = epic.owners.items.map(\.name).joined(separator: ", ")
 
         print(
@@ -13,8 +13,7 @@ func listEpics(with client: ShortcutClient) async throws {
     }
 }
 
-/// With no shape given, an epic is an `Epic.Slim`: an id, a name, and the epic's addresses on the web and in the
-/// API. None of them is optional.
+/// Each epic is an `Epic.Full`, with every field the API describes.
 func listEpicNames(with client: ShortcutClient) async throws {
     for try await epic in client.epics.all() {
         print(epic.name)

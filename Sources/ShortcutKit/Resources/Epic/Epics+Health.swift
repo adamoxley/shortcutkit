@@ -6,9 +6,8 @@ extension Epics.ByID {
     /// The collection operations (`list`, `all`, `create`) are called on `client.epics(id).health`. An operation on one update is
     /// called on `client.epics(id).health(healthID)`, which names the update once, as the path does.
     ///
-    /// Every operation takes an ``Epic/Health/Shape`` that says what comes back. With none, it is ``Epic/Health/Slim``.
-    /// Pass `.full` for ``Epic/Health/Full``, or the type of a model of your own. The shape also decides which
-    /// `fields` the request sends.
+    /// Every operation returns an ``Epic/Health/Full``, as the API does. Pass the type of a model of your own to ask for
+    /// fewer fields.
     public struct Health: Sendable {
         let client: ShortcutClient
         let epic: Epic.ID
@@ -28,13 +27,13 @@ extension Epics.ByID {
 
         // MARK: - List
 
-        /// One page of the epic's health updates, as ``Epic/Health/Slim`` values. Options are as in
+        /// One page of the epic's health updates, as ``Epic/Health/Full`` values. Options are as in
         /// ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Epic.Health.OrderField>? = nil
-        ) async throws -> Page<Epic.Health.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<Epic.Health.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of the epic's health updates, the first or a later one.
@@ -44,7 +43,7 @@ extension Epics.ByID {
         /// already stands for the first page's limit and order.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each update, such as `.full`.
+        ///   - shape: What to return for each update.
         ///   - limit: How many updates a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default applies when
         ///     `nil`.
@@ -68,9 +67,9 @@ extension Epics.ByID {
             try await list(FieldShape<Model, Epic.Health.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``Epic/Health/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Epic.Health.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Epic/Health/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Epic.Health.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of health updates that follows one.
@@ -97,12 +96,12 @@ extension Epics.ByID {
 
         // MARK: - All
 
-        /// Every health update of the epic, as ``Epic/Health/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every health update of the epic, as ``Epic/Health/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Epic.Health.OrderField>? = nil
-        ) -> PageSequence<Epic.Health.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<Epic.Health.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every health update of the epic, fetched a page at a time as the sequence is read.
@@ -111,7 +110,7 @@ extension Epics.ByID {
         /// cursor, so they are never sent again, apart from `fields`.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each update, such as `.full`.
+        ///   - shape: What to return for each update.
         ///   - limit: How many updates each page holds, from 1 to 100. A value outside that range makes the sequence
         ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
         ///   - order: How the updates are ordered. The API's default applies when `nil`.
@@ -140,16 +139,16 @@ extension Epics.ByID {
 
         // MARK: - Create
 
-        /// Posts a health update to the epic and returns it as a ``Epic/Health/Slim``. See ``create(_:_:)``.
-        public func create(_ create: Epic.Health.Create) async throws -> Epic.Health.Slim {
-            try await self.create(create, .slim)
+        /// Posts a health update to the epic and returns it as an ``Epic/Health/Full``. See ``create(_:_:)``.
+        public func create(_ create: Epic.Health.Create) async throws -> Epic.Health.Full {
+            try await self.create(create, .full)
         }
 
         /// Posts a health update to the epic.
         ///
         /// - Parameters:
         ///   - create: The status, and the text to go with it.
-        ///   - shape: What to return, such as `.full`.
+        ///   - shape: What to return.
         /// - Returns: The update that was made.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
         public func create<Model>(
@@ -200,16 +199,16 @@ extension Epics.ByID.Health {
         let epic: Epic.ID
         let id: Epic.Health.ID
 
-        /// The health update, as a ``Epic/Health/Slim``.
+        /// The health update, as an ``Epic/Health/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update.
-        public func get() async throws -> Epic.Health.Slim {
-            try await get(.slim)
+        public func get() async throws -> Epic.Health.Full {
+            try await get(.full)
         }
 
         /// The health update.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Epic.Health.Shape<Model>) async throws -> Model

@@ -28,7 +28,7 @@ public struct EpicWorkflow: Sendable {
 
     /// The workflow, with its default state and its states.
     ///
-    /// - Parameter shape: What to return, such as `.full`.
+    /// - Parameter shape: What to return.
     /// - Throws: ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
     public func get<Model>(_ shape: Epic.Workflow.Shape<Model>) async throws -> Model
     where Model.ID == Epic.Workflow.ID {
@@ -45,20 +45,20 @@ public struct EpicWorkflow: Sendable {
 extension EpicWorkflow {
     /// The operations on the epic workflow's states, from ``EpicWorkflow/states``.
     ///
-    /// Every operation takes an ``Epic/State/Shape`` that says what comes back. With none, it is ``Epic/State/Slim``.
-    /// Pass `.full` for ``Epic/State/Full``, or the type of a model of your own.
+    /// Every operation returns an ``Epic/State/Full``, as the API does. Pass the type of a model of your own to ask for
+    /// fewer fields.
     public struct States: Sendable {
         let client: ShortcutClient
 
         // MARK: - List
 
-        /// One page of the workflow's states, as ``Epic/State/Slim`` values. Options are as in
+        /// One page of the workflow's states, as ``Epic/State/Full`` values. Options are as in
         /// ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Epic.State.OrderField>? = nil
-        ) async throws -> Page<Epic.State.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<Epic.State.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of the workflow's states, the first or a later one.
@@ -68,7 +68,7 @@ extension EpicWorkflow {
         /// already stands for the first page's limit and order.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each state, such as `.full`.
+        ///   - shape: What to return for each state.
         ///   - limit: How many states a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default applies when
         ///     `nil`.
@@ -91,9 +91,9 @@ extension EpicWorkflow {
             try await list(FieldShape<Model, Epic.State.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``Epic/State/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Epic.State.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``Epic/State/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Epic.State.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of states that follows one.
@@ -120,12 +120,12 @@ extension EpicWorkflow {
 
         // MARK: - All
 
-        /// Every state, as ``Epic/State/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every state, as ``Epic/State/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Epic.State.OrderField>? = nil
-        ) -> PageSequence<Epic.State.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<Epic.State.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every state, fetched a page at a time as the sequence is read.
@@ -134,7 +134,7 @@ extension EpicWorkflow {
         /// cursor, so they are never sent again, apart from `fields`.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each state, such as `.full`.
+        ///   - shape: What to return for each state.
         ///   - limit: How many states each page holds, from 1 to 100. A value outside that range makes the sequence
         ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
         ///   - order: How the states are ordered. The API's default applies when `nil`.
