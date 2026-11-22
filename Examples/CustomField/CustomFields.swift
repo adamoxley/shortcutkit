@@ -2,17 +2,17 @@ import Foundation
 import ShortcutKit
 
 /// Walks every custom field with `for try await`, which fetches a page at a time as you read. Without a shape each one
-/// is a `CustomField.Slim`. The API has no create route for custom fields.
+/// is a `CustomField.Full`. The API has no create route for custom fields.
 func printEveryCustomField(with client: ShortcutClient) async throws {
     for try await field in client.customFields.all() {
         print("\(field.id)  \(field.name)")
     }
 }
 
-/// `.full` returns a `CustomField.Full`, which holds the values of an enum field in order. A field that has none has
+/// Each is a `CustomField.Full`, which holds the values of an enum field in order. A field that has none has
 /// `nil` values.
 func printACustomFieldWithItsValues(_ id: CustomField.ID, with client: ShortcutClient) async throws {
-    let field = try await client.customFields(id).get(.full)
+    let field = try await client.customFields(id).get()
 
     print("\(field.name) (\(field.fieldType), \(field.enabled ? "enabled" : "disabled"))")
 

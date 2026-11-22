@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct CustomFieldTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,description,canonical_name,enabled,field_type,fixed_position,"
         + "icon_set_identifier,position,story_types,values,created_at,updated_at,uri"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `CustomField`. `canonical_name`, `description`, `icon_set_identifier`, `position`, `story_types` and `values` are nullable.
     /// Observed: Fixtures/custom-fields/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("custom-fields/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.name) == ["Priority", "Severity"])
         #expect(page.nextCursor == "field-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/custom-fields", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/custom-fields", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -53,7 +52,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             query: [
-                "limit": "5", "order_by": "name", "order_dir": "asc", "fields": slimFields,
+                "limit": "5", "order_by": "name", "order_dir": "asc", "fields": fullFields,
             ]
         )
     }
@@ -68,7 +67,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/custom-fields",
-            query: ["cursor": "field-cursor-two", "fields": slimFields]
+            query: ["cursor": "field-cursor-two", "fields": fullFields]
         )
     }
 
@@ -87,8 +86,8 @@ import Testing
         }
 
         #expect(names == ["Priority", "Severity"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "field-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "field-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -158,7 +157,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000c01/stories",
-            query: ["limit": "5", "filter": "include_archived", "fields": "id,name,app_url,uri"]
+            query: ["limit": "5", "filter": "include_archived", "fields": everyStoryField]
         )
     }
 

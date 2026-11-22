@@ -7,18 +7,18 @@ extension CustomField {
     /// let fields = try await client.customFields.list()
     /// ```
     ///
-    /// Every operation takes a ``CustomField/Shape`` that says what comes back. With none, it is ``CustomField/Slim``. Pass `.full`
-    /// for ``CustomField/Full``, or the type of a model of your own.
+    /// Every operation returns a ``CustomField/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of custom fields, as ``CustomField/Slim`` values. Options are as in ``list(_:limit:order:)``.
+        /// One page of custom fields, as ``CustomField/Full`` values. Options are as in ``list(_:limit:order:)``.
         public func list(
             limit: Int? = nil,
             order: Order<CustomField.OrderField>? = nil
-        ) async throws -> Page<CustomField.Slim> {
-            try await list(.slim, limit: limit, order: order)
+        ) async throws -> Page<CustomField.Full> {
+            try await list(.full, limit: limit, order: order)
         }
 
         /// One page of custom fields, the first or a later one.
@@ -27,7 +27,7 @@ extension CustomField {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each custom field, such as `.full`.
+        ///   - shape: What to return for each custom field.
         ///   - limit: How many custom fields a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the custom fields are ordered. The API's default applies when `nil`.
@@ -49,9 +49,9 @@ extension CustomField {
             try await list(FieldShape<Model, CustomField.Field>(model), limit: limit, order: order)
         }
 
-        /// The page of ``CustomField/Slim`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<CustomField.Slim> {
-            try await list(after: cursor, .slim)
+        /// The page of ``CustomField/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<CustomField.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of custom fields that follows one.
@@ -76,12 +76,12 @@ extension CustomField {
             try await list(after: cursor, FieldShape<Model, CustomField.Field>(model))
         }
 
-        /// Every custom field, as ``CustomField/Slim`` values. Options are as in ``all(_:limit:order:)``.
+        /// Every custom field, as ``CustomField/Full`` values. Options are as in ``all(_:limit:order:)``.
         public func all(
             limit: Int? = nil,
             order: Order<CustomField.OrderField>? = nil
-        ) -> PageSequence<CustomField.Slim> {
-            all(.slim, limit: limit, order: order)
+        ) -> PageSequence<CustomField.Full> {
+            all(.full, limit: limit, order: order)
         }
 
         /// Every custom field, fetched a page at a time as the sequence is read.

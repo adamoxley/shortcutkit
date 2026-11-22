@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct CustomFieldWriteTests {
-    private let slimFields = "id,name,uri"
     private let fullFields =
         "id,name,description,canonical_name,enabled,field_type,fixed_position,"
         + "icon_set_identifier,position,story_types,values,created_at,updated_at,uri"
@@ -28,7 +27,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000c01",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"enabled":false,"name":"Urgency"}"#
         )

@@ -16,6 +16,5 @@ What an operation returns depends on the shape you pass:
 
 | You pass | You get |
 |---|---|
-| nothing, or `.slim` | `CustomField.Slim`: id, name and URI |
-| `.full` | `CustomField.Full`: every field, optional only where the API allows null |
+| nothing, or `.full` | `CustomField.Full`: every field, optional only where the API allows null |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

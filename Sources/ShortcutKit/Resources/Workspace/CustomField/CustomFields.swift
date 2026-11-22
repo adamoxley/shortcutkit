@@ -14,7 +14,7 @@ extension ShortcutClient {
 /// `client.customFields(id).stories`.
 ///
 /// Every operation that returns a custom field takes a ``CustomField/Shape`` that says what comes back. With none, it is
-/// ``CustomField/Slim``. Pass `.full` for ``CustomField/Full``, or the type of a model of your own.
+/// ``CustomField/Full``. Pass `.full` for ``CustomField/Full``, or the type of a model of your own.
 public struct CustomFields: Sendable {
     let client: ShortcutClient
 
@@ -35,11 +35,11 @@ public struct CustomFields: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's custom fields, as ``CustomField/Slim`` values. See ``CustomField/Listing``.
+    /// One page of the workspace's custom fields, as ``CustomField/Full`` values. See ``CustomField/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<CustomField.OrderField>? = nil
-    ) async throws -> Page<CustomField.Slim> {
+    ) async throws -> Page<CustomField.Full> {
         try await listing.list(limit: limit, order: order)
     }
 
@@ -61,8 +61,8 @@ public struct CustomFields: Sendable {
         try await listing.list(model, limit: limit, order: order)
     }
 
-    /// The page of ``CustomField/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<CustomField.Slim> {
+    /// The page of ``CustomField/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<CustomField.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -84,11 +84,11 @@ public struct CustomFields: Sendable {
 
     // MARK: - All
 
-    /// Every custom field in the workspace, as ``CustomField/Slim`` values. See ``CustomField/Listing/all(_:limit:order:)``.
+    /// Every custom field in the workspace, as ``CustomField/Full`` values. See ``CustomField/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<CustomField.OrderField>? = nil
-    ) -> PageSequence<CustomField.Slim> {
+    ) -> PageSequence<CustomField.Full> {
         listing.all(limit: limit, order: order)
     }
 
@@ -117,16 +117,16 @@ extension CustomFields {
         let client: ShortcutClient
         let id: CustomField.ID
 
-        /// The custom field, as a ``CustomField/Slim``.
+        /// The custom field, as a ``CustomField/Full``.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such custom field.
-        public func get() async throws -> CustomField.Slim {
-            try await get(.slim)
+        public func get() async throws -> CustomField.Full {
+            try await get(.full)
         }
 
         /// The custom field.
         ///
-        /// - Parameter shape: What to return, such as `.full`.
+        /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such custom field, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: CustomField.Shape<Model>) async throws -> Model
@@ -140,9 +140,9 @@ extension CustomFields {
             try await get(FieldShape<Model, CustomField.Field>(model))
         }
 
-        /// Updates the custom field and returns it as a ``CustomField/Slim`` afterwards. See ``update(with:_:)``.
-        public func update(with update: CustomField.Update) async throws -> CustomField.Slim {
-            try await self.update(with: update, .slim)
+        /// Updates the custom field and returns it as a ``CustomField/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: CustomField.Update) async throws -> CustomField.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the custom field and returns it as it is afterwards.
