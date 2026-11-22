@@ -47,8 +47,8 @@ custom_rules:
   tests_import_only_what_they_need:
     name: "Imports in Tests"
     included: ".*/Tests/ShortcutKitTests/.*\\.swift$"
-    regex: "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|internal|package|private|fileprivate)\\s+)?import\\s+(?:(?:struct|class|enum|protocol|typealias|func|var|let)\\s+)?(?!(?:Foundation|HTTPTypes|HTTPTypesFoundation|ShortcutKit|Testing|Synchronization)\\b)\\w+"
-    message: "Tests import only Foundation, HTTPTypes, HTTPTypesFoundation, ShortcutKit, Testing and Synchronization."
+    regex: "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|internal|package|private|fileprivate)\\s+)?import\\s+(?:(?:struct|class|enum|protocol|typealias|func|var|let)\\s+)?(?!(?:Foundation|HTTPTypes|HTTPTypesFoundation|ShortcutKit|ShortcutKitTesting|Testing|Synchronization)\\b)\\w+"
+    message: "Tests import only Foundation, HTTPTypes, HTTPTypesFoundation, ShortcutKit, ShortcutKitTesting, Testing and Synchronization."
     severity: error
 
   sources_stay_ui_free:

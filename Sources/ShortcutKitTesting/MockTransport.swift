@@ -1,13 +1,12 @@
 import Foundation
 import ShortcutKit
 import Synchronization
-import Testing
 
-/// A transport for tests that answers from a script, so code built on the SDK runs without a network.
+/// A transport that answers from a script, so code built on ShortcutKit runs in tests without a network.
 ///
-/// Script what each request should get with `script(_:reply:times:)`, build a client with it as the transport, and
-/// read back what was sent with `requests`. A request nothing in the script matches fails the test loudly, instead
-/// of getting some default.
+/// Script what each request should get with ``script(_:reply:times:)``, build a client with the transport, and read
+/// back what was sent with ``requests``. A request nothing in the script matches throws ``UnscriptedRequest``, so the
+/// code under test fails instead of getting some default answer.
 ///
 /// ```swift
 /// let transport = MockTransport()
@@ -18,9 +17,9 @@ import Testing
 ///     configuration: Configuration(transport: transport)
 /// )
 /// ```
-final class MockTransport: HTTPTransport, Sendable {
+public final class MockTransport: HTTPTransport, Sendable {
     /// Which requests a scripted reply is for. A request must satisfy every part that is set.
-    struct Matcher: Sendable {
+    public struct Matcher: Sendable {
         let method: String?
         let path: String?
         let predicate: (@Sendable (URLRequest) -> Bool)?
@@ -29,7 +28,7 @@ final class MockTransport: HTTPTransport, Sendable {
         ///   - method: The HTTP method, such as `GET`. `nil` matches any.
         ///   - path: The full URL path, such as `/api/v4/acme/epics`. `nil` matches any.
         ///   - predicate: Any further condition, for example on the query. `nil` adds none.
-        init(
+        public init(
             method: String? = nil,
             path: String? = nil,
             where predicate: (@Sendable (URLRequest) -> Bool)? = nil
@@ -53,7 +52,7 @@ final class MockTransport: HTTPTransport, Sendable {
     }
 
     /// What a matching request gets back.
-    enum Reply: Sendable {
+    public enum Reply: Sendable {
         /// A response with this status, headers and body.
         case response(status: Int, headers: [String: String], body: Data)
 
@@ -61,19 +60,19 @@ final class MockTransport: HTTPTransport, Sendable {
         case failure(any Error)
 
         /// A response whose body is `json`.
-        static func json(_ json: String, status: Int = 200, headers: [String: String] = [:]) -> Reply {
+        public static func json(_ json: String, status: Int = 200, headers: [String: String] = [:]) -> Reply {
             .response(status: status, headers: headers, body: Data(json.utf8))
         }
 
         /// A response with no body, such as a `204`.
-        static func empty(status: Int = 204, headers: [String: String] = [:]) -> Reply {
+        public static func empty(status: Int = 204, headers: [String: String] = [:]) -> Reply {
             .response(status: status, headers: headers, body: Data())
         }
     }
 
-    /// Thrown, after failing the test, for a request nothing in the script matches.
-    struct UnscriptedRequest: Error, CustomStringConvertible {
-        let description: String
+    /// Thrown for a request nothing in the script matches.
+    public struct UnscriptedRequest: Error, CustomStringConvertible {
+        public let description: String
     }
 
     private struct Entry {
@@ -90,9 +89,10 @@ final class MockTransport: HTTPTransport, Sendable {
     private let state = Mutex(State())
     private let report: @Sendable (String) -> Void
 
-    /// - Parameter report: Told of each request nothing in the script matches. By default it fails the running test.
-    init(report: @escaping @Sendable (String) -> Void = { Issue.record(Comment(rawValue: $0)) }) {
-        self.report = report
+    /// - Parameter onUnscriptedRequest: Told, with a description, of each request nothing in the script matches, before
+    ///   ``UnscriptedRequest`` is thrown. Use it to fail a test when the code under test swallows the error.
+    public init(onUnscriptedRequest: @escaping @Sendable (String) -> Void = { _ in }) {
+        report = onUnscriptedRequest
     }
 
     /// Adds a scripted reply. The first entry that matches a request and has uses left answers it.
@@ -101,16 +101,16 @@ final class MockTransport: HTTPTransport, Sendable {
     ///   - matcher: Which requests the reply is for.
     ///   - reply: What they get back.
     ///   - times: How many requests it answers, or `nil` for any number.
-    func script(_ matcher: Matcher, reply: Reply, times: Int? = nil) {
+    public func script(_ matcher: Matcher, reply: Reply, times: Int? = nil) {
         state.withLock { $0.entries.append(Entry(matcher: matcher, reply: reply, remaining: times)) }
     }
 
-    /// Every request received, in the order it arrived.
-    var requests: [URLRequest] {
+    /// Every request received, in the order it arrived, including any that nothing in the script matched.
+    public var requests: [URLRequest] {
         state.withLock { $0.requests }
     }
 
-    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+    public func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         let reply = state.withLock { state -> Reply? in
             state.requests.append(request)
 
@@ -143,7 +143,7 @@ final class MockTransport: HTTPTransport, Sendable {
                 let url = request.url,
                 let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: headers)
             else {
-                throw HTTPClientError.invalidURL
+                throw URLError(.badURL)
             }
 
             return (body, response)

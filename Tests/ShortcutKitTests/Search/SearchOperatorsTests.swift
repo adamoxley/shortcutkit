@@ -1,5 +1,6 @@
 import Foundation
 import ShortcutKit
+import ShortcutKitTesting
 import Testing
 
 /// Shortcut's search operators, from https://www.shortcut.com/help/fields-and-features/search-operators and the

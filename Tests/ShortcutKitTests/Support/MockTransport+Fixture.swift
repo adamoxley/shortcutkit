@@ -1,4 +1,5 @@
 import Foundation
+import ShortcutKitTesting
 
 extension MockTransport.Reply {
     /// A response whose body is the fixture called `name`.

@@ -1,5 +1,6 @@
 import Foundation
 import ShortcutKit
+import ShortcutKitTesting
 import Synchronization
 import Testing
 
@@ -33,7 +34,7 @@ import Testing
 
     @Test func anUnscriptedRequestIsReportedAndStillRecorded() async throws {
         let reported = Mutex<[String]>([])
-        let transport = MockTransport(report: { message in reported.withLock { $0.append(message) } })
+        let transport = MockTransport(onUnscriptedRequest: { message in reported.withLock { $0.append(message) } })
         let client = makeClient(transport)
 
         _ = try? await client.perform(GetResourceRequest())
@@ -44,7 +45,7 @@ import Testing
 
     @Test func anUnscriptedRequestIsThrownToo() async throws {
         let reported = Mutex<[String]>([])
-        let transport = MockTransport(report: { message in reported.withLock { $0.append(message) } })
+        let transport = MockTransport(onUnscriptedRequest: { message in reported.withLock { $0.append(message) } })
 
         await #expect(throws: MockTransport.UnscriptedRequest.self) {
             _ = try await transport.data(for: URLRequest(url: URL(string: "https://example.test/path?a=1")!))

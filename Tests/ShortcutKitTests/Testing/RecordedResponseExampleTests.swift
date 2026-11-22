@@ -1,5 +1,6 @@
 import Foundation
 import ShortcutKit
+import ShortcutKitTesting
 import Testing
 
 /// A worked example of the recorded-response convention, using a test-only operation, so the pattern in
