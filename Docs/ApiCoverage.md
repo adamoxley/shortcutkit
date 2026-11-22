@@ -1,0 +1,93 @@
+# API coverage and live verification
+
+A working board for what the SDK covers of the Shortcut REST API v4, what has been checked against a real workspace, and what can't be checked on the free sandbox workspace. Update it with every change that adds a route or finds a difference.
+
+**How to read it.** The spec is `shortcut-api-v4-openapi.json`. "Built" counts routes the SDK has. "Live" means run against a real workspace, not the spec-derived test fixtures. The counts of built routes come from a route audit that matches paths, so a route that differs only by method may be miscounted.
+
+Legend: ✅ done · ⚠️ done with a known difference · ⏳ not done yet · 🚫 can't be done on the sandbox workspace · ➖ not applicable
+
+## The sandbox workspace
+
+A free-plan workspace, `sdk-house`, with two members, one team and one workflow. Everything seeded lives under the objective *SDK Sandbox* (id 26) and is named `SDK Sandbox …`. Nothing outside it is changed. Requests are paced at under 80 a minute, against a limit of 200.
+
+| Seeded | Count | Variety |
+|---|---|---|
+| Epics | 35 | start and deadline, deadline only, start only, none, overdue, future, overrides, archived, to do / in progress / done, no / empty / plain / markdown / unicode / very long description, a 256-character name, one and two owners, followers, a team |
+| Stories | 108 + 18 subtasks | every type and workflow state, estimates, deadlines, 0 to 2 owners, labels, iterations, custom field values, external links, checklists (none, all done, mixed), archived |
+| Story links | 15 | blocks, duplicates, relates to |
+| Story comments | 79 + 18 replies, 5 deleted | markdown, unicode, long text, a second author, mentions |
+| Reactions | 60 | one to three per comment |
+| Epic comments | 30 + 8 replies, 3 deleted | as above |
+| Epic health | 14 | on track, at risk, off track, with and without text |
+| Labels | 12 | colors, description, external id, none |
+| Iterations | 5 | past, current, future, with a team |
+| Collections / docs | 3 / 10 | nested collection, doc in none / one / two collections, html and markdown |
+
+## Coverage by resource
+
+Built is the audit's count of spec routes the SDK has. Live reads are the SDK's own get and list calls run against the sandbox. Live writes are the SDK's create, update and delete run against it. The seeding itself used direct API calls, so it shows the API accepts the spec's bodies, not that the SDK sends them correctly.
+
+| Resource | Built / spec | Missing in the SDK | Live reads | Live writes (SDK) | Blocked on the sandbox |
+|---|---|---|---|---|---|
+| Epics | 16 / 32 | bulk create ⏳(PR #68), bulk update and delete, bulk comments (3), mentioned members and teams (4), followers, owners, objectives, stats | ✅ get, list, stories, comments, health, labels, teams | ⏳ | — |
+| Stories | 26 / 50 | bulk (3 routes × 3 collections), mentioned lists (6), followers, owners, custom-field-values, external-links, iterations, sub-task-stories, delete a reaction | ✅ get, list, comments, checklist, history, links, labels | ⏳ | — |
+| Objectives | 6 / 17 | bulk, owners, epics, key-results, healths (3) | ✅ get, list, teams, categories | ⏳ | 🚫 key results and strategic objectives (paid plan) |
+| Iterations | 5 / 17 | bulk, mentioned (2), followers, labels, stories, associated-teams, current | ✅ get, list, teams | ⏳ | — |
+| Labels | 5 / 10 | bulk, the epics and stories of a label | ✅ get, list | ⏳ | — |
+| Categories | 6 / 9 | bulk | ✅ list (empty) | ⏳ | — |
+| Custom fields | 5 / 7 | bulk update and delete | ⚠️ list and get fail until PR #69 | ⏳ | 🚫 advanced custom field types (paid plan) |
+| Members | 3 / 6 | bulk update, the member's stories, update a member | ✅ get, list, teams | ⏳ | — |
+| Teams | 7 / 9 | bulk create and update | ✅ get, list, members, stories, workflows | ⏳ | 🚫 more than one team (free plan) |
+| Workflows and states | 9 / 9 | — | ✅ get, list, states, state stories. ⚠️ workflow stories answers 500 | ⏳ | 🚫 more than one workflow (free plan) |
+| Projects | 6 / 7 | — | ✅ list (empty) | ⏳ | — |
+| Story links | 5 / 8 | bulk | ⚠️ get fails until PR #70 | ⏳ | — |
+| Linked files | 6 / 11 | bulk, mentioned (2) | ✅ list (empty) | ⏳ | needs files or links to exist first |
+| Files | 4 / 8 | upload, bulk delete, mentioned (2) | ✅ list (empty) | ⏳ | upload isn't built, and the SDK has no upload yet |
+| Collections | 5 / 5 | — | ✅ get, list | ⏳ | — |
+| Docs | 9 / 10 | bulk create | ✅ get (markdown and html), list, collections, followers | ⏳ | — |
+| Epic workflow | 2 / 2 | — | ✅ | ➖ | — |
+| Repositories, branches, commits, pull requests | 15 / 15 | — | ✅ list (all empty) | ➖ | 🚫 needs a linked GitHub repository. Use the paid workspace, with the `shortcutsdk` repo linked |
+| Key results | 0 / 3 | all | ➖ | ➖ | 🚫 paid plan |
+| Entity templates | 0 / 8 | all | ➖ | ➖ | — |
+| Search (global) | 0 / 1 | all | ➖ | ➖ | — |
+| Admin tokens | 0 / 2 | all | ➖ | ➖ | testable with the admin token once built |
+| Agent sessions | 0 / 9 | ignored on purpose | ➖ | ➖ | ➖ |
+
+## Live findings
+
+What the live API did that the spec, or the SDK, didn't expect.
+
+| # | Route | Spec says | Live API does | SDK status |
+|---|---|---|---|---|
+| 1 | `GET /custom-fields`, `/custom-fields/{id}` | a value has a `field` | a value inside its own field has no `field` and no `color_key` | ⚠️ fails to decode. Fixed in PR #69 |
+| 2 | `GET /story-links/{id}` | no `fields` parameter | 400 `{"errors":{"fields":"disallowed-key"}}` to any `fields` | ⚠️ SDK sent one. Fixed in PR #70 |
+| 3 | `POST /epics/bulk` with one invalid item | nothing | 400 (not 422), nothing created, body names the item (`errors.epics[1].name`) | ⏳ maps to `.validation` with `fields: nil`. Parsing the body is a follow-up |
+| 4 | `POST /epics/bulk` | a paged answer, 10 by default | 10 on the first page, `next_page_url` is `GET /epics?cursor=…` and returns the rest | ✅ SDK sends `limit` equal to the count |
+| 5 | `POST /stories` with a subtask as parent | nothing | 422 "it is a Sub-Task" | ➖ document |
+| 6 | `POST /epics/{id}/comments/{cid}/comments` | a route | 404 | ✅ the SDK replies with `POST /epics/{id}/comments` and `parent_comment_id`, which works |
+| 7 | `POST /iterations` | date-time | plain dates only, 422 to a timestamp | ✅ the SDK sends plain dates |
+| 8 | objective `app_url` | `/objective/…` | `/milestone/…` | ➖ |
+| 9 | `GET /workflows/{id}/stories` | a page of stories | 500 | ⏳ retry. May be a server error, so retest on the paid workspace |
+| 10 | `GET /custom-fields/{id}/stories` | a page of stories | 504 after 60 seconds, even with `limit=2` | ⏳ same |
+| 11 | `GET /pull-requests` | a page | one 500, then fine | ➖ transient |
+| 12 | every entity | no `entity_type` | `entity_type` on every entity and embedded entity | ✅ ignored on purpose |
+| 13 | every full entity | no required properties listed | every property present, except finding 1 | ➖ the SDK's rule that a property is required unless nullable held everywhere else |
+| 14 | `WorkflowState.Slim` | no `type` | no `type` | ➖ a consumer has to read the full state for its kind |
+
+## Not testable on the sandbox
+
+Check these on the paid workspace.
+
+- Linked repositories, branches, commits and pull requests. Link the `shortcutsdk` repo to the workspace, then open a branch and a pull request against a story.
+- Key results and strategic objectives.
+- More than one team or workflow, and the routes that list a team's or workflow's other resources with more than one result.
+- Advanced custom field types.
+- Behaviour at the real workspace's size: paging over thousands of items, and the two slow story routes in findings 9 and 10.
+
+## Open PRs
+
+| PR | What |
+|---|---|
+| #68 | epic bulk create |
+| #69 | read custom field values without a field |
+| #70 | don't send fields when getting a story link |
