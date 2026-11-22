@@ -4,7 +4,6 @@ import Testing
 
 @Suite struct EpicCommentTests {
     private let epic = Epic.ID(101)
-    private let slimFields = "id,text,deleted,author,created_at,updated_at,parent_comment"
     private let fullFields =
         "id,text,deleted,author,created_at,updated_at,parent_comment,comments,epic,app_url,uri,external_id,"
         + "mentioned_members,mentioned_teams"
@@ -18,7 +17,7 @@ import Testing
     /// Observed: Fixtures/epics/comments.list.json, written from the spec shape and not recorded. Its second comment is
     /// deleted, which is how the spec's null `id` and `text` arrive.
     /// Discrepancy: not yet checked against a live response.
-    @Test func withNoShapeGivenTheListIsSlimAndACommentCanBeDeleted() async throws {
+    @Test func withNoShapeGivenTheListIsFullAndACommentCanBeDeleted() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comments.list", in: .module))
 
@@ -34,7 +33,7 @@ import Testing
         #expect(page.items[1].deleted)
         #expect(page.items[1].id == nil)
         #expect(page.items[1].text == nil)
-        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": slimFields])
+        expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndAsksForAllOfThem() async throws {
@@ -72,7 +71,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "created_at", "order_dir": "desc", "ids": "7001,7003",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -88,7 +87,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: path,
-            query: ["cursor": "comment-cursor-two", "fields": slimFields]
+            query: ["cursor": "comment-cursor-two", "fields": fullFields]
         )
     }
 
@@ -108,8 +107,8 @@ import Testing
 
         #expect(count == 2)
         #expect(transport.requests.count == 2)
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "comment-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "comment-cursor-two", "fields": fullFields])
     }
 
     @Test(arguments: [0, 101])
@@ -156,7 +155,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "\(path)/7001/comments",
-            query: ["limit": "1", "fields": slimFields]
+            query: ["limit": "1", "fields": fullFields]
         )
     }
 
@@ -170,7 +169,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "\(path)/7001/comments",
-            query: ["cursor": "reply-cursor-two", "fields": slimFields]
+            query: ["cursor": "reply-cursor-two", "fields": fullFields]
         )
     }
 
@@ -217,7 +216,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: path,
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"text":"Ready for review."}"#
         )
@@ -290,7 +289,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "\(path)/7001",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: #"{"text":"Edited."}"#
         )
