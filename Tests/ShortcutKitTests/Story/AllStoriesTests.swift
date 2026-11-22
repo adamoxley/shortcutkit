@@ -16,10 +16,10 @@ import Testing
 
         #expect(ids == [5001, 5002, 5003])
         #expect(transport.requests.count == 2)
-        expectRequest(transport.requests[0], path: "/api/v4/acme/stories", query: ["fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[0], path: "/api/v4/acme/stories", query: ["fields": everyStoryField])
         expectRequest(
             transport.requests[1], path: "/api/v4/acme/stories",
-            query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+            query: ["cursor": "cursor-two", "fields": everyStoryField])
     }
 
     @Test func theOptionsGoOnTheFirstRequestOnlyAndTheLaterPagesCarryOnlyACursor() async throws {
@@ -33,10 +33,10 @@ import Testing
             transport.requests[0],
             query: [
                 "limit": "2", "order_by": "created_at", "order_dir": "desc", "filter": "include_archived",
-                "ids": "5001", "fields": "id,name,app_url,uri",
+                "ids": "5001", "fields": everyStoryField,
             ]
         )
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyStoryField])
     }
 
     @Test func stoppingEarlyFetchesNoMorePagesThanWereNeeded() async throws {

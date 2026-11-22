@@ -1,14 +1,14 @@
 import Foundation
 
 extension Stories {
-    /// One page of stories, as ``Story/Slim`` values. Options are as in ``list(_:limit:order:archived:ids:)``.
+    /// One page of stories, as ``Story/Full`` values. Options are as in ``list(_:limit:order:archived:ids:)``.
     public func list(
         limit: Int? = nil,
         order: Order<Story.OrderField>? = nil,
         archived: Story.ArchivedFilter? = nil,
         ids: [Story.ID]? = nil
-    ) async throws -> Page<Story.Slim> {
-        try await list(.slim, limit: limit, order: order, archived: archived, ids: ids)
+    ) async throws -> Page<Story.Full> {
+        try await list(.full, limit: limit, order: order, archived: archived, ids: ids)
     }
 
     /// One page of stories, the first or a later one.
@@ -18,7 +18,7 @@ extension Stories {
     /// stands for the first page's limit, order, filter and ids.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each story, such as `.full`.
+    ///   - shape: What to return for each story.
     ///   - limit: How many stories a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the stories are ordered. The API's default applies when `nil`.
@@ -49,9 +49,9 @@ extension Stories {
             FieldShape<Model, Story.Field>(model), limit: limit, order: order, archived: archived, ids: ids)
     }
 
-    /// The page of ``Story/Slim`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Story.Slim> {
-        try await list(after: cursor, .slim)
+    /// The page of ``Story/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Story.Full> {
+        try await list(after: cursor, .full)
     }
 
     /// The page of stories that follows one.
@@ -72,14 +72,14 @@ extension Stories {
         try await list(after: cursor, FieldShape<Model, Story.Field>(model))
     }
 
-    /// Every story, as ``Story/Slim`` values. Options are as in ``all(_:limit:order:archived:ids:)``.
+    /// Every story, as ``Story/Full`` values. Options are as in ``all(_:limit:order:archived:ids:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Story.OrderField>? = nil,
         archived: Story.ArchivedFilter? = nil,
         ids: [Story.ID]? = nil
-    ) -> PageSequence<Story.Slim> {
-        all(.slim, limit: limit, order: order, archived: archived, ids: ids)
+    ) -> PageSequence<Story.Full> {
+        all(.full, limit: limit, order: order, archived: archived, ids: ids)
     }
 
     /// Every story, fetched a page at a time as the sequence is read.
@@ -90,7 +90,7 @@ extension Stories {
     /// produced is the complete list.
     ///
     /// - Parameters:
-    ///   - shape: What to return for each story, such as `.full`.
+    ///   - shape: What to return for each story.
     ///   - limit: How many stories each page holds, from 1 to 100. A value outside that range makes the sequence throw
     ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the stories are ordered. The API's default applies when `nil`.

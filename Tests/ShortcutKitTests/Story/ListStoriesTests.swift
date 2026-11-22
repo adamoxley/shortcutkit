@@ -57,16 +57,16 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["order_by": name, "order_dir": "asc", "fields": "id,name,app_url,uri"])
+            query: ["order_by": name, "order_dir": "asc", "fields": everyStoryField])
     }
 
-    @Test func withNoShapeGivenAListAsksForASlimStory() async throws {
+    @Test func withNoShapeGivenAListAsksForAFullStory() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/list.first-page", in: .module))
 
         let page = try await testClient(transport).stories.list()
 
-        expectRequest(transport.requests.first, path: "/api/v4/acme/stories", query: ["fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests.first, path: "/api/v4/acme/stories", query: ["fields": everyStoryField])
         #expect(page.items.first?.appURL.absoluteString == "https://app.shortcut.com/acme/story/5001")
     }
 

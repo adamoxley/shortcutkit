@@ -18,7 +18,7 @@ import Testing
             transport.requests.first,
             method: "GET",
             path: "/api/v4/acme/stories/search",
-            query: ["query": "owner:adam is:started", "limit": "25", "fields": "id,name,app_url,uri"]
+            query: ["query": "owner:adam is:started", "limit": "25", "fields": everyStoryField]
         )
         #expect(page.items.map(\.id.rawValue) == [6001])
         #expect(page.nextCursor == "cursor-two")
@@ -33,7 +33,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/stories/search",
-            query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"]
+            query: ["cursor": "cursor-two", "fields": everyStoryField]
         )
         #expect(page.items.map(\.id.rawValue) == [6002])
     }
@@ -59,9 +59,9 @@ import Testing
         #expect(transport.requests.count == 3)
         expectRequest(
             transport.requests[0],
-            query: ["query": "label:launch", "limit": "1", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": "id,name,app_url,uri"])
-        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": "id,name,app_url,uri"])
+            query: ["query": "label:launch", "limit": "1", "fields": everyStoryField])
+        expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyStoryField])
+        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": everyStoryField])
     }
 
     @Test func aModelOfYourOwnSelectsItsFields() async throws {
@@ -82,7 +82,7 @@ import Testing
         _ = try await testClient(transport).stories.search(filters)
 
         expectRequest(
-            transport.requests.first, query: ["query": "owner:adam is:done", "fields": "id,name,app_url,uri"])
+            transport.requests.first, query: ["query": "owner:adam is:done", "fields": everyStoryField])
     }
 
     @Test func aFilterCanBeNegatedAndNegatingItAgainGivesTheOriginalBack() async throws {
@@ -94,7 +94,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["query": "-is:started owner:adam -has:comment", "fields": "id,name,app_url,uri"])
+            query: ["query": "-is:started owner:adam -has:comment", "fields": everyStoryField])
     }
 
     @Test func freeTextIsSentAsAQuotedPhraseSoItCannotAddAnOperator() async throws {
@@ -105,7 +105,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["query": "\"welcome owner:bob\"", "fields": "id,name,app_url,uri"])
+            query: ["query": "\"welcome owner:bob\"", "fields": everyStoryField])
     }
 
     @Test(arguments: [("", "free text must not be empty"), ("say \"hi\"", "must not contain a double quote")])
@@ -130,7 +130,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["query": "owner:adam label:\"in review\"", "fields": "id,name,app_url,uri"])
+            query: ["query": "owner:adam label:\"in review\"", "fields": everyStoryField])
     }
 
     @Test func theFilterListsTheOperatorsItAccepts() {
@@ -230,7 +230,7 @@ import Testing
 
         _ = try await testClient(transport).stories.search(filter)
 
-        expectRequest(transport.requests.first, query: ["query": `operator`, "fields": "id,name,app_url,uri"])
+        expectRequest(transport.requests.first, query: ["query": `operator`, "fields": everyStoryField])
     }
 
     /// The shortcut app finds a member's stories with `owner:<mention> is:started`, `is:unstarted` and

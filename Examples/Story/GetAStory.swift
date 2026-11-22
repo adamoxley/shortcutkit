@@ -5,7 +5,7 @@ import ShortcutKit
 /// type, so a `Story.ID` can't be passed where an `Epic.ID` is expected.
 func showStory(_ number: Int, with client: ShortcutClient) async throws {
     do {
-        let story = try await client.stories(Story.ID(number)).get(.full)  // Story.Full: every field
+        let story = try await client.stories(Story.ID(number)).get()  // Story.Full: every field
 
         let estimate = story.estimate.map(String.init) ?? "none"
         let owners = story.owners.items.map(\.name).joined(separator: ", ")
@@ -24,8 +24,7 @@ func showStory(_ number: Int, with client: ShortcutClient) async throws {
     }
 }
 
-/// With no shape, a story comes back as a `Story.Slim`: its id, name, and the addresses of its page and of the story in
-/// the API. It asks the API for those four fields only.
+/// A story comes back as a `Story.Full`, with every field the API describes.
 func showStoryName(_ id: Story.ID, with client: ShortcutClient) async throws {
     let story = try await client.stories(id).get()
 
@@ -34,7 +33,7 @@ func showStoryName(_ id: Story.ID, with client: ShortcutClient) async throws {
 
 /// A story's lists, such as its checklist, hold the first few items and a total. Read `total` for the count.
 func showChecklistProgress(_ id: Story.ID, with client: ShortcutClient) async throws {
-    let story = try await client.stories(id).get(.full)
+    let story = try await client.stories(id).get()
     let shown = story.checklistItems.items.count
 
     print("\(shown) of \(story.checklistItems.total) checklist items: \(story.checklistItems.items.map(\.description))")
