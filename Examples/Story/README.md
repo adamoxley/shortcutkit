@@ -12,6 +12,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `UpdateAStory.swift` | Changing, clearing, moving and adding to fields in one typed update |
 | `DeleteAStory.swift` | Deleting an archived story, and forcing the deletion of one that isn't |
 | `StoryComments.swift` | Posting a comment or a reply, walking and paging comments and replies, getting, editing and deleting one |
+| `StoryChecklistItems.swift` | Adding, walking, paging, ticking off, moving and deleting a story's checklist items |
 | `CommentReactions.swift` | Reacting to a comment, listing who reacted, and removing a reaction |
 | `YourOwnCommentModel.swift` | Defining your own model for a story's comments, and passing its type to `all` |
 | `YourOwnStoryModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `get`, `create` and `update` |

@@ -1,0 +1,75 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items?cursor=item-cursor-two",
+  "entities": [
+    {
+      "entity_type": "checklist-item",
+      "id": 8001,
+      "description": "Write the tests",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-11-12T10:00:00Z",
+      "updated_at": null,
+      "position": 1,
+      "story": {
+        "entity_type": "story:slim",
+        "id": 5001,
+        "name": "Add a welcome step",
+        "app_url": "https://app.shortcut.com/acme/story/5001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001"
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items/8001",
+      "external_id": null,
+      "mentioned_members": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items/8001/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items/8001/mentioned-teams",
+        "entities": []
+      }
+    },
+    {
+      "entity_type": "checklist-item",
+      "id": 8002,
+      "description": "Ship it",
+      "completed": true,
+      "completed_at": "2026-11-14T10:00:00Z",
+      "created_at": "2026-11-12T10:00:00Z",
+      "updated_at": "2026-11-14T10:00:00Z",
+      "position": 2,
+      "story": {
+        "entity_type": "story:slim",
+        "id": 5001,
+        "name": "Add a welcome step",
+        "app_url": "https://app.shortcut.com/acme/story/5001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001"
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items/8002",
+      "external_id": null,
+      "mentioned_members": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items/8002/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "entity_type": "list",
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/5001/checklist-items/8002/mentioned-teams",
+        "entities": []
+      }
+    }
+  ]
+}
