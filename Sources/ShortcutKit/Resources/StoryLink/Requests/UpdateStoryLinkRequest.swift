@@ -15,9 +15,10 @@ struct UpdateStoryLinkRequest<Item: Decodable & Sendable>: APIRequest {
 
     let id: StoryLink.ID
     let update: StoryLink.Update
-    let fields: Fields<StoryLink.Field>
 
     var method: HTTPMethod { .patch(.json(Body(update: update))) }
     var path: String { "/story-links/\(id.rawValue)" }
-    var queryItems: [URLQueryItem] { fields.queryItems }
+
+    /// The API takes no `fields` parameter on this route and answers 400 `disallowed-key` to one, so none is sent.
+    var queryItems: [URLQueryItem] { [] }
 }

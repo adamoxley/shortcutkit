@@ -4,9 +4,6 @@ import ShortcutKitTesting
 import Testing
 
 @Suite struct StoryLinkWriteTests {
-    private let fullFields =
-        "id,subject,verb,"
-        + "object,created_at,updated_at,uri"
     private static let id = StoryLink.ID(701)
 
     // MARK: - Create
@@ -26,7 +23,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/story-links",
-            query: ["fields": fullFields],
+            query: [:],
             headers: ["Content-Type": "application/json"],
             json: #"{"object_story_id":5002,"subject_story_id":5001,"verb":"relates to"}"#
         )
@@ -49,7 +46,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/story-links/701",
-            query: ["fields": fullFields],
+            query: [:],
             headers: ["Content-Type": "application/json"],
             json: #"{"verb":"duplicates"}"#
         )
