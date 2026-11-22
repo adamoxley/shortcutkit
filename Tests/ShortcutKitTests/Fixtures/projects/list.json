@@ -1,0 +1,111 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/projects?cursor=project-cursor-two",
+  "entities": [
+    {
+      "abbreviation": "BIL",
+      "app_url": "https://app.shortcut.com/acme/project/301",
+      "archived": false,
+      "color": "#6515dd",
+      "created_at": "2026-11-01T09:00:00Z",
+      "days_to_thermometer": 3,
+      "description": "Billing work.",
+      "entity_type": "project",
+      "external_id": "bil-1",
+      "followers": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-000000000a02",
+            "name": "Name 1",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/projects/301"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/projects/301/items",
+        "total_items": 1
+      },
+      "id": 301,
+      "iteration_length": 2,
+      "name": "Billing",
+      "show_thermometer": true,
+      "start_time": "2026-11-01T09:00:00Z",
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/project/301",
+            "entity_type": "story:slim",
+            "id": 106,
+            "name": "Name 1",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/projects/301"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/projects/301/items",
+        "total_items": 1
+      },
+      "updated_at": "2026-11-01T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/projects/301",
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 108,
+        "name": "Name 1",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/projects/301"
+      }
+    },
+    {
+      "abbreviation": null,
+      "app_url": "https://app.shortcut.com/acme/project/302",
+      "archived": true,
+      "color": null,
+      "created_at": "2026-11-02T09:00:00Z",
+      "days_to_thermometer": null,
+      "description": null,
+      "entity_type": "project",
+      "external_id": null,
+      "followers": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-000000000a0a",
+            "name": "Name 2",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/projects/302"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/projects/302/items",
+        "total_items": 1
+      },
+      "id": 302,
+      "iteration_length": 1,
+      "name": "Growth",
+      "show_thermometer": false,
+      "start_time": null,
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/project/302",
+            "entity_type": "story:slim",
+            "id": 114,
+            "name": "Name 2",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/projects/302"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/projects/302/items",
+        "total_items": 1
+      },
+      "updated_at": "2026-11-02T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/projects/302",
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 116,
+        "name": "Name 2",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/projects/302"
+      }
+    }
+  ]
+}
