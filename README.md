@@ -47,6 +47,32 @@ let client = ShortcutClient(
 The default transport is an ephemeral `URLSession`. Use `Configuration` to provide a different transport, a base URL or a
 user agent, and to attach an [Observer](Docs/Usage.md#observer) for request events.
 
+## Testing your code
+
+`ShortcutKitTesting` is a separate library product with `MockTransport`, a transport that answers each request from a
+script and records what was sent, so code built on ShortcutKit can be tested without a network. It ships no fixtures.
+Add it to your test target only:
+
+```swift
+.testTarget(
+    name: "YourTargetTests",
+    dependencies: [
+        "YourTarget",
+        .product(name: "ShortcutKitTesting", package: "shortcutkit"),
+    ]
+)
+```
+
+```swift
+let transport = MockTransport()
+transport.script(.init(method: "GET", path: "/api/v4/your-workspace-slug/epics/12"), reply: .json(epicJSON))
+
+let client = ShortcutClient(
+    identity: Identity(token: "test-token", workspace: "your-workspace-slug"),
+    configuration: Configuration(transport: transport)
+)
+```
+
 ## Contributing
 
 Contributions are welcome. Before opening a pull request, run:
@@ -57,7 +83,7 @@ swiftlint --strict
 swift-format lint --strict --recursive Sources Tests Examples
 ```
 
-Tests use fixtures and a mock transport; they do not call the live API.
+Tests use fixtures and `ShortcutKitTesting`'s mock transport; they do not call the live API.
 
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
 

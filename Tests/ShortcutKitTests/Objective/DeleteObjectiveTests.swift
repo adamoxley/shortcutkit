@@ -1,5 +1,6 @@
 import Foundation
 import ShortcutKit
+import ShortcutKitTesting
 import Testing
 
 @Suite struct DeleteObjectiveTests {

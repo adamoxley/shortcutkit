@@ -1,4 +1,5 @@
 import Foundation
+import ShortcutKitTesting
 import Testing
 
 /// Checks what a request sent, and fails the test with a readable message for each difference.

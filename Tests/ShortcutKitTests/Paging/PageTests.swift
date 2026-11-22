@@ -1,5 +1,6 @@
 import Foundation
 import ShortcutKit
+import ShortcutKitTesting
 import Testing
 
 private struct SampleItem: Decodable, Sendable, Equatable {

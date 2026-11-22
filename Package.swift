@@ -13,7 +13,11 @@ let package = Package(
         .library(
             name: "ShortcutKit",
             targets: ["ShortcutKit"]
-        )
+        ),
+        .library(
+            name: "ShortcutKitTesting",
+            targets: ["ShortcutKitTesting"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-http-types", from: "1.0.0"),
@@ -38,6 +42,10 @@ let package = Package(
                 .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
             ]
         ),
+        .target(
+            name: "ShortcutKitTesting",
+            dependencies: ["ShortcutKit"]
+        ),
         .testTarget(
             name: "ShortcutKitMacrosTests",
             dependencies: [
@@ -47,7 +55,7 @@ let package = Package(
         ),
         .testTarget(
             name: "ShortcutKitTests",
-            dependencies: ["ShortcutKit"],
+            dependencies: ["ShortcutKit", "ShortcutKitTesting"],
             resources: [.copy("Fixtures")]
         ),
     ],
