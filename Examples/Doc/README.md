@@ -14,6 +14,5 @@ called on `client.docs(id)`, including its `collections`, `followers`, `add(to:)
 
 | You pass | You get |
 |---|---|
-| nothing, or `.summary` | `Doc.Summary`: id, title, archived, dates and URI |
-| `.full` | `Doc.Full`: every field, with the content filled only when you pass `content:` |
+| nothing, or `.full` | `Doc.Full`: every field, with the content in the format a get names |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |

@@ -1,7 +1,7 @@
 import Foundation
 
 extension Docs {
-    /// One page of the docs whose title matches a search, as ``Doc/Summary`` values. Options are as in
+    /// One page of the docs whose title matches a search, as ``Doc/Full`` values. Options are as in
     /// ``search(_:_:archived:createdByMe:followedByMe:limit:)``.
     public func search(
         _ query: String,
@@ -9,9 +9,9 @@ extension Docs {
         createdByMe: Bool? = nil,
         followedByMe: Bool? = nil,
         limit: Int? = nil
-    ) async throws -> Page<Doc.Summary> {
+    ) async throws -> Page<Doc.Full> {
         try await search(
-            query, .summary, archived: archived, createdByMe: createdByMe, followedByMe: followedByMe, limit: limit)
+            query, .full, archived: archived, createdByMe: createdByMe, followedByMe: followedByMe, limit: limit)
     }
 
     /// One page of the docs whose title matches a search, the first or a later one.
@@ -24,7 +24,7 @@ extension Docs {
     /// - Parameters:
     ///   - query: The text to match against doc titles. An empty query throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
-    ///   - shape: What to return for each doc, such as `.full`.
+    ///   - shape: What to return for each doc.
     ///   - archived: `true` to find archived docs, `false` to find the others. Both are found when `nil`.
     ///   - createdByMe: `true` to find the docs the current member created, `false` to find the others.
     ///   - followedByMe: `true` to find the docs the current member follows, `false` to find the others.
@@ -43,9 +43,9 @@ extension Docs {
                 query, shape, archived: archived, createdByMe: createdByMe, followedByMe: followedByMe, limit: limit))
     }
 
-    /// The page of ``Doc/Summary`` values that follows one page of a search.
-    public func search(after cursor: String) async throws -> Page<Doc.Summary> {
-        try await search(after: cursor, .summary)
+    /// The page of ``Doc/Full`` values that follows one page of a search.
+    public func search(after cursor: String) async throws -> Page<Doc.Full> {
+        try await search(after: cursor, .full)
     }
 
     /// The page of a search that follows one.
@@ -61,16 +61,16 @@ extension Docs {
         return try await client.perform(first.next(cursor: cursor))
     }
 
-    /// Every doc a search finds, as ``Doc/Summary`` values, fetched a page at a time as the sequence is read.
+    /// Every doc a search finds, as ``Doc/Full`` values, fetched a page at a time as the sequence is read.
     public func searchAll(
         _ query: String,
         archived: Bool? = nil,
         createdByMe: Bool? = nil,
         followedByMe: Bool? = nil,
         limit: Int? = nil
-    ) -> PageSequence<Doc.Summary> {
+    ) -> PageSequence<Doc.Full> {
         searchAll(
-            query, .summary, archived: archived, createdByMe: createdByMe, followedByMe: followedByMe, limit: limit)
+            query, .full, archived: archived, createdByMe: createdByMe, followedByMe: followedByMe, limit: limit)
     }
 
     /// Every doc a search finds, fetched a page at a time as the sequence is read.

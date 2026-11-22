@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct DocTests {
-    private let slimFields = "id,title,archived,created_at,updated_at,uri"
     private let fullFields =
         "id,title,archived,creator,content_html,"
         + "content_markdown,created_at,updated_at,uri,collections,followers"
@@ -14,7 +13,7 @@ import Testing
     /// `filter` (`exclude_archived`, `include_archived`) and `fields`, and answers a page of `Doc`. `content_html` and `content_markdown` are nullable.
     /// Observed: Fixtures/docs/list.json, written from the spec shape and not recorded.
     /// Discrepancy: not yet checked against a live response.
-    @Test func theListIsSlimByDefault() async throws {
+    @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/list", in: .module))
 
@@ -23,7 +22,7 @@ import Testing
         #expect(page.items.map(\.title) == ["Runbook", "Notes"])
         #expect(page.nextCursor == "doc-cursor-two")
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/documents", query: ["fields": slimFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/documents", query: ["fields": fullFields])
     }
 
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
@@ -51,7 +50,7 @@ import Testing
             transport.requests.first,
             query: [
                 "limit": "5", "order_by": "created_at", "order_dir": "desc", "filter": "include_archived",
-                "fields": slimFields,
+                "fields": fullFields,
             ]
         )
     }
@@ -66,7 +65,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/documents",
-            query: ["cursor": "doc-cursor-two", "fields": slimFields]
+            query: ["cursor": "doc-cursor-two", "fields": fullFields]
         )
     }
 
@@ -85,8 +84,8 @@ import Testing
         }
 
         #expect(names == ["Runbook", "Notes"])
-        expectRequest(transport.requests[0], query: ["limit": "2", "fields": slimFields])
-        expectRequest(transport.requests[1], query: ["cursor": "doc-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[0], query: ["limit": "2", "fields": fullFields])
+        expectRequest(transport.requests[1], query: ["cursor": "doc-cursor-two", "fields": fullFields])
     }
 
     @Test func aModelOfYourOwnAsksForItsFields() async throws {
@@ -122,12 +121,13 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))
 
-        let doc = try await testClient(transport).docs(Self.id).get(.full)
+        let doc = try await testClient(transport).docs(Self.id).get(content: .html)
 
         #expect(doc.title == "Runbook")
         expectRequest(
             transport.requests.first, method: "GET",
-            path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01", query: ["fields": fullFields])
+            path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01",
+            query: ["content_format": "html", "fields": fullFields])
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {
@@ -136,7 +136,7 @@ import Testing
 
         await #expect(throws: ShortcutError.notFound(.init(status: 404, message: nil))) {
             _ = try await testClient(transport).docs(Doc.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000f09")!))
-                .get()
+                .get(content: .markdown)
         }
     }
 
@@ -144,8 +144,10 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/documents/{doc-public-id}` takes `content_format` (`markdown`, `html`).
     /// Without it, the response has no content. `content_html` and `content_markdown` are nullable.
-    /// Observed: Fixtures/docs/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Observed: a live get with no `content_format` returned neither, `markdown` returned only `content_markdown` and
+    /// `html` only `content_html`. Fixtures/docs/entity.json is written from the spec shape and not recorded.
+    /// Discrepancy: the spec's `content_markdown` text says it is present when `content_format` is omitted, which the
+    /// live API does not do. A get therefore always names a format.
     @Test func aGetCanAskForTheContentInAFormat() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))
@@ -178,7 +180,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01/collections",
-            query: ["limit": "5", "filter": "favorited", "fields": "id,name,uri"]
+            query: ["limit": "5", "filter": "favorited", "fields": everyCollectionField]
         )
     }
 
@@ -191,7 +193,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01/followers",
-            query: ["limit": "5", "filter": "include_disabled", "fields": "id,name,uri"]
+            query: ["limit": "5", "filter": "include_disabled", "fields": everyMemberField]
         )
     }
 
@@ -213,7 +215,7 @@ import Testing
             method: "PUT",
             path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01/collections/"
                 + "00000000-0000-4000-8000-000000000e01",
-            query: ["fields": slimFields]
+            query: ["fields": fullFields]
         )
         #expect(doc.title == "Runbook")
     }
@@ -254,7 +256,7 @@ import Testing
             path: "/api/v4/acme/documents/search",
             query: [
                 "query": "runbook", "limit": "5", "archived": "false", "created_by_me": "true",
-                "followed_by_me": "false", "fields": slimFields,
+                "followed_by_me": "false", "fields": fullFields,
             ]
         )
     }
@@ -269,7 +271,7 @@ import Testing
         expectRequest(
             transport.requests.first,
             path: "/api/v4/acme/documents/search",
-            query: ["cursor": "doc-cursor-two", "fields": slimFields]
+            query: ["cursor": "doc-cursor-two", "fields": fullFields]
         )
     }
 
@@ -288,7 +290,7 @@ import Testing
         }
 
         #expect(titles == ["Runbook", "Notes"])
-        expectRequest(transport.requests[1], query: ["cursor": "doc-cursor-two", "fields": slimFields])
+        expectRequest(transport.requests[1], query: ["cursor": "doc-cursor-two", "fields": fullFields])
     }
 
     @Test func anEmptyQueryIsRejectedBeforeAnythingIsSent() async throws {

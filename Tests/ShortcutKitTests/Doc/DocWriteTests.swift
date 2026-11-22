@@ -3,7 +3,6 @@ import ShortcutKit
 import Testing
 
 @Suite struct DocWriteTests {
-    private let slimFields = "id,title,archived,created_at,updated_at,uri"
     private let fullFields =
         "id,title,archived,creator,content_html,"
         + "content_markdown,created_at,updated_at,uri,collections,followers"
@@ -26,7 +25,7 @@ import Testing
             transport.requests.first,
             method: "POST",
             path: "/api/v4/acme/documents",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: ##"{"content":"<p>Steps<\/p>","title":"Runbook"}"##
         )
@@ -86,7 +85,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01",
-            query: ["fields": slimFields],
+            query: ["fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: ##"{"content":"# New","content_format":"markdown","title":"Runbook v2"}"##
         )

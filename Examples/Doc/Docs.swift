@@ -1,18 +1,17 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every doc with `for try await`. Without a shape each one is a `Doc.Summary`: the doc's own fields, without its
-/// content, because the spec has no slim form of a doc.
+/// Walks every doc with `for try await`. Each one is a `Doc.Full`. A list returns no content, so read it with a get.
 func printEveryDoc(with client: ShortcutClient) async throws {
     for try await doc in client.docs.all() {
         print("\(doc.title)  \(doc.uri)")
     }
 }
 
-/// A get returns no content unless you ask for a format. `.full` has `contentMarkdown` and `contentHTML`, and only the
-/// one you asked for is filled.
+/// A get names the format to read the content in, `.markdown` or `.html`, because the API returns no content without
+/// one. A `Doc.Full` has `contentMarkdown` and `contentHTML`, and only the one you asked for is filled.
 func printADocsContent(_ id: Doc.ID, with client: ShortcutClient) async throws {
-    let doc = try await client.docs(id).get(.full, content: .markdown)
+    let doc = try await client.docs(id).get(content: .markdown)
 
     print(doc.contentMarkdown ?? "No content")
 }

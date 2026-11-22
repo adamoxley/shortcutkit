@@ -15,14 +15,14 @@ extension ShortcutClient {
 /// ``search(_:archived:createdByMe:followedByMe:limit:)``.
 ///
 /// Every operation that returns a doc takes a ``Doc/Shape`` that says what comes back. With none, it is
-/// ``Doc/Summary``. Pass `.full` for ``Doc/Full``, or the type of a model of your own.
+/// ``Doc/Full``. Pass `.full` for ``Doc/Full``, or the type of a model of your own.
 public struct Docs: Sendable {
     let client: ShortcutClient
 
     /// The operations on one doc.
     ///
     /// ```swift
-    /// let doc = try await client.docs(id).get(.full)
+    /// let doc = try await client.docs(id).get(content: .markdown)
     /// ```
     ///
     /// - Parameter id: The doc. Take it from a list or from a value that holds it.
@@ -36,12 +36,12 @@ public struct Docs: Sendable {
 
     // MARK: - List
 
-    /// One page of the workspace's docs, as ``Doc/Summary`` values. See ``Doc/Listing``.
+    /// One page of the workspace's docs, as ``Doc/Full`` values. See ``Doc/Listing``.
     public func list(
         limit: Int? = nil,
         order: Order<Doc.OrderField>? = nil,
         archived: Doc.ArchivedFilter? = nil
-    ) async throws -> Page<Doc.Summary> {
+    ) async throws -> Page<Doc.Full> {
         try await listing.list(limit: limit, order: order, archived: archived)
     }
 
@@ -65,8 +65,8 @@ public struct Docs: Sendable {
         try await listing.list(model, limit: limit, order: order, archived: archived)
     }
 
-    /// The page of ``Doc/Summary`` values that follows one.
-    public func list(after cursor: String) async throws -> Page<Doc.Summary> {
+    /// The page of ``Doc/Full`` values that follows one.
+    public func list(after cursor: String) async throws -> Page<Doc.Full> {
         try await listing.list(after: cursor)
     }
 
@@ -88,12 +88,12 @@ public struct Docs: Sendable {
 
     // MARK: - All
 
-    /// Every doc in the workspace, as ``Doc/Summary`` values. See ``Doc/Listing/all(_:limit:order:archived:)``.
+    /// Every doc in the workspace, as ``Doc/Full`` values. See ``Doc/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Doc.OrderField>? = nil,
         archived: Doc.ArchivedFilter? = nil
-    ) -> PageSequence<Doc.Summary> {
+    ) -> PageSequence<Doc.Full> {
         listing.all(limit: limit, order: order, archived: archived)
     }
 
@@ -119,9 +119,9 @@ public struct Docs: Sendable {
 
     // MARK: - Create
 
-    /// Creates a doc and returns it as a ``Doc/Summary``. See ``create(_:_:)``.
-    public func create(_ doc: Doc.Create) async throws -> Doc.Summary {
-        try await create(doc, .summary)
+    /// Creates a doc and returns it as a ``Doc/Full``. See ``create(_:_:)``.
+    public func create(_ doc: Doc.Create) async throws -> Doc.Full {
+        try await create(doc, .full)
     }
 
     /// Creates a doc and returns it as it is afterwards.
@@ -131,7 +131,7 @@ public struct Docs: Sendable {
     ///
     /// - Parameters:
     ///   - doc: The doc to create.
-    ///   - shape: What to return, such as `.full`.
+    ///   - shape: What to return.
     public func create<Model>(
         _ doc: Doc.Create,
         _ shape: Doc.Shape<Model>
@@ -160,23 +160,26 @@ extension Docs {
         let client: ShortcutClient
         let id: Doc.ID
 
-        /// The doc, as a ``Doc/Summary``.
+        /// The doc, as a ``Doc/Full`` with its content in the format asked for. See ``get(_:content:)``.
         ///
+        /// - Parameter content: The format to include the doc's content in. Only that format's property is filled.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such doc.
-        public func get() async throws -> Doc.Summary {
-            try await get(.summary)
+        public func get(content: Doc.ContentFormat) async throws -> Doc.Full {
+            try await get(.full, content: content)
         }
 
         /// The doc.
         ///
+        /// The API returns no content unless a format is named, so a get always names one.
+        ///
         /// - Parameters:
-        ///   - shape: What to return, such as `.full`.
-        ///   - content: The format to include the doc's content in. Without it, the response has no content.
+        ///   - shape: What to return.
+        ///   - content: The format to include the doc's content in. Only that format's property is filled.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such doc, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(
             _ shape: Doc.Shape<Model>,
-            content: Doc.ContentFormat? = nil
+            content: Doc.ContentFormat
         ) async throws -> Model where Model.ID == Doc.ID {
             try await client.perform(GetDocRequest<Model>(id: id, content: content, fields: shape.fields)).entity
         }
@@ -184,15 +187,15 @@ extension Docs {
         /// The doc, as a model that declares its own fields.
         public func get<Model: FieldsModel>(
             _ model: Model.Type,
-            content: Doc.ContentFormat? = nil
+            content: Doc.ContentFormat
         ) async throws -> Model where Model.Field == Doc.Field, Model.ID == Doc.ID {
             try await get(FieldShape<Model, Doc.Field>(model), content: content)
         }
 
-        /// Adds the doc to a collection, keeping its other collections, and returns it as a ``Doc/Summary``. See
+        /// Adds the doc to a collection, keeping its other collections, and returns it as a ``Doc/Full``. See
         /// ``add(to:_:)``.
-        public func add(to collection: Collection.ID) async throws -> Doc.Summary {
-            try await add(to: collection, .summary)
+        public func add(to collection: Collection.ID) async throws -> Doc.Full {
+            try await add(to: collection, .full)
         }
 
         /// Adds the doc to a collection, keeping its other collections, and returns the doc as it is afterwards. It needs
@@ -215,9 +218,9 @@ extension Docs {
             try await client.perform(RemoveDocFromCollectionRequest(doc: id, collection: collection))
         }
 
-        /// Updates the doc and returns it as a ``Doc/Summary`` afterwards. See ``update(with:_:)``.
-        public func update(with update: Doc.Update) async throws -> Doc.Summary {
-            try await self.update(with: update, .summary)
+        /// Updates the doc and returns it as a ``Doc/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Doc.Update) async throws -> Doc.Full {
+            try await self.update(with: update, .full)
         }
 
         /// Updates the doc and returns it as it is afterwards.

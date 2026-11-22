@@ -7,19 +7,19 @@ extension Doc {
     /// let docs = try await client.docs.list()
     /// ```
     ///
-    /// Every operation takes a ``Doc/Shape`` that says what comes back. With none, it is ``Doc/Summary``. Pass `.full`
-    /// for ``Doc/Full``, or the type of a model of your own.
+    /// Every operation returns a ``Doc/Full``, as the API does. Pass the type of a model of your own to
+    /// ask for fewer fields.
     public struct Listing: Sendable {
         let client: ShortcutClient
         let path: String
 
-        /// One page of docs, as ``Doc/Summary`` values. Options are as in ``list(_:limit:order:archived:)``.
+        /// One page of docs, as ``Doc/Full`` values. Options are as in ``list(_:limit:order:archived:)``.
         public func list(
             limit: Int? = nil,
             order: Order<Doc.OrderField>? = nil,
             archived: Doc.ArchivedFilter? = nil
-        ) async throws -> Page<Doc.Summary> {
-            try await list(.summary, limit: limit, order: order, archived: archived)
+        ) async throws -> Page<Doc.Full> {
+            try await list(.full, limit: limit, order: order, archived: archived)
         }
 
         /// One page of docs, the first or a later one.
@@ -28,7 +28,7 @@ extension Doc {
         /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options.
         ///
         /// - Parameters:
-        ///   - shape: What to return for each doc, such as `.full`.
+        ///   - shape: What to return for each doc.
         ///   - limit: How many docs a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the docs are ordered. The API's default applies when `nil`.
@@ -53,9 +53,9 @@ extension Doc {
             try await list(FieldShape<Model, Doc.Field>(model), limit: limit, order: order, archived: archived)
         }
 
-        /// The page of ``Doc/Summary`` values that follows one.
-        public func list(after cursor: String) async throws -> Page<Doc.Summary> {
-            try await list(after: cursor, .summary)
+        /// The page of ``Doc/Full`` values that follows one.
+        public func list(after cursor: String) async throws -> Page<Doc.Full> {
+            try await list(after: cursor, .full)
         }
 
         /// The page of docs that follows one.
@@ -80,13 +80,13 @@ extension Doc {
             try await list(after: cursor, FieldShape<Model, Doc.Field>(model))
         }
 
-        /// Every doc, as ``Doc/Summary`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every doc, as ``Doc/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Doc.OrderField>? = nil,
             archived: Doc.ArchivedFilter? = nil
-        ) -> PageSequence<Doc.Summary> {
-            all(.summary, limit: limit, order: order, archived: archived)
+        ) -> PageSequence<Doc.Full> {
+            all(.full, limit: limit, order: order, archived: archived)
         }
 
         /// Every doc, fetched a page at a time as the sequence is read.
