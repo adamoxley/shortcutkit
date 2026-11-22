@@ -55,6 +55,10 @@ extension Story {
         public var ownerIDs: CollectionMutation<Member.ID>
 
         /// The story this one is a sub-task of. Clearing it makes the story stand alone.
+        ///
+        /// The API answers HTTP 422 (``ShortcutError/validation(fields:response:)``) when the parent is itself a
+        /// sub-task, and when this story already has sub-tasks of its own. To create a new sub-task, use
+        /// ``Stories/ByID/subtasks``.
         public var parentStoryID: NullableMutation<Story.ID>
 
         /// The project the story belongs to. Clearing it takes the story out of its project.
