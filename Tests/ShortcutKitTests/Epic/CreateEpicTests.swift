@@ -105,6 +105,18 @@ import Testing
         expectRequest(transport.requests.first, method: "DELETE", path: "/api/v4/acme/epics/101", query: [:])
     }
 
+    /// Observed against a live workspace: deleting an epic that isn't archived answers 422 "Cannot delete a non-archived
+    /// Epic", and `force=true` deletes it.
+    @Test func forcingAsksTheAPIToDeleteAnUnarchivedEpic() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: .empty())
+
+        try await testClient(transport).epics(Epic.ID(101)).delete(force: true)
+
+        expectRequest(
+            transport.requests.first, method: "DELETE", path: "/api/v4/acme/epics/101", query: ["force": "true"])
+    }
+
     @Test func aMissingEpicMapsToNotFound() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))

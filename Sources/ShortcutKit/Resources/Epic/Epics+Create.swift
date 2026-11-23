@@ -39,8 +39,12 @@ extension Epics {
 extension Epics.ByID {
     /// Deletes the epic.
     ///
+    /// The API only deletes an epic that is archived, unless `force` is set. An epic that isn't archived is otherwise
+    /// rejected with ``ShortcutError/validation(fields:response:)``.
+    ///
+    /// - Parameter force: Deletes the epic even if it is not archived.
     /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such epic.
-    public func delete() async throws {
-        try await client.perform(DeleteEpicRequest(id: id))
+    public func delete(force: Bool = false) async throws {
+        try await client.perform(DeleteEpicRequest(id: id, force: force))
     }
 }
