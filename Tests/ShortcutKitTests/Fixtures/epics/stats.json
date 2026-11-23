@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "num_points_done": 5,
+    "num_related_documents": 2,
+    "average_cycle_time": 86400,
+    "num_stories_unstarted": 1,
+    "num_stories_total": 4,
+    "last_story_update": "2026-11-22T15:10:21Z",
+    "num_points_started": 13,
+    "num_points_unstarted": 0,
+    "num_stories_started": 1,
+    "num_stories_unestimated": 1,
+    "num_stories_backlog": 1,
+    "average_lead_time": 172800,
+    "num_points_backlog": 8,
+    "num_points": 26,
+    "num_stories_done": 1
+  }
+}
