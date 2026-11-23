@@ -55,7 +55,6 @@ import Testing
             labelIDs: [Label.ID(61)],
             linkedFileIDs: [LinkedFile.ID(71)],
             ownerIDs: [member],
-            parentStoryID: Story.ID(5000),
             projectID: Project.ID(81),
             requesterID: member,
             setPosition: .after(Story.ID(5002)),
@@ -74,7 +73,8 @@ import Testing
         let body = try #require(transport.requests.first?.httpBody)
         let object = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
 
-        #expect(object.count == 24)
+        #expect(object.count == 23)
+        #expect(object["parent_story_id"] == nil)
         #expect(object["story_type"] as? String == "bug")
         #expect(object["deadline"] as? String == "2026-12-01T00:00:00Z")
         #expect(object["set_position"] as? [String: AnyHashable] == ["position": "after", "anchor_story_id": 5002])
