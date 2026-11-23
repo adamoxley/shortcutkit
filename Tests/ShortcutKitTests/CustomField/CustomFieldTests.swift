@@ -26,6 +26,31 @@ import Testing
             transport.requests.first, method: "GET", path: "/api/v4/acme/custom-fields", query: ["fields": fullFields])
     }
 
+    /// Observed against a live workspace: a value inside a custom field's own `values` has `enabled`, `entity_type`,
+    /// `id`, `position` and `value`, with no `field` and no `color_key`.
+    @Test func aValueInsideItsOwnFieldNeedsNoFieldOrColor() async throws {
+        let transport = MockTransport()
+        transport.script(
+            .init(),
+            reply: .json(
+                """
+                {"current_items":1,"current_page":1,"total_items":1,"total_pages":1,"entities":[
+                {"id":"00000000-0000-4000-8000-000000000a01","name":"Priority","description":"","canonical_name":"priority",
+                "enabled":true,"field_type":"enum","fixed_position":false,"icon_set_identifier":null,"position":0,
+                "story_types":null,"created_at":"2026-11-22T14:47:31Z","updated_at":"2026-11-22T14:47:31Z",
+                "uri":"https://api.app.shortcut.com/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000a01",
+                "values":[{"enabled":true,"entity_type":"custom-field-value","id":"00000000-0000-4000-8000-000000000a02",
+                "position":0,"value":"Highest"}]}]}
+                """))
+
+        let page = try await testClient(transport).customFields.list()
+
+        let value = try #require(page.items.first?.values?.first)
+        #expect(value.value == "Highest")
+        #expect(value.field == nil)
+        #expect(value.colorKey == nil)
+    }
+
     @Test func fullHoldsEveryFieldAndNullsAreNil() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("custom-fields/list", in: .module))
@@ -37,6 +62,7 @@ import Testing
         #expect(page.items[0].storyTypes == [.feature, .bug])
         #expect(page.items[0].values?.first?.value == "High")
         #expect(page.items[0].values?.first?.colorKey == .red)
+        #expect(page.items[0].values?.first?.field?.name == "Name 1")
         #expect(page.items[1].values == nil)
         #expect(page.items[1].storyTypes == nil)
         #expect(page.items[1].enabled == false)
