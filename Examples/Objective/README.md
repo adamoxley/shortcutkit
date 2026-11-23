@@ -9,6 +9,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `ListObjectives.swift` | Walking every objective with `for try await`, choosing a shape and whether archived ones count, and paging by hand |
 | `ManageAnObjective.swift` | Getting, creating, updating and deleting one objective |
 | `YourOwnObjectiveModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
+| `ObjectiveHealth.swift` | Reading an objective's current health, posting an update, and walking its history |
 | `ObjectiveEpics.swift` | Listing the epics in an objective, which the API answers in the slim form |
 
 Nothing here changes anything unless you call a create, update or delete function.
