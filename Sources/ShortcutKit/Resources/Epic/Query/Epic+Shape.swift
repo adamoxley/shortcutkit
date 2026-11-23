@@ -14,3 +14,11 @@ extension FieldShape where Model == Epic.Full, Field == Epic.Field {
         Self(Epic.Full.self)
     }
 }
+
+extension FieldShape where Model == Epic.Slim, Field == Epic.Field {
+    /// The API's slim form, which only an objective's epics return: an identifier, a name, and the epic's addresses on
+    /// the web and in the API.
+    static var slim: Self {
+        Self(Epic.Slim.self)
+    }
+}

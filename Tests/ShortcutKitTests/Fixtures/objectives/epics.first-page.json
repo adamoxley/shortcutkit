@@ -1,0 +1,23 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/epics?cursor=epic-cursor-two",
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/101",
+      "entity_type": "epic:slim",
+      "id": 101,
+      "name": "Launch the new onboarding",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/102",
+      "entity_type": "epic:slim",
+      "id": 102,
+      "name": "Tidy the backlog",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/102"
+    }
+  ]
+}
