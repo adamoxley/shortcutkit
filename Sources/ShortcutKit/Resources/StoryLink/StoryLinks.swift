@@ -119,8 +119,8 @@ public struct StoryLinks: Sendable {
 
     /// Creates a story link and returns it as it is afterwards.
     ///
-    /// A name, color, description or external id outside the limits the API states throws
-    /// ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
+    /// This route takes no `fields` filter, so the API always answers with the whole story link and the shape's model
+    /// reads the fields it declares.
     ///
     /// - Parameters:
     ///   - story link: The story link to create.
@@ -135,7 +135,7 @@ public struct StoryLinks: Sendable {
             throw ShortcutError.validation(fields: violations, response: nil)
         }
 
-        return try await client.perform(CreateStoryLinkRequest<Model>(storyLink: storyLink, fields: shape.fields))
+        return try await client.perform(CreateStoryLinkRequest<Model>(storyLink: storyLink))
             .entity
     }
 
@@ -163,11 +163,14 @@ extension StoryLinks {
 
         /// The story link.
         ///
+        /// This route takes no `fields` filter, so the API always answers with the whole story link and the shape's model
+        /// reads the fields it declares.
+        ///
         /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story link, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: StoryLink.Shape<Model>) async throws -> Model where Model.ID == StoryLink.ID {
-            try await client.perform(GetStoryLinkRequest<Model>(id: id, fields: shape.fields)).entity
+            try await client.perform(GetStoryLinkRequest<Model>(id: id)).entity
         }
 
         /// The story link, as a model that declares its own fields.
@@ -183,8 +186,8 @@ extension StoryLinks {
 
         /// Updates the story link and returns it as it is afterwards.
         ///
-        /// Only the fields set in `update` are sent. A name, color or description outside the limits the API states
-        /// throws ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
+        /// Only the fields set in `update` are sent. This route takes no `fields` filter, so the API always answers with
+        /// the whole story link and the shape's model reads the fields it declares.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story link.
         public func update<Model>(
@@ -197,7 +200,7 @@ extension StoryLinks {
                 throw ShortcutError.validation(fields: violations, response: nil)
             }
 
-            return try await client.perform(UpdateStoryLinkRequest<Model>(id: id, update: update, fields: shape.fields))
+            return try await client.perform(UpdateStoryLinkRequest<Model>(id: id, update: update))
                 .entity
         }
 

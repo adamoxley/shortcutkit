@@ -130,9 +130,11 @@ import Testing
 
     // MARK: - Get
 
-    /// Spec: `GET /api/v4/{workspace-slug}/story-links/{story-link-public-id}` answers `{"entity": StoryLink}`.
-    /// Observed: Fixtures/story-links/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Spec: `GET /api/v4/{workspace-slug}/story-links/{story-link-public-id}` answers `{"entity": StoryLink}` and takes
+    /// no `fields` parameter.
+    /// Observed: Fixtures/story-links/entity.json, written from the spec shape and not recorded. A live workspace
+    /// answers any `fields` on this route with 400 `{"errors":{"fields":"disallowed-key"}}`.
+    /// Discrepancy: none known once no `fields` is sent.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("story-links/entity", in: .module))
@@ -141,8 +143,18 @@ import Testing
 
         #expect(link.subject.id == Story.ID(5001))
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/story-links/701", query: ["fields": fullFields]
+            transport.requests.first, method: "GET", path: "/api/v4/acme/story-links/701", query: [:]
         )
+    }
+
+    @Test func gettingOneAsAModelOfYourOwnSendsNoFieldsEither() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("story-links/entity", in: .module))
+
+        let link = try await testClient(transport).storyLinks(StoryLink.ID(701)).get(StoryLinkVerb.self)
+
+        #expect(link.verb == .blocks)
+        expectRequest(transport.requests.first, query: [:])
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {
