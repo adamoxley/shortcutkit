@@ -188,6 +188,6 @@ extension SearchFlags {
     /// `is:blocker`: stories marked as blocking another story. Accepted by stories.
     public enum Blocker: SearchFlag { public static let term = SearchTerm("is:blocker", operatorName: "is") }
 
-    /// `is:overdue`: stories with a due date in the past. Accepted by stories.
+    /// `is:overdue`: stories and epics with a due date in the past, including a done one. Accepted by stories and epics.
     public enum Overdue: SearchFlag { public static let term = SearchTerm("is:overdue", operatorName: "is") }
 }
