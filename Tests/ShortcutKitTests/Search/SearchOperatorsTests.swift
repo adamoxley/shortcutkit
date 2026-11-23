@@ -46,10 +46,16 @@ import Testing
         (.description("hello"), "description:hello"),
         (.comment(.exactly("looks good")), "comment:\"looks good\""),
         (.pullRequest(42), "pr:42"),
-        (.pullRequest(.url(URL(string: "https://github.com/acme/app/pull/42")!)), "pr:https://github.com/acme/app/pull/42"),
+        (
+            .pullRequest(.url(URL(string: "https://github.com/acme/app/pull/42")!)),
+            "pr:https://github.com/acme/app/pull/42"
+        ),
         (.branch("feature-x"), "branch:feature-x"),
         (.commit(.hash("abc123def456")), "commit:abc123def456"),
-        (.commit(.url(URL(string: "https://github.com/acme/app/commit/abc")!)), "commit:https://github.com/acme/app/commit/abc"),
+        (
+            .commit(.url(URL(string: "https://github.com/acme/app/commit/abc")!)),
+            "commit:https://github.com/acme/app/commit/abc"
+        ),
         (.externalLink(URL(string: "https://example.com/issues/42")!), "external-link:https://example.com/issues/42"),
         (.externalID("JIRA-42"), "external-id:JIRA-42"),
         (.skillSet("iOS"), "skill-set:iOS"),
@@ -86,9 +92,16 @@ import Testing
 
     @Test(arguments: [
         (SearchDays.day(CalendarDay(year: 2026, month: 1, day: 5)), "2026-01-05"),
-        (.between(CalendarDay(year: 2026, month: 1, day: 5), CalendarDay(year: 2026, month: 2, day: 1)), "2026-01-05..2026-02-01"),
+        (
+            .between(CalendarDay(year: 2026, month: 1, day: 5), CalendarDay(year: 2026, month: 2, day: 1)),
+            "2026-01-05..2026-02-01"
+        ),
         (.from(CalendarDay(year: 2026, month: 1, day: 5)), "2026-01-05..*"),
         (.through(CalendarDay(year: 2026, month: 2, day: 1)), "*..2026-02-01"),
+        (.dayToRelative(CalendarDay(year: 2026, month: 1, day: 5), .today), "2026-01-05..today"),
+        (.dayToRelative(CalendarDay(year: 2026, month: 1, day: 5), .yesterday), "2026-01-05..yesterday"),
+        (.relativeToDay(.yesterday, CalendarDay(year: 2026, month: 2, day: 1)), "yesterday..2026-02-01"),
+        (.relativeToDay(.today, CalendarDay(year: 2026, month: 2, day: 1)), "today..2026-02-01"),
         (.today, "today"),
         (.yesterday, "yesterday"),
     ])
@@ -107,6 +120,8 @@ import Testing
         case .between(let start, let end): .between(start, end)
         case .from(let start): .from(start)
         case .through(let end): .through(end)
+        case .dayToRelative(let start, let end): .dayToRelative(start, .init(rawValue: end.rawValue)!)
+        case .relativeToDay(let start, let end): .relativeToDay(.init(rawValue: start.rawValue)!, end)
         case .today: .today
         case .yesterday: .yesterday
         }
@@ -114,6 +129,21 @@ import Testing
 
     @Test func dueAlsoAcceptsTomorrowAndNoOtherDateOperatorDoes() async throws {
         #expect(try await rendered(.due(.tomorrow)) == "due:tomorrow")
+        #expect(try await rendered(.due(.dayToRelative(jan5, .tomorrow))) == "due:2026-01-05..tomorrow")
+        #expect(try await rendered(.due(.relativeToDay(.tomorrow, feb1))) == "due:tomorrow..2026-02-01")
+    }
+
+    @Test func aMixedRangeWithADayThatDoesNotExistThrows() async throws {
+        let missing = CalendarDay(year: 2026, month: 2, day: 31)
+        let reason = "2026-02-31 is not a day on the calendar"
+
+        for days in [SearchDays.dayToRelative(missing, .today), .relativeToDay(.today, missing)] {
+            await #expect(
+                throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)
+            ) {
+                _ = try await testClient(MockTransport()).stories.search(.created(days))
+            }
+        }
     }
 
     @Test func aRangeWhoseStartIsAfterItsEndThrowsBeforeAnythingIsSent() async throws {
@@ -142,12 +172,16 @@ import Testing
         let reason = "\(day) is not a day on the calendar"
 
         for days in [SearchDays.day(day), .from(day), .through(day), .between(day, day), .between(jan5, day)] {
-            await #expect(throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)) {
+            await #expect(
+                throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)
+            ) {
                 _ = try await testClient(transport).stories.search(.created(days))
             }
         }
 
-        await #expect(throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)) {
+        await #expect(
+            throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)
+        ) {
             _ = try await testClient(transport).stories.search(.due(.day(day)))
         }
 
@@ -158,7 +192,8 @@ import Testing
         #expect(try await rendered(.created(.day(.init(year: 2024, month: 2, day: 29)))) == "created:2024-02-29")
         #expect(try await rendered(.created(.day(.init(year: 2000, month: 2, day: 29)))) == "created:2000-02-29")
         await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(MockTransport()).stories.search(.created(.day(.init(year: 1900, month: 2, day: 29))))
+            _ = try await testClient(MockTransport()).stories.search(
+                .created(.day(.init(year: 1900, month: 2, day: 29))))
         }
     }
 
