@@ -184,6 +184,7 @@ import Testing
         case .request: "request"
         case .response: "response"
         case .failure: "failure"
+        case .retry: "retry"
         case .fieldDropped: "fieldDropped"
         }
     }

@@ -131,6 +131,32 @@ may say more, and it is on the same `Response`.
 The Shortcut API token passed to `Identity` is kept out of error descriptions and `Observer` events. It is also omitted
 from the client's and identity's debug output.
 
+## Retries
+
+A client doesn't retry a failed request unless you give it a `RetryPolicy`. This keeps the number of requests it sends in
+your hands, and Shortcut allows 200 a minute.
+
+```swift
+let client = ShortcutClient(
+    identity: Identity(token: token, workspace: "your-workspace-slug"),
+    configuration: Configuration(retry: .standard)
+)
+```
+
+`.standard` retries up to twice, waiting half a second and then a second, each wait with jitter, and never more than 30
+seconds. Build your own with `RetryPolicy(maximumRetries:initialDelay:maximumDelay:)`.
+
+| Failure | Retried for |
+|---|---|
+| HTTP 429 | every request. The API turned it away before running it, so repeating it can't run it twice. It waits for `Retry-After` when the response has one. |
+| HTTP 500 to 599 | `GET` only |
+| A timeout, a dropped connection, or a host that can't be reached | `GET` only |
+
+A write is not repeated after a server failure or a dropped connection, because the API may have run it and the
+repeat could run it twice. A `Retry-After` longer than `maximumDelay` ends the retrying, so you get the 429 and its
+`RateLimit` straight away. A cancelled task is never retried, and cancelling during a wait stops it. Each retry is
+reported to the `Observer`.
+
 ## Observer
 
 Pass an `Observer` in the client's `Configuration` to receive events about requests and responses. ShortcutKit does not
@@ -145,6 +171,8 @@ let observer = Observer { event in
         print("HTTP \(status)")
     case .failure:
         print("Request failed before a response arrived")
+    case .retry(_, let attempt, let delay):
+        print("Retry \(attempt) in \(delay)")
     case .fieldDropped(let type, let keyPath):
         print("Dropped \(keyPath): expected \(type)")
     }
@@ -161,6 +189,7 @@ let client = ShortcutClient(
 | `request` | Before a request is sent; credential headers are redacted. |
 | `response` | When a response arrives, including an HTTP error response. |
 | `failure` | When a request fails or is cancelled before a response arrives. |
+| `retry` | When a failed request is about to be sent again, with which retry it is and how long the client waits. See [Retries](#retries). |
 | `fieldDropped` | When a response field has an unexpected type and is left out of the decoded model. The event names the expected type and field path, not its value. |
 
 The observer callback may run on any thread. If it updates UI state, hand that work to the main actor.

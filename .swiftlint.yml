@@ -75,17 +75,6 @@ custom_rules:
     message: "The SDK holds a token only in memory and never stores anything."
     severity: error
 
-  sources_offer_no_retry_option:
-    name: "No retry option"
-    included: ".*/Sources/ShortcutKit/.*\\.swift$"
-    regex: "\\b(?:retries|retryCount|maxRetries|retryPolicy|retryLimit)\\b"
-    excluded_match_kinds:
-      - comment
-      - comment.mark
-      - doccomment
-      - doccomment.field
-    message: "Retrying is the caller's choice, so the SDK offers no retry option."
-    severity: error
 
   cancellation_is_not_a_shortcut_error_case:
     name: "No cancellation case"

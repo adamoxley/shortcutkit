@@ -10,7 +10,7 @@ ShortcutKit is a Swift SDK for the [Shortcut](https://shortcut.com) REST API v4.
 
 - **Purpose-built for Shortcut.** Models its v4 resources and errors as Swift types, without app-specific workflows.
 - **Independent.** No UI framework, persistence or app lifecycle assumptions.
-- **Predictable.** No automatic retries, caching or logging; credentials stay out of diagnostics.
+- **Predictable.** No caching or logging, and no retries unless you opt in with a `RetryPolicy`; credentials stay out of diagnostics.
 
 For API walkthroughs, see the [usage guide](Docs/Usage.md) and [examples](Examples/).
 

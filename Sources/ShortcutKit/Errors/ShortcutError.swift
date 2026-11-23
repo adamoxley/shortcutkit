@@ -3,7 +3,8 @@ import Foundation
 /// Every way a call can fail, except being cancelled.
 ///
 /// Cancellation is Swift's `CancellationError`, never a case here. The SDK takes no action on any error: it does not
-/// retry, sign out or store anything, so what to do is up to the caller.
+/// sign out or store anything, so what to do is up to the caller. It retries only when the client's ``Configuration``
+/// has a ``RetryPolicy``, and an error is what is left once the retries are used up.
 public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// What the API answered with. Present on an error that came from an HTTP response.
     public struct Response: Sendable, Equatable {
@@ -57,7 +58,7 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// `fields` names the rejected fields when they are known, and `response` is present only when the API answered.
     case validation(fields: [Field]?, response: Response?)
 
-    /// Too many requests (HTTP 429). The ``RateLimit`` says when to try again, if the response did. The SDK never retries.
+    /// Too many requests (HTTP 429). The ``RateLimit`` says when to try again, if the response did. A ``RetryPolicy`` retries it for you.
     case rateLimited(RateLimit, response: Response)
 
     /// The server failed (HTTP 5xx).
