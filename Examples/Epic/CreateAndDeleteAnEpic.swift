@@ -24,6 +24,15 @@ func createAPlannedEpic(
     )
 }
 
+/// Creates 1 to 100 epics in one call. They come back as the API answers, a `Page` of the new epics, and the request asks
+/// for a page big enough to hold them all, so `nextCursor` is `nil`. A count outside 1 to 100 throws `.validation`
+/// before anything is sent, and an epic over a limit is named by its place, such as `epics[2].name`.
+func createSeveralEpics(named names: [String], with client: ShortcutClient) async throws -> [Epic.Full] {
+    let page = try await client.epics.create(names.map { Epic.Create(name: $0) })
+
+    return page.items
+}
+
 /// Deletes an epic. A missing one throws `.notFound`.
 func deleteAnEpic(_ id: Epic.ID, with client: ShortcutClient) async throws {
     try await client.epics(id).delete()
