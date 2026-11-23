@@ -60,9 +60,13 @@ extension SearchOperators {
         }
     }
 
-    /// `is:started`, `is:unstarted` or `is:done`: what is in any workflow state of that category. Accepted by stories
-    /// and epics.
+    /// `is:backlog`, `is:started`, `is:unstarted` or `is:done`: what is in any workflow state of that category. Accepted
+    /// by stories and epics.
+    ///
+    /// Shortcut's help article lists `unstarted`, `started` and `done` only. `backlog` is accepted too, and it finds
+    /// stories in a backlog state. An epic workflow has no backlog state, so `backlog` finds no epics.
     public enum Progress: String, SearchOperator, Sendable, Hashable {
+        case backlog
         case started
         case unstarted
         case done

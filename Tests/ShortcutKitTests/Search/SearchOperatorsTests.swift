@@ -28,6 +28,7 @@ import Testing
         (.estimate(4), "estimate:4"),
         (.state(.exactly("ready for dev")), "state:\"ready for dev\""),
         (.state("done"), "state:done"),
+        (.progress(.backlog), "is:backlog"),
         (.progress(.started), "is:started"),
         (.progress(.unstarted), "is:unstarted"),
         (.progress(.done), "is:done"),
