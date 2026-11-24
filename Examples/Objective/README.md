@@ -11,6 +11,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `YourOwnObjectiveModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
 | `ObjectiveHealth.swift` | Reading an objective's current health, posting an update, and walking its history |
 | `ObjectiveKeyResults.swift` | Listing an objective's key results and working out its average progress |
+| `ObjectiveOwners.swift` | Listing every owner of an objective, and checking whether a member owns it |
 | `ObjectiveEpics.swift` | Listing the epics in an objective, which the API answers in the slim form |
 
 Nothing here changes anything unless you call a create, update or delete function.
