@@ -19,6 +19,10 @@ extension ShortcutClient {
 ///
 /// The query is the same text the Shortcut search box takes, operators included, such as `is:epic owner:adam`. See the
 /// Shortcut help centre article on search operators.
+///
+/// To search one kind of entity, pass `types`. Putting `is:objective` in the query does not scope it: the API ignores
+/// that term and finds nothing on its own. Docs are matched on their title only, and every operator finds no docs. The
+/// operators, and what the API does with one it does not support, are described at ``SearchOperators``.
 public struct Search: Sendable {
     let client: ShortcutClient
 
