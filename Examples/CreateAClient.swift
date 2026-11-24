@@ -21,6 +21,25 @@ func makeObservedClient(token: String, workspace: String) -> ShortcutClient {
     )
 }
 
+/// A client that tries a failed request again. `.standard` retries up to twice with a growing, jittered wait. A 429 is
+/// retried for every request and waits for `Retry-After`. A server failure or a dropped connection is retried for a
+/// `GET` only, because a write may have run. Nothing is retried unless you ask.
+func makeRetryingClient(token: String, workspace: String) -> ShortcutClient {
+    ShortcutClient(
+        identity: Identity(token: token, workspace: workspace),
+        configuration: Configuration(retry: .standard)
+    )
+}
+
+/// A policy of your own: up to four retries, from a second, and never waiting more than a minute.
+func makePatientClient(token: String, workspace: String) -> ShortcutClient {
+    ShortcutClient(
+        identity: Identity(token: token, workspace: workspace),
+        configuration: Configuration(
+            retry: RetryPolicy(maximumRetries: 4, initialDelay: .seconds(1), maximumDelay: .seconds(60)))
+    )
+}
+
 /// A client whose requests go through a transport of your own, for example to add certificate pinning or to answer
 /// from canned data. Anything that conforms to `HTTPTransport` will do, and `URLSession` already does.
 func makeClient(token: String, workspace: String, transport: any HTTPTransport) -> ShortcutClient {

@@ -2,8 +2,9 @@ import Foundation
 
 /// What the API said about when to try again after rejecting a request for being too frequent.
 ///
-/// The SDK never retries, including a write. How much request budget a caller has varies, so whether and when to
-/// try again is the caller's decision.
+/// A client doesn't retry unless it is given a ``RetryPolicy``. With one, a 429 is retried for every request, a write
+/// included, because the API turned it away before running it, and it waits for `retryAfter` when the response had
+/// one. A `retryAfter` longer than the policy's maximum delay ends the retrying, and the caller gets this value.
 public struct RateLimit: Sendable, Equatable {
     /// How long to wait before trying again, or `nil` when the response did not say.
     ///
