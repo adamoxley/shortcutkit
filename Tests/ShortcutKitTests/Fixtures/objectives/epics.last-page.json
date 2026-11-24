@@ -1,0 +1,15 @@
+{
+  "current_items": 1,
+  "current_page": 2,
+  "total_items": 3,
+  "total_pages": 2,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/103",
+      "entity_type": "epic:slim",
+      "id": 103,
+      "name": "Retire the old flow",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/103"
+    }
+  ]
+}
