@@ -2,9 +2,10 @@ import Foundation
 
 /// A day, or a range of days, for a date operator such as `created:` or `updated:`.
 ///
-/// A day has no time zone, and this SDK has not checked how the API reads one: in UTC or in the workspace's time zone,
-/// whether range bounds are inclusive, or whether an open end works. Shortcut does not allow a numeric day and a
-/// relative one in the same range, such as `2024-01-01..today`, and a case here cannot mix them.
+/// A day has no time zone. The API reads one, west of UTC and not UTC itself, and does not say which: a deadline stored
+/// as `2026-08-01T00:00:00Z` matches `due:2026-07-31`, so compare days with the values the API returns before relying
+/// on an edge. A range includes both of its ends, and a range can run from a day to `today` or `yesterday`, or the
+/// other way.
 public enum SearchDays: Sendable, Hashable {
     /// One day: `created:2026-01-05`.
     case day(CalendarDay)
@@ -12,6 +13,12 @@ public enum SearchDays: Sendable, Hashable {
     /// From one day to another: `2026-01-05..2026-02-01`. A start after the end makes the search throw
     /// ``ShortcutError/validation(fields:response:)`` before anything is sent, as does a day that does not exist.
     case between(CalendarDay, CalendarDay)
+
+    /// From one day to `today` or `yesterday`: `2026-01-05..today`.
+    case dayToRelative(CalendarDay, Relative)
+
+    /// From `today` or `yesterday` to one day: `yesterday..2026-02-01`.
+    case relativeToDay(Relative, CalendarDay)
 
     /// From a day onwards, with no end: `2026-01-05..*`.
     case from(CalendarDay)
@@ -25,10 +32,18 @@ public enum SearchDays: Sendable, Hashable {
     /// `yesterday`.
     case yesterday
 
+    /// A day the API names relative to now.
+    public enum Relative: String, Sendable, Hashable {
+        case today
+        case yesterday
+    }
+
     package var text: String {
         switch self {
         case .day(let day): "\(day)"
         case .between(let start, let end): "\(start)..\(end)"
+        case .dayToRelative(let start, let end): "\(start)..\(end.rawValue)"
+        case .relativeToDay(let start, let end): "\(start.rawValue)..\(end)"
         case .from(let start): "\(start)..*"
         case .through(let end): "*..\(end)"
         case .today: "today"
@@ -40,6 +55,7 @@ public enum SearchDays: Sendable, Hashable {
         let days: [CalendarDay] =
             switch self {
             case .day(let day), .from(let day), .through(let day): [day]
+            case .dayToRelative(let day, _), .relativeToDay(_, let day): [day]
             case .between(let start, let end): [start, end]
             case .today, .yesterday: []
             }
@@ -66,6 +82,12 @@ public enum SearchDueDays: Sendable, Hashable {
     /// ``ShortcutError/validation(fields:response:)`` before anything is sent.
     case between(CalendarDay, CalendarDay)
 
+    /// From one day to `today`, `yesterday` or `tomorrow`: `2026-01-05..tomorrow`.
+    case dayToRelative(CalendarDay, Relative)
+
+    /// From `today`, `yesterday` or `tomorrow` to one day.
+    case relativeToDay(Relative, CalendarDay)
+
     /// From a day onwards, with no end.
     case from(CalendarDay)
 
@@ -81,15 +103,35 @@ public enum SearchDueDays: Sendable, Hashable {
     /// `tomorrow`. Shortcut accepts it for `due:` only.
     case tomorrow
 
-    package var days: SearchDays? {
+    /// A day the API names relative to now. `tomorrow` is accepted for `due:` only.
+    public enum Relative: String, Sendable, Hashable {
+        case today
+        case yesterday
+        case tomorrow
+    }
+
+    package var text: String {
         switch self {
-        case .day(let day): .day(day)
-        case .between(let start, let end): .between(start, end)
-        case .from(let start): .from(start)
-        case .through(let end): .through(end)
-        case .today: .today
-        case .yesterday: .yesterday
-        case .tomorrow: nil
+        case .day(let day): "\(day)"
+        case .between(let start, let end): "\(start)..\(end)"
+        case .dayToRelative(let start, let end): "\(start)..\(end.rawValue)"
+        case .relativeToDay(let start, let end): "\(start.rawValue)..\(end)"
+        case .from(let start): "\(start)..*"
+        case .through(let end): "*..\(end)"
+        case .today: "today"
+        case .yesterday: "yesterday"
+        case .tomorrow: "tomorrow"
+        }
+    }
+
+    package var problem: String? {
+        switch self {
+        case .day(let day): SearchDays.day(day).problem
+        case .between(let start, let end): SearchDays.between(start, end).problem
+        case .dayToRelative(let day, _), .relativeToDay(_, let day), .from(let day):
+            SearchDays.from(day).problem
+        case .through(let day): SearchDays.through(day).problem
+        case .today, .yesterday, .tomorrow: nil
         }
     }
 }
@@ -129,11 +171,7 @@ extension SearchOperators {
         public typealias Value = SearchDueDays
 
         public static func term(for days: SearchDueDays) -> SearchTerm {
-            guard let shared = days.days else {
-                return SearchTerm("due:tomorrow", operatorName: "due")
-            }
-
-            return SearchTerm("due:\(shared.text)", operatorName: "due", problem: shared.problem)
+            SearchTerm("due:\(days.text)", operatorName: "due", problem: days.problem)
         }
     }
 }
