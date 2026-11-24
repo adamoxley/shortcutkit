@@ -44,7 +44,8 @@ let package = Package(
         ),
         .target(
             name: "ShortcutKitTesting",
-            dependencies: ["ShortcutKit"]
+            dependencies: ["ShortcutKit"],
+            resources: [.copy("Samples")]
         ),
         .testTarget(
             name: "ShortcutKitMacrosTests",
