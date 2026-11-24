@@ -1,0 +1,66 @@
+{
+  "current_page": 1,
+  "current_items": 6,
+  "total_items": 7,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/recently-viewed?cursor=viewed-cursor-two",
+  "entities": [
+    {
+      "last_viewed_at": "2026-11-24T09:30:00.000Z",
+      "entity": {
+        "entity_type": "story:slim",
+        "id": 5001,
+        "name": "Write the welcome email",
+        "app_url": "https://app.shortcut.com/acme/story/5001",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5001"
+      }
+    },
+    {
+      "last_viewed_at": "2026-11-24T09:10:00Z",
+      "entity": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      }
+    },
+    {
+      "last_viewed_at": "2026-11-23T16:00:00.000Z",
+      "entity": {
+        "entity_type": "iteration:slim",
+        "id": 701,
+        "name": "Sprint 12",
+        "app_url": "https://app.shortcut.com/acme/iteration/701",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/iterations/701"
+      }
+    },
+    {
+      "last_viewed_at": "2026-11-23T11:00:00.000Z",
+      "entity": {
+        "entity_type": "objective:slim",
+        "id": 901,
+        "name": "Grow activation",
+        "app_url": "https://app.shortcut.com/acme/milestone/901",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/901"
+      }
+    },
+    {
+      "last_viewed_at": "2026-11-22T08:00:00.000Z",
+      "entity": {
+        "entity_type": "doc:slim",
+        "id": "00000000-0000-4000-8000-000000000301",
+        "title": "Onboarding plan",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/documents/00000000-0000-4000-8000-000000000301"
+      }
+    },
+    {
+      "last_viewed_at": "2026-11-21T08:00:00.000Z",
+      "entity": {
+        "entity_type": "label:slim",
+        "id": 1,
+        "name": "A kind this SDK does not know"
+      }
+    }
+  ]
+}

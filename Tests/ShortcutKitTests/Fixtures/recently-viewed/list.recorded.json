@@ -1,0 +1,18 @@
+{
+  "current_page": 1,
+  "current_items": 1,
+  "entities": [
+    {
+      "last_viewed_at": "2026-11-22T14:52:24.030Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/milestone/26",
+        "entity_type": "objective:slim",
+        "id": 26,
+        "name": "Sandbox objective",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/26"
+      }
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}
