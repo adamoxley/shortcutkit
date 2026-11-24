@@ -12,7 +12,8 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/search.page-1", in: .module))
 
-        let page = try await testClient(transport).epics.search(.owner("adam"), .progress(.started), limit: 25)
+        let page = try await testClient(transport).epics.search(
+            .owner("adam"), .progress(.started), limit: 25)
 
         expectRequest(
             transport.requests.first,
@@ -60,24 +61,40 @@ import Testing
         expectRequest(
             transport.requests[0], query: ["query": "\"launch\"", "limit": "1", "fields": everyEpicField])
         expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyEpicField])
-        expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": everyEpicField])
+        expectRequest(
+            transport.requests[2], query: ["cursor": "cursor-three", "fields": everyEpicField])
     }
 
     @Test func aModelOfYourOwnSelectsItsFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/search.page-1", in: .module))
 
-        let page = try await testClient(transport).epics.search([.not(.progress(.done))], SearchedEpic.self)
+        let page = try await testClient(transport).epics.search(
+            [.not(.progress(.done))], SearchedEpic.self)
 
         expectRequest(transport.requests.first, query: ["query": "-is:done", "fields": "id,name"])
         #expect(page.items.first?.name == "Epic 301")
     }
 
+    @Test func stateAndOverdueRenderAsTheApiReadsThem() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/search.page-1", in: .module))
+
+        _ = try await testClient(transport).epics.search(
+            .state(.exactly("In Progress")), .overdue, .not(.state("Done")))
+
+        expectRequest(
+            transport.requests.first,
+            query: ["query": "state:\"In Progress\" is:overdue -state:Done", "fields": everyEpicField]
+        )
+    }
+
     @Test func theFilterListsOnlyTheOperatorsAnEpicSearchAccepts() {
         #expect(
             Epic.SearchFilter.operators == [
-                "id", "progress", "team", "label", "owner", "requester", "title", "description", "comment", "updated",
-                "archived",
+                "id", "state", "progress", "team", "label", "owner", "requester", "title", "description",
+                "comment",
+                "updated", "archived", "overdue",
             ])
     }
 

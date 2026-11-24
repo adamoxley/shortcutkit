@@ -72,7 +72,7 @@ extension SearchOperators {
     /// `comment:`: what has a word or phrase in a comment. Accepted by stories and epics.
     public enum Comment: SearchTextOperator { public static let operatorName = "comment" }
 
-    /// `state:`: stories in a workflow state, such as `state:"ready for dev"`. Accepted by stories.
+    /// `state:`: stories in a workflow state, such as `state:"ready for dev"`. Accepted by stories and epics, which match the state's name.
     public enum State: SearchTextOperator { public static let operatorName = "state" }
 
     /// `epic:`: stories in epics with a word in the title, or an exact title with ``SearchText/exactly(_:)``. Accepted

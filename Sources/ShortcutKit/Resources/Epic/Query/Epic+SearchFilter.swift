@@ -8,11 +8,11 @@ extension Epic {
     ///
     /// Besides `text`, `not` and `raw`, which every search filter has, an epic search accepts the operators Shortcut's
     /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) article gives epics:
-    /// `id`, `progress`, `team`, `label`, `owner`, `requester`, `title`, `description`, `comment`, `updated` and
-    /// `is:archived`. See ``SearchOperators`` and ``SearchFlags`` for what each does.
+    /// `id`, `state`, `progress`, `team`, `label`, `owner`, `requester`, `title`, `description`, `comment`, `updated`, `is:archived` and
+    /// `is:overdue`. See ``SearchOperators`` and ``SearchFlags`` for what each does.
     @SearchFilters(
-        .id, .progress, .team, .label, .owner, .requester, .title, .description, .comment, .updated,
-        flags: .archived
+        .id, .state, .progress, .team, .label, .owner, .requester, .title, .description, .comment, .updated,
+        flags: .archived, .overdue
     )
     public struct SearchFilter: Sendable, Hashable {}
 }
