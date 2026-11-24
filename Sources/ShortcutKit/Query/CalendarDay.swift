@@ -10,7 +10,8 @@ public struct CalendarDay: Sendable, Hashable, Comparable, CustomStringConvertib
     public let month: Int
     public let day: Int
 
-    /// A day from its parts. The parts are not checked against the calendar.
+    /// A day from its parts. The parts are not checked against the calendar: a search with a day that does not exist,
+    /// such as `2026-02-31`, throws ``ShortcutError/validation(fields:response:)`` before anything is sent.
     public init(year: Int, month: Int, day: Int) {
         self.year = year
         self.month = month
@@ -31,6 +32,18 @@ public struct CalendarDay: Sendable, Hashable, Comparable, CustomStringConvertib
         let parts = calendar.dateComponents([.year, .month, .day], from: instant)
 
         self.init(year: parts.year ?? 0, month: parts.month ?? 0, day: parts.day ?? 0)
+    }
+
+    /// Whether the day exists in the Gregorian calendar, with a four-digit year.
+    package var exists: Bool {
+        guard (1...9999).contains(year), (1...12).contains(month), day >= 1 else {
+            return false
+        }
+
+        let isLeapYear = year.isMultiple(of: 4) && (!year.isMultiple(of: 100) || year.isMultiple(of: 400))
+        let lengths = [31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+        return day <= lengths[month - 1]
     }
 
     /// The day as `yyyy-MM-dd`.

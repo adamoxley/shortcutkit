@@ -10,7 +10,7 @@ public enum SearchDays: Sendable, Hashable {
     case day(CalendarDay)
 
     /// From one day to another: `2026-01-05..2026-02-01`. A start after the end makes the search throw
-    /// ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    /// ``ShortcutError/validation(fields:response:)`` before anything is sent, as does a day that does not exist.
     case between(CalendarDay, CalendarDay)
 
     /// From a day onwards, with no end: `2026-01-05..*`.
@@ -37,6 +37,17 @@ public enum SearchDays: Sendable, Hashable {
     }
 
     package var problem: String? {
+        let days: [CalendarDay] =
+            switch self {
+            case .day(let day), .from(let day), .through(let day): [day]
+            case .between(let start, let end): [start, end]
+            case .today, .yesterday: []
+            }
+
+        if let missing = days.first(where: { !$0.exists }) {
+            return "\(missing) is not a day on the calendar"
+        }
+
         if case .between(let start, let end) = self, start > end {
             return "the start day must not be after the end day"
         }

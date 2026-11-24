@@ -129,6 +129,39 @@ import Testing
         #expect(transport.requests.isEmpty)
     }
 
+    @Test(arguments: [
+        CalendarDay(year: 2026, month: 2, day: 31),
+        CalendarDay(year: 2026, month: 13, day: 1),
+        CalendarDay(year: 2026, month: 0, day: 1),
+        CalendarDay(year: 2026, month: 1, day: 0),
+        CalendarDay(year: 2025, month: 2, day: 29),
+        CalendarDay(year: 0, month: 1, day: 1),
+    ])
+    func aDayThatDoesNotExistThrowsBeforeAnythingIsSent(day: CalendarDay) async throws {
+        let transport = MockTransport()
+        let reason = "\(day) is not a day on the calendar"
+
+        for days in [SearchDays.day(day), .from(day), .through(day), .between(day, day), .between(jan5, day)] {
+            await #expect(throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)) {
+                _ = try await testClient(transport).stories.search(.created(days))
+            }
+        }
+
+        await #expect(throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)) {
+            _ = try await testClient(transport).stories.search(.due(.day(day)))
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
+    @Test func aLeapDayExistsOnlyInALeapYear() async throws {
+        #expect(try await rendered(.created(.day(.init(year: 2024, month: 2, day: 29)))) == "created:2024-02-29")
+        #expect(try await rendered(.created(.day(.init(year: 2000, month: 2, day: 29)))) == "created:2000-02-29")
+        await #expect(throws: ShortcutError.self) {
+            _ = try await testClient(MockTransport()).stories.search(.created(.day(.init(year: 1900, month: 2, day: 29))))
+        }
+    }
+
     @Test func aContainingValueWithASpaceThrowsAndPointsToExactly() async throws {
         let transport = MockTransport()
 
