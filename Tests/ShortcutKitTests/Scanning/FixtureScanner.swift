@@ -49,9 +49,18 @@ enum FixtureScanner {
             .deletingLastPathComponent()  // Scanning
             .deletingLastPathComponent()  // ShortcutKitTests
             .appending(path: "Fixtures")
-        let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: nil)
+        // The samples ShortcutKitTesting ships are fixtures too, and are held to the same rules.
+        let samples =
+            directory
+            .deletingLastPathComponent()  // Tests/ShortcutKitTests
+            .deletingLastPathComponent()  // Tests
+            .deletingLastPathComponent()  // the package
+            .appending(path: "Sources/ShortcutKitTesting/Samples")
 
-        return (enumerator?.allObjects as? [URL] ?? []).filter { $0.pathExtension == "json" }
+        return [directory, samples].flatMap { root in
+            let enumerator = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)
+            return (enumerator?.allObjects as? [URL] ?? []).filter { $0.pathExtension == "json" }
+        }
     }
 
     private static let secretKeyPattern =

@@ -1,4 +1,5 @@
 import Foundation
+import ShortcutKitTesting
 
 /// Loads recorded responses that are bundled with a test target as JSON files.
 ///
@@ -26,6 +27,10 @@ enum Fixture {
         let folder = (["Fixtures"] + parts.dropLast()).joined(separator: "/")
 
         guard let url = bundle.url(forResource: file, withExtension: "json", subdirectory: folder) else {
+            // A sample ShortcutKitTesting ships is kept there once, and not copied into the tests.
+            if let data = try? Sample.data(named: name) {
+                return data
+            }
             throw FixtureError.missing(name: name)
         }
 
