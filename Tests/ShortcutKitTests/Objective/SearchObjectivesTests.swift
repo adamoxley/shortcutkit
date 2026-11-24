@@ -12,7 +12,8 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("objectives/search.page-1", in: .module))
 
-        let page = try await testClient(transport).objectives.search(.text("activation"), .not(.text("draft")), limit: 25)
+        let page = try await testClient(transport).objectives.search(
+            .text("activation"), .not(.text("draft")), limit: 25)
 
         expectRequest(
             transport.requests.first,
@@ -22,6 +23,25 @@ import Testing
         )
         #expect(page.items.map(\.id.rawValue) == [1001])
         #expect(page.nextCursor == "cursor-two")
+    }
+
+    @Test func theDateOperatorsRenderAsTheApiReadsThem() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("objectives/search.page-1", in: .module))
+        let start = CalendarDay(year: 2026, month: 11, day: 21)
+        let end = CalendarDay(year: 2026, month: 11, day: 30)
+
+        _ = try await testClient(transport).objectives.search(
+            .created(.today), .updated(.yesterday), .started(.from(start)), .completed(.between(start, end)))
+
+        expectRequest(
+            transport.requests.first,
+            path: "/api/v4/acme/objectives/search",
+            query: [
+                "query": "created:today updated:yesterday started:2026-11-21..* completed:2026-11-21..2026-11-30",
+                "fields": everyObjectiveField,
+            ]
+        )
     }
 
     @Test func aNextPageCarriesOnlyTheCursorAndTheFields() async throws {
@@ -67,14 +87,18 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("objectives/search.page-1", in: .module))
 
-        let page = try await testClient(transport).objectives.search([.not(.raw("is:archived"))], SearchedObjective.self)
+        let page = try await testClient(transport).objectives.search(
+            [.not(.raw("is:archived"))], SearchedObjective.self)
 
         expectRequest(transport.requests.first, query: ["query": "-is:archived", "fields": "id,name"])
         #expect(page.items.first?.name == "Objective 1001")
     }
 
     @Test func theFilterListsOnlyTheOperatorsAnEpicSearchAccepts() {
-        #expect(Objective.SearchFilter.operators == ["id", "title", "description", "archived"])
+        #expect(
+            Objective.SearchFilter.operators == [
+                "id", "title", "description", "created", "updated", "started", "completed", "archived",
+            ])
     }
 
     @Test func aSearchWithNoFiltersThrowsBeforeAnythingIsSent() async throws {

@@ -269,7 +269,10 @@ import Testing
         #expect(Epic.SearchFilter.operators.contains("owner"))
         #expect(!Epic.SearchFilter.operators.contains("storyType"))
         #expect(Iteration.SearchFilter.operators == ["id", "team", "title"])
-        #expect(Objective.SearchFilter.operators == ["id", "title", "description", "archived"])
+        #expect(
+            Objective.SearchFilter.operators == [
+                "id", "title", "description", "created", "updated", "started", "completed", "archived",
+            ])
         #expect(!Objective.SearchFilter.operators.contains("owner"))
     }
 }
