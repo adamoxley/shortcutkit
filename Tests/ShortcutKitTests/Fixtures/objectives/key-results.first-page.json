@@ -1,0 +1,121 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/objectives/901/key-results?cursor=kr-cursor-two",
+  "entities": [
+    {
+      "id": "00000000-0000-4000-8000-000000000901",
+      "name": "Test coverage",
+      "type": "percent",
+      "progress": 62,
+      "entity_type": "key-result",
+      "objective": {
+        "id": 901,
+        "name": "Ship the SDK",
+        "app_url": "https://app.shortcut.com/acme/milestone/901",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/901",
+        "entity_type": "objective:slim"
+      },
+      "initial_observed_value": {
+        "created_at": "2026-01-01T09:00:00Z",
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002",
+          "entity_type": "member:slim",
+          "app_url": "https://app.shortcut.com/acme/member/x",
+          "mention_name": "grace"
+        },
+        "entity_type": "key-result-value",
+        "numeric_value": "60"
+      },
+      "current_observed_value": {
+        "created_at": "2026-01-01T09:00:00Z",
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002",
+          "entity_type": "member:slim",
+          "app_url": "https://app.shortcut.com/acme/member/x",
+          "mention_name": "grace"
+        },
+        "entity_type": "key-result-value",
+        "numeric_value": "72.5"
+      },
+      "current_target_value": {
+        "created_at": "2026-01-01T09:00:00Z",
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002",
+          "entity_type": "member:slim",
+          "app_url": "https://app.shortcut.com/acme/member/x",
+          "mention_name": "grace"
+        },
+        "entity_type": "key-result-value",
+        "numeric_value": "80"
+      },
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-03-01T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/key-results/00000000-0000-4000-8000-000000000901"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000902",
+      "name": "Signups",
+      "type": "numeric",
+      "progress": 58,
+      "entity_type": "key-result",
+      "objective": {
+        "id": 901,
+        "name": "Ship the SDK",
+        "app_url": "https://app.shortcut.com/acme/milestone/901",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/901",
+        "entity_type": "objective:slim"
+      },
+      "initial_observed_value": {
+        "created_at": "2026-01-01T09:00:00Z",
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002",
+          "entity_type": "member:slim",
+          "app_url": "https://app.shortcut.com/acme/member/x",
+          "mention_name": "grace"
+        },
+        "entity_type": "key-result-value",
+        "numeric_value": "120"
+      },
+      "current_observed_value": {
+        "created_at": "2026-01-01T09:00:00Z",
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002",
+          "entity_type": "member:slim",
+          "app_url": "https://app.shortcut.com/acme/member/x",
+          "mention_name": "grace"
+        },
+        "entity_type": "key-result-value",
+        "numeric_value": "340"
+      },
+      "current_target_value": {
+        "created_at": "2026-01-01T09:00:00Z",
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Grace",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002",
+          "entity_type": "member:slim",
+          "app_url": "https://app.shortcut.com/acme/member/x",
+          "mention_name": "grace"
+        },
+        "entity_type": "key-result-value",
+        "numeric_value": "500"
+      },
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-03-01T09:00:00Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/key-results/00000000-0000-4000-8000-000000000902"
+    }
+  ]
+}
