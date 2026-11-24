@@ -20,7 +20,8 @@ extension SearchFiltering {
         let quoted = SearchTerm.quoted(words)
         let isBlank = words.allSatisfy(\.isWhitespace)
 
-        return Self(SearchTerm(quoted.text, problem: isBlank ? "free text must not be empty" : quoted.problem))
+        return Self(
+            SearchTerm(quoted.text, problem: isBlank ? "free text must not be empty" : quoted.problem))
     }
 
     /// Matches what the filter does not: `.not(.owner("adam"))` is `-owner:adam`.
@@ -33,11 +34,18 @@ extension SearchFiltering {
 
     /// A query term the SDK does not model, added to the query as written, such as `label:"in review"`.
     ///
-    /// The SDK does not read the text and does not check it, so it cannot say what it does: Shortcut's
+    /// The SDK does not read the text, apart from the date operators, so it cannot say what it does: Shortcut's
     /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) are the reference. An
-    /// empty one makes the search throw ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    /// empty one makes the search throw ``ShortcutError/validation(fields:response:)`` before anything is sent, and so
+    /// does a `created`, `updated`, `completed`, `moved`, `started` or `due` value that is not a day that exists, a
+    /// range, `today`, `yesterday`, or `tomorrow` for `due`, because the API ignores a date it cannot read and
+    /// returns everything.
     public static func raw(_ query: String) -> Self {
-        Self(SearchTerm(query, problem: query.allSatisfy(\.isWhitespace) ? "a raw filter must not be empty" : nil))
+        guard !query.allSatisfy(\.isWhitespace) else {
+            return Self(SearchTerm(query, problem: "a raw filter must not be empty"))
+        }
+
+        return Self(SearchTerm(query, problem: SearchRawDates.problem(in: query)))
     }
 }
 
@@ -60,7 +68,9 @@ package enum SearchQuery {
         let types = filters.filter { $0.term.operatorName == "type" && !$0.term.isNegated }.count
 
         guard problems.isEmpty, types <= 1 else {
-            let only = types > 1 ? [ShortcutError.Field(name: "query", reason: "only one type filter is allowed")] : []
+            let only =
+                types > 1
+                ? [ShortcutError.Field(name: "query", reason: "only one type filter is allowed")] : []
 
             throw ShortcutError.validation(fields: problems + only, response: nil)
         }
