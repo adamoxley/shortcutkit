@@ -1,0 +1,128 @@
+{
+  "entity": {
+    "entity_type": "entity-template",
+    "name": "SDK Sandbox sdkw rich",
+    "last_used_at": "2026-11-25T22:15:48.538Z",
+    "author": {
+      "entity_type": "member:slim",
+      "id": "00000000-0000-4000-8000-000000000a01",
+      "name": "SDK Second",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+    },
+    "updated_at": "2026-11-25T22:15:48.538Z",
+    "id": "00000000-0000-4000-8000-000000000e01",
+    "uri": "https://api.app.shortcut.com/api/v4/acme/entity-templates/00000000-0000-4000-8000-000000000e01",
+    "story_contents": {
+      "description": "A **template** description",
+      "entity_type": "story-contents",
+      "labels": [
+        {
+          "app_url": "https://app.shortcut.com/acme/label/62",
+          "entity_type": "label:slim",
+          "id": 62,
+          "name": "sandbox/area-sdk",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/labels/62"
+        }
+      ],
+      "owners": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000a01",
+          "name": "SDK Second",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+        }
+      ],
+      "story_type": "bug",
+      "custom_fields": [
+        {
+          "field_id": "00000000-0000-4000-8000-000000000c01",
+          "value_id": "00000000-0000-4000-8000-000000000c02"
+        }
+      ],
+      "name": "Templated story",
+      "external_links": [
+        "https://example.test/a"
+      ],
+      "sub_tasks": [
+        {
+          "name": "A subtask",
+          "owners": [
+            {
+              "entity_type": "member:slim",
+              "id": "00000000-0000-4000-8000-000000000a02",
+              "name": "SDK Tester",
+              "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a02"
+            }
+          ],
+          "workflow_state": {
+            "entity_type": "workflow-state:slim",
+            "id": 500000008,
+            "name": "In Progress",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000008",
+            "workflow_name": "Standard"
+          },
+          "position": 0
+        }
+      ],
+      "iteration": {
+        "app_url": "https://app.shortcut.com/acme/iteration/76",
+        "entity_type": "iteration:slim",
+        "id": 76,
+        "name": "SDK Sandbox Iteration 2 (current)",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/iterations/76"
+      },
+      "tasks": [
+        {
+          "complete": false,
+          "description": "First task",
+          "position": 0,
+          "owners": [
+            {
+              "entity_type": "member:slim",
+              "id": "00000000-0000-4000-8000-000000000a01",
+              "name": "SDK Second",
+              "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+            }
+          ]
+        },
+        {
+          "complete": true,
+          "description": "Done task",
+          "position": 1
+        }
+      ],
+      "team": {
+        "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000b01",
+        "entity_type": "team:slim",
+        "id": "00000000-0000-4000-8000-000000000b01",
+        "name": "A O's Team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000b01"
+      },
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/43",
+        "entity_type": "epic:slim",
+        "id": 43,
+        "name": "SDK Sandbox E02 start and deadline, in progress, owners followers team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/43"
+      },
+      "estimate": 3,
+      "workflow_state": {
+        "entity_type": "workflow-state:slim",
+        "id": 500000008,
+        "name": "In Progress",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000008",
+        "workflow_name": "Standard"
+      },
+      "deadline": "2027-03-01T00:00:00Z",
+      "followers": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000a02",
+          "name": "SDK Tester",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a02"
+        }
+      ]
+    },
+    "created_at": "2026-11-25T22:15:48.538Z"
+  }
+}

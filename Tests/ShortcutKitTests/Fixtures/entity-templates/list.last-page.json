@@ -1,0 +1,27 @@
+{
+  "current_page": 2,
+  "current_items": 1,
+  "entities": [
+    {
+      "entity_type": "entity-template",
+      "name": "SDK Sandbox sdkw author",
+      "last_used_at": "2026-11-25T22:17:03.388Z",
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000a02",
+        "name": "SDK Tester",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a02"
+      },
+      "updated_at": "2026-11-25T22:17:03.388Z",
+      "id": "00000000-0000-4000-8000-000000000e03",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/entity-templates/00000000-0000-4000-8000-000000000e03",
+      "story_contents": {
+        "entity_type": "story-contents",
+        "description": null
+      },
+      "created_at": "2026-11-25T22:17:03.388Z"
+    }
+  ],
+  "total_items": 3,
+  "total_pages": 2
+}
