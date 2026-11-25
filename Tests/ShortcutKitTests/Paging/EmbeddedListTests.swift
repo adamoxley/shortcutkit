@@ -44,11 +44,13 @@ private struct SampleEpic: Decodable {
         #expect(epic.owners?.total == 1)
     }
 
-    @Test func theWireLinkToTheFullListIsNotExposed() throws {
-        let list = try decode(#"{"total_items":3,"current_items":1,"list_url":"https://example.test/x","entities":[]}"#)
-        let exposed = Mirror(reflecting: list).children.compactMap(\.label)
+    @Test func theLinkToTheFullListIsExposedAndMissingWhenTheResponseHasNone() throws {
+        let linked = try decode(
+            #"{"total_items":3,"current_items":1,"list_url":"https://example.test/x","entities":[]}"#)
+        let unlinked = try decode(#"{"total_items":3,"entities":[]}"#)
 
-        #expect(exposed.sorted() == ["items", "total"])
+        #expect(linked.listURL == URL(string: "https://example.test/x"))
+        #expect(unlinked.listURL == nil)
     }
 
     @Test func anEmptyListHasNoItemsAndATotalOfZero() throws {
