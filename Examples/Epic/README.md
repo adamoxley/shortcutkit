@@ -12,7 +12,7 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `GetAnEpic.swift` | Getting one epic with `client.epics(id)` in each shape, and handling one that doesn't exist |
 | `UpdateAnEpic.swift` | Changing, clearing and adding to fields in one typed update |
 | `CreateAndDeleteAnEpic.swift` | Creating an epic from one typed value, in each shape, and deleting one |
-| `EpicMembers.swift` | Listing every follower and owner of an epic |
+| `EpicMembers.swift` | Listing every follower and owner of an epic, and the objectives it belongs to |
 | `YourOwnEpicModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `update` |
 | `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |

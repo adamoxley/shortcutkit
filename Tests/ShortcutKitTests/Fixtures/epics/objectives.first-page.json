@@ -1,0 +1,23 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "total_items": 3,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/objectives?cursor=objective-cursor-two",
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/milestone/101",
+      "entity_type": "objective:slim",
+      "id": 101,
+      "name": "Onboarding objective",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/101"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/milestone/102",
+      "entity_type": "objective:slim",
+      "id": 102,
+      "name": "Backlog health",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/102"
+    }
+  ]
+}
