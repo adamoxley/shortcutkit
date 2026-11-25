@@ -1,0 +1,18 @@
+{
+  "current_page": 2,
+  "current_items": 1,
+  "total_items": 7,
+  "total_pages": 2,
+  "entities": [
+    {
+      "last_viewed_at": "2026-11-20T08:00:00.000Z",
+      "entity": {
+        "entity_type": "story:slim",
+        "id": 5002,
+        "name": "Review the pricing page",
+        "app_url": "https://app.shortcut.com/acme/story/5002",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/5002"
+      }
+    }
+  ]
+}
