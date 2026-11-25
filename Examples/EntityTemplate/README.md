@@ -9,12 +9,12 @@ story from one.
 
 | File | Shows |
 |---|---|
-| `EntityTemplates.swift` | Walking every template, and reading what a template sets |
+| `EntityTemplates.swift` | Walking every template, reading what a template sets, creating one, changing and clearing parts of its story, and deleting one |
 
-Nothing here changes anything.
+Nothing here changes anything unless you call a create, update or delete function.
 
-The collection operations (`list`, `all`) are called on `client.entityTemplates`, and an operation on one template is
-called on `client.entityTemplates(id)`.
+The collection operations (`list`, `all`, `create`) are called on `client.entityTemplates`, and an operation on one template
+is called on `client.entityTemplates(id)`.
 
 What an operation returns depends on the shape you pass:
 

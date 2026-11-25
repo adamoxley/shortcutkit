@@ -12,7 +12,7 @@ extension ShortcutClient {
 /// An entity template is a saved starting point for a story: a name, and the contents a story made from it starts with.
 /// The API manages the templates only. It has no route to make a story from one.
 ///
-/// the lists are called on `client.entityTemplates`. An operation on one template is called on
+/// `create` and the lists are called on `client.entityTemplates`. An operation on one template is called on
 /// `client.entityTemplates(id)`, which names the template once, as the path does.
 ///
 /// Every operation that returns a template takes a ``EntityTemplate/Shape`` that says what comes back. With none, it is
@@ -147,6 +147,45 @@ public struct EntityTemplates: Sendable {
 
         return PageRequest(path: "/entity-templates", parameters: parameters, fields: shape.fields.queryItem)
     }
+
+    // MARK: - Create
+
+    /// Creates an entity template and returns it as an ``EntityTemplate/Full``. See ``create(_:_:)``.
+    public func create(_ template: EntityTemplate.Create) async throws -> EntityTemplate.Full {
+        try await create(template, .full)
+    }
+
+    /// Creates an entity template and returns it as it is afterwards.
+    ///
+    /// A name, description, checklist item or sub-task outside the limits the API states throws
+    /// ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent. The API answers
+    /// HTTP 422 (also ``ShortcutError/validation(fields:response:)``) when the story's contents name something that
+    /// does not exist, such as an epic or an owner.
+    ///
+    /// - Parameters:
+    ///   - template: The template to create.
+    ///   - shape: What to return.
+    public func create<Model>(
+        _ template: EntityTemplate.Create,
+        _ shape: EntityTemplate.Shape<Model>
+    ) async throws -> Model where Model.ID == EntityTemplate.ID {
+        let violations = template.violations()
+
+        guard violations.isEmpty else {
+            throw ShortcutError.validation(fields: violations, response: nil)
+        }
+
+        return try await client.perform(CreateEntityTemplateRequest<Model>(template: template, fields: shape.fields))
+            .entity
+    }
+
+    /// Creates an entity template and returns it as a model that declares its own fields.
+    public func create<Model: FieldsModel>(
+        _ template: EntityTemplate.Create,
+        _ model: Model.Type
+    ) async throws -> Model where Model.Field == EntityTemplate.Field, Model.ID == EntityTemplate.ID {
+        try await create(template, FieldShape<Model, EntityTemplate.Field>(model))
+    }
 }
 
 extension EntityTemplates {
@@ -176,6 +215,48 @@ extension EntityTemplates {
         public func get<Model: FieldsModel>(_ model: Model.Type) async throws -> Model
         where Model.Field == EntityTemplate.Field, Model.ID == EntityTemplate.ID {
             try await get(FieldShape<Model, EntityTemplate.Field>(model))
+        }
+
+        /// Updates the template and returns it as an ``EntityTemplate/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: EntityTemplate.Update) async throws -> EntityTemplate.Full {
+            try await self.update(with: update, .full)
+        }
+
+        /// Updates the template and returns it as it is afterwards.
+        ///
+        /// Only the fields set in `update` are sent. A name, description, checklist item or sub-task outside the
+        /// limits the API states throws ``ShortcutError/validation(fields:response:)``, naming each field, before
+        /// anything is sent.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such template.
+        public func update<Model>(
+            with update: EntityTemplate.Update,
+            _ shape: EntityTemplate.Shape<Model>
+        ) async throws -> Model where Model.ID == EntityTemplate.ID {
+            let violations = update.violations()
+
+            guard violations.isEmpty else {
+                throw ShortcutError.validation(fields: violations, response: nil)
+            }
+
+            return try await client.perform(
+                UpdateEntityTemplateRequest<Model>(id: id, update: update, fields: shape.fields)
+            ).entity
+        }
+
+        /// Updates the template and returns it as a model that declares its own fields.
+        public func update<Model: FieldsModel>(
+            with update: EntityTemplate.Update,
+            _ model: Model.Type
+        ) async throws -> Model where Model.Field == EntityTemplate.Field, Model.ID == EntityTemplate.ID {
+            try await self.update(with: update, FieldShape<Model, EntityTemplate.Field>(model))
+        }
+
+        /// Deletes the template.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such template.
+        public func delete() async throws {
+            try await client.perform(DeleteEntityTemplateRequest(id: id))
         }
     }
 }
