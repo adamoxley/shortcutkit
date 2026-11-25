@@ -48,7 +48,7 @@ extension Story {
         public static let startedAt = FieldDescriptor<Field, Date?>("started_at")
         public static let startedAtOverride = FieldDescriptor<Field, Date?>("started_at_override")
         public static let storyLinks = FieldDescriptor<Field, EmbeddedList<StoryLink.Slim>>("story_links")
-        public static let storyTemplate = FieldDescriptor<Field, StoryTemplate.Slim?>("story_template")
+        public static let storyTemplate = FieldDescriptor<Field, EntityTemplate.Slim?>("story_template")
         public static let storyType = FieldDescriptor<Field, Kind>("story_type")
         public static let subTaskStories = FieldDescriptor<Field, EmbeddedList<Story.Slim>>("sub_task_stories")
         public static let team = FieldDescriptor<Field, Team.Slim?>("team")

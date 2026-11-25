@@ -133,7 +133,7 @@ extension Story {
         public let storyLinks: EmbeddedList<StoryLink.Slim>
 
         /// The template the story was made from, or `nil` if it was not made from one.
-        public let storyTemplate: StoryTemplate.Slim?
+        public let storyTemplate: EntityTemplate.Slim?
 
         /// Whether the story is a feature, a bug or a chore.
         public let storyType: Kind
