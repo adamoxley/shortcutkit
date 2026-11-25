@@ -15,6 +15,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `StoryChecklistItems.swift` | Adding, walking, paging, ticking off, moving and deleting a story's checklist items |
 | `StoryHistory.swift` | Walking and paging a story's changes, keeping only some attributes, and asking for many stories' history in one request |
 | `CommentReactions.swift` | Reacting to a comment, listing who reacted, and removing a reaction |
+| `StoryMembers.swift` | Listing every follower and owner of a story |
 | `YourOwnCommentModel.swift` | Defining your own model for a story's comments, and passing its type to `all` |
 | `YourOwnStoryModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `get`, `create` and `update` |
 
