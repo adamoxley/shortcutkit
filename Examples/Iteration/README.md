@@ -8,6 +8,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `SearchIterations.swift` | Searching iterations by words, leaving some out, and walking every match |
 | `ListIterations.swift` | Walking every iteration with `for try await`, choosing a shape and order, and paging by hand |
 | `ManageAnIteration.swift` | Getting, creating, updating and deleting one iteration |
+| `IterationFollowers.swift` | Listing every follower of an iteration |
 | `YourOwnIterationModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
 
 Nothing here changes anything unless you call a create, update or delete function.
