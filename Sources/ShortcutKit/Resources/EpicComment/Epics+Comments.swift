@@ -64,7 +64,7 @@ extension Epics.ByID {
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) async throws -> Page<Model> where Model.ID == Comment.ID? {
+        ) async throws -> Page<Model> {
             try await client.perform(try firstPage(shape, limit: limit, order: order, ids: ids))
         }
 
@@ -91,7 +91,7 @@ extension Epics.ByID {
         public func list<Model>(
             after cursor: String,
             _ shape: EpicComment.Shape<Model>
-        ) async throws -> Page<Model> where Model.ID == Comment.ID? {
+        ) async throws -> Page<Model> {
             let first: PageRequest<Model> = try firstPage(shape, limit: nil, order: nil, ids: nil)
 
             return try await client.perform(first.next(cursor: cursor))
@@ -126,7 +126,7 @@ extension Epics.ByID {
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil,
             ids: [Comment.ID]? = nil
-        ) -> PageSequence<Model> where Model.ID == Comment.ID? {
+        ) -> PageSequence<Model> {
             do {
                 let request: PageRequest<Model> = try firstPage(shape, limit: limit, order: order, ids: ids)
 
@@ -166,7 +166,7 @@ extension Epics.ByID {
         public func create<Model>(
             _ create: EpicComment.Create,
             _ shape: EpicComment.Shape<Model>
-        ) async throws -> Model where Model.ID == Comment.ID? {
+        ) async throws -> Model {
             let violations = create.violations()
 
             guard violations.isEmpty else {
@@ -191,7 +191,7 @@ extension Epics.ByID {
             limit: Int?,
             order: Order<EpicComment.OrderField>?,
             ids: [Comment.ID]?
-        ) throws -> PageRequest<Model> where Model.ID == Comment.ID? {
+        ) throws -> PageRequest<Model> {
             var parameters: [URLQueryItem] = []
 
             if let limit {
@@ -249,8 +249,7 @@ extension Epics.ByID.Comments {
         /// - Parameter shape: What to return.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such comment, and ``ShortcutError/decoding(_:)``
         ///   when the response leaves out a field the shape's model needs.
-        public func get<Model>(_ shape: EpicComment.Shape<Model>) async throws -> Model
-        where Model.ID == Comment.ID? {
+        public func get<Model>(_ shape: EpicComment.Shape<Model>) async throws -> Model {
             try await client.perform(GetEpicCommentRequest<Model>(epic: epic, comment: id, fields: shape.fields))
                 .entity
         }
@@ -275,7 +274,7 @@ extension Epics.ByID.Comments {
         public func update<Model>(
             with update: EpicComment.Update,
             _ shape: EpicComment.Shape<Model>
-        ) async throws -> Model where Model.ID == Comment.ID? {
+        ) async throws -> Model {
             let violations = update.violations()
 
             guard violations.isEmpty else {

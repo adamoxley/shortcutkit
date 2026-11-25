@@ -25,7 +25,7 @@ extension Epics.ByID.Comments {
             _ shape: EpicComment.Shape<Model>,
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil
-        ) async throws -> Page<Model> where Model.ID == Comment.ID? {
+        ) async throws -> Page<Model> {
             try await client.perform(try firstPage(shape, limit: limit, order: order))
         }
 
@@ -47,7 +47,7 @@ extension Epics.ByID.Comments {
         public func list<Model>(
             after cursor: String,
             _ shape: EpicComment.Shape<Model>
-        ) async throws -> Page<Model> where Model.ID == Comment.ID? {
+        ) async throws -> Page<Model> {
             let first: PageRequest<Model> = try firstPage(shape, limit: nil, order: nil)
 
             return try await client.perform(first.next(cursor: cursor))
@@ -74,7 +74,7 @@ extension Epics.ByID.Comments {
             _ shape: EpicComment.Shape<Model>,
             limit: Int? = nil,
             order: Order<EpicComment.OrderField>? = nil
-        ) -> PageSequence<Model> where Model.ID == Comment.ID? {
+        ) -> PageSequence<Model> {
             do {
                 let request: PageRequest<Model> = try firstPage(shape, limit: limit, order: order)
 
@@ -97,7 +97,7 @@ extension Epics.ByID.Comments {
             _ shape: EpicComment.Shape<Model>,
             limit: Int?,
             order: Order<EpicComment.OrderField>?
-        ) throws -> PageRequest<Model> where Model.ID == Comment.ID? {
+        ) throws -> PageRequest<Model> {
             var parameters: [URLQueryItem] = []
 
             if let limit {
