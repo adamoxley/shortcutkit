@@ -27,12 +27,12 @@ import Testing
         #expect(page.items.count == 2)
         #expect(page.total == 3)
         #expect(page.nextCursor == "comment-cursor-two")
-        #expect(page.items[0].id?.rawValue == 7001)
+        #expect(page.items[0].id.rawValue == 7001)
         #expect(page.items[0].text == "Ready for review.")
         #expect(page.items[0].author.name == "Ada Example")
         #expect(page.items[0].parentComment == nil)
         #expect(page.items[1].deleted)
-        #expect(page.items[1].id == nil)
+        #expect(page.items[1].id.rawValue == 7003)
         #expect(page.items[1].text == nil)
         expectRequest(transport.requests.first, method: "GET", path: path, query: ["fields": fullFields])
     }
@@ -224,7 +224,7 @@ import Testing
             headers: ["Content-Type": "application/json"],
             json: #"{"text":"Ready for review."}"#
         )
-        #expect(comment.id?.rawValue == 7001)
+        #expect(comment.id.rawValue == 7001)
     }
 
     @Test func aReplySendsItsParentAndEveryOptionalFieldUnderTheAPIsName() async throws {

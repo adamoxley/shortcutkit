@@ -1,0 +1,108 @@
+{
+  "current_page": 1,
+  "current_items": 2,
+  "total_items": 2,
+  "total_pages": 1,
+  "entities": [
+    {
+      "entity_type": "threaded-comment",
+      "id": null,
+      "text": null,
+      "deleted": true,
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "created_at": "2026-11-25T10:23:32.364Z",
+      "updated_at": "2026-11-25T10:23:32.364Z",
+      "parent_comment": {
+        "entity_type": "threaded-comment:slim",
+        "id": null,
+        "text": null,
+        "deleted": true,
+        "app_url": null,
+        "uri": null
+      },
+      "comments": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1381/comments",
+        "entities": []
+      },
+      "epic": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "app_url": null,
+      "uri": null,
+      "external_id": null,
+      "mentioned_members": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1381/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1381/mentioned-teams",
+        "entities": []
+      }
+    },
+    {
+      "entity_type": "threaded-comment",
+      "id": 1380,
+      "text": "A reply to 1",
+      "deleted": false,
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      },
+      "created_at": "2026-11-25T10:23:32.364Z",
+      "updated_at": "2026-11-25T10:23:32.364Z",
+      "parent_comment": {
+        "entity_type": "threaded-comment:slim",
+        "id": null,
+        "text": null,
+        "deleted": true,
+        "app_url": null,
+        "uri": null
+      },
+      "comments": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1380/comments",
+        "entities": []
+      },
+      "epic": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "app_url": "https://app.shortcut.com/acme/epic/101#activity-1380",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1380",
+      "external_id": null,
+      "mentioned_members": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1380/mentioned-members",
+        "entities": []
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "total_items": 0,
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/threaded-comments/999/threaded-comments/1380/mentioned-teams",
+        "entities": []
+      }
+    }
+  ]
+}
