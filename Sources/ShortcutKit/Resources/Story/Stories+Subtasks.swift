@@ -5,6 +5,9 @@ extension Stories.ByID {
     ///
     /// ```swift
     /// let subtask = try await client.stories(parent).subtasks.create(.init(name: "Write the tests", workflowStateID: state))
+    /// for try await subtask in client.stories(parent).subtasks.all() {
+    ///     print(subtask.name)
+    /// }
     /// ```
     public var subtasks: Subtasks {
         Subtasks(client: client, parent: id)

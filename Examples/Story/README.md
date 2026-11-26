@@ -15,6 +15,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `StoryExternalLinks.swift` | Reading every external link on a story |
 | `StoryCustomFieldValues.swift` | Reading every custom field value on a story |
 | `StoryIterations.swift` | Reading every iteration a story has been in |
+| `StorySubtasks.swift` | Reading every sub-task of a story |
 | `StoryChecklistItems.swift` | Adding, walking, paging, ticking off, moving and deleting a story's checklist items |
 | `StoryHistory.swift` | Walking and paging a story's changes, keeping only some attributes, and asking for many stories' history in one request |
 | `CommentReactions.swift` | Reacting to a comment, listing who reacted, and removing a reaction |
