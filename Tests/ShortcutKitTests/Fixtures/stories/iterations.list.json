@@ -1,0 +1,120 @@
+{
+  "current_page": 1,
+  "current_items": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/iteration/75",
+      "description": "",
+      "entity_type": "iteration",
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/labels",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "SDK Sandbox Iteration 1 (past)",
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/teams",
+        "total_items": 0
+      },
+      "stories": {
+        "current_items": 7,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/114",
+            "entity_type": "story:slim",
+            "id": 114,
+            "name": "SDK Sandbox story 012 (E03)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/114"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/186",
+            "entity_type": "story:slim",
+            "id": 186,
+            "name": "SDK Sandbox story 036 (E08)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/186"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/150",
+            "entity_type": "story:slim",
+            "id": 150,
+            "name": "SDK Sandbox story 024 (E06)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/150"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/222",
+            "entity_type": "story:slim",
+            "id": 222,
+            "name": "SDK Sandbox story 048 (E11)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/222"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/330",
+            "entity_type": "story:slim",
+            "id": 330,
+            "name": "SDK Sandbox story 084 (E19)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/330"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/294",
+            "entity_type": "story:slim",
+            "id": 294,
+            "name": "SDK Sandbox story 072 (E16)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/294"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/258",
+            "entity_type": "story:slim",
+            "id": 258,
+            "name": "SDK Sandbox story 060 (E14)",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/258"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/stories",
+        "total_items": 7
+      },
+      "updated_at": "2026-11-22T15:03:58.410Z",
+      "end_date": "2026-09-14",
+      "start_date": "2026-09-01",
+      "associated_teams": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000100",
+            "entity_type": "team:slim",
+            "id": "00000000-0000-4000-8000-000000000100",
+            "name": "A O's Team",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000100"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/associated-teams",
+        "total_items": 1
+      },
+      "id": 75,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/mentioned-members",
+        "total_items": 0
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/iterations/75",
+      "followers": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/75/followers",
+        "total_items": 0
+      },
+      "created_at": "2026-11-22T15:03:58.410Z"
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}
