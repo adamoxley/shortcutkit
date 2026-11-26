@@ -1,0 +1,22 @@
+{
+  "current_page": 2,
+  "current_items": 1,
+  "entities": [
+    {
+      "color_key": null,
+      "enabled": true,
+      "entity_type": "custom-field-value",
+      "field": {
+        "entity_type": "custom-field:slim",
+        "id": "00000000-0000-4000-8000-000000000100",
+        "name": "Severity",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000100"
+      },
+      "id": "00000000-0000-4000-8000-000000000101",
+      "position": 0,
+      "value": "Severity 0"
+    }
+  ],
+  "total_items": 3,
+  "total_pages": 2
+}
