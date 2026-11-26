@@ -9,6 +9,22 @@ struct ConfiguredSession: HTTPTransport {
     var retry: RetryPolicy = .none
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        try await send(request) { try await transport.data(for: $0) }
+    }
+
+    func upload(
+        for request: URLRequest,
+        body: UploadBody,
+        progress: @escaping @Sendable (Int64) -> Void
+    ) async throws -> (Data, URLResponse) {
+        try await send(request) { try await transport.upload(for: $0, body: body, progress: progress) }
+    }
+
+    /// Sends `request` with `attempt`, as many times as the retry policy allows, telling the observer about each.
+    private func send(
+        _ request: URLRequest,
+        _ attempt: (URLRequest) async throws -> (Data, URLResponse)
+    ) async throws -> (Data, URLResponse) {
         guard let url = request.url else {
             throw HTTPClientError.invalidURL
         }
@@ -29,7 +45,7 @@ struct ConfiguredSession: HTTPTransport {
             let delay: Duration
 
             do {
-                let result = try await transport.data(for: request)
+                let result = try await attempt(request)
                 let response = result.1 as? HTTPURLResponse
                 observer?.send(.response(url: url, status: response?.statusCode ?? 0))
 

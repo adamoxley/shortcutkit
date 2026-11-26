@@ -61,6 +61,22 @@ public struct ShortcutClient: Sendable, CustomStringConvertible, CustomReflectab
         }
     }
 
+    /// Sends `body` as the body of `request`. See ``HTTPClient/upload(_:contentType:body:progress:)``.
+    package func upload<R: APIRequest>(
+        _ request: R,
+        contentType: String,
+        body: UploadBody,
+        progress: @escaping @Sendable (Int64) -> Void
+    ) async throws -> R.Response where R.Response: Decodable {
+        do {
+            return try await DropReport.$sink.withValue(dropSink) {
+                try await http.upload(request, contentType: contentType, body: body, progress: progress)
+            }
+        } catch {
+            throw errors.map(error)
+        }
+    }
+
     package func perform<R: APIRequest>(_ request: R) async throws where R.Response == Void {
         do {
             try await DropReport.$sink.withValue(dropSink) {

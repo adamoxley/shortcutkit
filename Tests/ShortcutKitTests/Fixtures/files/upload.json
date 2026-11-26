@@ -1,0 +1,100 @@
+{
+  "current_page": 1,
+  "current_items": 2,
+  "entities": [
+    {
+      "description": "",
+      "entity_type": "file",
+      "uploader": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000a01",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/files/9001/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "notes.txt",
+      "thumbnail_url": null,
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/701",
+            "entity_type": "story:slim",
+            "id": 701,
+            "name": "SDK Sandbox sdkw upload fixture",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/701"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/files/9001/stories",
+        "total_items": 1
+      },
+      "size": 19,
+      "content_type": "text/plain",
+      "updated_at": "2026-11-26T03:36:09.144Z",
+      "external_id": null,
+      "id": 9001,
+      "url": "https://media.app.shortcut.com/api/attachments/files/clubhouse-assets/00000000-0000-4000-8000-000000000a02/00000000-0000-4000-8000-000000000a03/notes.txt",
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/files/9001/mentioned-members",
+        "total_items": 0
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/files/9001",
+      "created_at": "2026-11-26T03:36:09.144Z"
+    },
+    {
+      "description": "",
+      "entity_type": "file",
+      "uploader": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000a01",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/files/9002/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "pixel.png",
+      "thumbnail_url": null,
+      "stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/701",
+            "entity_type": "story:slim",
+            "id": 701,
+            "name": "SDK Sandbox sdkw upload fixture",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/701"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/files/9002/stories",
+        "total_items": 1
+      },
+      "size": 28,
+      "content_type": "image/png",
+      "updated_at": "2026-11-26T03:36:09.144Z",
+      "external_id": null,
+      "id": 9002,
+      "url": "https://media.app.shortcut.com/api/attachments/files/clubhouse-assets/00000000-0000-4000-8000-000000000a02/00000000-0000-4000-8000-000000000a04/pixel.png",
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/files/9002/mentioned-members",
+        "total_items": 0
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/files/9002",
+      "created_at": "2026-11-26T03:36:09.144Z"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
