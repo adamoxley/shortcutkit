@@ -109,6 +109,114 @@ public struct Files: Sendable {
     ) -> PageSequence<Model> where Model.Field == File.Field, Model.ID == File.ID {
         listing.all(model, limit: limit, order: order)
     }
+
+    // MARK: - Upload
+
+    /// Uploads files, and attaches them to a story when the upload names one. The events say how far it has got, and the
+    /// last one holds the files the API created.
+    ///
+    /// ```swift
+    /// for try await event in client.files.upload(.init(files: [.init(contentsOf: videoURL)], storyID: story)) {
+    ///     switch event {
+    ///     case .progress(let progress): print("\(Int(progress.fractionCompleted * 100))%")
+    ///     case .finished(let files): print("Uploaded \(files.map(\.name))")
+    ///     }
+    /// }
+    /// ```
+    ///
+    /// A file on disk is read as it is sent, a megabyte at a time, so a large upload is never held in memory and nothing is
+    /// written to disk. Stopping the loop, or cancelling the task that runs it, cancels the upload.
+    ///
+    /// The sequence throws when the upload fails, and nothing more follows. It throws:
+    /// - ``ShortcutError/validation(fields:response:)`` before anything is sent, for an upload with no files, a file with
+    ///   no name or content type, a name with a quotation mark, a backslash or a line break, or a file that can't be read.
+    ///   The API would answer 201 and create nothing, answer HTTP 500, or store the name with its escape sequence. The
+    ///   API also answers it, with HTTP 422, when the story does not exist.
+    /// - ``ShortcutError/transport(summary:)`` when the connection fails part-way, or a file can't be read. A request
+    ///   that fails part-way is not tried again, so the files may or may not have been created.
+    ///
+    /// The upload takes no `fields`, so it always returns every field, as ``File/Full``. Only the newest progress is
+    /// kept for a slow reader.
+    ///
+    /// - Parameter upload: The files, and the story to attach them to.
+    public func upload(_ upload: File.Upload) -> AsyncThrowingStream<File.Upload.Event, any Error> {
+        AsyncThrowingStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
+            let task = Task {
+                do {
+                    let files = try await send(upload) { continuation.yield(.progress($0)) }
+
+                    continuation.yield(.finished(files))
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    /// Uploads files, and returns the files the API created. See ``upload(_:)``, which reports each failure and success
+    /// as it happens.
+    ///
+    /// - Parameters:
+    ///   - upload: The files, and the story to attach them to.
+    ///   - onProgress: Told how much has been sent, from any thread, and often. It is not told again once the last byte
+    ///     is sent, and the API may still be answering.
+    public func upload(
+        _ upload: File.Upload,
+        onProgress: @escaping @Sendable (File.Upload.Progress) -> Void
+    ) async throws -> [File.Full] {
+        try await send(upload, onProgress)
+    }
+
+    private func send(
+        _ upload: File.Upload,
+        _ report: @escaping @Sendable (File.Upload.Progress) -> Void
+    ) async throws -> [File.Full] {
+        let violations = upload.violations()
+
+        guard violations.isEmpty else {
+            throw ShortcutError.validation(fields: violations, response: nil)
+        }
+
+        var parts: [MultipartPart] = []
+
+        if let story = upload.storyID {
+            parts.append(.field("story_id", String(story.rawValue)))
+        }
+
+        // The API creates nothing for parts that share a name, and answers 201 with an empty list, so each file has a
+        // name of its own: `file1`, `file2` and so on.
+        for (index, file) in upload.files.enumerated() {
+            let content: MultipartPart.Content =
+                switch file.source {
+                case .data(let data): .data(data)
+                case .file(let url): .file(url)
+                }
+
+            parts.append(
+                .file(name: "file\(index + 1)", filename: file.name, contentType: file.contentType, content: content))
+        }
+
+        let form = MultipartForm(parts: parts)
+        let size: Int64
+
+        do {
+            size = try form.length()
+        } catch {
+            throw ShortcutError.transport(summary: "the files could not be read for upload")
+        }
+
+        report(File.Upload.Progress(bytesSent: 0, bytesExpected: size))
+
+        let body = UploadBody(length: size, makeStream: form.makeStream)
+        let page = try await client.upload(UploadFilesRequest(), contentType: form.contentType, body: body) { sent in
+            report(File.Upload.Progress(bytesSent: min(sent, size), bytesExpected: size))
+        }
+
+        return page.items
+    }
 }
 
 extension Files {

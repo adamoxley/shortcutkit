@@ -40,8 +40,8 @@ custom_rules:
   sources_import_only_what_they_need:
     name: "Imports in Sources"
     included: ".*/Sources/ShortcutKit/.*\\.swift$"
-    regex: "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|internal|package|private|fileprivate)\\s+)?import\\s+(?:(?:struct|class|enum|protocol|typealias|func|var|let)\\s+)?(?!(?:Foundation|HTTPTypes|HTTPTypesFoundation)\\b)\\w+"
-    message: "ShortcutKit imports only Foundation, HTTPTypes and HTTPTypesFoundation."
+    regex: "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|internal|package|private|fileprivate)\\s+)?import\\s+(?:(?:struct|class|enum|protocol|typealias|func|var|let)\\s+)?(?!(?:Foundation|HTTPTypes|HTTPTypesFoundation|UniformTypeIdentifiers)\\b)\\w+"
+    message: "ShortcutKit imports only Foundation, HTTPTypes, HTTPTypesFoundation and UniformTypeIdentifiers."
     severity: error
 
   tests_import_only_what_they_need:
