@@ -34,7 +34,7 @@ extension LinkedFile {
         /// The address of the file's thumbnail, up to 2,048 characters.
         public var thumbnailURL: URL?
 
-        /// The fields whose value breaks a limit the spec states, so the linked file is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the linked file is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

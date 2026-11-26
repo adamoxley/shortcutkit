@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on categories, reached through ``ShortcutClient/categories``.
 ///
 /// `create` and the lists are called on `client.categories`. An operation on one category is called on
-/// `client.categories(id)`, which names the category once, as the path does. The objectives in a category are listed on
+/// `client.categories(id)`. The objectives in a category are listed on
 /// `client.categories(id).objectives`, and an objective's categories on `client.objectives(id).categories`.
 ///
 /// Every operation that returns a category takes a ``Category/Shape`` that says what comes back. With none, it is

@@ -1,4 +1,4 @@
-/// Any JSON value, for the places the spec leaves a value untyped, such as what a history change added or removed.
+/// Any JSON value, for the places the API leaves a value untyped, such as what a history change added or removed.
 ///
 /// ```swift
 /// if case .string(let name)? = change.adds.first { print(name) }

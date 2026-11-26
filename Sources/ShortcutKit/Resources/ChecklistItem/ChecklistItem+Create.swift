@@ -19,7 +19,7 @@ extension ChecklistItem {
         /// Where the item goes in the checklist. The API's default applies when `nil`.
         public var setPosition: Position?
 
-        /// The fields whose value breaks a limit the spec states. The names are prefixed when the item is part of a
+        /// The fields whose value is outside a limit the API states. The names are prefixed when the item is part of a
         /// larger request, such as `checklist_items[0].description`.
         func violations(prefix: String? = nil) -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []

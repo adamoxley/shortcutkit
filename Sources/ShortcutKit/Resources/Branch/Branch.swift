@@ -1,16 +1,14 @@
 import Foundation
 
-/// A branch. Its models nest here, and `Branch.ID` identifies one.
+/// A git branch in a connected repository, which Shortcut links to the stories it was made for.
 public enum Branch {
     /// The identifier of a branch. The API's branch ids are 64-bit integers.
     public typealias ID = Identifier<Branch, Int>
 
-    /// The API's `BranchSlim`.
+    /// A short form of a branch, which other resources embed, such as a story's branches.
     ///
-    /// Other resources embed it, such as a story's branches.
-    ///
-    /// The V4 spec requires every one of these on `BranchSlim`, so they are read strictly. A slim branch that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim branch that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(Branch.Field.self)
     public struct Slim: Hashable {
         /// The branch's identifier.

@@ -1,7 +1,7 @@
 extension StoryLink {
-    /// How one story acts on another, from the spec's `verb`.
+    /// How one story acts on another, from the API's `verb`.
     ///
-    /// The spec lists `blocks`, `duplicates` and `relates to` for a story link, but types `verb` as a free string on the
+    /// The API lists `blocks`, `duplicates` and `relates to` for a story link, but types `verb` as a free string on the
     /// `StoryLinkSlim` that other resources embed. Any other value decodes to ``unknown(_:)`` and encodes back
     /// unchanged.
     public enum Verb: UnknownSafeEnum {

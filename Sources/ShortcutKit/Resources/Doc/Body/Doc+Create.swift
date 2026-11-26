@@ -26,7 +26,7 @@ extension Doc {
         /// The doc's description, up to 1,024 characters.
         public var description: String?
 
-        /// The fields whose value breaks a limit the spec states, so the doc is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the doc is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

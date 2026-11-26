@@ -1,12 +1,12 @@
 import Foundation
 
 extension Epic {
-    /// The API's `EpicSlim`: an identifier, a name, and the epic's addresses on the web and in the API.
+    /// A short form of an epic, which other resources embed.
     ///
     /// An epic operation returns it when no shape is given, or for ``Shape/slim``.
     ///
-    /// The V4 spec requires every one of these on `EpicSlim`, so they are read strictly. A slim epic that leaves one
-    /// out fails to decode, and so does the page that holds it.
+    /// Every property is required, so a slim epic that leaves one out fails to decode, and so does the page that holds
+    /// it.
     @Entity(Epic.Field.self)
     public struct Slim: Hashable {
         /// The epic's identifier.

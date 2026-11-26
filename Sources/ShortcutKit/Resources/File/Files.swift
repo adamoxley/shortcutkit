@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on files, reached through ``ShortcutClient/files``.
 ///
 /// The lists are called on `client.files`. An operation on one file is called on
-/// `client.files(id)`, which names the file once, as the path does. The stories that use a file are listed on
+/// `client.files(id)`. The stories that use a file are listed on
 /// `client.files(id).stories`, and a story's files on `client.stories(id).files`.
 ///
 /// Every operation that returns a file takes a ``File/Shape`` that says what comes back. With none, it is

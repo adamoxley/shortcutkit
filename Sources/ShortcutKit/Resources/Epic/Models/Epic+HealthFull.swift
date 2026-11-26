@@ -1,12 +1,10 @@
 import Foundation
 
 extension Epic.Health {
-    /// A health update with every field the API describes, none of them optional unless the API allows null.
+    /// A health update in full.
     ///
-    /// The V4 spec marks `text`, `objective` and `epic` nullable, so they are the only optional properties. A response
+    /// The API can send null for `text`, `objective` and `epic`, so they are the only optional properties. A response
     /// that leaves any other field out fails to decode.
-    ///
-    /// The request names every field in ``Epic/Health/Field``.
     @Entity(Epic.Health.Field.self)
     public struct Full: Equatable {
         /// The update's identifier.

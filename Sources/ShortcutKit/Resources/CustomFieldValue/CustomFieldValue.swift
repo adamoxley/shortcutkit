@@ -1,16 +1,14 @@
 import Foundation
 
-/// A custom field value. Its models nest here, and `CustomFieldValue.ID` identifies one.
+/// A value a custom field can take, such as a priority of High. A story holds one per custom field.
 public enum CustomFieldValue {
     /// The identifier of a custom field value. The API's custom field value ids are UUIDs.
     public typealias ID = Identifier<CustomFieldValue, UUID>
 
-    /// The API's `CustomFieldValueSlim`.
+    /// A short form of a custom field value, which other resources embed, such as a story's custom field values.
     ///
-    /// Other resources embed it, such as a story's custom field values.
-    ///
-    /// The V4 spec allows none of these to be null, so they are read strictly. A slim custom field value that leaves
-    /// one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim custom field value that leaves one out fails to decode, and so does the
+    /// item that holds it.
     @Entity(CustomFieldValue.Field.self)
     public struct Slim: Hashable {
         /// The custom field value's identifier.

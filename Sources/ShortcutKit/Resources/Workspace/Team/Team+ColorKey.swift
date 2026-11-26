@@ -1,5 +1,5 @@
 extension Team {
-    /// The colour of a team, from the spec's `color_key`.
+    /// The colour of a team, from the API's `color_key`.
     public enum ColorKey: String, Hashable, Sendable, Codable {
         case blue
         case purple
@@ -19,7 +19,7 @@ extension Team {
         case turquoise
     }
 
-    /// How a team's stories age on the board, from the spec's `card_aging_mode`. The API sends `null` when card aging
+    /// How a team's stories age on the board, from the API's `card_aging_mode`. The API sends `null` when card aging
     /// is off.
     public enum CardAgingMode: String, Hashable, Sendable, Codable {
         case off

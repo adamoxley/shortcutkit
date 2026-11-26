@@ -1,16 +1,14 @@
 import Foundation
 
-/// A workflow. Its models nest here, and `Workflow.ID` identifies one.
+/// A workflow: the ordered states a story moves through.
 public enum Workflow {
     /// The identifier of a workflow. The API's workflow ids are 64-bit integers.
     public typealias ID = Identifier<Workflow, Int>
 
-    /// The API's `WorkflowSlim`.
+    /// A short form of a workflow, which other resources embed, such as a story's workflow.
     ///
-    /// Other resources embed it, such as a story's workflow.
-    ///
-    /// The V4 spec requires every one of these on `WorkflowSlim`, so they are read strictly. A slim workflow that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim workflow that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Workflow.Field.self)
     public struct Slim: Hashable {
         /// The workflow's identifier.

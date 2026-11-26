@@ -22,7 +22,7 @@ extension EntityTemplate {
         /// `nil`.
         public var authorID: Member.ID?
 
-        /// The fields whose value breaks a limit the spec states, so the template is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the template is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 
@@ -96,7 +96,7 @@ extension EntityTemplate.StoryContents {
         /// The workflow state to store.
         public var workflowStateID: WorkflowState.ID?
 
-        /// The fields whose value breaks a limit the spec states, named from `story_contents`.
+        /// The fields whose value is outside the API's limits, named from `story_contents`.
         func violations() -> [ShortcutError.Field] {
             EntityTemplate.StoryContents.limits(name: name, description: description, tasks: tasks, subTasks: subTasks)
         }

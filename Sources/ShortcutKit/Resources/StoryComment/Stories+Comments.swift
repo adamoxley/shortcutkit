@@ -15,7 +15,7 @@ extension Stories.ByID {
     /// The operations on one story's comments, from ``Stories/ByID/comments``.
     ///
     /// The collection operations (`list`, `all`, `create`) are called on `client.stories(id).comments`. An operation on
-    /// one comment is called on `client.stories(id).comments(commentID)`, which names the comment once, as the path does.
+    /// one comment is called on `client.stories(id).comments(commentID)`.
     ///
     /// `list` and `all` return the story's top-level comments. The replies to a comment are read through
     /// ``Stories/ByID/Comments/ByID/replies``.

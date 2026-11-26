@@ -1,13 +1,12 @@
 import Foundation
 
 extension Member {
-    /// A member with every field the API describes, none of them optional unless the API allows null.
+    /// A member in full.
     ///
-    /// The V4 spec marks `email_address` nullable, because bot and application users have none, so it is the only
+    /// The API can send null for `email_address`, because bot and application users have none, so it is the only
     /// optional property. A response that leaves any other field out fails to decode.
     ///
-    /// The request names every field in ``Member/Field``, so the API leaves out any field that is not in it, such as
-    /// `agent`. The embedded `teams` list holds the first few teams only: read its total for the count.
+    /// The embedded `teams` list holds the first few teams only: read its total for the count.
     @Entity(Member.Field.self)
     public struct Full: Equatable {
         /// The member's identifier.

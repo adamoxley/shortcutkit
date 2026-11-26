@@ -1,12 +1,10 @@
 import Foundation
 
 extension Doc {
-    /// The API's `DocSlim`: an identifier, a title, and the doc's address in the API.
+    /// A short form of a doc, which other resources embed, such as a recently viewed doc.
     ///
-    /// Other resources embed it, such as a recently viewed doc.
-    ///
-    /// The V4 spec requires every one of these on `DocSlim`, so they are read strictly. A slim doc that leaves one out
-    /// fails to decode, and so does the item that holds it. The spec gives a slim doc no address on the web.
+    /// Every property is required, so a slim doc that leaves one out fails to decode, and so does the item that holds it.
+    /// It has no address on the web.
     @Entity(Doc.Field.self)
     public struct Slim: Hashable {
         /// The doc's identifier.

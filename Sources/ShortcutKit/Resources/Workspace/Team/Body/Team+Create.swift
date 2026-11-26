@@ -43,7 +43,7 @@ extension Team {
         /// The members to add to the team.
         public var memberIDs: [Member.ID]?
 
-        /// The fields whose value breaks a limit the spec states, so the team is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the team is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

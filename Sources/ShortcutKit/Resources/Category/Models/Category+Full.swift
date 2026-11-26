@@ -1,12 +1,10 @@
 import Foundation
 
 extension Category {
-    /// A category with every field the API describes, none of them optional unless the API allows null.
+    /// A category in full.
     ///
-    /// The V4 spec marks `color` and `external_id` nullable, so they are the only optional properties. A response that
+    /// The API can send null for `color` and `external_id`, so they are the only optional properties. A response that
     /// leaves any other field out fails to decode.
-    ///
-    /// The request names every field in ``Category/Field``.
     @Entity(Category.Field.self)
     public struct Full: Equatable {
         /// The category's identifier.

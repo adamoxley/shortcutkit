@@ -1,14 +1,11 @@
 import Foundation
 
 extension CustomFieldValue {
-    /// A custom field value with every field the API describes, none of them optional unless the API allows it to be
-    /// missing.
+    /// A custom field value in full.
     ///
-    /// The V4 spec marks `color_key` nullable, and the API leaves `field` out of a value it returns inside its own
-    /// custom field's `values`, so those two are the optional properties. A response that leaves any other field out
-    /// fails to decode.
-    ///
-    /// The request names every field in ``CustomFieldValue/Field``.
+    /// The API can send null for `color_key`, and the API leaves `field` out of a value it returns inside its own custom
+    /// field's `values`, so those two are the optional properties. A response that leaves any other field out fails to
+    /// decode.
     @Entity(CustomFieldValue.Field.self)
     public struct Full: Equatable {
         /// The value's identifier.

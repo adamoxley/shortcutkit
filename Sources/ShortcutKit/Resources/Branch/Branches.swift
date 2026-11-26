@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on branches, reached through ``ShortcutClient/branches``.
 ///
 /// The lists are called on `client.branches`. An operation on one branch is called on
-/// `client.branches(id)`, which names the branch once, as the path does. The pull requests and stories of a branch are listed on
+/// `client.branches(id)`. The pull requests and stories of a branch are listed on
 /// `client.branches(id).pullRequests` and `.stories`.
 ///
 /// Every operation that returns a branch takes a ``Branch/Shape`` that says what comes back. With none, it is

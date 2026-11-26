@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on docs, reached through ``ShortcutClient/docs``.
 ///
 /// `create` and the lists are called on `client.docs`. An operation on one doc is called on
-/// `client.docs(id)`, which names the doc once, as the path does. A doc's collections and followers are listed on
+/// `client.docs(id)`. A doc's collections and followers are listed on
 /// `client.docs(id).collections` and `client.docs(id).followers`, and docs are searched by title with
 /// ``search(_:archived:createdByMe:followedByMe:limit:)``.
 ///

@@ -38,7 +38,7 @@ extension Project {
         /// The workflow the project uses. The workspace's default applies when `nil`.
         public var workflowID: Workflow.ID?
 
-        /// The fields whose value breaks a limit the spec states, so the project is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the project is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

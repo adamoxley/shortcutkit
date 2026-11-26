@@ -1,16 +1,14 @@
 import Foundation
 
-/// A repository. Its models nest here, and `Repository.ID` identifies one.
+/// A source code repository connected to the workspace.
 public enum Repository {
     /// The identifier of a repository. The API's repository ids are 64-bit integers.
     public typealias ID = Identifier<Repository, Int>
 
-    /// The API's `RepositorySlim`.
+    /// A short form of a repository, which other resources embed, such as a branch's repository.
     ///
-    /// Other resources embed it, such as a branch's repository.
-    ///
-    /// The V4 spec requires every one of these on `RepositorySlim`, so they are read strictly. A slim repository that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim repository that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Repository.Field.self)
     public struct Slim: Hashable {
         /// The repository's identifier.

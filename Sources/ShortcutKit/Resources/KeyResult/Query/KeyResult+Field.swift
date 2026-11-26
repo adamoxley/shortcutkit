@@ -3,9 +3,9 @@ import Foundation
 extension KeyResult {
     /// The fields of a key result that a call can ask for.
     ///
-    /// Each descriptor holds the API's name for the field and the type of its value. `measure` is not one API field
-    /// but four read together: `type` and the three values. Asking for it asks for all four, and it builds one
-    /// ``Measure`` from them, so a model that declares `measure` needs no more.
+    /// Each descriptor holds the API's name for the field and the type of its value. `measure` is not one API field but
+    /// four read together: `type` and the three values. Asking for it asks for all four, and it builds one ``Measure``
+    /// from them, so a model that declares `measure` needs no more.
     public enum Field: FieldNamespace {
         public static let id = FieldDescriptor<Field, KeyResult.ID>("id")
         public static let name = FieldDescriptor<Field, String>("name")

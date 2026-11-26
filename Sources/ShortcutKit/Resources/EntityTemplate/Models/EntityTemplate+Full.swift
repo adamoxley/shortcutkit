@@ -1,12 +1,10 @@
 import Foundation
 
 extension EntityTemplate {
-    /// An entity template with every field the API describes.
+    /// An entity template in full.
     ///
-    /// The V4 spec marks no field of an entity template required, but the API always sends every field here but the
+    /// The API marks no field of an entity template required, but the API always sends every field here but the
     /// author, so only that one is optional. A response that leaves any other field out fails to decode.
-    ///
-    /// The request names every field in ``EntityTemplate/Field``.
     @Entity(EntityTemplate.Field.self)
     public struct Full: Equatable {
         /// The template's identifier.

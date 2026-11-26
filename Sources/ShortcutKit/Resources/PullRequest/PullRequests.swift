@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on pull requests, reached through ``ShortcutClient/pullRequests``.
 ///
 /// The lists are called on `client.pullRequests`. An operation on one pull request is called on
-/// `client.pullRequests(id)`, which names the pull request once, as the path does. The stories of a pull request are listed on
+/// `client.pullRequests(id)`. The stories of a pull request are listed on
 /// `client.pullRequests(id).stories`.
 ///
 /// Every operation that returns a pull request takes a ``PullRequest/Shape`` that says what comes back. With none, it is

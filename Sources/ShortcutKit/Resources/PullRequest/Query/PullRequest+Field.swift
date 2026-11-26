@@ -3,9 +3,7 @@ import Foundation
 extension PullRequest {
     /// The fields of a pull request that a call can ask for.
     ///
-    /// Each descriptor holds the API's name for the field and the type of its value, and the models decode with them,
-    /// so what is requested and what is read cannot drift apart. A field the API allows to be null has an optional
-    /// value type.
+    /// A field the API allows to be null has an optional value type.
     public enum Field: FieldNamespace {
         public static let id = FieldDescriptor<Field, PullRequest.ID>("id")
         public static let branch = FieldDescriptor<Field, Branch.Slim>("branch")

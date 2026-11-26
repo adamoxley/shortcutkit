@@ -1,12 +1,10 @@
 import Foundation
 
 extension Epic.State {
-    /// A workflow state with every field the API describes, none of them optional unless the API allows null.
+    /// A workflow state in full.
     ///
-    /// The V4 spec marks `color` nullable, so it is the only optional property. A response that leaves any other field
-    /// out fails to decode. Its ``type`` is unknown-safe.
-    ///
-    /// The request names every field in ``Epic/State/Field``.
+    /// The API can send null for `color`, so it is the only optional property. A response that leaves any other field out
+    /// fails to decode. Its ``type`` is unknown-safe.
     @Entity(Epic.State.Field.self)
     public struct Full: Equatable {
         /// The state's identifier.

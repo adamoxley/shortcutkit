@@ -3,8 +3,8 @@ import Foundation
 extension StoryHistory {
     /// One change to one attribute of a story.
     ///
-    /// The V4 spec requires every field except `action` and `actor`, so a response that leaves another out fails to
-    /// decode. What was added and removed is untyped in the spec, so it is a ``JSONValue`` list whose shape depends on
+    /// The API requires every field except `action` and `actor`, so a response that leaves another out fails to
+    /// decode. What was added and removed is untyped in the API, so it is a ``JSONValue`` list whose shape depends on
     /// the attribute.
     public struct Change: Decodable, Hashable, Sendable {
         /// The transaction the change was part of. Changes made together share it.

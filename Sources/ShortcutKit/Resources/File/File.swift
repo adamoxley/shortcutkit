@@ -1,16 +1,14 @@
 import Foundation
 
-/// A file. Its models nest here, and `File.ID` identifies one.
+/// A file uploaded to Shortcut and attached to stories.
 public enum File {
     /// The identifier of a file. The API's file ids are 64-bit integers.
     public typealias ID = Identifier<File, Int>
 
-    /// The API's `FileSlim`.
+    /// A short form of a file, which other resources embed, such as a story's files.
     ///
-    /// Other resources embed it, such as a story's files.
-    ///
-    /// The V4 spec requires every one of these on `FileSlim`, so they are read strictly. A slim file that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim file that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(File.Field.self)
     public struct Slim: Hashable {
         /// The file's identifier.

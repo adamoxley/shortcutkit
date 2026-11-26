@@ -14,7 +14,7 @@ extension ChecklistItem {
         /// Moves the item within the checklist.
         public var setPosition: Mutation<Position>
 
-        /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             if case .set(let description) = description, !(1...2048).contains(description.unicodeScalars.count) {
                 return [.init(name: "description", reason: "must be 1 to 2,048 characters")]

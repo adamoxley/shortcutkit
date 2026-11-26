@@ -1,16 +1,14 @@
 import Foundation
 
-/// A category. Its models nest here, and `Category.ID` identifies one.
+/// A category, which groups objectives.
 public enum Category {
     /// The identifier of a category. The API's category ids are 64-bit integers.
     public typealias ID = Identifier<Category, Int>
 
-    /// The API's `CategorySlim`: an identifier, a name, and the category's address in the API.
+    /// A short form of a category, which other resources embed, such as an objective's categories.
     ///
-    /// Other resources embed it, such as an objective's categories.
-    ///
-    /// The V4 spec requires every one of these on `CategorySlim`, so they are read strictly. A slim category that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim category that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Category.Field.self)
     public struct Slim: Hashable {
         /// The category's identifier.

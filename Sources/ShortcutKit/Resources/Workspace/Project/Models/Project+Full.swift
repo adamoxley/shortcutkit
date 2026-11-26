@@ -1,14 +1,12 @@
 import Foundation
 
 extension Project {
-    /// A project with every field the API describes, none of them optional unless the API allows null.
+    /// A project in full.
     ///
-    /// The V4 spec marks `abbreviation`, `color`, `days_to_thermometer`, `description`, `external_id` and
-    /// `start_time` nullable, so they are the only optional properties. A response that leaves any other field out
-    /// fails to decode. The embedded lists hold the first few items only: read a list's total for the count, or list
-    /// them with ``Projects/ByID/followers`` and ``Projects/ByID/stories``.
-    ///
-    /// The request names every field in ``Project/Field``.
+    /// The API can send null for `abbreviation`, `color`, `days_to_thermometer`, `description`, `external_id` and
+    /// `start_time`, so they are the only optional properties. A response that leaves any other field out fails to
+    /// decode. The embedded lists hold the first few items only: read a list's total for the count, or list them with
+    /// ``Projects/ByID/followers`` and ``Projects/ByID/stories``.
     @Entity(Project.Field.self)
     public struct Full: Equatable {
         /// The project's identifier.

@@ -80,7 +80,7 @@ extension CustomField {
             }
         }
 
-        /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

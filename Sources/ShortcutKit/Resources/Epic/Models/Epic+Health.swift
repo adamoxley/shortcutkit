@@ -1,7 +1,7 @@
 import Foundation
 
 extension Epic {
-    /// An epic's health. Its models nest here, and `Epic.Health.ID` identifies one update.
+    /// An epic's health: the status updates posted to an epic, such as On Track.
     public enum Health {
         /// The identifier of a health update. The API's health ids are UUIDs.
         public typealias ID = Identifier<Health, UUID>

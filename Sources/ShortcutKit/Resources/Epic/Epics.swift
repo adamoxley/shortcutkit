@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on epics, reached through ``ShortcutClient/epics``.
 ///
 /// The collection operations (`list`, `all`) are called on `client.epics`. An operation on one epic is called on
-/// `client.epics(id)`, which names the epic once, as the path does.
+/// `client.epics(id)`.
 ///
 /// Every operation that returns an epic takes an ``Epic/Shape`` that says what comes back. With none, it is
 /// ``Epic/Full``. Pass `.full` for ``Epic/Full``, or the type of a model of your own. The shape also decides which `fields` the

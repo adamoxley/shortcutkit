@@ -1,12 +1,10 @@
 import Foundation
 
 extension Branch {
-    /// A branch with every field the API describes. The V4 spec marks none of them nullable.
+    /// A branch in full. None of its properties is optional.
     ///
     /// The embedded lists hold the first few items only: read a list's total for the count, or list them with
     /// ``Branches/ByID/pullRequests`` and ``Branches/ByID/stories``.
-    ///
-    /// The request names every field in ``Branch/Field``.
     @Entity(Branch.Field.self)
     public struct Full: Equatable {
         /// The branch's identifier.

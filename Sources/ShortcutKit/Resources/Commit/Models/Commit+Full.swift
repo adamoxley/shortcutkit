@@ -1,13 +1,11 @@
 import Foundation
 
 extension Commit {
-    /// A commit with every field the API describes, none of them optional unless the API allows null.
+    /// A commit in full.
     ///
-    /// The V4 spec marks `updated_at` nullable, and the `author` is not always a member of the workspace, so those are
-    /// the only optional properties. The embedded list holds the first few stories only: read its total for the count,
-    /// or list them with ``Commits/ByID/stories``.
-    ///
-    /// The request names every field in ``Commit/Field``.
+    /// The API can send null for `updated_at`, and the `author` is not always a member of the workspace, so those are
+    /// the only optional properties. The embedded list holds the first few stories only: read its total for the count, or
+    /// list them with ``Commits/ByID/stories``.
     @Entity(Commit.Field.self)
     public struct Full: Equatable {
         /// The commit's identifier.

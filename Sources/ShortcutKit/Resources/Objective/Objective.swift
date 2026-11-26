@@ -1,16 +1,14 @@
 import Foundation
 
-/// An objective. Its models nest here, and `Objective.ID` identifies one.
+/// An objective: a goal the workspace works toward, which epics contribute to.
 public enum Objective {
     /// The identifier of an objective. The API's objective ids are 64-bit integers.
     public typealias ID = Identifier<Objective, Int>
 
-    /// The API's `ObjectiveSlim`: an identifier, a name, and the objective's addresses on the web and in the API.
+    /// A short form of an objective, which other resources embed, such as an epic's objectives.
     ///
-    /// Other resources embed it, such as an epic's objectives.
-    ///
-    /// The V4 spec requires every one of these on `ObjectiveSlim`, so they are read strictly. A slim objective that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim objective that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Objective.Field.self)
     public struct Slim: Hashable {
         /// The objective's identifier.

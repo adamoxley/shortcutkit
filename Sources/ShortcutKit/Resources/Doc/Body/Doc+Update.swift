@@ -16,7 +16,7 @@ extension Doc {
         /// The doc's title, 1 to 256 characters.
         public var title: Mutation<String>
 
-        /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             if case .set(let title) = title, !(1...256).contains(title.unicodeScalars.count) {
                 return [.init(name: "title", reason: "must be 1 to 256 characters")]

@@ -1,16 +1,14 @@
 import Foundation
 
-/// A workflow state. Its models nest here, and `WorkflowState.ID` identifies one.
+/// A state in a workflow, such as To Do or Done.
 public enum WorkflowState {
     /// The identifier of a workflow state. The API's workflow state ids are 64-bit integers.
     public typealias ID = Identifier<WorkflowState, Int>
 
-    /// The API's `WorkflowStateSlim`.
+    /// A short form of a workflow state, which other resources embed, such as a story's workflow state.
     ///
-    /// Other resources embed it, such as a story's workflow state.
-    ///
-    /// The V4 spec requires every one of these on `WorkflowStateSlim`, so they are read strictly. A slim workflow state that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim workflow state that leaves one out fails to decode, and so does the item
+    /// that holds it.
     @Entity(WorkflowState.Field.self)
     public struct Slim: Hashable {
         /// The workflow state's identifier.

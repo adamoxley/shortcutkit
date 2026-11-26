@@ -1,16 +1,14 @@
 import Foundation
 
-/// A pull request. Its models nest here, and `PullRequest.ID` identifies one.
+/// A pull request in a connected repository, which Shortcut links to the stories it was opened for.
 public enum PullRequest {
     /// The identifier of a pull request. The API's pull request ids are 64-bit integers.
     public typealias ID = Identifier<PullRequest, Int>
 
-    /// The API's `PullRequestSlim`.
+    /// A short form of a pull request, which other resources embed, such as a story's pull requests.
     ///
-    /// Other resources embed it, such as a story's pull requests.
-    ///
-    /// The V4 spec requires every one of these on `PullRequestSlim`, so they are read strictly. A slim pull request that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim pull request that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(PullRequest.Field.self)
     public struct Slim: Hashable {
         /// The pull request's identifier.
