@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "name": "Fix the login redirect",
+    "story_template": {
+      "entity_type": "story-template:slim",
+      "id": "00000000-0000-4000-8000-000000000e01",
+      "name": "Feature",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/story-templates/00000000-0000-4000-8000-000000000e01"
+    },
+    "id": 7001
+  }
+}

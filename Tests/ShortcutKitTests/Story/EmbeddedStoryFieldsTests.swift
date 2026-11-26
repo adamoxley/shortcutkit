@@ -16,7 +16,7 @@ import Testing
         #expect(PullRequest.Slim.fields.names == ["id", "name", "uri"])
         #expect(Repository.Slim.fields.names == ["id", "name", "uri"])
         #expect(StoryLink.Slim.fields.names == ["id", "subject", "verb", "object", "uri"])
-        #expect(StoryTemplate.Slim.fields.names == ["id", "name", "uri"])
+        #expect(EntityTemplate.Slim.fields.names == ["id", "name", "uri"])
         #expect(Workflow.Slim.fields.names == ["id", "name", "uri"])
         #expect(WorkflowState.Slim.fields.names == ["id", "name", "workflow_name", "uri"])
     }
