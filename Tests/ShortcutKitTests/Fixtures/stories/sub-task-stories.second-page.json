@@ -1,0 +1,363 @@
+{
+  "current_page": 2,
+  "current_items": 2,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/story/20",
+      "description": "\n## Your team should work the way that suits you best, whether you're running Scrum, practicing Shape Up, or flowing with Kanban.\n\n---\n\n### \ud83d\udd01 Iterations\nTime-boxed cycles of development (aka sprints).\n[\u26ed Turn on Iterations](https://app.shortcut.com/acme/settings/features)\n\n---\n\n### \u21aa\ufe0f Workflows\nA Workflow is a series of states that Stories move through from creation to completion.\n[\u26ed Configure Workflows](https://app.shortcut.com/acme/settings/workflows)\n\n---\n\n### \ud83d\udcf6 Estimate\nOptionally estimate your Stories and Sub-tasks in points. Use a linear, fibonacci, or custom scale.\n[\u26ed Setup Estimates](https://app.shortcut.com/acme/settings/estimate-scale)\n\n---\n\n### \ud83d\udd22 WIP Limits\nSet Work-in-Progress Limits, customized to each specific team.\n[\u26ed Add WIP Limits for your Team](https://app.shortcut.com/acme/settings/wip-limits)",
+      "archived": false,
+      "started": false,
+      "story_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/story-links",
+        "total_items": 0
+      },
+      "entity_type": "story",
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/labels",
+        "total_items": 0
+      },
+      "owners": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/owners",
+        "total_items": 0
+      },
+      "story_type": "chore",
+      "linked_files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/linked-files",
+        "total_items": 0
+      },
+      "completed_at_override": null,
+      "started_at": null,
+      "completed_at": null,
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Customize for your Team",
+      "completed": false,
+      "comments": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/comments",
+        "total_items": 0
+      },
+      "blocker": false,
+      "sub_task_stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/sub-task-stories",
+        "total_items": 0
+      },
+      "branches": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/branches",
+        "total_items": 0
+      },
+      "story_template": null,
+      "external_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/external-links",
+        "total_items": 0
+      },
+      "formatted_vcs_branch_name": null,
+      "started_at_override": null,
+      "custom_field_values": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/custom-field-values",
+        "total_items": 0
+      },
+      "updated_at": "2026-11-22T14:47:31.256Z",
+      "pull_requests": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/pull-requests",
+        "total_items": 0
+      },
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 500000005,
+        "name": "Standard",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflows/500000005"
+      },
+      "requester": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000100",
+        "name": "SDK Tester",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000100"
+      },
+      "parent_story": {
+        "app_url": "https://app.shortcut.com/acme/story/17",
+        "entity_type": "story:slim",
+        "id": 17,
+        "name": "Get Started with Shortcut",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/17"
+      },
+      "team": {
+        "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000101",
+        "entity_type": "team:slim",
+        "id": "00000000-0000-4000-8000-000000000101",
+        "name": "A O's Team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000101"
+      },
+      "project": null,
+      "external_id": null,
+      "id": 20,
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/16",
+        "entity_type": "epic:slim",
+        "id": 16,
+        "name": "Get Started",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/16"
+      },
+      "estimate": null,
+      "commits": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/commits",
+        "total_items": 0
+      },
+      "iterations": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/iterations",
+        "total_items": 0
+      },
+      "checklist_items": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/checklist-items",
+        "total_items": 0
+      },
+      "workflow_state": {
+        "entity_type": "workflow-state:slim",
+        "id": 500000007,
+        "name": "To Do",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000007",
+        "workflow_name": "Standard"
+      },
+      "files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/files",
+        "total_items": 0
+      },
+      "position": 22147680256,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/mentioned-members",
+        "total_items": 0
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/20",
+      "blocked": false,
+      "deadline": null,
+      "followers": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-000000000100",
+            "name": "SDK Tester",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000100"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/20/followers",
+        "total_items": 1
+      },
+      "created_at": "2026-11-22T14:47:31.256Z",
+      "moved_at": "2026-11-22T14:47:31.256Z"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/story/21",
+      "description": "\nhttps://www.youtube.com/watch?v=D8UkOyxR_1k\n## As work moves through your team workflows, keep stakeholders informed of progress with a Roadmap.\n\n---\n\n### \ud83d\uddfa\ufe0f Roadmap\n[Create a prioritized list](https://app.shortcut.com/acme/roadmap) of Epics that are intended to get you to your goals\n\n---\n\n### \ud83d\uddd3\ufe0f Status\nShare status on a weekly cadence to keep stakeholders in the loop\n\n---\n\n### \ud83d\udea6 Health\nShare more a nuanced look at how the work is progressing\n\n---",
+      "archived": false,
+      "started": false,
+      "story_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/story-links",
+        "total_items": 0
+      },
+      "entity_type": "story",
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/labels",
+        "total_items": 0
+      },
+      "owners": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/owners",
+        "total_items": 0
+      },
+      "story_type": "chore",
+      "linked_files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/linked-files",
+        "total_items": 0
+      },
+      "completed_at_override": null,
+      "started_at": null,
+      "completed_at": null,
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Share Progress with the Roadmap",
+      "completed": false,
+      "comments": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/comments",
+        "total_items": 0
+      },
+      "blocker": false,
+      "sub_task_stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/sub-task-stories",
+        "total_items": 0
+      },
+      "branches": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/branches",
+        "total_items": 0
+      },
+      "story_template": null,
+      "external_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/external-links",
+        "total_items": 0
+      },
+      "formatted_vcs_branch_name": null,
+      "started_at_override": null,
+      "custom_field_values": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/custom-field-values",
+        "total_items": 0
+      },
+      "updated_at": "2026-11-22T14:47:31.256Z",
+      "pull_requests": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/pull-requests",
+        "total_items": 0
+      },
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 500000005,
+        "name": "Standard",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflows/500000005"
+      },
+      "requester": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000100",
+        "name": "SDK Tester",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000100"
+      },
+      "parent_story": {
+        "app_url": "https://app.shortcut.com/acme/story/17",
+        "entity_type": "story:slim",
+        "id": 17,
+        "name": "Get Started with Shortcut",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/17"
+      },
+      "team": {
+        "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000101",
+        "entity_type": "team:slim",
+        "id": "00000000-0000-4000-8000-000000000101",
+        "name": "A O's Team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000101"
+      },
+      "project": null,
+      "external_id": null,
+      "id": 21,
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/16",
+        "entity_type": "epic:slim",
+        "id": 16,
+        "name": "Get Started",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/16"
+      },
+      "estimate": null,
+      "commits": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/commits",
+        "total_items": 0
+      },
+      "iterations": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/iterations",
+        "total_items": 0
+      },
+      "checklist_items": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/checklist-items",
+        "total_items": 0
+      },
+      "workflow_state": {
+        "entity_type": "workflow-state:slim",
+        "id": 500000007,
+        "name": "To Do",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000007",
+        "workflow_name": "Standard"
+      },
+      "files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/files",
+        "total_items": 0
+      },
+      "position": 22147745792,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/mentioned-members",
+        "total_items": 0
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/21",
+      "blocked": false,
+      "deadline": null,
+      "followers": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-000000000100",
+            "name": "SDK Tester",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000100"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/21/followers",
+        "total_items": 1
+      },
+      "created_at": "2026-11-22T14:47:31.256Z",
+      "moved_at": "2026-11-22T14:47:31.256Z"
+    }
+  ],
+  "total_items": 8,
+  "total_pages": 4,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/stories/17/sub-task-stories?cursor=subtasks-three"
+}
