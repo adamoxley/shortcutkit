@@ -1,0 +1,13 @@
+{
+  "current_page": 1,
+  "current_items": 1,
+  "entities": [
+    {
+      "entity_type": "external-link",
+      "value": "https://example.com/ref/20"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/stories/138/external-links?cursor=links-two"
+}
