@@ -15,7 +15,7 @@ extension EntityTemplate {
         /// The template's name, 1 to 128 characters.
         public var name: String
 
-        /// What a story made from the template starts with.
+        /// The story fields to store in the template.
         public var storyContents: StoryContents.Create
 
         /// The member who is the template's author. The API's default, the member the token belongs to, applies when
@@ -36,8 +36,8 @@ extension EntityTemplate {
 }
 
 extension EntityTemplate.StoryContents {
-    /// What a story made from a template starts with, to create. Every field is optional, and a field left `nil` is
-    /// left out of the request.
+    /// The story fields to store in a template, to create. The API stores them and does not apply them to a story. Every
+    /// field is optional, and a field left `nil` is left out of the request.
     ///
     /// This covers every field the V4 create accepts, and no other. The team is the API's `group_id`.
     @CreateFields
@@ -84,16 +84,16 @@ extension EntityTemplate.StoryContents {
         /// Whether the story is a feature, a bug or a chore.
         public var storyType: Story.Kind?
 
-        /// The sub-tasks the story starts with.
+        /// The sub-tasks to store.
         public var subTasks: [SubTask.Create]?
 
         /// The team the story belongs to.
         @Key("group_id") public var teamID: Team.ID?
 
-        /// The checklist items the story starts with.
+        /// The checklist items to store.
         public var tasks: [ChecklistTask.Create]?
 
-        /// The workflow state the story starts in.
+        /// The workflow state to store.
         public var workflowStateID: WorkflowState.ID?
 
         /// The fields whose value breaks a limit the spec states, named from `story_contents`.
@@ -104,13 +104,13 @@ extension EntityTemplate.StoryContents {
 }
 
 extension EntityTemplate.StoryContents.ChecklistTask {
-    /// A checklist item for a template's story to start with.
+    /// A checklist item to store in a template.
     @CreateFields
     public struct Create: Encodable, Sendable {
         /// The item's text, 1 to 2,048 characters.
         public var description: String
 
-        /// Whether the item starts ticked off. The API's default is `false`.
+        /// Whether the item is stored as ticked off. The API's default is `false`.
         public var complete: Bool?
 
         /// The members who own the item.
@@ -119,7 +119,7 @@ extension EntityTemplate.StoryContents.ChecklistTask {
 }
 
 extension EntityTemplate.StoryContents.SubTask {
-    /// A sub-task for a template's story to start with.
+    /// A sub-task to store in a template.
     @CreateFields
     public struct Create: Encodable, Sendable {
         /// The sub-task's name, 1 to 512 characters.
@@ -128,7 +128,7 @@ extension EntityTemplate.StoryContents.SubTask {
         /// The members who own the sub-task.
         public var ownerIDs: [Member.ID]?
 
-        /// The workflow state the sub-task starts in.
+        /// The workflow state to store for the sub-task.
         public var workflowStateID: WorkflowState.ID?
     }
 }

@@ -11,7 +11,7 @@ extension EntityTemplate {
         /// The template's name, 1 to 128 characters.
         public var name: Mutation<String>
 
-        /// The changes to what a story made from the template starts with.
+        /// The changes to the story fields the template stores.
         public var storyContents: Mutation<StoryContents.Update>
 
         /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
@@ -32,7 +32,7 @@ extension EntityTemplate {
 }
 
 extension EntityTemplate.StoryContents {
-    /// The mutations to make to what a story made from a template starts with. Every field starts as
+    /// The mutations to make to the story fields a template stores. Every field starts as
     /// ``Mutation/unchanged``.
     ///
     /// This covers every field the V4 update accepts, and no other. A field the API can clear uses
@@ -86,16 +86,16 @@ extension EntityTemplate.StoryContents {
         /// Whether the story is a feature, a bug or a chore.
         public var storyType: Mutation<Story.Kind>
 
-        /// The sub-tasks the story starts with, replacing the ones there are. An empty list removes them all.
+        /// The sub-tasks to store, replacing the ones there are. An empty list removes them all.
         public var subTasks: Mutation<[SubTask.Create]>
 
         /// The team the story belongs to. Clearing it takes the story out of its team.
         @Key("group_id") public var teamID: NullableMutation<Team.ID>
 
-        /// The checklist items the story starts with, replacing the ones there are. An empty list removes them all.
+        /// The checklist items to store, replacing the ones there are. An empty list removes them all.
         public var tasks: Mutation<[ChecklistTask.Create]>
 
-        /// The workflow state the story starts in. Clearing it removes the state.
+        /// The workflow state to store. Clearing it removes the state.
         public var workflowStateID: NullableMutation<WorkflowState.ID>
 
         public func encode(to encoder: any Encoder) throws {

@@ -9,8 +9,11 @@ extension ShortcutClient {
 
 /// Operations on entity templates, reached through ``ShortcutClient/entityTemplates``.
 ///
-/// An entity template is a saved starting point for a story: a name, and the contents a story made from it starts with.
-/// The API manages the templates only. It has no route to make a story from one.
+/// An entity template is Shortcut's story template: a name, and the story fields it stores. The API only stores and
+/// manages them. It does not apply one: the V4 request that creates a story has no template option, so the Shortcut app
+/// reads a template, fills in the new story's form, and creates the story as usual. Do the same: read
+/// ``EntityTemplate/Full/storyContents`` into a ``Story/Create`` and pass it to ``Stories/create(_:)``. A story made
+/// that way is not linked to the template.
 ///
 /// `create` and the lists are called on `client.entityTemplates`. An operation on one template is called on
 /// `client.entityTemplates(id)`, which names the template once, as the path does.
