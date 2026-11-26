@@ -17,3 +17,10 @@ func printCustomFieldValues(of story: Story.ID, with client: ShortcutClient) asy
         print("\(value.field?.name ?? "") = \(value.value)")
     }
 }
+
+/// Prints every iteration a story has been in, most recently changed first.
+func printIterations(of story: Story.ID, with client: ShortcutClient) async throws {
+    for try await iteration in client.stories(story).iterations.all(order: .descending(.updatedAt)) {
+        print("\(iteration.name): \(iteration.startDate) to \(iteration.endDate)")
+    }
+}
