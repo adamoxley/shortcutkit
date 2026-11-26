@@ -24,3 +24,10 @@ func printIterations(of story: Story.ID, with client: ShortcutClient) async thro
         print("\(iteration.name): \(iteration.startDate) to \(iteration.endDate)")
     }
 }
+
+/// Prints every sub-task of a story in board order, archived ones included. Each is a `Story.Full`.
+func printSubtasks(of story: Story.ID, with client: ShortcutClient) async throws {
+    for try await subtask in client.stories(story).subtasks.all(order: .ascending(.position), archived: .include) {
+        print("\(subtask.name)\(subtask.archived ? "  (archived)" : "")")
+    }
+}
