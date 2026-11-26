@@ -1,7 +1,10 @@
 import Foundation
 
 extension EntityTemplate {
-    /// What a story made from an entity template starts with.
+    /// The story fields an entity template stores.
+    ///
+    /// The API does not apply them: to start a story from a template, read them into a ``Story/Create``. See
+    /// ``EntityTemplates``.
     ///
     /// The API leaves out what the template does not set: a template with nothing in `story_contents` has only a
     /// `description` of `null`. So every single value is optional, and every list is empty when the template has none.
@@ -33,7 +36,7 @@ extension EntityTemplate {
         /// The project the story belongs to.
         public let project: Project.Slim?
 
-        /// The workflow state the story starts in.
+        /// The workflow state the template stores.
         public let workflowState: WorkflowState.Slim?
 
         /// The story's owners.
@@ -57,10 +60,10 @@ extension EntityTemplate {
         /// Addresses of pages elsewhere that are linked to the story.
         public let externalLinks: [URL]
 
-        /// The story's checklist items.
+        /// The checklist items the template stores.
         public let tasks: [ChecklistTask]
 
-        /// The story's sub-tasks.
+        /// The sub-tasks the template stores.
         public let subTasks: [SubTask]
 
         private enum CodingKeys: String, CodingKey {
@@ -102,15 +105,15 @@ extension EntityTemplate {
 }
 
 extension EntityTemplate.StoryContents {
-    /// A checklist item a story made from the template starts with.
+    /// A checklist item an entity template stores.
     public struct ChecklistTask: Decodable, Sendable, Equatable {
         /// The item's text.
         public let description: String
 
-        /// Whether the item starts ticked off.
+        /// Whether the item is stored as ticked off.
         public let complete: Bool
 
-        /// The item's place in the checklist, counting from 0.
+        /// The item's place in the template's checklist, counting from 0.
         public let position: Int
 
         /// The members who own the item.
@@ -130,7 +133,7 @@ extension EntityTemplate.StoryContents {
         }
     }
 
-    /// A sub-task a story made from the template starts with.
+    /// A sub-task an entity template stores.
     public struct SubTask: Decodable, Sendable, Equatable {
         /// The sub-task's name.
         public let name: String
@@ -138,7 +141,7 @@ extension EntityTemplate.StoryContents {
         /// The sub-task's place among the sub-tasks, counting from 0.
         public let position: Int
 
-        /// The workflow state the sub-task starts in, or `nil` when the template sets none.
+        /// The workflow state stored for the sub-task, or `nil` when the template sets none.
         public let workflowState: WorkflowState.Slim?
 
         /// The members who own the sub-task.

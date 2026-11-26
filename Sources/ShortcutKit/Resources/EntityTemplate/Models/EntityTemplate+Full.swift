@@ -18,7 +18,7 @@ extension EntityTemplate {
         /// The member who created the template, or `nil` when the API leaves it out.
         public let author: Member.Slim?
 
-        /// What a story made from the template starts with.
+        /// The story fields the template stores. The API does not apply them to a story.
         public let storyContents: EntityTemplate.StoryContents
 
         /// When the template was made.

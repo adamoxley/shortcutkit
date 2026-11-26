@@ -9,8 +9,8 @@ func printEveryTemplate(with client: ShortcutClient) async throws {
     }
 }
 
-/// What a story made from the template starts with is in `storyContents`. A value the template doesn't set is `nil`, and a
-/// list it doesn't set is empty.
+/// The story fields a template stores are in `storyContents`. A value the template doesn't set is `nil`, and a list it
+/// doesn't set is empty.
 func printWhatATemplateSets(_ id: EntityTemplate.ID, with client: ShortcutClient) async throws {
     let contents = try await client.entityTemplates(id).get().storyContents
 
@@ -21,7 +21,32 @@ func printWhatATemplateSets(_ id: EntityTemplate.ID, with client: ShortcutClient
     }
 }
 
-/// Creates a template from one typed value. The API needs a name and the story's contents, and the contents can be empty.
+/// Creates a story from a template. The API does not apply a template: it stores the story fields and nothing more, and the
+/// request that creates a story has no template option. So read the fields and fill in the story yourself, as the Shortcut
+/// app does when it opens a new story from a template. A story made this way is not linked to the template.
+///
+/// A story needs a name and a workflow state, which a template may leave empty, so the caller gives both.
+func createAStory(
+    from template: EntityTemplate.ID, named name: String, in state: WorkflowState.ID, with client: ShortcutClient
+) async throws -> Story.Full {
+    let contents = try await client.entityTemplates(template).get().storyContents
+
+    return try await client.stories.create(
+        .init(
+            name: name,
+            workflowStateID: contents.workflowState?.id ?? state,
+            checklistItems: contents.tasks.map { .init(description: $0.description, completed: $0.complete) },
+            description: contents.description,
+            epicID: contents.epic?.id,
+            estimate: contents.estimate,
+            iterationID: contents.iteration?.id,
+            labelIDs: contents.labels.map(\.id),
+            ownerIDs: contents.owners.map(\.id),
+            storyType: contents.storyType,
+            teamID: contents.team?.id))
+}
+
+/// Creates a template from one typed value. The API needs a name and the story fields to store, and they can be empty.
 /// A name or description over its limit, or a checklist item with no text, throws `.validation` before anything is sent.
 func createATemplate(owner: Member.ID, with client: ShortcutClient) async throws -> EntityTemplate.Full {
     try await client.entityTemplates.create(
