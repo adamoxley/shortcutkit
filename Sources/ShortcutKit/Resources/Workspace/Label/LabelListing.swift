@@ -152,6 +152,13 @@ extension Epics.ByID {
     }
 }
 
+extension Iterations.ByID {
+    /// The labels on the stories in the iteration. See ``Label/Listing``.
+    public var labels: Label.Listing {
+        Label.Listing(client: client, path: "/iterations/\(self.id.rawValue)/labels")
+    }
+}
+
 extension Stories.ByID {
     /// The story's labels. See ``Label/Listing``.
     public var labels: Label.Listing {

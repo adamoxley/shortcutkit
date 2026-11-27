@@ -134,6 +134,31 @@ import Testing
         )
     }
 
+    /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}/labels` takes `limit`, `cursor`, `order_by`
+    /// (`name`, `updated_at`, `created_at`), `order_dir`, `filter` (`exclude_archived`, `include_archived`) and `fields`,
+    /// and answers a page of `Label`.
+    /// Observed: the live API answers each option above with its values and 400 for any other, and 404 for an iteration
+    /// that does not exist. Fixtures/labels/list.json is used as the response. No iteration with labels has been read
+    /// live, because the workspaces to hand have none.
+    /// Discrepancy: none known.
+    @Test func anIterationsLabelsAreListedUnderTheIteration() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("labels/list", in: .module))
+
+        let page = try await testClient(transport).iterations(Iteration.ID(51)).labels.list(
+            limit: 2, order: .descending(.createdAt), archived: .include)
+
+        #expect(page.items.count == 2)
+        expectRequest(
+            transport.requests.first,
+            path: "/api/v4/acme/iterations/51/labels",
+            query: [
+                "limit": "2", "order_by": "created_at", "order_dir": "desc", "filter": "include_archived",
+                "fields": fullFields,
+            ]
+        )
+    }
+
     @Test func aStorysLabelsAreListedUnderTheStory() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/list", in: .module))
