@@ -159,6 +159,14 @@ extension Iterations.ByID {
     }
 }
 
+extension Iterations.ByID {
+    /// The teams that own stories in the iteration but are not associated with it, which ``teams`` lists. See
+    /// ``Team/Listing``.
+    public var associatedTeams: Team.Listing {
+        Team.Listing(client: client, path: "/iterations/\(self.id.rawValue)/associated-teams")
+    }
+}
+
 extension Objectives.ByID {
     /// The objective's teams. See ``Team/Listing``.
     public var teams: Team.Listing {

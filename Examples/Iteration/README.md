@@ -11,6 +11,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `IterationFollowers.swift` | Listing every follower of an iteration |
 | `IterationStories.swift` | Reading every story in an iteration |
 | `IterationLabels.swift` | Reading every label used in an iteration |
+| `IterationAssociatedTeams.swift` | Reading the teams that have stories in an iteration without being associated with it |
 | `YourOwnIterationModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
 
 Nothing here changes anything unless you call a create, update or delete function.

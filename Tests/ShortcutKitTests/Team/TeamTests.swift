@@ -150,6 +150,31 @@ import Testing
         )
     }
 
+    /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}/associated-teams` takes `limit`, `cursor`,
+    /// `order_by` (`name`, `updated_at`), `order_dir`, `filter` (`exclude_archived`, `include_archived`) and `fields`, and
+    /// answers a page of `Team`: the teams that own stories in the iteration but are not associated with it.
+    /// Observed: the live API answers each option above with its values and 400 for any other, and 404 for an iteration
+    /// that does not exist. Fixtures/teams/list.json is used as the response. No iteration with an associated team has
+    /// been read live, because the workspaces to hand have none.
+    /// Discrepancy: none known.
+    @Test func anIterationsAssociatedTeamsAreListedUnderTheIteration() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("teams/list", in: .module))
+
+        let page = try await testClient(transport).iterations(Iteration.ID(7)).associatedTeams.list(
+            limit: 2, order: .ascending(.name), archived: .include)
+
+        #expect(page.items.count == 2)
+        expectRequest(
+            transport.requests.first,
+            path: "/api/v4/acme/iterations/7/associated-teams",
+            query: [
+                "limit": "2", "order_by": "name", "order_dir": "asc", "filter": "include_archived",
+                "fields": fullFields,
+            ]
+        )
+    }
+
     /// Spec: as above.
     /// Observed: Fixtures/teams/list.json is used as the response, not recorded.
     /// Discrepancy: not yet checked against a live response.
