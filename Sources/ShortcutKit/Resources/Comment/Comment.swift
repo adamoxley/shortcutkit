@@ -7,13 +7,11 @@ public enum Comment {
     /// The identifier of a story comment or an epic comment. The API's comment ids are 64-bit integers.
     public typealias ID = Identifier<Comment, Int>
 
-    /// The API's `CommentSlim` and `ThreadedCommentSlim`, which have the same fields: whether the comment was deleted,
-    /// and its text, identifier and addresses.
+    /// A short form of a story comment or an epic comment, which other resources embed: a story's or epic's comments,
+    /// a comment's parent and an epic comment's replies.
     ///
-    /// Other resources embed it: a story's or epic's comments, a comment's parent and an epic comment's replies.
-    ///
-    /// The V4 spec requires every field but allows null for `id`, `text`, `app_url` and `uri`, which is how a deleted
-    /// comment arrives. Those four are optional, and `deleted` is not.
+    /// The API sends null for `id`, `text`, `app_url` and `uri` when the comment was deleted, so those four are
+    /// optional and `deleted` is not.
     @Entity(Comment.Field.self)
     public struct Slim: Hashable {
         /// The comment's identifier, or `nil` when the comment was deleted.

@@ -1,9 +1,7 @@
 import Foundation
 
 extension Reaction {
-    /// A reaction with every field the API describes, none of them optional.
-    ///
-    /// The request names every field in ``Reaction/Field``.
+    /// A reaction in full. None of its properties is optional.
     @Entity(Reaction.Field.self)
     public struct Full: Equatable {
         /// The reaction's identifier.

@@ -1,16 +1,14 @@
 import Foundation
 
-/// A reaction to a comment. Its models nest here, and `Reaction.ID` identifies one.
+/// An emoji reaction to a comment.
 public enum Reaction {
     /// The identifier of a reaction. The API's reaction ids are UUIDs.
     public typealias ID = Identifier<Reaction, UUID>
 
-    /// The API's `ReactionSlim`: an identifier, the emoji, and the reaction's address in the API.
+    /// A short form of a reaction, which other resources embed, such as a comment's reactions.
     ///
-    /// Other resources embed it, such as a comment's reactions.
-    ///
-    /// The V4 spec requires every one of these on `ReactionSlim`, so they are read strictly. A slim reaction that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim reaction that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Reaction.Field.self)
     public struct Slim: Hashable {
         /// The reaction's identifier.

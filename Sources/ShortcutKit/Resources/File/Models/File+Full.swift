@@ -1,13 +1,11 @@
 import Foundation
 
 extension File {
-    /// A file with every field the API describes, none of them optional unless the API allows null.
+    /// A file in full.
     ///
-    /// The V4 spec marks `external_id` and `thumbnail_url` nullable, so they are the only optional properties. A
-    /// response that leaves any other field out fails to decode. The embedded lists hold the first few items only: read
-    /// a list's total for the count, or list the stories with ``Files/ByID/stories``.
-    ///
-    /// The request names every field in ``File/Field``.
+    /// The API can send null for `external_id` and `thumbnail_url`, so they are the only optional properties. A response
+    /// that leaves any other field out fails to decode. The embedded lists hold the first few items only: read a list's
+    /// total for the count, or list the stories with ``Files/ByID/stories``.
     @Entity(File.Field.self)
     public struct Full: Equatable {
         /// The file's identifier.

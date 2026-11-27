@@ -1,12 +1,11 @@
 import Foundation
 
 extension Member {
-    /// The API's `MemberSlim`: an identifier, a name, and the member's address in the API.
+    /// A short form of a member, which other resources embed, such as an epic's owners. A member operation returns it
+    /// for ``Shape/slim``.
     ///
-    /// Other resources embed it, such as an epic's owners, and a member operation returns it for ``Shape/slim``.
-    ///
-    /// The V4 spec requires every one of these on `MemberSlim`, so they are read strictly. A slim member that leaves one
-    /// out fails to decode, and so does the epic or page that holds it.
+    /// Every property is required, so a slim member that leaves one out fails to decode, and so does the epic or page
+    /// that holds it.
     @Entity(Member.Field.self)
     public struct Slim: Hashable {
         /// The member's identifier.

@@ -1,5 +1,5 @@
 extension WorkflowState {
-    /// What type of state it is. The spec's description of `type` lists `backlog`, `unstarted`, `started` and `done`.
+    /// What type of state it is. The API's description of `type` lists `backlog`, `unstarted`, `started` and `done`.
     ///
     /// Any other value decodes to ``unknown(_:)`` and encodes back unchanged.
     public enum Kind: UnknownSafeEnum {

@@ -1,16 +1,14 @@
 import Foundation
 
-/// A commit. Its models nest here, and `Commit.ID` identifies one.
+/// A git commit in a connected repository, which Shortcut links to the stories it mentions.
 public enum Commit {
     /// The identifier of a commit. The API's commit ids are 64-bit integers.
     public typealias ID = Identifier<Commit, Int>
 
-    /// The API's `CommitSlim`.
+    /// A short form of a commit, which other resources embed, such as a story's commits.
     ///
-    /// Other resources embed it, such as a story's commits.
-    ///
-    /// The V4 spec requires every one of these on `CommitSlim`, so they are read strictly. A slim commit that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim commit that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(Commit.Field.self)
     public struct Slim: Hashable {
         /// The commit's identifier.

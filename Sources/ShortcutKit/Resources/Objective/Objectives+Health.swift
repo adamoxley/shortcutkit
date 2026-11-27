@@ -15,7 +15,7 @@ extension Objectives.ByID {
     /// The operations on one objective's health updates, from ``Objectives/ByID/health``.
     ///
     /// The collection operations (`list`, `all`, `create`) are called on `client.objectives(id).health`. An operation on one update is
-    /// called on `client.objectives(id).health(healthID)`, which names the update once, as the path does.
+    /// called on `client.objectives(id).health(healthID)`.
     ///
     /// Every operation returns an ``Epic/Health/Full``, as the API does. Pass the type of a model of your own to ask for
     /// fewer fields.

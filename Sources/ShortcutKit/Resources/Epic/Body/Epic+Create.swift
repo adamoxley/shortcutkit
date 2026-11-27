@@ -8,7 +8,7 @@ extension Epic {
     /// let epic = try await client.epics.create(.init(name: "Launch the new onboarding", ownerIDs: [owner]))
     /// ```
     ///
-    /// This covers every field the V4 create accepts, and no other. The spec documents no label fields here, so create
+    /// This covers every field the V4 create accepts, and no other. The API documents no label fields here, so create
     /// offers none.
     @CreateFields
     public struct Create: Encodable, Sendable {
@@ -51,7 +51,7 @@ extension Epic {
         /// The teams the epic belongs to.
         public var teamIDs: [Team.ID]?
 
-        /// The fields whose value breaks a limit the spec states, so the epic is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the epic is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

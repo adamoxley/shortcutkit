@@ -1,19 +1,17 @@
 import Foundation
 
-/// A collection of docs. Its models nest here, and `Collection.ID` identifies one.
+/// A collection of docs.
 ///
-/// The name is the spec's, so in a file that imports ShortcutKit, `Collection` means this type and the standard
+/// The name is the API's, so in a file that imports ShortcutKit, `Collection` means this type and the standard
 /// library's protocol is `Swift.Collection`.
 public enum Collection {
     /// The identifier of a collection. The API's collection ids are UUIDs.
     public typealias ID = Identifier<Collection, UUID>
 
-    /// The API's `CollectionSlim`: an identifier, a name and the collection's address in the API.
+    /// A short form of a collection, which other resources embed, such as a doc's collections.
     ///
-    /// Other resources embed it, such as a doc's collections.
-    ///
-    /// The V4 spec requires every one of these on `CollectionSlim`, so they are read strictly. A slim collection that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim collection that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Collection.Field.self)
     public struct Slim: Hashable {
         /// The collection's identifier.

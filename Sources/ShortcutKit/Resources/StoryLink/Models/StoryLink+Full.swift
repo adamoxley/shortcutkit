@@ -1,9 +1,7 @@
 import Foundation
 
 extension StoryLink {
-    /// A story link with every field the API describes. The V4 spec marks none of them nullable.
-    ///
-    /// The request names every field in ``StoryLink/Field``.
+    /// A story link in full. None of its properties is optional.
     @Entity(StoryLink.Field.self)
     public struct Full: Equatable {
         /// The link's identifier.

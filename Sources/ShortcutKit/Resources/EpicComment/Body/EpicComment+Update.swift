@@ -8,7 +8,7 @@ extension EpicComment {
         /// The comment's text, up to 100,000 characters.
         public var text: Mutation<String>
 
-        /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             if case .set(let text) = text, text.unicodeScalars.count > 100_000 {
                 return [.init(name: "text", reason: "must be at most 100,000 characters")]

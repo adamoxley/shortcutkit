@@ -1,6 +1,6 @@
 import Foundation
 
-/// A doc. Its models nest here, and `Doc.ID` identifies one.
+/// A doc: a page of written content in the workspace, which can be filed in collections.
 public enum Doc {
     /// The identifier of a doc. The API's doc ids are UUIDs.
     public typealias ID = Identifier<Doc, UUID>

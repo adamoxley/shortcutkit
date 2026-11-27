@@ -25,7 +25,7 @@ extension EpicComment {
         /// The comment this replies to, or `nil` for a top-level comment.
         public var parentCommentID: Comment.ID?
 
-        /// The fields whose value breaks a limit the spec states, so the comment is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the comment is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on linked files, reached through ``ShortcutClient/linkedFiles``.
 ///
 /// `create` and the lists are called on `client.linkedFiles`. An operation on one linked file is called on
-/// `client.linkedFiles(id)`, which names the linked file once, as the path does. The stories that use a linked file are listed
+/// `client.linkedFiles(id)`. The stories that use a linked file are listed
 /// on `client.linkedFiles(id).stories`, and a story's linked files on `client.stories(id).linkedFiles`.
 ///
 /// Every operation that returns a linked file takes a ``LinkedFile/Shape`` that says what comes back. With none, it is

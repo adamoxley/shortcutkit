@@ -1,16 +1,14 @@
 import Foundation
 
-/// A story link. Its models nest here, and `StoryLink.ID` identifies one.
+/// A link between two stories, such as one blocking the other.
 public enum StoryLink {
     /// The identifier of a story link. The API's story link ids are 64-bit integers.
     public typealias ID = Identifier<StoryLink, Int>
 
-    /// The API's `StoryLinkSlim`.
+    /// A short form of a story link, which other resources embed, such as a story's links.
     ///
-    /// Other resources embed it, such as a story's links.
-    ///
-    /// The V4 spec requires every one of these on `StoryLinkSlim`, so they are read strictly. A slim story link that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim story link that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(StoryLink.Field.self)
     public struct Slim: Hashable {
         /// The story link's identifier.

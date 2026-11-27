@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on labels, reached through ``ShortcutClient/labels``.
 ///
 /// `create` and the lists are called on `client.labels`. An operation on one label is called on
-/// `client.labels(id)`, which names the label once, as the path does. The labels of an epic or a story are listed
+/// `client.labels(id)`. The labels of an epic or a story are listed
 /// through `client.epics(id).labels` and `client.stories(id).labels`.
 ///
 /// Every operation that returns a label takes a ``Label/Shape`` that says what comes back. With none, it is

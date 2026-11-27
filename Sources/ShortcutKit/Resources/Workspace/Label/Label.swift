@@ -1,16 +1,14 @@
 import Foundation
 
-/// A label. Its models nest here, and `Label.ID` identifies one.
+/// A label, which can be put on stories and epics.
 public enum Label {
     /// The identifier of a label. The API's label ids are 64-bit integers.
     public typealias ID = Identifier<Label, Int>
 
-    /// The API's `LabelSlim`: an identifier, a name, and the label's addresses on the web and in the API.
+    /// A short form of a label, which other resources embed, such as an epic's labels.
     ///
-    /// Other resources embed it, such as an epic's labels.
-    ///
-    /// The V4 spec requires every one of these on `LabelSlim`, so they are read strictly. A slim label that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim label that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(Label.Field.self)
     public struct Slim: Hashable {
         /// The label's identifier.

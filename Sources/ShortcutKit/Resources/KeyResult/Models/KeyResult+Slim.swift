@@ -1,12 +1,10 @@
 import Foundation
 
 extension KeyResult {
-    /// The API's `KeyResultSlim`: an identifier, a name, and the key result's address in the API.
+    /// A short form of a key result, which other resources embed, such as an objective's key results.
     ///
-    /// Other resources embed it, such as an objective's key results.
-    ///
-    /// The V4 spec requires every one of these on `KeyResultSlim`, so they are read strictly. A slim key result that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim key result that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(KeyResult.Field.self)
     public struct Slim: Hashable {
         /// The key result's identifier.

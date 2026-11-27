@@ -1,15 +1,14 @@
 import Foundation
 
 extension Story {
-    /// A story with every field the API describes, none of them optional unless the API allows null.
+    /// A story in full.
     ///
-    /// The V4 spec marks `completed_at`, `completed_at_override`, `deadline`, `epic`, `estimate`, `external_id`,
+    /// The API marks `completed_at`, `completed_at_override`, `deadline`, `epic`, `estimate`, `external_id`,
     /// `formatted_vcs_branch_name`, `moved_at`, `parent_story`, `project`, `started_at`, `started_at_override`,
-    /// `story_template` and `team` nullable, so those are the only optional properties. A response that leaves any
-    /// other field out fails to decode.
+    /// `story_template` and `team` nullable, so those are the only optional properties. A response that leaves any other
+    /// field out fails to decode.
     ///
-    /// The request names every field in ``Story/Field``, so the API leaves out any field that is not in it, such as
-    /// `entity_type`. The embedded lists hold the first few items only: read a list's total for the count.
+    /// The embedded lists hold the first few items only: read a list's total for the count.
     @Entity(Story.Field.self)
     public struct Full: Equatable {
         /// The story's identifier.

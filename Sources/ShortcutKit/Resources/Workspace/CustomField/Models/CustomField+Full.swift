@@ -1,12 +1,10 @@
 import Foundation
 
 extension CustomField {
-    /// A custom field with every field the API describes, none of them optional unless the API allows null.
+    /// A custom field in full.
     ///
-    /// The V4 spec marks `canonical_name`, `description`, `icon_set_identifier`, `position`, `story_types` and `values`
-    /// nullable, so they are the only optional properties. A response that leaves any other field out fails to decode.
-    ///
-    /// The request names every field in ``CustomField/Field``.
+    /// The API can send null for `canonical_name`, `description`, `icon_set_identifier`, `position`, `story_types` and
+    /// `values`, so they are the only optional properties. A response that leaves any other field out fails to decode.
     @Entity(CustomField.Field.self)
     public struct Full: Equatable {
         /// The custom field's identifier.
@@ -24,7 +22,7 @@ extension CustomField {
         /// Whether the custom field is enabled for the workspace.
         public let enabled: Bool
 
-        /// The type of the custom field, such as `enum`. The spec gives no list of values.
+        /// The type of the custom field, such as `enum`. The API gives no list of values.
         public let fieldType: String
 
         /// Whether the custom field has a fixed position.

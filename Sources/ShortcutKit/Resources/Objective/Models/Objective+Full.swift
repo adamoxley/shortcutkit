@@ -1,14 +1,13 @@
 import Foundation
 
 extension Objective {
-    /// An objective with every field the API describes, none of them optional unless the API allows null.
+    /// An objective in full.
     ///
-    /// The V4 spec marks four fields nullable, so those are the only optional properties: `completedAt`,
+    /// The API can send null for four fields, so those are the only optional properties: `completedAt`,
     /// `completedAtOverride`, `startedAt` and `startedAtOverride`. A response that leaves any other field out fails to
     /// decode.
     ///
-    /// The request names every field in ``Objective/Field``, so the API leaves out any field that is not in it, such
-    /// as `entity_type`. The embedded lists hold the first few items only: read a list's total for the count.
+    /// The embedded lists hold the first few items only: read a list's total for the count.
     @Entity(Objective.Field.self)
     public struct Full: Equatable {
         /// The objective's identifier.

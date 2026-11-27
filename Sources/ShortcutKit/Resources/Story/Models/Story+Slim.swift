@@ -1,12 +1,10 @@
 import Foundation
 
 extension Story {
-    /// The API's `StorySlim`: an identifier, a name, and the story's addresses on the web and in the API.
+    /// A short form of a story, which other resources embed, such as the stories in an epic.
     ///
-    /// Other resources embed it, such as the stories in an epic.
-    ///
-    /// The V4 spec requires every one of these on `StorySlim`, so they are read strictly. A slim story that leaves one
-    /// out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim story that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(Story.Field.self)
     public struct Slim: Hashable {
         /// The story's identifier.

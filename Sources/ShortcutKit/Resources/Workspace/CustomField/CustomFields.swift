@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on custom fields, reached through ``ShortcutClient/customFields``.
 ///
 /// The lists are called on `client.customFields`. An operation on one custom field is called on
-/// `client.customFields(id)`, which names the custom field once, as the path does. The stories that use a custom field are listed on
+/// `client.customFields(id)`. The stories that use a custom field are listed on
 /// `client.customFields(id).stories`.
 ///
 /// Every operation that returns a custom field takes a ``CustomField/Shape`` that says what comes back. With none, it is

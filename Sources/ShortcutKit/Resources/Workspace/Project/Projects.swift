@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on projects, reached through ``ShortcutClient/projects``.
 ///
 /// `create` and the lists are called on `client.projects`. An operation on one project is called on
-/// `client.projects(id)`, which names the project once, as the path does. The followers and stories of a project are listed
+/// `client.projects(id)`. The followers and stories of a project are listed
 /// on `client.projects(id).followers` and `client.projects(id).stories`, and the projects of a workflow on
 /// `client.workflows(id).projects`.
 ///

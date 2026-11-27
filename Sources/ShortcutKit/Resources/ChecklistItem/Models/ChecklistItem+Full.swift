@@ -1,12 +1,10 @@
 import Foundation
 
 extension ChecklistItem {
-    /// A checklist item with every field the API describes, none of them optional unless the API allows null.
+    /// A checklist item in full.
     ///
-    /// The V4 spec marks `completed_at`, `external_id` and `updated_at` nullable, so they are the only optional
+    /// The API can send null for `completed_at`, `external_id` and `updated_at`, so they are the only optional
     /// properties. A response that leaves any other field out fails to decode.
-    ///
-    /// The request names every field in ``ChecklistItem/Field``.
     @Entity(ChecklistItem.Field.self)
     public struct Full: Equatable {
         /// The item's identifier.

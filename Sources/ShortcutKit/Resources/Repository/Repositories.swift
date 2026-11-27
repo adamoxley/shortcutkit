@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on repositories, reached through ``ShortcutClient/repositories``.
 ///
 /// The lists are called on `client.repositories`. An operation on one repository is called on
-/// `client.repositories(id)`, which names the repository once, as the path does. The branches, commits and pull requests of a repository are listed on
+/// `client.repositories(id)`. The branches, commits and pull requests of a repository are listed on
 /// `client.repositories(id).branches`, `.commits` and `.pullRequests`.
 ///
 /// Every operation that returns a repository takes a ``Repository/Shape`` that says what comes back. With none, it is

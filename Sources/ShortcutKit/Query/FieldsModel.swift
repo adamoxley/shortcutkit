@@ -1,6 +1,6 @@
 /// A model that names the fields it needs and has an identity.
 ///
-/// A resource's models conform to it, and so can a consumer's own. The operations read ``fields`` to build the
+/// A resource's models conform to it, and so can your own. The operations read ``fields`` to build the
 /// request, and decode the response into the model, so the fields asked for and the properties decoded sit in one
 /// type. Decode with the resource's field descriptors, such as ``Member/Field``, so the names and types are the API's
 /// own. The `@Entity` macro writes `fields` and the decoding from the properties.

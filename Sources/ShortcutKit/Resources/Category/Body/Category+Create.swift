@@ -20,7 +20,7 @@ extension Category {
         /// The id the category has in another system, 1 to 128 characters.
         public var externalID: String?
 
-        /// The fields whose value breaks a limit the spec states, so the category is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the category is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

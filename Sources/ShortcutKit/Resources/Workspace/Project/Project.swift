@@ -1,16 +1,14 @@
 import Foundation
 
-/// A project. Its models nest here, and `Project.ID` identifies one.
+/// A project, which groups stories.
 public enum Project {
     /// The identifier of a project. The API's project ids are 64-bit integers.
     public typealias ID = Identifier<Project, Int>
 
-    /// The API's `ProjectSlim`.
+    /// A short form of a project, which other resources embed, such as a story's project.
     ///
-    /// Other resources embed it, such as a story's project.
-    ///
-    /// The V4 spec requires every one of these on `ProjectSlim`, so they are read strictly. A slim project that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim project that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(Project.Field.self)
     public struct Slim: Hashable {
         /// The project's identifier.

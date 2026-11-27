@@ -10,10 +10,10 @@ extension ShortcutClient {
 /// Operations on members, reached through ``ShortcutClient/members``.
 ///
 /// The collection operations (`list`, `all`) are called on `client.members`. An operation on one member is called on
-/// `client.members(id)`, which names the member once, as the path does.
+/// `client.members(id)`.
 ///
 /// Every operation returns a ``Member/Full``, as the API does. Pass the type of a model of your own to
-    /// ask for fewer fields. The shape also decides which `fields` the request sends.
+/// ask for fewer fields. The shape also decides which `fields` the request sends.
 public struct Members: Sendable {
     let client: ShortcutClient
 

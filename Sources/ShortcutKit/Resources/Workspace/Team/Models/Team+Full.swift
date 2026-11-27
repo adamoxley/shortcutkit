@@ -1,14 +1,12 @@
 import Foundation
 
 extension Team {
-    /// A team with every field the API describes, none of them optional unless the API allows null.
+    /// A team in full.
     ///
-    /// The V4 spec marks `card_aging_mode`, `card_aging_threshold_days`, `color`, `color_key`, `default_workflow` and
-    /// `mention_name` nullable, so they are the only optional properties. A response that leaves any other field out
-    /// fails to decode. The embedded lists hold the first few items only: read a list's total for the count, or list
-    /// the members with ``Teams/ByID/members``.
-    ///
-    /// The request names every field in ``Team/Field``.
+    /// The API can send null for `card_aging_mode`, `card_aging_threshold_days`, `color`, `color_key`, `default_workflow`
+    /// and `mention_name`, so they are the only optional properties. A response that leaves any other field out fails to
+    /// decode. The embedded lists hold the first few items only: read a list's total for the count, or list the members
+    /// with ``Teams/ByID/members``.
     @Entity(Team.Field.self)
     public struct Full: Equatable {
         /// The team's identifier.

@@ -1,12 +1,10 @@
 import Foundation
 
 extension PullRequest {
-    /// A pull request with every field the API describes. The V4 spec marks none of them nullable.
+    /// A pull request in full. None of its properties is optional.
     ///
     /// The embedded list holds the first few stories only: read its total for the count, or list them with
     /// ``PullRequests/ByID/stories``.
-    ///
-    /// The request names every field in ``PullRequest/Field`` that a pull request has.
     @Entity(PullRequest.Field.self)
     public struct Full: Equatable {
         /// The pull request's identifier.

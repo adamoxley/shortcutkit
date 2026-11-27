@@ -1,13 +1,11 @@
 import Foundation
 
 extension KeyResult {
-    /// A key result with every field the API describes.
+    /// A key result in full.
     ///
-    /// The V4 spec allows none of them to be null, so none is optional, and a response that leaves one out fails to
+    /// The API allows none of them to be null, so none is optional, and a response that leaves one out fails to
     /// decode. The three values (initial, current and target) are in ``measure`` and not separate properties, because
     /// their type depends on ``type``.
-    ///
-    /// The request names every field in ``KeyResult/Field``.
     @Entity(KeyResult.Field.self)
     public struct Full: Hashable {
         /// The key result's identifier.

@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on story links, reached through ``ShortcutClient/storyLinks``.
 ///
 /// `create` and the lists are called on `client.storyLinks`. An operation on one story link is called on
-/// `client.storyLinks(id)`, which names the story link once, as the path does. The links of a story are listed on
+/// `client.storyLinks(id)`. The links of a story are listed on
 /// `client.stories(id).storyLinks`.
 ///
 /// Every operation that returns a story link takes a ``StoryLink/Shape`` that says what comes back. With none, it is

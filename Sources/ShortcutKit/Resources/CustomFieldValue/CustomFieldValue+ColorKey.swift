@@ -1,5 +1,5 @@
 extension CustomFieldValue {
-    /// The colour of a custom field value, from the spec's `color_key`.
+    /// The colour of a custom field value, from the API's `color_key`.
     public enum ColorKey: String, Hashable, Sendable, Codable {
         case blue
         case purple

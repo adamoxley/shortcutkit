@@ -35,7 +35,7 @@ extension Objective {
         /// The teams the objective belongs to.
         public var teamIDs: [Team.ID]?
 
-        /// The fields whose value breaks a limit the spec states, so the objective is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the objective is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 

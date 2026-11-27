@@ -1,16 +1,14 @@
 import Foundation
 
-/// A team. Its models nest here, and `Team.ID` identifies one.
+/// A team: a group of members who own stories.
 public enum Team {
     /// The identifier of a team. The API's team ids are UUIDs.
     public typealias ID = Identifier<Team, UUID>
 
-    /// The API's `TeamSlim`: an identifier, a name, and the team's addresses on the web and in the API.
+    /// A short form of a team, which other resources embed, such as an epic's teams.
     ///
-    /// Other resources embed it, such as an epic's teams.
-    ///
-    /// The V4 spec requires every one of these on `TeamSlim`, so they are read strictly. A slim team that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim team that leaves one out fails to decode, and so does the item that holds
+    /// it.
     @Entity(Team.Field.self)
     public struct Slim: Hashable {
         /// The team's identifier.

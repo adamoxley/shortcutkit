@@ -8,7 +8,7 @@ import Foundation
 public struct RateLimit: Sendable, Equatable {
     /// How long to wait before trying again, or `nil` when the response did not say.
     ///
-    /// This is read from the standard `Retry-After` header, in seconds. The V4 spec declares no response headers and
+    /// This is read from the standard `Retry-After` header, in seconds. The API declares no response headers and
     /// no 429 for entity endpoints, so that header is unverified for them until a live response is recorded.
     public let retryAfter: Duration?
 

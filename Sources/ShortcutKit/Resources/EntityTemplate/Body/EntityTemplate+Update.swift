@@ -14,7 +14,7 @@ extension EntityTemplate {
         /// The changes to the story fields the template stores.
         public var storyContents: Mutation<StoryContents.Update>
 
-        /// The fields whose value breaks a limit the spec states, so the update is rejected before it is sent.
+        /// The fields whose value is outside the API's limits, so the update is rejected before it is sent.
         func violations() -> [ShortcutError.Field] {
             var fields: [ShortcutError.Field] = []
 
@@ -103,7 +103,7 @@ extension EntityTemplate.StoryContents {
             try write(to: &body)
         }
 
-        /// The fields whose value breaks a limit the spec states, named from `story_contents`.
+        /// The fields whose value is outside the API's limits, named from `story_contents`.
         func violations() -> [ShortcutError.Field] {
             var name: String?
             var description: String?

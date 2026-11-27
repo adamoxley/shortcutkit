@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on teams, reached through ``ShortcutClient/teams``.
 ///
 /// `create` and the lists are called on `client.teams`. An operation on one team is called on
-/// `client.teams(id)`, which names the team once, as the path does. The members and stories of a team are listed on
+/// `client.teams(id)`. The members and stories of a team are listed on
 /// `client.teams(id).members` and `client.teams(id).stories`. The teams of an epic, an iteration, an objective or a
 /// member are listed on `teams` of that resource.
 ///

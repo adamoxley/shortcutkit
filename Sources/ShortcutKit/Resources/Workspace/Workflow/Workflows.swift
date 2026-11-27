@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on workflows, reached through ``ShortcutClient/workflows``.
 ///
 /// The lists are called on `client.workflows`. An operation on one workflow is called on
-/// `client.workflows(id)`, which names the workflow once, as the path does. The states, teams and stories of a workflow are
+/// `client.workflows(id)`. The states, teams and stories of a workflow are
 /// listed on `client.workflows(id).states`, `.teams` and `.stories`, and a team's workflows on
 /// `client.teams(id).workflows`.
 ///

@@ -16,7 +16,7 @@ extension ShortcutClient {
 /// that way is not linked to the template.
 ///
 /// `create` and the lists are called on `client.entityTemplates`. An operation on one template is called on
-/// `client.entityTemplates(id)`, which names the template once, as the path does.
+/// `client.entityTemplates(id)`.
 ///
 /// Every operation that returns a template takes a ``EntityTemplate/Shape`` that says what comes back. With none, it is
 /// ``EntityTemplate/Full``. Pass `.full` for ``EntityTemplate/Full``, or the type of a model of your own.

@@ -1,12 +1,10 @@
 import Foundation
 
 extension Collection {
-    /// A collection with every field the API describes, none of them optional unless the API allows null.
+    /// A collection in full.
     ///
-    /// The spec does not mark `parent_collection` nullable, but a top-level collection has no parent, so it is optional
+    /// The API does not mark `parent_collection` nullable, but a top-level collection has no parent, so it is optional
     /// here. A response that leaves any other field out fails to decode.
-    ///
-    /// The request names every field in ``Collection/Field``.
     @Entity(Collection.Field.self)
     public struct Full: Equatable {
         /// The collection's identifier.

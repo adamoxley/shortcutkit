@@ -1,14 +1,12 @@
 import Foundation
 
 extension Doc {
-    /// A doc with every field the API describes, none of them optional unless the API allows null.
+    /// A doc in full.
     ///
-    /// The V4 spec marks `content_html` and `content_markdown` nullable, and says they are only present when a get asks
+    /// The API can send null for `content_html` and `content_markdown`, and says they are only present when a get asks
     /// for a content format, so they are the only optional properties. Pass `content:` to a get to have one filled. A
-    /// response that leaves any other field out fails to decode. The embedded lists hold the first few items only: read
-    /// a list's total for the count, or list them with ``Docs/ByID/collections`` and ``Docs/ByID/followers``.
-    ///
-    /// The request names every field in ``Doc/Field``.
+    /// response that leaves any other field out fails to decode. The embedded lists hold the first few items only: read a
+    /// list's total for the count, or list them with ``Docs/ByID/collections`` and ``Docs/ByID/followers``.
     @Entity(Doc.Field.self)
     public struct Full: Equatable {
         /// The doc's identifier.

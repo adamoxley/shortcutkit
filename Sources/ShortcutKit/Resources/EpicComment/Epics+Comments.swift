@@ -15,7 +15,7 @@ extension Epics.ByID {
     /// The operations on one epic's comments, from ``Epics/ByID/comments``.
     ///
     /// The collection operations (`list`, `all`, `create`) are called on `client.epics(id).comments`. An operation on
-    /// one comment is called on `client.epics(id).comments(commentID)`, which names the comment once, as the path does.
+    /// one comment is called on `client.epics(id).comments(commentID)`.
     ///
     /// `list` and `all` return the epic's top-level comments. The replies to a comment are read through
     /// ``Epics/ByID/Comments/ByID/replies``.

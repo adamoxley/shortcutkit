@@ -10,7 +10,7 @@ import Foundation
 public enum StoryHistory {
     /// An attribute of a story that history is tracked for, which is also how a history can be filtered.
     ///
-    /// The spec lists the attributes tracked today and says more will be added, so any other value decodes to
+    /// The API lists the attributes tracked today and says more will be added, so any other value decodes to
     /// ``unknown(_:)`` and is sent back unchanged.
     public enum Attribute: UnknownSafeEnum {
         case archived

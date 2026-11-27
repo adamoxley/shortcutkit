@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on workflow states, reached through ``ShortcutClient/workflowStates``.
 ///
 /// The lists are called on `client.workflowStates`. An operation on one workflow state is called on
-/// `client.workflowStates(id)`, which names the workflow state once, as the path does. The states of one workflow are listed on
+/// `client.workflowStates(id)`. The states of one workflow are listed on
 /// `client.workflows(id).states`, and the stories in a state on `client.workflowStates(id).stories`.
 ///
 /// Every operation that returns a workflow state returns a ``WorkflowState/Full``, as the API does. Pass the type of a

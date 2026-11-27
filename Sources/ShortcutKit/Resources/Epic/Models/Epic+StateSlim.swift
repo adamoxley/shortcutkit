@@ -1,13 +1,13 @@
 import Foundation
 
 extension Epic.State {
-    /// The API's `EpicStateSlim`: an identifier, a name and a type.
+    /// A short form of a state, which other resources embed.
     ///
     /// An epic embeds it as its state, and the workflow embeds it as its default state. An epic state operation returns
     /// it when no shape is given or for ``Shape/slim``.
     ///
-    /// The V4 spec requires every one of these on `EpicStateSlim`, so they are read strictly. A slim state that leaves
-    /// one out fails to decode, and so does the epic or page that holds it.
+    /// Every property is required, so a slim state that leaves one out fails to decode, and so does the epic or page that
+    /// holds it.
     @Entity(Epic.State.Field.self)
     public struct Slim: Hashable {
         /// The state's identifier.

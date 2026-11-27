@@ -1,16 +1,14 @@
 import Foundation
 
-/// A checklist item. Its models nest here, and `ChecklistItem.ID` identifies one.
+/// An item on a story's checklist.
 public enum ChecklistItem {
     /// The identifier of a checklist item. The API's checklist item ids are 64-bit integers.
     public typealias ID = Identifier<ChecklistItem, Int>
 
-    /// The API's `ChecklistItemSlim`.
+    /// A short form of a checklist item, which other resources embed, such as a story's checklist items.
     ///
-    /// Other resources embed it, such as a story's checklist items.
-    ///
-    /// The V4 spec requires every one of these on `ChecklistItemSlim`, so they are read strictly. A slim checklist item that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim checklist item that leaves one out fails to decode, and so does the item
+    /// that holds it.
     @Entity(ChecklistItem.Field.self)
     public struct Slim: Hashable {
         /// The checklist item's identifier.

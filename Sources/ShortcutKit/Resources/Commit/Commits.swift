@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on commits, reached through ``ShortcutClient/commits``.
 ///
 /// The lists are called on `client.commits`. An operation on one commit is called on
-/// `client.commits(id)`, which names the commit once, as the path does. The stories of a commit are listed on
+/// `client.commits(id)`. The stories of a commit are listed on
 /// `client.commits(id).stories`.
 ///
 /// Every operation that returns a commit takes a ``Commit/Shape`` that says what comes back. With none, it is

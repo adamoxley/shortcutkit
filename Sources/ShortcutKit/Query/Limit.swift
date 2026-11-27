@@ -6,7 +6,7 @@ package struct Limit: Sendable {
 
     /// - Parameters:
     ///   - value: How many items a page holds.
-    ///   - range: What the spec allows. Most lists take 1 to 100.
+    ///   - range: What the API allows. Most lists take 1 to 100.
     /// - Throws: ``ShortcutError/validation(fields:response:)`` naming `limit`, when the value is outside the range.
     package init(_ value: Int, in range: ClosedRange<Int> = 1...100) throws {
         guard range.contains(value) else {

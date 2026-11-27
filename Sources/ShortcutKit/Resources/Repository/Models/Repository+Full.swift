@@ -1,12 +1,10 @@
 import Foundation
 
 extension Repository {
-    /// A repository with every field the API describes. The V4 spec marks none of them nullable.
+    /// A repository in full. None of its properties is optional.
     ///
     /// The embedded lists hold the first few items only: read a list's total for the count, or list them with
     /// ``Repositories/ByID/branches``, ``Repositories/ByID/commits`` and ``Repositories/ByID/pullRequests``.
-    ///
-    /// The request names every field in ``Repository/Field``.
     @Entity(Repository.Field.self)
     public struct Full: Equatable {
         /// The repository's identifier.

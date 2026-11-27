@@ -1,7 +1,7 @@
 extension Member {
     /// A member's role in the workspace.
     ///
-    /// The V4 spec does not list the values, so the cases below are the roles Shortcut has long used and are not
+    /// The API does not list the values, so the cases below are the roles Shortcut has long used and are not
     /// confirmed against a response. Any other value decodes to ``unknown(_:)`` and encodes back unchanged.
     public enum Role: UnknownSafeEnum {
         case owner

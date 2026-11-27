@@ -1,16 +1,14 @@
 import Foundation
 
-/// An iteration. Its models nest here, and `Iteration.ID` identifies one.
+/// An iteration: a period of time in which a team plans and does stories.
 public enum Iteration {
     /// The identifier of an iteration. The API's iteration ids are 64-bit integers.
     public typealias ID = Identifier<Iteration, Int>
 
-    /// The API's `IterationSlim`.
+    /// A short form of an iteration, which other resources embed, such as a story's iterations.
     ///
-    /// Other resources embed it, such as a story's iterations.
-    ///
-    /// The V4 spec requires every one of these on `IterationSlim`, so they are read strictly. A slim iteration that
-    /// leaves one out fails to decode, and so does the item that holds it.
+    /// Every property is required, so a slim iteration that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Iteration.Field.self)
     public struct Slim: Hashable {
         /// The iteration's identifier.

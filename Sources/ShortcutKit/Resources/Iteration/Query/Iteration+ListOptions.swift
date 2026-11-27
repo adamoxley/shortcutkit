@@ -9,7 +9,7 @@ extension Iteration {
 
     /// The `filter` a list of iterations accepts. The raw value is what the API uses for `filter`.
     public enum ListFilter: String, Sendable, Hashable {
-        /// Lists every iteration. The spec does not say what is listed when no filter is sent.
+        /// Lists every iteration. The API does not say what is listed when no filter is sent.
         case all
 
         /// The `filter` query item.

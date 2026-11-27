@@ -1,14 +1,13 @@
 import Foundation
 
 extension Iteration {
-    /// An iteration with every field the API describes, none of them optional unless the API allows null.
+    /// An iteration in full.
     ///
-    /// The V4 spec marks `description` nullable, so it is the only optional property. A response that leaves any other
-    /// field out fails to decode. The spec types `start_date` and `end_date` as plain strings, so they are kept as the
+    /// The API can send null for `description`, so it is the only optional property. A response that leaves any other
+    /// field out fails to decode. The API types `start_date` and `end_date` as plain strings, so they are kept as the
     /// API sends them.
     ///
-    /// The request names every field in ``Iteration/Field``, so the API leaves out any field that is not in it, such
-    /// as `entity_type`. The embedded lists hold the first few items only: read a list's total for the count.
+    /// The embedded lists hold the first few items only: read a list's total for the count.
     @Entity(Iteration.Field.self)
     public struct Full: Equatable {
         /// The iteration's identifier.

@@ -10,7 +10,7 @@ extension ShortcutClient {
 /// Operations on collections, reached through ``ShortcutClient/collections``.
 ///
 /// `create` and the lists are called on `client.collections`. An operation on one collection is called on
-/// `client.collections(id)`, which names the collection once, as the path does. A collection can be favorited and unfavorited
+/// `client.collections(id)`. A collection can be favorited and unfavorited
 /// with `client.collections(id).favorite()` and `.unfavorite()`.
 ///
 /// Every operation that returns a collection takes a ``Collection/Shape`` that says what comes back. With none, it is

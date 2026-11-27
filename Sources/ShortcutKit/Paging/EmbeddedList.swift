@@ -2,12 +2,10 @@ import Foundation
 
 /// A short list that a resource carries inside itself, such as the owners or stories inside an epic.
 ///
-/// It holds the items the response included and the total number of items there are. The total is independent of how
-/// many items are present, so a list card can show "42 stories" and the first two. It has no next cursor, which is what
-/// separates it from a ``Page``: an embedded list cannot be walked, only read.
-///
-/// This type is public because the first projection that uses it, `Epic.Summary`, needs both the counts and the first
-/// items. The `list_url` the API also sends is exposed as ``listURL``.
+/// It holds the items the response included and the total number of items there are. The total can be larger than the
+/// number of items present, because a resource carries only its first few. It has no next cursor, which is what
+/// separates it from a ``Page``: an embedded list cannot be walked, only read. The `list_url` the API also sends is
+/// exposed as ``listURL``.
 public struct EmbeddedList<Element: Decodable & Sendable>: Decodable, Sendable {
     /// The items the response included.
     public let items: [Element]
