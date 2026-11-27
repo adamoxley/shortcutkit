@@ -115,6 +115,7 @@ extension Iterations {
 
     static func firstPage<Model>(
         _ shape: Iteration.Shape<Model>,
+        path: String = "/iterations",
         limit: Int?,
         order: Order<Iteration.OrderField>?,
         filter: Iteration.ListFilter?
@@ -133,6 +134,6 @@ extension Iterations {
             parameters.append(filter.queryItem)
         }
 
-        return PageRequest(path: "/iterations", parameters: parameters, fields: shape.fields.queryItem)
+        return PageRequest(path: path, parameters: parameters, fields: shape.fields.queryItem)
     }
 }
