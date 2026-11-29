@@ -152,6 +152,14 @@ extension Epics.ByID {
     }
 }
 
+extension Iterations.ByID {
+    /// The labels on the iteration itself, not the ones on its stories. An iteration carries labels of its own. The V4
+    /// API reads them here but cannot set them, because the iteration update has no label field. See ``Label/Listing``.
+    public var labels: Label.Listing {
+        Label.Listing(client: client, path: "/iterations/\(self.id.rawValue)/labels")
+    }
+}
+
 extension Stories.ByID {
     /// The story's labels. See ``Label/Listing``.
     public var labels: Label.Listing {

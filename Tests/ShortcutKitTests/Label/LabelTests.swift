@@ -134,6 +134,33 @@ import Testing
         )
     }
 
+    /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}/labels` takes `limit`, `cursor`, `order_by`
+    /// (`name`, `updated_at`, `created_at`), `order_dir`, `filter` (`exclude_archived`, `include_archived`) and `fields`,
+    /// and answers a page of `Label`.
+    /// Observed: on the sandbox these are the labels on the iteration itself. An iteration with two labels (set through
+    /// the v3 API, since the V4 iteration update has no label field) answers both here, ordered by `name`, and one per
+    /// page with `limit`. An iteration whose stories carry labels but which has none of its own answers an empty page. An
+    /// unknown iteration is 404 and an option outside the values above is 400. Fixtures/labels/list.json is used as the
+    /// response.
+    /// Discrepancy: none known.
+    @Test func anIterationsLabelsAreListedUnderTheIteration() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("labels/list", in: .module))
+
+        let page = try await testClient(transport).iterations(Iteration.ID(51)).labels.list(
+            limit: 2, order: .descending(.createdAt), archived: .include)
+
+        #expect(page.items.count == 2)
+        expectRequest(
+            transport.requests.first,
+            path: "/api/v4/acme/iterations/51/labels",
+            query: [
+                "limit": "2", "order_by": "created_at", "order_dir": "desc", "filter": "include_archived",
+                "fields": fullFields,
+            ]
+        )
+    }
+
     @Test func aStorysLabelsAreListedUnderTheStory() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/list", in: .module))
