@@ -10,7 +10,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `ManageAnIteration.swift` | Getting, creating, updating and deleting one iteration |
 | `IterationFollowers.swift` | Listing every follower of an iteration |
 | `IterationStories.swift` | Reading every story in an iteration |
-| `IterationLabels.swift` | Reading every label used in an iteration |
+| `IterationLabels.swift` | Reading every label on an iteration |
 | `YourOwnIterationModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
 
 Nothing here changes anything unless you call a create, update or delete function.
