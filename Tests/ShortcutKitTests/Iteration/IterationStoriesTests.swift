@@ -7,10 +7,12 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}/stories` takes `limit`, `cursor`, `order_by`
     /// (`updated_at`, `position`, `created_at`), `order_dir`, `filter` (`exclude_archived`, `include_archived`) and
     /// `fields`, and answers a page of `Story`.
-    /// Observed: the live API answers each of those options with the values above and 400 for any other, and 404 for
-    /// an iteration that does not exist. Fixtures/stories/sub-task-stories.first-page.json is a recorded page of stories
-    /// and is used as the response, since it is the same `Story`. No iteration with stories has been read live, because
-    /// the workspaces to hand have none.
+    /// Observed: on the sandbox, with iterations 75 (7 stories) and 77 (8), `all` in `position` order returns the same ids
+    /// in the same order as the raw route, `descending` reverses them, and three pages of three come with `after`. A
+    /// throwaway archived story in iteration 77 is left out by default and by `exclude_archived`, and comes back with
+    /// `include_archived`. An unknown iteration is 404 and an option outside the values above is 400.
+    /// Fixtures/stories/sub-task-stories.first-page.json is a recorded page of stories and is used as the response, since
+    /// it is the same `Story`.
     /// Discrepancy: none known.
     @Test func anIterationsStoriesAreFullStoriesListedUnderIt() async throws {
         let transport = MockTransport()
