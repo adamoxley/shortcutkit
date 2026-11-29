@@ -153,9 +153,9 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}/associated-teams` takes `limit`, `cursor`,
     /// `order_by` (`name`, `updated_at`), `order_dir`, `filter` (`exclude_archived`, `include_archived`) and `fields`, and
     /// answers a page of `Team`: the teams that own stories in the iteration but are not associated with it.
-    /// Observed: the live API answers each option above with its values and 400 for any other, and 404 for an iteration
-    /// that does not exist. Fixtures/teams/list.json is used as the response. No iteration with an associated team has
-    /// been read live, because the workspaces to hand have none.
+    /// Observed: on the sandbox, iterations 75 and 77 each answer one team, "A O's Team", while their own `teams` list is
+    /// empty, so these are the teams of the stories and not the iteration's. An unknown iteration is 404 and an option
+    /// outside the values above is 400. Fixtures/teams/list.json is used as the response.
     /// Discrepancy: none known.
     @Test func anIterationsAssociatedTeamsAreListedUnderTheIteration() async throws {
         let transport = MockTransport()
