@@ -6,16 +6,13 @@ import Testing
 @Suite struct CurrentIterationsTests {
     /// Spec: `GET /api/v4/{workspace-slug}/iterations`, operation `listIterations`, takes `limit`, `cursor`,
     /// `order_by` (`updated_at` or `start_date`), `order_dir`, `filter` (`all`) and `fields`.
-    /// Observed: Fixtures/iterations/list.first-page and list.next-page, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
-    /// Spec: `GET /api/v4/{workspace-slug}/iterations/current` takes `limit`, `cursor`, `order_by` (`updated_at`,
-    /// `start_date`), `order_dir`, `filter` (`all`) and `fields`, and answers a page of `Iteration`: the started
-    /// iterations of the teams the signed-in member belongs to.
-    /// Observed: the live API answers each option above and 400 for any other. When no iteration is current it answers
+    /// Observed: on the sandbox, with no team on the started iteration the member's teams are tied to, the route answers
     /// HTTP 404, not an empty page, with `{"error": "No started iteration found for user's teams", "message": "The
-    /// authenticated user is not associated with any teams that have a currently started iteration."}`.
-    /// Discrepancy: the spec does not say that an empty result is a 404. Fixtures/iterations/list.first-page.json is
-    /// used as the response, because no workspace to hand has a current iteration.
+    /// authenticated user is not associated with any teams that have a currently started iteration."}`. After the
+    /// member's team was added to the started iteration 76 it answered that iteration, `limit` gave one item and the
+    /// total was 1, and taking the team off again brought the 404 back. An option outside the values above is 400.
+    /// Discrepancy: the spec does not say that an empty result is a 404. Fixtures/iterations/list.first-page.json is used
+    /// as the response.
     @Test func aFirstPageDecodesIntoFullIterations() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("iterations/list.first-page", in: .module))
