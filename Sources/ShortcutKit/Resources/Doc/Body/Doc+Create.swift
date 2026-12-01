@@ -4,6 +4,9 @@ extension Doc {
     /// A doc to create. The API needs a title and the content; everything else is optional, and a field left `nil` is
     /// left out of the request.
     ///
+    /// The title is not optional here although a doc the API returns can have none: the API answers 400 to a null title
+    /// on create, as it does in v3. The Shortcut API team confirmed this is intended.
+    ///
     /// ```swift
     /// let doc = try await client.docs.create(.init(title: "Runbook", content: "# Steps", contentFormat: .markdown))
     /// ```

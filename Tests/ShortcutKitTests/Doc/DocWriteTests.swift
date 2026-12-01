@@ -101,6 +101,27 @@ import Testing
         expectRequest(transport.requests.first, json: "{}")
     }
 
+    /// Spec: `title` is a string of 1 to 256 characters, and the SDK has no way to send null for it.
+    /// Observed against a live workspace: `PATCH` and `POST` with `{"title": null}` both answer 400 "The request
+    /// included invalid or missing parameters", with `errors.title` saying null is not a string.
+    /// Discrepancy: none. Reads can return a null title because a doc made in the web app starts untitled, but writes
+    /// need a title and nothing can clear one, which the Shortcut API team confirmed is intended.
+    @Test func aNullTitleTheAPIRejectsIsAValidationError() async throws {
+        let transport = MockTransport()
+        let body =
+            ##"{"message":"The request included invalid or missing parameters.","errors":{"title":["not",["instance?","class java.lang.String",null]]}}"##
+        transport.script(.init(), reply: .json(body, status: 400))
+
+        do {
+            _ = try await testClient(transport).docs(Self.id).update(with: .init(title: .set("Runbook v2")))
+            Issue.record("Expected the update to throw")
+        } catch ShortcutError.validation(let fields, let response) {
+            #expect(fields == nil)
+            #expect(response?.status == 400)
+            #expect(response?.message == "The request included invalid or missing parameters.")
+        }
+    }
+
     @Test func anEmptyTitleIsRejectedBeforeAnythingIsSent() async throws {
         let transport = MockTransport()
 
