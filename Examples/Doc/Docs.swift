@@ -4,7 +4,7 @@ import ShortcutKit
 /// Walks every doc with `for try await`. Each one is a `Doc.Full`. A list returns no content, so read it with a get.
 func printEveryDoc(with client: ShortcutClient) async throws {
     for try await doc in client.docs.all() {
-        print("\(doc.title)  \(doc.uri)")
+        print("\(doc.title ?? "Untitled")  \(doc.uri)")
     }
 }
 
@@ -19,7 +19,7 @@ func printADocsContent(_ id: Doc.ID, with client: ShortcutClient) async throws {
 /// Searches doc titles. The query matches fuzzily, and the flags narrow the result.
 func findMyDocs(matching query: String, with client: ShortcutClient) async throws {
     for try await doc in client.docs.searchAll(query, createdByMe: true) {
-        print(doc.title)
+        print(doc.title ?? "Untitled")
     }
 }
 

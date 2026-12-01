@@ -69,6 +69,23 @@ import Testing
         #expect(page.nextCursor == nil)
     }
 
+    /// Spec: `title` of a `DocSlim` is a required string of 1 to 256 characters.
+    /// Observed: Fixtures/recently-viewed/list.untitled-doc.json is redacted from a live response, in which the API sent
+    /// `"title": null` for an untitled doc.
+    /// Discrepancy: the API sends null for the title of an untitled doc, so `title` is optional.
+    @Test func anUntitledDocDecodesWithANilTitle() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("recently-viewed/list.untitled-doc", in: .module))
+
+        let page = try await testClient(transport).recentlyViewed.list(in: [.doc])
+
+        guard case .doc(let doc) = page.items.first?.entity else {
+            Issue.record("Expected a doc")
+            return
+        }
+        #expect(doc.title == nil)
+    }
+
     @Test func typesAndALimitAreSentAndRepeatedTypesAreSentOnce() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("recently-viewed/list.last-page", in: .module))
