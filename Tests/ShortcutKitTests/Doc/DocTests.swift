@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/documents` takes `limit`, `cursor`, `order_by` (`updated_at`, `created_at`), `order_dir`,
     /// `filter` (`exclude_archived`, `include_archived`) and `fields`, and answers a page of `Doc`. `content_html` and `content_markdown` are nullable.
     /// Observed: Fixtures/docs/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/list", in: .module))
@@ -117,7 +117,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/documents/{doc-public-id}` answers `{"entity": Doc}`.
     /// Observed: Fixtures/docs/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))
@@ -198,7 +198,7 @@ import Testing
     /// `GET .../documents/{doc-public-id}/followers` takes `order_by` (`name`) and `filter` (`exclude_disabled`,
     /// `include_disabled`) and answers a page of `Member`.
     /// Observed: scripted empty pages, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aDocsCollectionsAreListedUnderTheDoc() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json(Self.emptyPage))
@@ -231,7 +231,7 @@ import Testing
     /// keeping its other memberships, and answers `{"entity": Doc}`. `DELETE` on the same path removes it and answers
     /// `204` with no body. Both need write access to the doc.
     /// Observed: Fixtures/docs/entity.json for the PUT, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func addingADocToACollectionSendsAPutAndReturnsTheDoc() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))
@@ -268,7 +268,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/documents/search` takes `query` (required unless `cursor` is sent),
     /// `archived`, `created_by_me`, `followed_by_me`, `limit`, `cursor` and `fields`, and answers a page of `Doc`.
     /// Observed: Fixtures/docs/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aSearchSendsTheQueryTheFlagsAndTheFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/list", in: .module))

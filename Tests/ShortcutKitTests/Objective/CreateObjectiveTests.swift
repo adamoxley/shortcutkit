@@ -12,7 +12,7 @@ import Testing
     /// `completed_at_override`, `description`, `owner_ids`, `started_at_override`, `state` and `team_ids`, and answers
     /// `201` with `{"entity": {...}}`.
     /// Observed: Fixtures/objectives/entity.all-fields.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsTheNameAndDecodesTheObjective() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("objectives/entity.all-fields", in: .module, status: 201))

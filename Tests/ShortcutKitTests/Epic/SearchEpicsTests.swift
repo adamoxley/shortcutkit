@@ -7,7 +7,8 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics/search`, operation `searchEpics`, which pages with `next_page_url`
     /// and takes `query`, `limit`, `cursor` and `fields`.
     /// Observed: Fixtures/epics/search.page-1, -2 and -3, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response, so how the API reads each operator is not confirmed.
+    /// Discrepancy: the API does not search `planned_start_date`, and accepts `is:backlog` without finding any epic. Every other
+    /// operator was validated against the live API.
     @Test func aFirstPageSendsTheQueryTheLimitAndTheSelectedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/search.page-1", in: .module))

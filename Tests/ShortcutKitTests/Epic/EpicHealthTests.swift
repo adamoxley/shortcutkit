@@ -12,7 +12,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths`, status is one of `At Risk`, `On Track`,
     /// `Off Track` and `No Health`. `HealthSlim` requires `created_at`, `entity_type`, `id`, `status` and `updated_at`.
     /// Observed: Fixtures/epics/health.list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response. The fixture's `Paused` status is invented to show that
+    /// Discrepancy: none. Validated against the live API. The fixture's `Paused` status is invented to show that
     /// an unrecognised value decodes to `.unknown`.
     @Test func withNoShapeGivenTheListIsFullAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
@@ -171,7 +171,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths/{epic-health-public-id}` answers with
     /// `{"entity": {...}}`.
     /// Observed: Fixtures/epics/health.created.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneUpdateSendsItsIDInLowerCaseAndDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module))
@@ -216,7 +216,7 @@ import Testing
     /// Spec: `POST /api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths` takes `status` (required) and `text`,
     /// and answers 201 with `{"entity": {...}}`.
     /// Observed: Fixtures/epics/health.created.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func creatingAnUpdateSendsTheBodyAndReturnsItFull() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/health.created", in: .module, status: 201))

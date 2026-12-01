@@ -15,7 +15,7 @@ import Testing
     /// `collection_ids`, `content_format` (`markdown`, `html`; the API defaults to html) and `description` (at most
     /// 1,024). It answers `{"entity": Doc}`.
     /// Observed: Fixtures/docs/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: the API answers 400 to a null `title`, so `title` stays a required string on create.
     @Test func aCreateSendsTheTitleAndTheContent() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module, status: 201))
@@ -74,7 +74,7 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/documents/{doc-public-id}` takes `content` (which replaces the existing
     /// content), `content_format` (the API defaults to markdown) and `title`, and answers `{"entity": Doc}`.
     /// Observed: Fixtures/docs/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: the API answers 400 to a null `title`, so a title can be changed but not cleared.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("docs/entity", in: .module))

@@ -6,7 +6,7 @@ import Testing
 @Suite struct AllStoriesTests {
     /// Spec: `GET /api/v4/{workspace-slug}/stories` pages with `next_page_url`, which carries the cursor.
     /// Observed: Fixtures/stories/list.first-page and list.next-page, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aTwoPageListYieldsEveryStoryInOrder() async throws {
         let transport = twoPageTransport()
 

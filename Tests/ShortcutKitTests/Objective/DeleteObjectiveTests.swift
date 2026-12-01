@@ -6,7 +6,7 @@ import Testing
 @Suite struct DeleteObjectiveTests {
     /// Spec: `DELETE /api/v4/{workspace-slug}/objectives/{objective-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingAnObjectiveSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

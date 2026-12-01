@@ -16,7 +16,7 @@ import Testing
     /// `order_by` (`position`), `order_dir`, `filter` (`all`), `ids` and `fields`, and answers a page of
     /// `ChecklistItem`. `completed_at`, `external_id` and `updated_at` are nullable.
     /// Observed: Fixtures/stories/checklist-items.list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/checklist-items.list", in: .module))
@@ -129,7 +129,7 @@ import Testing
 
     /// Spec: `GET .../checklist-items/{checklist-item-public-id}` answers `{"entity": ChecklistItem}`.
     /// Observed: Fixtures/stories/checklist-item.entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneItemDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/checklist-item.entity", in: .module))
@@ -158,7 +158,7 @@ import Testing
     /// Spec: `POST .../checklist-items` requires `description` (1 to 2,048 characters) and takes `completed`,
     /// `external_id` (at most 128) and `set_position`. It answers 201 with `{"entity": ChecklistItem}`.
     /// Observed: Fixtures/stories/checklist-item.entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheDescription() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/checklist-item.entity", in: .module, status: 201))
@@ -219,7 +219,7 @@ import Testing
     /// Spec: `PATCH .../checklist-items/{checklist-item-public-id}` takes `completed`, `description` and
     /// `set_position`, and answers `{"entity": ChecklistItem}`.
     /// Observed: Fixtures/stories/checklist-item.entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/checklist-item.entity", in: .module))
@@ -265,7 +265,7 @@ import Testing
 
     /// Spec: `DELETE .../checklist-items/{checklist-item-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingAnItemSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

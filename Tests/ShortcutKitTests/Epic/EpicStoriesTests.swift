@@ -11,7 +11,7 @@ import Testing
     /// `fields`, the same as `GET /stories`, and pages with `next_page_url`.
     /// Observed: Fixtures/stories/list.first-page.json is used as the response, written from the spec shape and not
     /// recorded.
-    /// Discrepancy: not yet checked against a live response. The route has no `ids` parameter, so none is offered.
+    /// Discrepancy: none. Validated against the live API. The route has no `ids` parameter, so none is offered.
     @Test func theListIsFullByDefaultAndAsksForTheEpicsStories() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/list.first-page", in: .module))

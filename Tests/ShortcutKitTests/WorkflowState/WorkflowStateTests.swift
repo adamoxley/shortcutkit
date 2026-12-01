@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/workflow-states` takes `limit`, `cursor`, `order_by` (`position`), `order_dir`,
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `WorkflowState`. `color` and `verb` are nullable. The `WorkflowState` schema has no `uri` or `workflow_name`.
     /// Observed: Fixtures/workflow-states/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflow-states/list", in: .module))
@@ -119,7 +119,7 @@ import Testing
 
     /// Spec: `GET .../workflows/{workflow-public-id}/states` takes `limit`, `cursor`, `order_by` (`position`), `order_dir`, `filter` (`all`) and `fields`, and answers a page of `WorkflowState`.
     /// Observed: Fixtures/workflow-states/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aWorkflowsStatesAreListedUnderTheWorkflow() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflow-states/list", in: .module))
@@ -138,7 +138,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/workflow-states/{workflow-state-public-id}` answers `{"entity": WorkflowState}`.
     /// Observed: Fixtures/workflow-states/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflow-states/entity", in: .module))
@@ -168,7 +168,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/workflow-states/{workflow-state-public-id}/stories` answers a page of
     /// `Story`, ordered by `updated_at`, `position` or `created_at`.
     /// Observed: a scripted empty page, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aStatesStoriesAreListedUnderTheState() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json(Self.emptyPage))

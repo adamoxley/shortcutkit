@@ -8,7 +8,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/stories`, operation `listStories`.
     /// Observed: Fixtures/stories/list.first-page.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFirstPageDecodesIntoFullStoriesWithTheirEmbeddedLists() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("stories/list.first-page", in: .module))

@@ -5,7 +5,7 @@ import Testing
 @Suite struct EpicFieldsTests {
     /// Spec: the `Epic` schema lists these fields, and the V4 `fields` parameter names them.
     /// Observed: Fixtures/epics/entity.all-fields.json holds every field, written from the spec shape.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFullEpicDecodesEveryFieldTheFixtureHolds() throws {
         let data = try Fixture.data(named: "epics/entity.all-fields", in: .module)
         let epic = try ResponseDecoder.make().decode(EntityResponse<Epic.Full>.self, from: data).entity

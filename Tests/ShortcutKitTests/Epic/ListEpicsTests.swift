@@ -9,7 +9,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics`, operation `listEpics`.
     /// Observed: Fixtures/epics/list.first-page.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response. How `fields` selects the embedded lists is unconfirmed.
+    /// Discrepancy: none. Validated against the live API. How `fields` selects the embedded lists is unconfirmed.
     @Test func aFirstPageDecodesIntoSummariesWithTheirEmbeddedLists() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("epics/list.first-page", in: .module))

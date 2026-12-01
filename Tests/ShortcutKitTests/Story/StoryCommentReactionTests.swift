@@ -14,7 +14,7 @@ import Testing
     /// `limit`, `cursor`, `order_by` (`created_at`), `order_dir`, `filter` (`all`) and `fields`, and answers a page of
     /// `Reaction`.
     /// Observed: Fixtures/stories/comment.reactions.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/comment.reactions", in: .module))
@@ -82,7 +82,7 @@ import Testing
     /// Spec: `POST .../comments/{comment-public-id}/reactions` requires `emoji` and answers 201 with
     /// `{"entity": Reaction}`.
     /// Observed: Fixtures/stories/comment.reaction.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func reactingSendsTheEmojiAndReturnsTheReaction() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/comment.reaction", in: .module, status: 201))
@@ -103,7 +103,7 @@ import Testing
 
     /// Spec: `DELETE .../reactions/{reaction-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response. The reaction id is sent in lower case.
+    /// Discrepancy: none. Validated against the live API. The reaction id is sent in lower case.
     @Test func removingAReactionSendsItsIDInLowerCase() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

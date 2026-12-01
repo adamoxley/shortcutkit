@@ -12,8 +12,8 @@ import Testing
     /// Spec: `POST /api/v4/{workspace-slug}/iterations` requires `name`, `start_date` and `end_date`, takes
     /// `description`, `follower_ids` and `team_ids`, and answers `201` with `{"entity": {...}}`.
     /// Observed: Fixtures/iterations/entity.all-fields.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response. The date format the API expects is assumed to be
-    /// `yyyy-MM-dd`.
+    /// Discrepancy: the spec says the dates are date-times, but the API takes plain dates only (`yyyy-MM-dd`) and answers 422 to a
+    /// timestamp. The SDK sends plain dates.
     @Test func aCreateSendsTheRequiredFieldsAndDecodesTheIteration() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("iterations/entity.all-fields", in: .module, status: 201))

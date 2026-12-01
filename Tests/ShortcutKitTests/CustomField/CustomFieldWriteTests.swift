@@ -16,7 +16,8 @@ import Testing
     /// (the ordered list of enum values, where existing values left out are deleted), `values_add` and
     /// `values_remove`. It answers `{"entity": CustomField}`.
     /// Observed: Fixtures/custom-fields/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: the API answers 422 to a change of the name or description of a Shortcut-defined custom field,
+    /// although the spec allows both.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("custom-fields/entity", in: .module))

@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/workflows` takes `limit`, `cursor`, `order_by` (`name`), `order_dir`,
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `Workflow`. `description` is nullable. The `Workflow` schema has no `uri`.
     /// Observed: Fixtures/workflows/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflows/list", in: .module))
@@ -114,7 +114,7 @@ import Testing
 
     /// Spec: `GET .../teams/{team-public-id}/workflows` takes `limit`, `cursor`, `order_by` (`name`), `order_dir`, `filter` (`all`) and `fields`, and answers a page of `Workflow`.
     /// Observed: Fixtures/workflows/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aTeamsWorkflowsAreListedUnderTheTeam() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflows/list", in: .module))
@@ -135,7 +135,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/workflows/{workflow-public-id}` answers `{"entity": Workflow}`.
     /// Observed: Fixtures/workflows/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("workflows/entity", in: .module))
@@ -165,7 +165,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/workflows/{workflow-public-id}/teams` answers a page of `Team`, and
     /// `.../stories` a page of `Story`, ordered by `updated_at`, `position` or `created_at`.
     /// Observed: scripted empty pages, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aWorkflowsTeamsAreListedUnderTheWorkflow() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json(Self.emptyPage))

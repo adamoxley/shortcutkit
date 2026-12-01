@@ -16,7 +16,7 @@ import Testing
     /// `follower_ids`, `iteration_length`, `start_time` and `workflow_id`. It answers 201 with
     /// `{"entity": Project}`.
     /// Observed: Fixtures/projects/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheFieldsGiven() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("projects/entity", in: .module, status: 201))
@@ -82,7 +82,7 @@ import Testing
     /// `description` (all nullable), `archived`, `days_to_thermometer`, `name`, `show_thermometer`, and `follower_ids`
     /// with an `_add` and `_remove` form. It answers `{"entity": Project}`.
     /// Observed: Fixtures/projects/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("projects/entity", in: .module))
@@ -145,7 +145,7 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/projects/{project-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingAProjectSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

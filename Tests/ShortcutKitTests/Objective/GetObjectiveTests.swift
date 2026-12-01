@@ -9,7 +9,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/objectives/{objective-public-id}`, operation `getObjective`, answers
     /// `{"entity": {...}}`.
     /// Observed: Fixtures/objectives/entity.all-fields.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFullObjectiveDecodesEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("objectives/entity.all-fields", in: .module))

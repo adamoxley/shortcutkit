@@ -12,7 +12,7 @@ import Testing
     /// `completed_at_override`, `description`, `name`, `started_at_override`, `state`, and `category_ids`,
     /// `owner_ids` and `team_ids` each with `_add` and `_remove`, and answers `{"entity": {...}}`.
     /// Observed: Fixtures/objectives/entity.all-fields.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFieldsAndDecodesTheObjective() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("objectives/entity.all-fields", in: .module))

@@ -13,7 +13,7 @@ import Testing
     /// `objective_ids`, `owner_ids`, `planned_start_date`, `requested_by_id`, `started_at_override` and `team_ids`. It
     /// answers 201 with `{"entity": {...}}`.
     /// Observed: Fixtures/epics/get.ok.json is used as the response, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheNameAndDecodesTheEpic() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module, status: 201))
@@ -95,7 +95,8 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/epics/{epic-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: the API answers 422 to a delete of an epic that isn't archived unless `force` is sent. The spec says
+    /// `force` overrides the check, and the SDK sends it when asked.
     @Test func deletingAnEpicSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

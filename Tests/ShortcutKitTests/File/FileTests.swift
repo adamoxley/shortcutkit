@@ -181,7 +181,7 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/files/{file-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingAFileSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

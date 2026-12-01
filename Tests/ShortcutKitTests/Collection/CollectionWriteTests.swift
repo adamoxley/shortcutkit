@@ -67,7 +67,7 @@ import Testing
     /// favorite of the current member and answers `{"entity": Collection}`. `DELETE` on the same path removes it and
     /// answers `204` with no body.
     /// Observed: Fixtures/collections/entity.json for the PUT, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func favoritingSendsAPutAndReturnsTheCollection() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("collections/entity", in: .module))

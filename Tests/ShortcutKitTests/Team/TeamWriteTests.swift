@@ -15,7 +15,7 @@ import Testing
     /// (`^[a-z0-9._-]+$`) and `workflow_ids` (1 to 100), and takes `card_aging_mode`, `card_aging_threshold_days`,
     /// `color`, `color_key`, `default_workflow_id`, `description` and `member_ids`. It answers `{"entity": Team}`.
     /// Observed: Fixtures/teams/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheFieldsGiven() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/entity", in: .module, status: 201))
@@ -85,7 +85,7 @@ import Testing
     /// `mention_name`, `name`, and `member_ids`, `workflow_ids` each with an `_add` and `_remove` form. It answers
     /// `{"entity": Team}`.
     /// Observed: Fixtures/teams/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/entity", in: .module))

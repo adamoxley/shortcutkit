@@ -13,7 +13,8 @@ import Testing
     /// answers `{"entity": {...}}`.
     /// Observed: Fixtures/stories/entity.all-fields.json is used as the response, written from the spec shape and
     /// not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: the API answers 422 to a sub-task as the parent of a story, and to a story that has sub-tasks. This
+    /// is documented on `Story.Update.parentStoryID`.
     @Test func aPartialUpdateSendsOnlyTheChangedFieldsAndDecodesTheStory() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/entity.all-fields", in: .module))

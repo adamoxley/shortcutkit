@@ -13,7 +13,7 @@ import Testing
     /// fields, and answers `201` with `{"entity": {...}}`.
     /// Observed: Fixtures/stories/entity.all-fields.json is used as the response, written from the spec shape and
     /// not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aStoryWithOnlyTheRequiredFieldsSendsOnlyThose() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/entity.all-fields", in: .module, status: 201))

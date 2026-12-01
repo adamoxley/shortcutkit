@@ -13,7 +13,7 @@ import Testing
     /// `entities`.
     /// Observed: Fixtures/stories/history.page.json, written from the spec shape and not recorded. Its third change has
     /// an invented attribute and a `vcs-identity:slim` actor to show that both are read without failing.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theChangesAreReadFromTheChangesList() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/history.page", in: .module))
@@ -148,7 +148,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/stories/history` requires `ids`, a comma-separated list of at most 100
     /// stories, and otherwise takes the same parameters and answers the same page.
     /// Observed: Fixtures/stories/history.page.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func manyStoriesAreAskedForInOneRequest() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/history.page", in: .module))

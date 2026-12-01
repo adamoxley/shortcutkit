@@ -15,7 +15,7 @@ import Testing
     /// `url` (http or https, at most 2,048), and takes `content_type` (at most 128), `description` (at most 512), `size`
     /// and `thumbnail_url`. It answers `{"entity": LinkedFile}`.
     /// Observed: Fixtures/linked-files/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheFieldsGiven() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("linked-files/entity", in: .module, status: 201))
@@ -80,7 +80,7 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/linked-files/{linked-file-public-id}` takes `description`, `name`,
     /// `thumbnail_url`, `type` and `url`, and answers `{"entity": LinkedFile}`.
     /// Observed: Fixtures/linked-files/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("linked-files/entity", in: .module))
@@ -128,7 +128,7 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/linked-files/{linked-file-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingALinkedFileSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

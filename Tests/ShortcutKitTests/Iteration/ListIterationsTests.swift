@@ -7,7 +7,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/iterations`, operation `listIterations`, takes `limit`, `cursor`,
     /// `order_by` (`updated_at` or `start_date`), `order_dir`, `filter` (`all`) and `fields`.
     /// Observed: Fixtures/iterations/list.first-page and list.next-page, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFirstPageDecodesIntoFullIterations() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("iterations/list.first-page", in: .module))

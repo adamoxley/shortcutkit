@@ -14,7 +14,7 @@ import Testing
     /// Spec: `POST /api/v4/{workspace-slug}/categories` requires `name` (1 to 128 characters) and takes `color`
     /// (`#` and six hex digits) and `external_id` (1 to 128). It answers `{"entity": Category}`.
     /// Observed: Fixtures/categories/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheFieldsGiven() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("categories/entity", in: .module, status: 201))
@@ -69,7 +69,7 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/categories/{category-public-id}` takes `archived`, `color` (nullable) and
     /// `name`, and answers `{"entity": Category}`.
     /// Observed: Fixtures/categories/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("categories/entity", in: .module))
@@ -126,7 +126,7 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/categories/{category-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingACategorySendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

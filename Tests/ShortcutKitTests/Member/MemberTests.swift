@@ -29,7 +29,7 @@ import Testing
 
     /// Spec: a slim member requires `entity_type`, `id`, `name` and `uri`.
     /// Observed: Fixtures/members/reference.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aSlimMemberDecodesIntoASlim() throws {
         let reference = try decoder.decode(
             Member.Slim.self, from: Fixture.data(named: "members/reference", in: .module))

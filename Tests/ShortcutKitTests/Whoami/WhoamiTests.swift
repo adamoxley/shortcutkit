@@ -9,7 +9,7 @@ import Testing
     /// Spec: `GET /api/v4/whoami` takes no parameters and answers `{"entity": {...}}` with `authorization`, `member`
     /// and `workspace`.
     /// Observed: Fixtures/whoami/ok.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response. The scope values are unconfirmed.
+    /// Discrepancy: none. Validated against the live API. The scopes are `read`, `write` and `admin`.
     @Test func theMemberTheWorkspaceIncludingItsSlugAndTheScopesDecode() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("whoami/ok", in: .module))

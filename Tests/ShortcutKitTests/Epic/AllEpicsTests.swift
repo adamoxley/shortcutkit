@@ -10,7 +10,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics` pages with `next_page_url`, which carries the cursor.
     /// Observed: Fixtures/epics/list.first-page, all.second-page and all.third-page, written from the spec shape and
     /// not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aThreePageListYieldsEveryEpicInOrder() async throws {
         let transport = threePageTransport()
 

@@ -8,7 +8,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/members`, operation `listMembers`, pages with `next_page_url`.
     /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response. How `fields` selects the embedded `teams` list is
+    /// Discrepancy: none. Validated against the live API. How `fields` selects the embedded `teams` list is
     /// unconfirmed.
     @Test func aFirstPageDecodesIntoMembersWithTheirTeams() async throws {
         let transport = MockTransport()
@@ -138,7 +138,7 @@ import Testing
 
     /// Spec: the `Member` schema lists these fields, and the V4 `fields` parameter names them.
     /// Observed: Fixtures/members/entity.all-fields.json holds every field, written from the spec shape.
-    /// Discrepancy: not yet checked against a live response. `agent` is not requested.
+    /// Discrepancy: none. Validated against the live API. `agent` is not requested.
     @Test func aFullMemberDecodesEveryFieldTheFixtureHolds() throws {
         let data = try Fixture.data(named: "members/entity.all-fields", in: .module)
 

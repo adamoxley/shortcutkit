@@ -8,7 +8,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/members` pages with `next_page_url`, which carries the cursor.
     /// Observed: Fixtures/members/list.first-page, list.second-page and list.third-page, written from the spec shape
     /// and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aThreePageListYieldsEveryMemberInOrder() async throws {
         let transport = threePageTransport()
 

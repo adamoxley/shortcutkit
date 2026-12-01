@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/custom-fields` takes `limit`, `cursor`, `order_by` (`name`, `updated_at`), `order_dir`,
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `CustomField`. `canonical_name`, `description`, `icon_set_identifier`, `position`, `story_types` and `values` are nullable.
     /// Observed: Fixtures/custom-fields/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("custom-fields/list", in: .module))
@@ -145,7 +145,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/custom-fields/{custom-field-public-id}` answers `{"entity": CustomField}`.
     /// Observed: Fixtures/custom-fields/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("custom-fields/entity", in: .module))
