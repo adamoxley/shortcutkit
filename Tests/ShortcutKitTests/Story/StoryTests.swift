@@ -17,7 +17,7 @@ import Testing
 
     /// Spec: `StorySlim` requires `app_url`, `entity_type`, `id`, `name` and `uri`.
     /// Observed: Fixtures/stories/entity.all-fields.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFullStoryHoldsTheFieldsTheAPIDefines() throws {
         let story = try decode(Story.Slim.self)
 

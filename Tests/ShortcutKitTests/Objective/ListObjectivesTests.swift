@@ -7,7 +7,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/objectives`, operation `listObjectives`, takes `limit`, `cursor`,
     /// `order_by` (`updated_at`), `order_dir`, `filter` (`exclude_archived` or `include_archived`) and `fields`.
     /// Observed: Fixtures/objectives/list.first-page and list.next-page, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFirstPageDecodesIntoFullObjectives() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("objectives/list.first-page", in: .module))

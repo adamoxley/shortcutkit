@@ -10,7 +10,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/members/{member-public-id}`, operation `getMember`, answers
     /// `{"entity": {...}}`, and the member id is a UUID.
     /// Observed: Fixtures/members/entity.all-fields.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aMemberDecodesIntoAnEntity() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("members/entity.all-fields", in: .module))

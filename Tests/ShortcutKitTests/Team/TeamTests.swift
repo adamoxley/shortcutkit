@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/teams` takes `limit`, `cursor`, `order_by` (`name`, `updated_at`), `order_dir`,
     /// `filter` (`exclude_archived`, `include_archived`) and `fields`, and answers a page of `Team`. `card_aging_mode`, `card_aging_threshold_days`, `color`, `color_key` and `mention_name` are nullable.
     /// Observed: Fixtures/teams/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/list", in: .module))
@@ -118,7 +118,7 @@ import Testing
 
     /// Spec: `GET .../epics/{epic-public-id}/teams`, `.../iterations/{id}/teams`, `.../objectives/{id}/teams` and `.../members/{id}/teams` take the same parameters as `GET /teams` and answer a page of `Team`.
     /// Observed: Fixtures/teams/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func anEpicsTeamsAreListedUnderTheEpic() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/list", in: .module))
@@ -135,7 +135,7 @@ import Testing
 
     /// Spec: as above.
     /// Observed: Fixtures/teams/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func anIterationsTeamsAreListedUnderTheIteration() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/list", in: .module))
@@ -177,7 +177,7 @@ import Testing
 
     /// Spec: as above.
     /// Observed: Fixtures/teams/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func anObjectivesTeamsAreListedUnderTheObjective() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/list", in: .module))
@@ -194,7 +194,7 @@ import Testing
 
     /// Spec: as above.
     /// Observed: Fixtures/teams/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aMembersTeamsAreListedUnderTheMember() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/list", in: .module))
@@ -215,7 +215,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/teams/{team-public-id}` answers `{"entity": Team}`.
     /// Observed: Fixtures/teams/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/entity", in: .module))
@@ -251,7 +251,7 @@ import Testing
     /// `Member`. `GET .../teams/{team-public-id}/stories` answers a page of `Story`, ordered by `updated_at`,
     /// `position` or `created_at`.
     /// Observed: scripted empty pages, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aTeamsMembersAreListedUnderTheTeam() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json(Self.emptyPage))

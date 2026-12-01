@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/story-links` takes `limit`, `cursor`, `order_by` (`updated_at`), `order_dir`,
     /// `filter` (`all`, which is the default) and `fields`, and answers a page of `StoryLink`. No field is nullable.
     /// Observed: Fixtures/story-links/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("story-links/list", in: .module))
@@ -113,7 +113,7 @@ import Testing
 
     /// Spec: `GET .../stories/{story-public-id}/story-links` takes `limit`, `cursor`, `order_by` (`updated_at`), `order_dir`, `filter` (`all`) and `fields`, and answers a page of `StoryLink`.
     /// Observed: Fixtures/story-links/list.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aStorysLinksAreListedUnderTheStory() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("story-links/list", in: .module))

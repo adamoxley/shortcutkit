@@ -10,7 +10,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}`, operation `getEpic`, answers `{"entity": {...}}`.
     /// Observed: Fixtures/epics/get.ok.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func anEpicDecodesWithANullDeadlineAndANullRequester() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))

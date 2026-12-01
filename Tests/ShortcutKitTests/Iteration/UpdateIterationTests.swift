@@ -12,7 +12,7 @@ import Testing
     /// `name`, `start_date`, and `follower_ids` and `team_ids` each with `_add` and `_remove`, and answers
     /// `{"entity": {...}}`.
     /// Observed: Fixtures/iterations/entity.all-fields.json is used as the response, not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFieldsAndDecodesTheIteration() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("iterations/entity.all-fields", in: .module))

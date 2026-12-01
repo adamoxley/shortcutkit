@@ -13,7 +13,7 @@ import Testing
     /// `created_at`), `order_dir`, `filter` (`exclude_archived`, `include_archived`) and `fields`, and answers a page of
     /// `Label`. `color` and `external_id` are nullable.
     /// Observed: Fixtures/labels/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/list", in: .module))
@@ -178,7 +178,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/labels/{label-public-id}` answers `{"entity": Label}`.
     /// Observed: Fixtures/labels/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneLabelDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/entity", in: .module))
@@ -208,7 +208,7 @@ import Testing
     /// (`#` and six hex digits), `description` (at most 1,024) and `external_id` (1 to 128). It answers 201 with
     /// `{"entity": Label}`.
     /// Observed: Fixtures/labels/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aCreateSendsOnlyTheFieldsGiven() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/entity", in: .module, status: 201))
@@ -264,7 +264,7 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/labels/{label-public-id}` takes `archived`, `color` (nullable),
     /// `description` and `name`, and answers `{"entity": Label}`.
     /// Observed: Fixtures/labels/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("labels/entity", in: .module))
@@ -321,7 +321,7 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/labels/{label-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingALabelSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

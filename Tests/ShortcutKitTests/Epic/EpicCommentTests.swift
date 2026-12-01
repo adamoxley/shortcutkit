@@ -17,7 +17,7 @@ import Testing
     /// `ThreadedComment`. `id`, `text`, `app_url`, `uri` and `parent_comment` are nullable.
     /// Observed: Fixtures/epics/comments.list.json, written from the spec shape and not recorded. Its second comment is
     /// deleted, which is how the spec's null `id` and `text` arrive.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func withNoShapeGivenTheListIsFullAndACommentCanBeDeleted() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comments.list", in: .module))
@@ -143,7 +143,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/comments/{comment-public-id}/comments` takes `limit`,
     /// `cursor`, `order_by`, `order_dir`, `filter` and `fields`, and answers a page of `ThreadedComment`.
     /// Observed: Fixtures/epics/comment.replies.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func repliesAreListedUnderTheirComment() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.replies", in: .module))
@@ -179,7 +179,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/comments/{comment-public-id}` answers
     /// `{"entity": ThreadedComment}`.
     /// Observed: Fixtures/epics/comment.entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneCommentDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.entity", in: .module))
@@ -209,7 +209,7 @@ import Testing
     /// characters) and takes `author_id`, `external_id` (at most 128) and `parent_comment_id`. It answers 201 with
     /// `{"entity": ThreadedComment}`.
     /// Observed: Fixtures/epics/comment.entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aTopLevelCommentSendsOnlyItsText() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.entity", in: .module, status: 201))
@@ -285,7 +285,7 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/epics/{epic-public-id}/comments/{comment-public-id}` takes `text` and
     /// answers `{"entity": ThreadedComment}`.
     /// Observed: Fixtures/epics/comment.entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func updatingTheTextSendsOnlyTheText() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/comment.entity", in: .module))
@@ -331,7 +331,7 @@ import Testing
     /// Spec: `DELETE /api/v4/{workspace-slug}/epics/{epic-public-id}/comments/{comment-public-id}` answers `204` with
     /// no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingACommentSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

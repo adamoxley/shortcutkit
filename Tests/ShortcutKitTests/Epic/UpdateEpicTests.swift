@@ -13,7 +13,7 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/epics/{epic-public-id}` takes 22 optional fields and no others, and
     /// answers `{"entity": {...}}`.
     /// Observed: Fixtures/epics/get.ok.json is used as the response, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFieldsAndDecodesTheEpic() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/get.ok", in: .module))

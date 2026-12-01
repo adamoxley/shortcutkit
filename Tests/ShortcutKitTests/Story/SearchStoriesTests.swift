@@ -7,7 +7,8 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/stories/search`, operation `searchStories`, which pages with
     /// `next_page_url` and takes `query`, `limit`, `cursor` and `fields`.
     /// Observed: Fixtures/stories/search.page-1, -2 and -3, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response, so how the API reads each operator is not confirmed.
+    /// Discrepancy: `is:backlog` finds the stories in backlog-type states, and `is:overdue` includes done stories. Every other
+    /// operator was validated against the live API.
     @Test func aFirstPageSendsTheQueryTheLimitAndTheSelectedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))

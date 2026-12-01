@@ -11,7 +11,8 @@ import Testing
     /// Spec: `POST /api/v4/{workspace-slug}/story-links` requires `subject_story_id`, `object_story_id` and `verb`
     /// (`blocks`, `duplicates`, `relates to`) and answers `{"entity": StoryLink}`.
     /// Observed: Fixtures/story-links/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. The API answers 400 to `fields` on the story link routes and the spec lists none, so the SDK
+    /// sends none.
     @Test func aCreateSendsTheTwoStoriesAndTheVerb() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("story-links/entity", in: .module, status: 201))
@@ -35,7 +36,8 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/story-links/{story-link-public-id}` takes `object_story_id`,
     /// `subject_story_id` and `verb`, and answers `{"entity": StoryLink}`.
     /// Observed: Fixtures/story-links/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. The API answers 400 to `fields` on the story link routes and the spec lists none, so the SDK
+    /// sends none.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("story-links/entity", in: .module))
@@ -65,7 +67,7 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/story-links/{story-link-public-id}` answers `204` with no body.
     /// Observed: not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func deletingAStoryLinkSendsADeleteAndReadsNoBody() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())

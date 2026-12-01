@@ -8,8 +8,8 @@ import Testing
     /// single create's body. It takes `limit` (1 to 100, default 10) and `fields`, and answers 201 with a page:
     /// `entities`, `current_items`, `current_page`, `total_items`, `total_pages` and `next_page_url` when more follow.
     /// Observed: Fixtures/epics/bulk-created.json is used as the response, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response, including whether a page as large as the request is
-    /// honoured.
+    /// Discrepancy: the API answers 400, not 422, to an invalid item, and honours a `limit` as large as the number of epics. The
+    /// `next_page_url` of the answer is `GET /epics?cursor=`.
     @Test func eachEpicIsSentUnderEpicsAndTheNewOnesComeBackOnOnePage() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/bulk-created", in: .module, status: 201))

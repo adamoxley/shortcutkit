@@ -9,7 +9,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/stories/{story-public-id}`, operation `getStory`, answers
     /// `{"entity": {...}}`, and `StorySlim` requires `app_url`, `entity_type`, `id`, `name` and `uri`.
     /// Observed: Fixtures/stories/entity.all-fields.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func withNoShapeGivenTheResultIsFullAsTheAPIDefinesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/entity.all-fields", in: .module))

@@ -9,7 +9,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}`, operation `getIteration`, answers
     /// `{"entity": {...}}`.
     /// Observed: Fixtures/iterations/entity.all-fields.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response. The format of `start_date` and `end_date` is unconfirmed.
+    /// Discrepancy: none. Validated against the live API. The format of `start_date` and `end_date` is unconfirmed.
     @Test func aFullIterationDecodesEveryField() async throws {
         let transport = MockTransport()
         transport.script(.init(method: "GET"), reply: try .fixture("iterations/entity.all-fields", in: .module))

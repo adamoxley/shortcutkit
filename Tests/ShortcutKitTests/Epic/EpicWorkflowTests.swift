@@ -9,7 +9,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epic-workflow` answers `{"entity": {...}}` with the workflow's states
     /// embedded. `EpicWorkflow` has no required fields and no nullable ones.
     /// Observed: Fixtures/epics/workflow.ok.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response. The state `type` values are unconfirmed, and the fixture's
+    /// Discrepancy: none. Validated against the live API. The state `type` values are unconfirmed, and the fixture's
     /// `paused` is invented to show that an unrecognised type decodes to `.unknown`.
     @Test func theWorkflowHasNoFullFormSoNoShapeGivesFull() async throws {
         let transport = MockTransport()

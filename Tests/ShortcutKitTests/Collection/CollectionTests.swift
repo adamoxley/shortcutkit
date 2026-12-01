@@ -13,7 +13,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/collections` takes `limit`, `cursor`, `order_by` (`name`, `created_at`), `order_dir`,
     /// `filter` (`exclude_archived`, `include_archived`, `favorited`) and `fields`, and answers a page of `Collection`. `parent_collection` is not marked nullable, but a top-level collection has no parent.
     /// Observed: Fixtures/collections/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theListIsFullByDefault() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("collections/list", in: .module))
@@ -117,7 +117,7 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/collections/{collection-public-id}` answers `{"entity": Collection}`.
     /// Observed: Fixtures/collections/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("collections/entity", in: .module))
@@ -153,7 +153,7 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/collections` takes `filter` with `exclude_archived`, `include_archived` and
     /// `favorited`.
     /// Observed: Fixtures/collections/list.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Discrepancy: none. Validated against the live API.
     @Test(arguments: [
         (Collection.Filter.excludeArchived, "exclude_archived"), (.includeArchived, "include_archived"),
         (.favorited, "favorited"),

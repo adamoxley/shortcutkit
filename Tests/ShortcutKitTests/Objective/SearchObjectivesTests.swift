@@ -7,7 +7,8 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/objectives/search`, operation `searchObjectives`, which pages with `next_page_url`
     /// and takes `query`, `limit`, `cursor` and `fields`.
     /// Observed: Fixtures/objectives/search.page-1, -2 and -3, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response, so how the API reads each operator is not confirmed.
+    /// Discrepancy: the API accepts the owner, team, state, `is:progress`, `has:` and due operators and finds nothing. Every other
+    /// operator was validated against the live API.
     @Test func aFirstPageSendsTheQueryTheLimitAndTheSelectedFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("objectives/search.page-1", in: .module))
