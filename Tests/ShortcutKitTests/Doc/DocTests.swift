@@ -79,7 +79,7 @@ import Testing
             .init(where: { $0.url?.query?.contains("cursor=doc-cursor-two") == true }),
             reply: .json(#"{"current_items":0,"current_page":2,"total_items":3,"total_pages":2,"entities":[]}"#))
 
-        var names: [String] = []
+        var names: [String?] = []
         for try await doc in testClient(transport).docs.all(limit: 2) {
             names.append(doc.title)
         }
@@ -129,6 +129,28 @@ import Testing
             transport.requests.first, method: "GET",
             path: "/api/v4/acme/documents/00000000-0000-4000-8000-000000000f01",
             query: ["content_format": "html", "fields": fullFields])
+    }
+
+    /// Spec: `title` of a `Doc` is a required string of 1 to 256 characters.
+    /// Observed: Fixtures/docs/entity.untitled.json and list.untitled.json are redacted from live responses, in which
+    /// the API sent `"title": null` for an untitled doc.
+    /// Discrepancy: the API sends null for the title of an untitled doc, so `title` is optional.
+    @Test func anUntitledDocHasANilTitle() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("docs/entity.untitled", in: .module))
+
+        let doc = try await testClient(transport).docs(Self.id).get(content: .html)
+
+        #expect(doc.title == nil)
+    }
+
+    @Test func anUntitledDocDoesNotFailTheList() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("docs/list.untitled", in: .module))
+
+        let page = try await testClient(transport).docs.list()
+
+        #expect(page.items.map(\.title) == ["Runbook", nil])
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {
@@ -290,7 +312,7 @@ import Testing
             .init(where: { $0.url?.query?.contains("cursor=doc-cursor-two") == true }),
             reply: .json(Self.emptyPage))
 
-        var titles: [String] = []
+        var titles: [String?] = []
         for try await doc in testClient(transport).docs.searchAll("run") {
             titles.append(doc.title)
         }
@@ -322,5 +344,5 @@ import Testing
 @Entity(Doc.Field.self)
 private struct DocName {
     let id: Doc.ID
-    let title: String
+    let title: String?
 }

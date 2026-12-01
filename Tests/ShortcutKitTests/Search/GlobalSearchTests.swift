@@ -50,7 +50,7 @@ import Testing
         #expect(story.id.rawValue == 5001)
         #expect(iteration.id.rawValue == 701)
         #expect(objective.id.rawValue == 901)
-        #expect(!doc.title.isEmpty)
+        #expect(doc.title?.isEmpty == false)
     }
 
     @Test func aKindTheSDKDoesNotKnowIsReadAsUnknownAndDoesNotFailThePage() async throws {

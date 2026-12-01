@@ -13,7 +13,7 @@ extension Doc {
         public static let createdAt = FieldDescriptor<Field, Date>("created_at")
         public static let creator = FieldDescriptor<Field, Member.Slim>("creator")
         public static let followers = FieldDescriptor<Field, EmbeddedList<Member.Slim>>("followers")
-        public static let title = FieldDescriptor<Field, String>("title")
+        public static let title = FieldDescriptor<Field, String?>("title")
         public static let updatedAt = FieldDescriptor<Field, Date>("updated_at")
         public static let uri = FieldDescriptor<Field, URL>("uri")
     }

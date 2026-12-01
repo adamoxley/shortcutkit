@@ -1,0 +1,17 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "entities": [
+    {
+      "entity": {
+        "entity_type": "doc:slim",
+        "id": "00000000-0000-4000-8000-000000000f02",
+        "title": null,
+        "uri": "https://api.app.shortcut.com/api/v4/acme/documents/00000000-0000-4000-8000-000000000f02"
+      },
+      "last_viewed_at": "2026-12-01T02:01:52.808Z"
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}

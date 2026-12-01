@@ -13,7 +13,7 @@ extension Search {
     ///     case .story(let story): print("Story: \(story.name)")
     ///     case .iteration(let iteration): print("Iteration: \(iteration.name)")
     ///     case .objective(let objective): print("Objective: \(objective.name)")
-    ///     case .doc(let doc): print("Doc: \(doc.title)")
+    ///     case .doc(let doc): print("Doc: \(doc.title ?? "Untitled")")
     ///     case .unknown(let entityType): print("Something new: \(entityType)")
     ///     }
     /// }

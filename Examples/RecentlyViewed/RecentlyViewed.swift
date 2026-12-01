@@ -21,7 +21,7 @@ func name(of entity: RecentlyViewed.Entity) -> String {
     case .epic(let epic): "Epic \(epic.name)"
     case .iteration(let iteration): "Iteration \(iteration.name)"
     case .objective(let objective): "Objective \(objective.name)"
-    case .doc(let doc): "Doc \(doc.title)"
+    case .doc(let doc): "Doc \(doc.title ?? "Untitled")"
     case .unknown(let entityType): "Something new: \(entityType)"
     }
 }
