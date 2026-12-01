@@ -1,0 +1,18 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "entities": [
+    {
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/iteration/78",
+        "entity_type": "iteration:slim",
+        "id": 78,
+        "name": "Sandbox iteration",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/iterations/78"
+      },
+      "last_viewed_at": "2026-12-01T22:05:14.176Z"
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}
