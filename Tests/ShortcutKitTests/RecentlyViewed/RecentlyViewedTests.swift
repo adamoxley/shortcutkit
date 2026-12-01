@@ -86,6 +86,25 @@ import Testing
         #expect(doc.title == nil)
     }
 
+    /// Observed: Fixtures/recently-viewed/list.recorded-iteration.json was recorded from the sandbox with
+    /// `entity_types=iteration`, then redacted. The entity is `iteration:slim` with an integer `id`, `name`, `app_url`
+    /// and `uri`, which is the shape of the spec's `IterationSlim`.
+    /// Discrepancy: none.
+    @Test func aRecordedIterationViewDecodes() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("recently-viewed/list.recorded-iteration", in: .module))
+
+        let page = try await testClient(transport).recentlyViewed.list(in: [.iteration])
+
+        guard case .iteration(let iteration) = page.items.first?.entity else {
+            Issue.record("Expected an iteration")
+            return
+        }
+        #expect(iteration.id.rawValue == 78)
+        #expect(iteration.name == "Sandbox iteration")
+        #expect(page.nextCursor == nil)
+    }
+
     @Test func typesAndALimitAreSentAndRepeatedTypesAreSentOnce() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("recently-viewed/list.last-page", in: .module))
