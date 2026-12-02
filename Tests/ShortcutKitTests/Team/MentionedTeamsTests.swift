@@ -23,7 +23,8 @@ import Testing
         let page = try await testClient(transport).epics(Epic.ID(101)).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
@@ -38,7 +39,8 @@ import Testing
         let page = try await testClient(transport).epics(Epic.ID(101)).comments(Self.comment).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101/comments/7/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101/comments/7/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
@@ -54,7 +56,8 @@ import Testing
         let page = try await testClient(transport).files(File.ID(31)).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/files/31/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/files/31/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform", "Design"])
     }
 
@@ -69,7 +72,8 @@ import Testing
         let page = try await testClient(transport).iterations(Iteration.ID(41)).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/iterations/41/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/iterations/41/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
@@ -84,7 +88,8 @@ import Testing
         let page = try await testClient(transport).linkedFiles(LinkedFile.ID(51)).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/linked-files/51/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/linked-files/51/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
@@ -99,7 +104,8 @@ import Testing
         let page = try await testClient(transport).stories(Story.ID(61)).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/stories/61/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/stories/61/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
@@ -114,7 +120,8 @@ import Testing
         let page = try await testClient(transport).stories(Story.ID(61)).comments(Self.comment).mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/stories/61/comments/7/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/stories/61/comments/7/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
@@ -126,10 +133,12 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("teams/mentioned.checklist-item", in: .module))
 
-        let page = try await testClient(transport).stories(Story.ID(61)).checklistItems(ChecklistItem.ID(71)).mentionedTeams.list()
+        let page = try await testClient(transport).stories(Story.ID(61)).checklistItems(ChecklistItem.ID(71))
+            .mentionedTeams.list()
 
         expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/stories/61/checklist-items/71/mentioned-teams", query: ["fields": fullFields])
+            transport.requests.first, method: "GET", path: "/api/v4/acme/stories/61/checklist-items/71/mentioned-teams",
+            query: ["fields": fullFields])
         #expect(page.items.map(\.name) == ["Platform"])
     }
 
