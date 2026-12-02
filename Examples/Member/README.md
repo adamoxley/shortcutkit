@@ -10,6 +10,7 @@ and imported it.
 | `ListMembers.swift` | Walking every member with `for try await`, sorting, including disabled members, and paging by hand | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members) |
 | `GetAMember.swift` | Getting one member with `client.members(id)`, reading its fields, and getting an id from an epic | [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
 | `YourOwnMemberModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `list`, `all` and `get` | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members), [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
+| `MemberStories.swift` | Listing every story a member owns, newest first | [List Member Stories](https://developer.shortcut.com/api/rest/v4#List-Member-Stories) |
 
 The collection operations are called on `client.members`, and an operation on one member is called on
 `client.members(id)`.
