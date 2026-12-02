@@ -11,6 +11,11 @@ package struct UpdateBody {
         container = encoder.container(keyedBy: DynamicKey.self)
     }
 
+    /// Writes a value that is always sent, such as the id of an item in a bulk update.
+    package mutating func write<Value: Encodable>(_ value: Value, as name: String) throws {
+        try container.encode(value, forKey: key(name))
+    }
+
     package mutating func write<Value: Encodable>(_ mutation: Mutation<Value>, as name: String) throws {
         switch mutation {
         case .unchanged:
