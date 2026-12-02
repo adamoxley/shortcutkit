@@ -1,0 +1,35 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "entities": [
+    {
+      "agent": null,
+      "created_at": "2026-11-22T14:47:31.256Z",
+      "disabled": false,
+      "email_address": "ada@example.test",
+      "entity_type": "member",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "mention_name": "ada",
+      "name": "Ada Example",
+      "role": "admin",
+      "teams": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000002",
+            "entity_type": "team:slim",
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Example Team",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001/teams",
+        "total_items": 1
+      },
+      "updated_at": "2026-11-22T14:47:31.256Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}

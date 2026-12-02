@@ -8,6 +8,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `ListTeams.swift` | Walking every team with `for try await`, choosing a shape and whether archived ones count, listing a team's members and stories, and listing the teams of an epic or a member |
 | `ManageATeam.swift` | Getting, creating, updating and archiving one team |
 | `YourOwnTeamModel.swift` | Defining your own model that declares its fields, and passing its type to `all` |
+| `MentionedTeams.swift` | Listing every team mentioned in a story, and naming a comment to list its mentions |
 
 Nothing here changes anything unless you call a create or update function.
 

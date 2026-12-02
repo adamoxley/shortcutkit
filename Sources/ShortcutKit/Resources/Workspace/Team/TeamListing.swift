@@ -1,12 +1,15 @@
 import Foundation
 
 extension Team {
-    /// A list of teams, paged by cursor: all the workspace's teams, or those of one epic, iteration, member or objective.
+    /// A list of teams, paged by cursor: all the workspace's teams, those of one epic, iteration, member or objective, or
+    /// the teams mentioned in an epic, an epic comment, a file, an iteration, a linked file, a story, a story comment or a
+    /// checklist item.
     ///
     /// ```swift
     /// let teams = try await client.teams.list()                    // the workspace's teams
     /// let ofEpic = try await client.epics(id).teams.list()         // an epic's teams
     /// let ofMember = try await client.members(id).teams.all()      // a member's teams
+    /// let mentioned = try await client.stories(id).mentionedTeams.all()  // the teams a story mentions
     /// ```
     ///
     /// Every operation returns a ``Team/Full``, as the API does. Pass the type of a model of your own to
