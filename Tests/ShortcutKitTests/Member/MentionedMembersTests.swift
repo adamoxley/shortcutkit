@@ -11,19 +11,18 @@ import Testing
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/mentioned-members` takes `limit`, `cursor`,
     /// `order_by` (`name`), `order_dir`, `filter` (`exclude_disabled`, `include_disabled`) and `fields`, and answers a
     /// page of `Member`.
-    /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded. The live API
-    /// answers 200 with an empty list when nothing is mentioned.
-    /// Discrepancy: not yet checked against a live response with items.
+    /// Observed: Fixtures/members/mentioned.epic.json, recorded from a live response, then redacted.
+    /// Discrepancy: none. Validated against the live API.
     @Test func anEpicsMentionedMembersAreListedUnderIt() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
+        transport.script(.init(), reply: try .fixture("members/mentioned.epic", in: .module))
 
         let page = try await testClient(transport).epics(Epic.ID(101)).mentionedMembers.list()
 
         expectRequest(
             transport.requests.first, method: "GET", path: "/api/v4/acme/epics/101/mentioned-members",
             query: ["fields": everyMemberField])
-        #expect(page.items.map(\.name) == ["Ada Example", "Grace Example"])
+        #expect(page.items.map(\.name) == ["Ada Example"])
     }
 
     /// Spec: `GET /api/v4/{workspace-slug}/epics/{epic-public-id}/comments/{comment-public-id}/mentioned-members`
@@ -62,12 +61,11 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/iterations/{iteration-public-id}/mentioned-members` takes the same
     /// parameters and answers a page of `Member`.
-    /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded. The live API
-    /// answers 200 with an empty list when nothing is mentioned.
-    /// Discrepancy: not yet checked against a live response with items.
+    /// Observed: Fixtures/members/mentioned.iteration.json, recorded from a live response, then redacted.
+    /// Discrepancy: none. Validated against the live API.
     @Test func anIterationsMentionedMembersAreListedUnderIt() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
+        transport.script(.init(), reply: try .fixture("members/mentioned.iteration", in: .module))
 
         _ = try await testClient(transport).iterations(Iteration.ID(41)).mentionedMembers.list()
 
@@ -78,11 +76,11 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/linked-files/{linked-file-public-id}/mentioned-members` takes the same
     /// parameters and answers a page of `Member`.
-    /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Observed: Fixtures/members/mentioned.linked-file.json, recorded from a live response, then redacted.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aLinkedFilesMentionedMembersAreListedUnderIt() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
+        transport.script(.init(), reply: try .fixture("members/mentioned.linked-file", in: .module))
 
         _ = try await testClient(transport).linkedFiles(LinkedFile.ID(51)).mentionedMembers.list()
 
@@ -93,12 +91,11 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/stories/{story-public-id}/mentioned-members` takes the same parameters and
     /// answers a page of `Member`.
-    /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded. The live API
-    /// answers 200 with an empty list when nothing is mentioned.
-    /// Discrepancy: not yet checked against a live response with items.
+    /// Observed: Fixtures/members/mentioned.story.json, recorded from a live response, then redacted.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aStorysMentionedMembersAreListedUnderIt() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
+        transport.script(.init(), reply: try .fixture("members/mentioned.story", in: .module))
 
         _ = try await testClient(transport).stories(Story.ID(61)).mentionedMembers.list()
 
@@ -126,12 +123,11 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/stories/{story-public-id}/checklist-items/{checklist-item-public-id}/mentioned-members`
     /// takes the same parameters and answers a page of `Member`.
-    /// Observed: Fixtures/members/list.first-page.json, written from the spec shape and not recorded. The live API
-    /// answers 200 with an empty list when nothing is mentioned.
-    /// Discrepancy: not yet checked against a live response with items.
+    /// Observed: Fixtures/members/mentioned.checklist-item.json, recorded from a live response, then redacted.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aChecklistItemsMentionedMembersAreListedUnderIt() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("members/list.first-page", in: .module))
+        transport.script(.init(), reply: try .fixture("members/mentioned.checklist-item", in: .module))
 
         _ = try await testClient(transport).stories(Story.ID(61)).checklistItems(ChecklistItem.ID(71))
             .mentionedMembers.list()

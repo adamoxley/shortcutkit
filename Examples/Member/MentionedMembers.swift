@@ -11,9 +11,16 @@ func printMentionedMembers(in story: Story.ID, with client: ShortcutClient) asyn
     }
 }
 
-/// A comment is named by its story or epic and its own id. This lists who a story comment mentions.
+/// A comment is named by its story or epic and its own id. This collects everyone a story comment mentions. `all` reads
+/// every page, where `list` returns one page whatever its size.
 func mentionedInComment(
     _ comment: Comment.ID, on story: Story.ID, with client: ShortcutClient
 ) async throws -> [Member.Full] {
-    try await client.stories(story).comments(comment).mentionedMembers.list().items
+    var members: [Member.Full] = []
+
+    for try await member in client.stories(story).comments(comment).mentionedMembers.all() {
+        members.append(member)
+    }
+
+    return members
 }
