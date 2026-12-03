@@ -1,0 +1,54 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "entities": [
+    {
+      "created_at": "2026-11-22T14:47:31.256Z",
+      "current_observed_value": {
+        "created_at": "2026-11-22T14:47:31.256Z",
+        "creator": {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-0000000f0001",
+          "name": "Ada Example",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+        },
+        "numeric_value": "3"
+      },
+      "current_target_value": {
+        "created_at": "2026-11-22T14:47:31.256Z",
+        "creator": {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-0000000f0001",
+          "name": "Ada Example",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+        },
+        "numeric_value": "10"
+      },
+      "id": "00000000-0000-4000-8000-0000000f0002",
+      "initial_observed_value": {
+        "created_at": "2026-11-22T14:47:31.256Z",
+        "creator": {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-0000000f0001",
+          "name": "Ada Example",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+        },
+        "numeric_value": "0"
+      },
+      "name": "Improve onboarding completion rate",
+      "objective": {
+        "app_url": "https://app.shortcut.com/acme/milestone/14",
+        "entity_type": "objective:slim",
+        "id": 14,
+        "name": "Grow the business",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/14"
+      },
+      "progress": 30,
+      "type": "percent",
+      "updated_at": "2026-11-22T14:47:31.256Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/key-results/00000000-0000-4000-8000-0000000f0002"
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}
