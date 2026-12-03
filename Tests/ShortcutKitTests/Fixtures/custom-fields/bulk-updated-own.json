@@ -1,0 +1,65 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "entities": [
+    {
+      "canonical_name": null,
+      "created_at": "2026-12-03T00:33:29.495Z",
+      "description": "How big the team is.",
+      "enabled": true,
+      "field_type": "enum",
+      "fixed_position": false,
+      "icon_set_identifier": null,
+      "id": "00000000-0000-4000-8000-000000000c01",
+      "name": "Team Size",
+      "position": 5,
+      "story_types": null,
+      "updated_at": "2026-12-03T00:34:09.171Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000c01",
+      "values": [
+        {
+          "color_key": "midnight-blue",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "position": 0,
+          "value": "Test1"
+        },
+        {
+          "color_key": "red",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "position": 1,
+          "value": "Test2"
+        },
+        {
+          "color_key": "brass",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000004",
+          "position": 2,
+          "value": "Test3"
+        },
+        {
+          "color_key": "yellow-green",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000005",
+          "position": 3,
+          "value": "Test4"
+        },
+        {
+          "color_key": "green",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000006",
+          "position": 4,
+          "value": "Test5"
+        }
+      ]
+    }
+  ],
+  "total_items": 1,
+  "total_pages": 1
+}
