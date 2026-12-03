@@ -9,6 +9,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `ManageATeam.swift` | Getting, creating, updating and archiving one team |
 | `YourOwnTeamModel.swift` | Defining your own model that declares its fields, and passing its type to `all` |
 | `MentionedTeams.swift` | Listing every team mentioned in a story, and naming a comment to list its mentions |
+| `BulkTeams.swift` | Creating and updating up to 100 teams in one call |
 
 Nothing here changes anything unless you call a create or update function.
 
