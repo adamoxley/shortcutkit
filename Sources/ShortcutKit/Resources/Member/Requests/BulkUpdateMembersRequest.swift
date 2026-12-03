@@ -24,6 +24,7 @@ struct BulkUpdateMembersRequest<Item: Decodable & Sendable>: APIRequest {
     }
 
     let updates: [Member.BulkUpdate]
+    let disabled: Member.DisabledFilter?
     let fields: Fields<Member.Field>
 
     var method: HTTPMethod {
@@ -32,12 +33,15 @@ struct BulkUpdateMembersRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/members/bulk" }
 
-    /// The page is asked to hold every member updated, and to include the disabled ones. The API leaves disabled members
-    /// out of a page by default, so a member that this update disables would be missing from the answer.
+    /// The page is asked to hold every member updated. Disabled members are left off it unless `disabled` says to include
+    /// them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
-        [
-            URLQueryItem(name: "limit", value: String(updates.count)),
-            Member.DisabledFilter.include.queryItem,
-        ] + fields.queryItems
+        var items = [URLQueryItem(name: "limit", value: String(updates.count))]
+
+        if let disabled {
+            items.append(disabled.queryItem)
+        }
+
+        return items + fields.queryItems
     }
 }
