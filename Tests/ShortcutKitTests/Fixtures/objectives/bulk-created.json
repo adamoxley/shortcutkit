@@ -1,0 +1,104 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/milestone/708",
+      "archived": false,
+      "categories": [],
+      "completed": false,
+      "completed_at": null,
+      "completed_at_override": null,
+      "created_at": "2026-12-03T01:51:24.644Z",
+      "description": "Grow the business.",
+      "epics": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/708/epics",
+        "total_items": 0
+      },
+      "healths": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/708/objective-healths",
+        "total_items": 0
+      },
+      "id": 708,
+      "key_results": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/708/key-results",
+        "total_items": 0
+      },
+      "name": "Grow the business",
+      "owners": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/708/owners",
+        "total_items": 0
+      },
+      "started": false,
+      "started_at": null,
+      "started_at_override": null,
+      "state": "to do",
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/708/teams",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:51:24.644Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/708"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/milestone/709",
+      "archived": false,
+      "categories": [],
+      "completed": false,
+      "completed_at": null,
+      "completed_at_override": null,
+      "created_at": "2026-12-03T01:51:24.644Z",
+      "description": "",
+      "epics": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/709/epics",
+        "total_items": 0
+      },
+      "healths": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/709/objective-healths",
+        "total_items": 0
+      },
+      "id": 709,
+      "key_results": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/709/key-results",
+        "total_items": 0
+      },
+      "name": "Retain customers",
+      "owners": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/709/owners",
+        "total_items": 0
+      },
+      "started": false,
+      "started_at": null,
+      "started_at_override": null,
+      "state": "to do",
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/objectives/709/teams",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:51:24.644Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/709"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
