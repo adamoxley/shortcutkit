@@ -1,0 +1,56 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/label/698",
+      "archived": false,
+      "color": "#6515dd",
+      "created_at": "2026-12-03T01:47:20.461Z",
+      "description": "Growth work.",
+      "epics": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/labels/698/epics",
+        "total_items": 0
+      },
+      "external_id": "growth-1",
+      "id": 698,
+      "name": "Growth",
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/labels/698/stories",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:47:20.461Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/labels/698"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/label/699",
+      "archived": false,
+      "color": null,
+      "created_at": "2026-12-03T01:47:20.461Z",
+      "description": "",
+      "epics": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/labels/699/epics",
+        "total_items": 0
+      },
+      "external_id": null,
+      "id": 699,
+      "name": "Retention",
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/labels/699/stories",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:47:20.461Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/labels/699"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
