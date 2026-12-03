@@ -1,0 +1,47 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000a01",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+      },
+      "created_at": "2026-12-03T01:05:39.354Z",
+      "entity_type": "entity-template",
+      "id": "00000000-0000-4000-8000-0000000e0001",
+      "last_used_at": "2026-12-03T01:05:39.354Z",
+      "name": "Bug report",
+      "story_contents": {
+        "description": "Steps.",
+        "entity_type": "story-contents",
+        "story_type": "bug"
+      },
+      "updated_at": "2026-12-03T01:05:39.354Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/entity-templates/00000000-0000-4000-8000-0000000e0001"
+    },
+    {
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000a01",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000a01"
+      },
+      "created_at": "2026-12-03T01:05:39.354Z",
+      "entity_type": "entity-template",
+      "id": "00000000-0000-4000-8000-0000000e0002",
+      "last_used_at": "2026-12-03T01:05:39.354Z",
+      "name": "Plain story",
+      "story_contents": {
+        "description": null,
+        "entity_type": "story-contents"
+      },
+      "updated_at": "2026-12-03T01:05:39.354Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/entity-templates/00000000-0000-4000-8000-0000000e0002"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
