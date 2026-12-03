@@ -1,0 +1,94 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/story/721/sdk-sandbox-bulk-story-comments-host#activity-722",
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "created_at": "2026-12-03T01:56:19.178Z",
+      "deleted": false,
+      "external_id": "bulk-1",
+      "id": 722,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/722/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/722/mentioned-teams",
+        "total_items": 0
+      },
+      "parent_comment": null,
+      "position": 1000000,
+      "reactions": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/722/reactions",
+        "total_items": 0
+      },
+      "story": {
+        "app_url": "https://app.shortcut.com/acme/story/721",
+        "entity_type": "story:slim",
+        "id": 721,
+        "name": "SDK Sandbox bulk story comments host",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/721"
+      },
+      "text": "Looks good to me, with one change.",
+      "updated_at": "2026-12-03T01:56:21.507Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/722"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/story/721/sdk-sandbox-bulk-story-comments-host#activity-723",
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "created_at": "2026-12-03T01:56:19.178Z",
+      "deleted": false,
+      "external_id": null,
+      "id": 723,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/723/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/723/mentioned-teams",
+        "total_items": 0
+      },
+      "parent_comment": null,
+      "position": 1000000,
+      "reactions": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/723/reactions",
+        "total_items": 0
+      },
+      "story": {
+        "app_url": "https://app.shortcut.com/acme/story/721",
+        "entity_type": "story:slim",
+        "id": 721,
+        "name": "SDK Sandbox bulk story comments host",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/721"
+      },
+      "text": "Ship it, after the checks.",
+      "updated_at": "2026-12-03T01:56:21.507Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/721/comments/723"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
