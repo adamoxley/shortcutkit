@@ -1,0 +1,50 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "created_at": "2026-12-03T02:01:24.974Z",
+      "id": 500000039,
+      "object": {
+        "app_url": "https://app.shortcut.com/acme/story/738",
+        "entity_type": "story:slim",
+        "id": 738,
+        "name": "Draft the welcome email",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/738"
+      },
+      "subject": {
+        "app_url": "https://app.shortcut.com/acme/story/737",
+        "entity_type": "story:slim",
+        "id": 737,
+        "name": "Write the runbook",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/737"
+      },
+      "updated_at": "2026-12-03T02:01:24.974Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/story-links/500000039",
+      "verb": "blocks"
+    },
+    {
+      "created_at": "2026-12-03T02:01:24.974Z",
+      "id": 500000040,
+      "object": {
+        "app_url": "https://app.shortcut.com/acme/story/739",
+        "entity_type": "story:slim",
+        "id": 739,
+        "name": "Plan the launch",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/739"
+      },
+      "subject": {
+        "app_url": "https://app.shortcut.com/acme/story/738",
+        "entity_type": "story:slim",
+        "id": 738,
+        "name": "Draft the welcome email",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/738"
+      },
+      "updated_at": "2026-12-03T02:01:24.974Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/story-links/500000040",
+      "verb": "relates to"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}

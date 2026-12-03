@@ -6,6 +6,7 @@ project as a dependency and imported it.
 | File | Shows |
 |---|---|
 | `StoryLinks.swift` | Walking every story link, listing a story's links, creating a link, updating it, getting it in full and deleting it |
+| `BulkStoryLinks.swift` | Linking, changing and deleting up to 100 story links in one call |
 
 Nothing here changes anything unless you call a create, update or delete function.
 
