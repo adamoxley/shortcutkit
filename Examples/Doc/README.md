@@ -6,6 +6,7 @@ dependency and imported it.
 | File | Shows |
 |---|---|
 | `Docs.swift` | Walking every doc, reading content in a format, searching titles, and creating, updating and moving a doc |
+| `BulkDocs.swift` | Creating up to 100 docs in one call |
 
 Nothing here changes anything unless you call a create, update, add or remove function. The API has no delete for docs.
 
