@@ -1,0 +1,68 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-12-03T01:58:52.501Z",
+      "description": "Write the tests",
+      "external_id": null,
+      "id": 731,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/730/checklist-items/731/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/730/checklist-items/731/mentioned-teams",
+        "total_items": 0
+      },
+      "position": 0,
+      "story": {
+        "app_url": "https://app.shortcut.com/acme/story/730",
+        "entity_type": "story:slim",
+        "id": 730,
+        "name": "SDK Sandbox bulk checklist fixture host",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/730"
+      },
+      "updated_at": "2026-12-03T01:58:52.501Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/730/checklist-items/731"
+    },
+    {
+      "completed": true,
+      "completed_at": "2026-12-03T01:58:52.501Z",
+      "created_at": "2026-12-03T01:58:52.501Z",
+      "description": "Ship it",
+      "external_id": "bulk-2",
+      "id": 732,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/730/checklist-items/732/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/730/checklist-items/732/mentioned-teams",
+        "total_items": 0
+      },
+      "position": 0,
+      "story": {
+        "app_url": "https://app.shortcut.com/acme/story/730",
+        "entity_type": "story:slim",
+        "id": 730,
+        "name": "SDK Sandbox bulk checklist fixture host",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/730"
+      },
+      "updated_at": "2026-12-03T01:58:52.501Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/730/checklist-items/732"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
