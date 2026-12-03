@@ -23,5 +23,6 @@ What an operation returns depends on the shape you pass:
 |---|---|
 | nothing, or `.full` | `EntityTemplate.Full`: every field, with the stored story fields in `storyContents` |
 | `MyModel.self` | your own model that conforms to `FieldsModel` |
+| `BulkEntityTemplates.swift` | Creating, updating and deleting up to 100 templates in one call |
 
 The API lets a call ask for `story_contents` as a whole only, not for a part of it.
