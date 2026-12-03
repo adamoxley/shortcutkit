@@ -31,56 +31,10 @@ import Testing
     }
 
     /// Spec: `KeyResult` declares no required fields and nothing nullable; `type` is `percent`, `boolean` or
-    /// `numeric`, and a value holds `numeric_value` as a decimal string.
-    /// Observed: written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
-    @Test func aPercentKeyResultReadsItsValuesAsDecimals() throws {
-        let full = try decoder.decode(KeyResult.Full.self, from: numbers("60", "72.5", "80", type: "percent"))
-
-        #expect(full.type == .percent)
-        #expect(full.progress == 62)
-        #expect(full.objective.name == "Ship")
-
-        guard case .percent(let measurement) = full.measure else {
-            Issue.record("Expected a percent measure, got \(full.measure)")
-            return
-        }
-
-        #expect(measurement.initial.value == 60)
-        #expect(measurement.current.value == Decimal(string: "72.5"))
-        #expect(measurement.target.value == 80)
-        #expect(measurement.current.creator.name == "Grace")
-    }
-
-    @Test func aNumericKeyResultIsToldApartFromAPercentOneByItsType() throws {
-        let full = try decoder.decode(KeyResult.Full.self, from: numbers("120", "340", "500", type: "numeric"))
-
-        guard case .numeric(let measurement) = full.measure else {
-            Issue.record("Expected a numeric measure, got \(full.measure)")
-            return
-        }
-
-        #expect(measurement.current.value == 340)
-    }
-
-    @Test func aBooleanKeyResultReadsItsValuesAsBooleans() throws {
-        let data = keyResult(
-            type: "boolean",
-            initial: value(#""boolean_value":false"#),
-            current: value(#""boolean_value":false"#),
-            target: value(#""boolean_value":true"#)
-        )
-        let full = try decoder.decode(KeyResult.Full.self, from: data)
-
-        guard case .boolean(let measurement) = full.measure else {
-            Issue.record("Expected a boolean measure, got \(full.measure)")
-            return
-        }
-
-        #expect(measurement.current.value == false)
-        #expect(measurement.target.value == true)
-    }
-
+    /// `numeric`, and a value holds `numeric_value` as a decimal string, or `boolean_value` for a boolean.
+    /// Observed: the three types read from live responses are in KeyResultsTests. The two tests here cover a response the
+    /// API does not send, so they are written from the spec shape.
+    /// Discrepancy: none.
     @Test func aValueThatDoesNotMatchTheTypeFailsAndNamesTheField() {
         let data = keyResult(
             type: "boolean",

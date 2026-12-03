@@ -94,7 +94,9 @@ import Testing
 
     /// Spec: `GET /api/v4/{workspace-slug}/key-results/{key-result-public-id}` takes `fields` and answers
     /// `{"entity": KeyResult}`.
-    /// Observed: Fixtures/key-results/entity.json, redacted from a live response.
+    /// Observed: Fixtures/key-results/entity.json, entity-percent.json, entity-numeric.json and entity-boolean.json,
+    /// redacted from live responses, one for each type. A percent and a numeric key result both send `numeric_value` as
+    /// a decimal string, and a boolean one sends `boolean_value`.
     /// Discrepancy: none. Validated against the live API.
     @Test func aKeyResultIsReadInFull() async throws {
         let transport = MockTransport()
@@ -129,10 +131,12 @@ import Testing
     /// Spec: `PUT /api/v4/{workspace-slug}/key-results/{key-result-public-id}` takes `name` (up to 1,024 characters),
     /// `initial_observed_value`, `observed_value` and `target_value`, each a `boolean_value` or a `numeric_value` as a
     /// decimal string of at most two places, and `fields`. It answers `{"entity": KeyResult}`.
-    /// Observed: Fixtures/key-results/updated.json, redacted from a live response. A part of the body is enough, and an
-    /// empty body answers 200. A boolean for a numeric key result answers 422 `Invalid boolean value for numeric key
-    /// result.`, a number with three decimal places answers 422 `Invalid numeric value.`, and an unknown key result
-    /// answers 404.
+    /// Observed: Fixtures/key-results/updated.json, updated-percent.json, updated-numeric.json and updated-boolean.json,
+    /// redacted from live responses, one for each type. A part of the body is enough, and an empty body answers 200.
+    /// A percent and a numeric key result take decimals of up to two places, a negative number and a number over 100,
+    /// and answer 422 `Invalid numeric value.` for three places. A boolean for a percent or numeric key result answers
+    /// 422 `Invalid boolean value for numeric key result.`, a number for a boolean one answers 422 `Invalid numeric
+    /// value for boolean key result.`, and an unknown key result answers 404.
     /// Discrepancy: none. Validated against the live API.
     @Test func aPartialUpdateSendsOnlyTheChangedFields() async throws {
         let transport = MockTransport()
