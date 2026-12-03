@@ -57,6 +57,29 @@ import Testing
             transport.requests.first, json: #"{"custom_fields":[{"id":"00000000-0000-4000-8000-000000000c01"}]}"#)
     }
 
+    /// Observed: Fixtures/custom-fields/bulk-updated-own.json, redacted from a live response for a custom field the
+    /// workspace made itself. Its name and description can be changed, and its values come back with a `color_key`.
+    @Test func aCustomFieldOfYourOwnCanBeRenamedAndDescribed() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("custom-fields/bulk-updated-own", in: .module))
+
+        let page = try await testClient(transport).customFields.update([
+            .init(id: Self.priority, fields: .init(description: .set("How big the team is."), name: .set("Team Size")))
+        ])
+
+        expectRequest(
+            transport.requests.first,
+            json: """
+                {"custom_fields":[{"description":"How big the team is.",\
+                "id":"00000000-0000-4000-8000-000000000c01","name":"Team Size"}]}
+                """
+        )
+        #expect(page.items[0].name == "Team Size")
+        #expect(page.items[0].description == "How big the team is.")
+        #expect(page.items[0].values?.map(\.value) == ["Test1", "Test2", "Test3", "Test4", "Test5"])
+        #expect(page.items[0].values?.first?.colorKey == .midnightBlue)
+    }
+
     @Test func updatedCustomFieldsCanBeReadAsAModelOfYourOwn() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("custom-fields/bulk-updated", in: .module))
@@ -124,9 +147,9 @@ import Testing
 
     /// Spec: `DELETE /api/v4/{workspace-slug}/custom-fields/bulk` takes `{"custom_field_ids": [...]}` with 1 to 100
     /// ids, and answers 204.
-    /// Observed: an id that is not a custom field answers 422 and deletes none of them, and an empty list answers 400.
-    /// Discrepancy: none. The 204 was not seen, because a workspace has no custom field it may lose, so the answer is
-    /// written from the spec.
+    /// Observed: a custom field the workspace made itself is deleted with a 204. An id that is not a custom field
+    /// answers 422 and deletes none of them, and an empty list answers 400.
+    /// Discrepancy: none. Validated against the live API.
     @Test func theIdsAreSentUnderCustomFieldIDs() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())
