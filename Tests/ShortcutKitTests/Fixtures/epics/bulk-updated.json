@@ -1,0 +1,204 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/641",
+      "archived": false,
+      "comments": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/comments",
+        "total_items": 0
+      },
+      "completed": false,
+      "completed_at": null,
+      "completed_at_override": null,
+      "created_at": "2026-12-03T01:30:36.450Z",
+      "deadline": null,
+      "description": "Changed again.",
+      "epic_state": {
+        "entity_type": "epic-state:slim",
+        "id": 500000002,
+        "name": "to do",
+        "type": "unstarted"
+      },
+      "external_id": null,
+      "followers": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0001",
+            "name": "Ada Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/followers",
+        "total_items": 1
+      },
+      "healths": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/epic-healths",
+        "total_items": 0
+      },
+      "id": 641,
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/labels",
+        "total_items": 0
+      },
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Launch the new onboarding",
+      "objectives": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/objectives",
+        "total_items": 0
+      },
+      "owners": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/owners",
+        "total_items": 0
+      },
+      "planned_start_date": null,
+      "requester": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "started": false,
+      "started_at": null,
+      "started_at_override": null,
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/stories",
+        "total_items": 0
+      },
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/641/teams",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:30:41.565Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/641"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/642",
+      "archived": true,
+      "comments": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/comments",
+        "total_items": 0
+      },
+      "completed": false,
+      "completed_at": null,
+      "completed_at_override": null,
+      "created_at": "2026-12-03T01:30:36.450Z",
+      "deadline": null,
+      "description": "",
+      "epic_state": {
+        "entity_type": "epic-state:slim",
+        "id": 500000002,
+        "name": "to do",
+        "type": "unstarted"
+      },
+      "external_id": null,
+      "followers": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0001",
+            "name": "Ada Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/followers",
+        "total_items": 1
+      },
+      "healths": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/epic-healths",
+        "total_items": 0
+      },
+      "id": 642,
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/labels",
+        "total_items": 0
+      },
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Retire the old flow",
+      "objectives": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/objectives",
+        "total_items": 0
+      },
+      "owners": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/owners",
+        "total_items": 0
+      },
+      "planned_start_date": null,
+      "requester": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "started": false,
+      "started_at": null,
+      "started_at_override": null,
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/stories",
+        "total_items": 0
+      },
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/epics/642/teams",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:30:41.565Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/epics/642"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
