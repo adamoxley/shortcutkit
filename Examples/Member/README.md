@@ -13,6 +13,7 @@ and imported it.
 | `MemberStories.swift` | Listing every story a member owns, newest first | [List Member Stories](https://developer.shortcut.com/api/rest/v4#List-Member-Stories) |
 | `MentionedMembers.swift` | Listing every member mentioned in a story, and naming a comment to list its mentions | [List Story Mentioned Members](https://developer.shortcut.com/api/rest/v4#List-Story-Mentioned-Members) |
 | `UpdateAMember.swift` | Changing a member's role, and disabling or enabling them | [Update Member](https://developer.shortcut.com/api/rest/v4#Update-Member) |
+| `BulkMembers.swift` | Updating the role of up to 100 members, or disabling them, in one call | [Bulk Update Members](https://developer.shortcut.com/api/rest/v4#Bulk-Update-Members) |
 
 The collection operations are called on `client.members`, and an operation on one member is called on
 `client.members(id)`.
@@ -24,4 +25,4 @@ What an operation returns depends on the shape you pass:
 | nothing, or `.full` | `Member.Full`: every field available | [Member](https://developer.shortcut.com/api/rest/v4#Member) |
 | `MyModel.self` | Your own `FieldsModel` | [Field Filtering](https://developer.shortcut.com/api/rest/v4#Field-Filtering) |
 
-Nothing here changes anything: every member operation reads.
+Nothing here changes anything unless you call an update function.
