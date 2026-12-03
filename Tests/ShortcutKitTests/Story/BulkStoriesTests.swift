@@ -105,8 +105,8 @@ import Testing
     /// and the fields of a single update. It takes the list parameters and answers 200 with a page of the updated
     /// stories.
     /// Observed: Fixtures/stories/bulk-updated.json, redacted from a live response. The page leaves out a story the
-    /// update archived unless `filter=include_archived` is sent, and an id that is not a story answers 422 and applies
-    /// none of the updates.
+    /// update archived unless `filter=include_archived` is sent, which the SDK does only when asked to, which the
+    /// SDK does only when asked to, and an id that is not a story answers 422 and applies none of the updates.
     /// Discrepancy: none. Validated against the live API.
     @Test func eachUpdateIsSentWithItsIdAndOnlyTheFieldsSet() async throws {
         let transport = MockTransport()
@@ -121,7 +121,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/stories/bulk",
-            query: ["limit": "2", "filter": "include_archived", "fields": everyStoryField],
+            query: ["limit": "2", "fields": everyStoryField],
             headers: ["Content-Type": "application/json"],
             json: """
                 {"stories":[{"estimate":5,"id":713,"name":"Write the runbook v2"},\
@@ -142,6 +142,16 @@ import Testing
         expectRequest(transport.requests.first, json: #"{"stories":[{"id":713}]}"#)
     }
 
+    @Test func archivedOnesAreOnThePageWhenAskedFor() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/bulk-updated", in: .module))
+
+        _ = try await testClient(transport).stories.update([.init(id: Self.runbook, fields: .init())], archived: .include)
+
+        expectRequest(
+            transport.requests.first,
+            query: ["limit": "1", "filter": "include_archived", "fields": everyStoryField])
+    }
     @Test(arguments: [0, 101])
     func anUpdateCountOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(count: Int) async throws {
         let transport = MockTransport()

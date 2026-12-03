@@ -24,6 +24,7 @@ struct BulkUpdateTeamsRequest<Item: Decodable & Sendable>: APIRequest {
     }
 
     let updates: [Team.BulkUpdate]
+    let archived: Team.ArchivedFilter?
     let fields: Fields<Team.Field>
 
     var method: HTTPMethod {
@@ -35,12 +36,15 @@ struct BulkUpdateTeamsRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/teams/bulk" }
 
-    /// The page is asked to hold every team updated, and to include the archived ones. The API leaves archived teams
-    /// out of a page by default, so a team that this update archives would be missing from the answer.
+    /// The page is asked to hold every team updated. Archived ones are left off it unless `archived` says to include
+    /// them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
-        [
-            URLQueryItem(name: "limit", value: String(updates.count)),
-            URLQueryItem(name: "filter", value: "include_archived"),
-        ] + fields.queryItems
+        var items = [URLQueryItem(name: "limit", value: String(updates.count))]
+
+        if let archived {
+            items.append(archived.queryItem)
+        }
+
+        return items + fields.queryItems
     }
 }

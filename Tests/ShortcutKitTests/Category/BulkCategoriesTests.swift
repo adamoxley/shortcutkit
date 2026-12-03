@@ -112,9 +112,10 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/categories/bulk` takes `{"categories": [...]}` with 1 to 100 items, each an
     /// `id` and the fields of a single update (`name`, `color` or null, `archived`). It takes the list parameters and
     /// answers 200 with a page of the updated categories.
-    /// Observed: Fixtures/categories/bulk-updated.json, redacted from a live response. The page leaves out a category
-    /// the update archived unless `filter=include_archived` is sent, and an id that is not a category answers 422 and
-    /// applies none of the updates.
+    /// Observed: Fixtures/categories/bulk-updated.json, redacted from a live response. The page leaves out a
+    /// category the update archived unless `filter=include_archived` is sent, which the SDK does only when asked
+    /// to, which the SDK does only when asked to, and an id that is not a category answers 422 and applies none of
+    /// the updates.
     /// Discrepancy: none. Validated against the live API.
     @Test func eachUpdateIsSentWithItsIdAndOnlyTheFieldsSet() async throws {
         let transport = MockTransport()
@@ -129,7 +130,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/categories/bulk",
-            query: ["limit": "2", "filter": "include_archived", "fields": fullFields],
+            query: ["limit": "2", "fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: """
                 {"categories":[{"color":null,"id":301,"name":"Growth and retention"},\
@@ -151,6 +152,17 @@ import Testing
         expectRequest(transport.requests.first, json: #"{"categories":[{"id":301}]}"#)
     }
 
+    @Test func archivedOnesAreOnThePageWhenAskedFor() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("categories/bulk-updated", in: .module))
+
+        _ = try await testClient(transport).categories.update([.init(id: Category.ID(301), fields: .init())], archived: .include)
+
+        expectRequest(
+            transport.requests.first,
+            query: ["limit": "1", "filter": "include_archived", "fields": fullFields])
+    }
+
     @Test func updatedCategoriesCanBeReadAsAModelOfYourOwn() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("categories/bulk-updated", in: .module))
@@ -159,7 +171,7 @@ import Testing
             [.init(id: Category.ID(301), fields: .init(name: .set("Growth and retention")))], BulkCategoryName.self)
 
         expectRequest(
-            transport.requests.first, query: ["limit": "1", "filter": "include_archived", "fields": "id,name"])
+            transport.requests.first, query: ["limit": "1", "fields": "id,name"])
         #expect(page.items.map(\.name) == ["Growth and retention", "Retention"])
     }
 

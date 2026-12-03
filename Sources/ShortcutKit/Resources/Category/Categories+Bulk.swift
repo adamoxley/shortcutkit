@@ -44,17 +44,21 @@ extension Categories {
     // MARK: - Bulk update
 
     /// Updates several categories in one call and returns them as ``Category/Full`` values. Options are as in the overload that takes a shape.
-    public func update(_ updates: [Category.BulkUpdate]) async throws -> Page<Category.Full> {
-        try await update(updates, .full)
+    public func update(
+        _ updates: [Category.BulkUpdate],
+        archived: Category.ArchivedFilter? = nil
+    ) async throws -> Page<Category.Full> {
+        try await update(updates, .full, archived: archived)
     }
 
     /// Updates 1 to 100 categories in one call and returns them as the API answers: a page of the updated categories.
     ///
-    /// Only the fields set in each update are sent. The page holds every category updated, archived ones included,
-    /// and ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside the limits a single
-    /// update states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update is
-    /// named by its place in `updates`, such as `categories[2].name`. An id that is not a category is answered with
-    /// the same error, and none of the updates is applied.
+    /// Only the fields set in each update are sent. The page holds the categories updated that are not archived, as
+    /// the API answers, so one this update archives is not on it. Pass `archived: .include` to have archived ones
+    /// on the page too. ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside
+    /// the limits a single update states, throws ``ShortcutError/validation(fields:response:)`` before anything is
+    /// sent. A rejected update is named by its place in `updates`, such as `categories[2].name`. An id that is not
+    /// a category is answered with the same error, and none of the updates is applied.
     ///
     /// ```swift
     /// let page = try await client.categories.update([
@@ -66,9 +70,11 @@ extension Categories {
     /// - Parameters:
     ///   - updates: Each category to update and the fields to change on it, from 1 to 100.
     ///   - shape: What to return for each category.
+    ///   - archived: Whether the page includes archived categories. They are left off when `nil`.
     public func update<Model>(
         _ updates: [Category.BulkUpdate],
-        _ shape: Category.Shape<Model>
+        _ shape: Category.Shape<Model>,
+        archived: Category.ArchivedFilter? = nil
     ) async throws -> Page<Model> where Model.ID == Category.ID {
         let violations = Self.violations(of: updates.map { $0.fields.violations() }, count: updates.count)
 
@@ -76,15 +82,17 @@ extension Categories {
             throw ShortcutError.validation(fields: violations, response: nil)
         }
 
-        return try await client.perform(BulkUpdateCategoriesRequest<Model>(updates: updates, fields: shape.fields))
+        return try await client.perform(
+            BulkUpdateCategoriesRequest<Model>(updates: updates, archived: archived, fields: shape.fields))
     }
 
     /// Updates several categories in one call and returns them as models that declare their own fields.
     public func update<Model: FieldsModel>(
         _ updates: [Category.BulkUpdate],
-        _ model: Model.Type
+        _ model: Model.Type,
+        archived: Category.ArchivedFilter? = nil
     ) async throws -> Page<Model> where Model.Field == Category.Field, Model.ID == Category.ID {
-        try await update(updates, FieldShape<Model, Category.Field>(model))
+        try await update(updates, FieldShape<Model, Category.Field>(model), archived: archived)
     }
 
     // MARK: - Bulk delete

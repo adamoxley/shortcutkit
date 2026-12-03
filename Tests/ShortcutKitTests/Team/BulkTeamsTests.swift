@@ -112,9 +112,9 @@ import Testing
 
     /// Spec: `PATCH /api/v4/{workspace-slug}/teams/bulk` takes `{"teams": [...]}` with 1 to 100 items, each an `id` and
     /// the fields of a single update. It takes the list parameters and answers 200 with a page of the updated teams.
-    /// Observed: Fixtures/teams/bulk-updated.json, redacted from a live response. The page leaves out a team the update
-    /// archived unless `filter=include_archived` is sent, and an id that is not a team answers 422 and applies none of
-    /// the updates.
+    /// Observed: Fixtures/teams/bulk-updated.json, redacted from a live response. The page leaves out a team the
+    /// update archived unless `filter=include_archived` is sent, which the SDK does only when asked to, which the
+    /// SDK does only when asked to, and an id that is not a team answers 422 and applies none of the updates.
     /// Discrepancy: none. Validated against the live API.
     @Test func eachUpdateIsSentWithItsIdAndOnlyTheFieldsSet() async throws {
         let transport = MockTransport()
@@ -129,7 +129,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/teams/bulk",
-            query: ["limit": "2", "filter": "include_archived", "fields": fullFields],
+            query: ["limit": "2", "fields": fullFields],
             headers: ["Content-Type": "application/json"],
             json: """
                 {"teams":[{"description":"Changed.","id":"00000000-0000-4000-8000-0000000f0001",\
@@ -151,6 +151,16 @@ import Testing
             transport.requests.first, json: #"{"teams":[{"id":"00000000-0000-4000-8000-0000000f0001"}]}"#)
     }
 
+    @Test func archivedOnesAreOnThePageWhenAskedFor() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("teams/bulk-updated", in: .module))
+
+        _ = try await testClient(transport).teams.update([.init(id: Self.platform, fields: .init())], archived: .include)
+
+        expectRequest(
+            transport.requests.first,
+            query: ["limit": "1", "filter": "include_archived", "fields": fullFields])
+    }
     @Test(arguments: [0, 101])
     func anUpdateCountOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(count: Int) async throws {
         let transport = MockTransport()

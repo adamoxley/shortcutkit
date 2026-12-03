@@ -45,24 +45,30 @@ extension Stories {
 
     /// Updates several stories in one call and returns them as ``Story/Full`` values. Options are as in the overload that
     /// takes a shape.
-    public func update(_ updates: [Story.BulkUpdate]) async throws -> Page<Story.Full> {
-        try await update(updates, .full)
+    public func update(
+        _ updates: [Story.BulkUpdate],
+        archived: Story.ArchivedFilter? = nil
+    ) async throws -> Page<Story.Full> {
+        try await update(updates, .full, archived: archived)
     }
 
     /// Updates 1 to 100 stories in one call and returns them as the API answers: a page of the updated stories.
     ///
-    /// Only the fields set in each update are sent. The page holds every story updated, archived ones included, and
-    /// ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside the limits a single
-    /// update states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update
-    /// is named by its place in `updates`, such as `stories[2].name`. An id that is not a story is answered with the
-    /// same error, and none of the updates is applied.
+    /// Only the fields set in each update are sent. The page holds the stories updated that are not archived, as
+    /// the API answers, so one this update archives is not on it. Pass `archived: .include` to have archived ones
+    /// on the page too. ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside
+    /// the limits a single update states, throws ``ShortcutError/validation(fields:response:)`` before anything is
+    /// sent. A rejected update is named by its place in `updates`, such as `stories[2].name`. An id that is not a
+    /// story is answered with the same error, and none of the updates is applied.
     ///
     /// - Parameters:
     ///   - updates: Each story to update and the fields to change on it, from 1 to 100.
     ///   - shape: What to return for each story.
+    ///   - archived: Whether the page includes archived stories. They are left off when `nil`.
     public func update<Model>(
         _ updates: [Story.BulkUpdate],
-        _ shape: Story.Shape<Model>
+        _ shape: Story.Shape<Model>,
+        archived: Story.ArchivedFilter? = nil
     ) async throws -> Page<Model> where Model.ID == Story.ID {
         let violations = Self.violations(of: updates.map { $0.fields.violations() }, count: updates.count)
 
@@ -70,15 +76,17 @@ extension Stories {
             throw ShortcutError.validation(fields: violations, response: nil)
         }
 
-        return try await client.perform(BulkUpdateStoriesRequest<Model>(updates: updates, fields: shape.fields))
+        return try await client.perform(
+            BulkUpdateStoriesRequest<Model>(updates: updates, archived: archived, fields: shape.fields))
     }
 
     /// Updates several stories in one call and returns them as models that declare their own fields.
     public func update<Model: FieldsModel>(
         _ updates: [Story.BulkUpdate],
-        _ model: Model.Type
+        _ model: Model.Type,
+        archived: Story.ArchivedFilter? = nil
     ) async throws -> Page<Model> where Model.Field == Story.Field, Model.ID == Story.ID {
-        try await update(updates, FieldShape<Model, Story.Field>(model))
+        try await update(updates, FieldShape<Model, Story.Field>(model), archived: archived)
     }
 
     // MARK: - Bulk delete

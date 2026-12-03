@@ -45,24 +45,30 @@ extension Objectives {
 
     /// Updates several objectives in one call and returns them as ``Objective/Full`` values. Options are as in the overload that
     /// takes a shape.
-    public func update(_ updates: [Objective.BulkUpdate]) async throws -> Page<Objective.Full> {
-        try await update(updates, .full)
+    public func update(
+        _ updates: [Objective.BulkUpdate],
+        archived: Objective.ArchivedFilter? = nil
+    ) async throws -> Page<Objective.Full> {
+        try await update(updates, .full, archived: archived)
     }
 
     /// Updates 1 to 100 objectives in one call and returns them as the API answers: a page of the updated objectives.
     ///
-    /// Only the fields set in each update are sent. The page holds every objective updated, archived ones included, and
-    /// ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside the limits a single
-    /// update states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update
-    /// is named by its place in `updates`, such as `objectives[2].name`. An id that is not a objective is answered with the
-    /// same error, and none of the updates is applied.
+    /// Only the fields set in each update are sent. The page holds the objectives updated that are not archived, as
+    /// the API answers, so one this update archives is not on it. Pass `archived: .include` to have archived ones
+    /// on the page too. ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside
+    /// the limits a single update states, throws ``ShortcutError/validation(fields:response:)`` before anything is
+    /// sent. A rejected update is named by its place in `updates`, such as `objectives[2].name`. An id that is not
+    /// a objective is answered with the same error, and none of the updates is applied.
     ///
     /// - Parameters:
     ///   - updates: Each objective to update and the fields to change on it, from 1 to 100.
     ///   - shape: What to return for each objective.
+    ///   - archived: Whether the page includes archived objectives. They are left off when `nil`.
     public func update<Model>(
         _ updates: [Objective.BulkUpdate],
-        _ shape: Objective.Shape<Model>
+        _ shape: Objective.Shape<Model>,
+        archived: Objective.ArchivedFilter? = nil
     ) async throws -> Page<Model> where Model.ID == Objective.ID {
         let violations = Self.violations(of: updates.map { $0.fields.violations() }, count: updates.count)
 
@@ -70,15 +76,17 @@ extension Objectives {
             throw ShortcutError.validation(fields: violations, response: nil)
         }
 
-        return try await client.perform(BulkUpdateObjectivesRequest<Model>(updates: updates, fields: shape.fields))
+        return try await client.perform(
+            BulkUpdateObjectivesRequest<Model>(updates: updates, archived: archived, fields: shape.fields))
     }
 
     /// Updates several objectives in one call and returns them as models that declare their own fields.
     public func update<Model: FieldsModel>(
         _ updates: [Objective.BulkUpdate],
-        _ model: Model.Type
+        _ model: Model.Type,
+        archived: Objective.ArchivedFilter? = nil
     ) async throws -> Page<Model> where Model.Field == Objective.Field, Model.ID == Objective.ID {
-        try await update(updates, FieldShape<Model, Objective.Field>(model))
+        try await update(updates, FieldShape<Model, Objective.Field>(model), archived: archived)
     }
 
     // MARK: - Bulk delete

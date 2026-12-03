@@ -12,9 +12,9 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/epics/bulk` takes `{"epics": [...]}` with 1 to 100 items, each an `id` and
     /// the fields of a single update. It takes `limit`, `order_by` (`updated_at`), `order_dir`, `filter`
     /// (`exclude_archived`, `include_archived`) and `fields`, and answers 200 with a page of the updated epics.
-    /// Observed: Fixtures/epics/bulk-updated.json, redacted from a live response. The page leaves out an epic the update
-    /// archived unless `filter=include_archived` is sent, and an id that is not an epic answers 422 and applies none
-    /// of the updates.
+    /// Observed: Fixtures/epics/bulk-updated.json, redacted from a live response. The page leaves out an epic the
+    /// update archived unless `filter=include_archived` is sent, which the SDK does only when asked to, and an id
+    /// that is not an epic answers 422 and applies none of the updates.
     /// Discrepancy: none. Validated against the live API.
     @Test func eachUpdateIsSentWithItsIdAndOnlyTheFieldsSet() async throws {
         let transport = MockTransport()
@@ -29,7 +29,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/epics/bulk",
-            query: ["limit": "2", "filter": "include_archived", "fields": everyEpicField],
+            query: ["limit": "2", "fields": everyEpicField],
             headers: ["Content-Type": "application/json"],
             json: #"{"epics":[{"description":"Changed again.","id":641},{"archived":true,"id":642}]}"#
         )
@@ -48,6 +48,16 @@ import Testing
         expectRequest(transport.requests.first, json: #"{"epics":[{"id":641}]}"#)
     }
 
+    @Test func archivedOnesAreOnThePageWhenAskedFor() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/bulk-updated", in: .module))
+
+        _ = try await testClient(transport).epics.update([.init(id: Self.first, fields: .init())], archived: .include)
+
+        expectRequest(
+            transport.requests.first,
+            query: ["limit": "1", "filter": "include_archived", "fields": everyEpicField])
+    }
     @Test func updatedEpicsCanBeReadAsAModelOfYourOwn() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("epics/bulk-updated", in: .module))
@@ -56,7 +66,7 @@ import Testing
             [.init(id: Self.first, fields: .init(name: .set("Launch")))], BulkEpicName.self)
 
         expectRequest(
-            transport.requests.first, query: ["limit": "1", "filter": "include_archived", "fields": "id,name"])
+            transport.requests.first, query: ["limit": "1", "fields": "id,name"])
         #expect(page.items.map(\.name) == ["Launch the new onboarding", "Retire the old flow"])
     }
 
