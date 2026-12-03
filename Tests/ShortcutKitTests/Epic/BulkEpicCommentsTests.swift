@@ -13,7 +13,7 @@ import Testing
     /// not a comment, or that belongs to another epic, answers 422 and deletes none of them, and an empty list
     /// answers 400.
     /// Discrepancy: none. Validated against the live API. The bulk create and update of epic comments answer 500 when
-    /// `uri` is among the fields asked for, which is the default, so they are not built.
+    /// the response includes its `uri` field, which the default response does, so they are not built.
     @Test func theIdsAreSentUnderCommentIDs() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .empty())
