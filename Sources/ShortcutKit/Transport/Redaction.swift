@@ -31,10 +31,13 @@ package enum Redaction {
         }
     }
 
-    /// A `Bearer` credential, a UUID (Shortcut tokens are UUIDs) and any run of 32 or more token characters.
+    private static let uuid = #"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"#
+
+    /// A `Bearer` credential and any run of 32 or more token characters, except a UUID on its own. An id is not a
+    /// credential, and a message that names the id it rejects is no use without it. The token the client holds is
+    /// replaced wherever it appears, whatever its shape, so a token that is itself a UUID is still removed.
     private static let patterns = [
         #"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]+"#,
-        #"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"#,
-        #"\b[A-Za-z0-9_-]{32,}\b"#,
+        #"\b(?!\#(uuid)(?![A-Za-z0-9_-]))[A-Za-z0-9_-]{32,}\b"#,
     ]
 }

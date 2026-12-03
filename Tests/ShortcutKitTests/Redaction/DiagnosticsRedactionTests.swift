@@ -79,6 +79,21 @@ import Testing
         #expect(response.message == "bad [redacted] here")
     }
 
+    @Test func aMessageNamingAnIdKeepsTheId() async throws {
+        let client = makeClient(
+            MockHTTPSession(
+                data: Data(
+                    #"{"message":"Invalid param: custom_field_ids=|00000000-0000-4000-8000-000000000001|"}"#.utf8),
+                statusCode: 404))
+
+        guard case .notFound(let response) = try await failure(of: client) else {
+            Issue.record("Expected notFound")
+            return
+        }
+
+        #expect(response.message == "Invalid param: custom_field_ids=|00000000-0000-4000-8000-000000000001|")
+    }
+
     // MARK: - Observer events
 
     @Test func observerEventsNeverIncludeTheTokenAndShowRedactedHeaders() async throws {
@@ -153,6 +168,27 @@ import Testing
         let redacted = Redaction.redact("a \(Self.token) b Bearer abc.def c", token: Self.token)
 
         #expect(redacted == "a [redacted] b [redacted] c")
+    }
+
+    @Test func aUUIDOnItsOwnIsAnIdAndIsKept() {
+        let text = "Invalid param: id=|00000000-0000-4000-8000-000000000001|"
+
+        #expect(Redaction.redact(text, token: Self.token) == text)
+    }
+
+    @Test func aTokenThatIsAUUIDIsStillRemovedByExactMatch() {
+        let uuidToken = "6b030083-576f-4f9a-9506-55c78fcaa3ef"
+
+        #expect(Redaction.redact("bad \(uuidToken) here", token: uuidToken) == "bad [redacted] here")
+    }
+
+    @Test(arguments: [
+        "00000000-0000-4000-8000-000000000001-abcdef",
+        "abcdefghijklmnopqrstuvwxyz0123456789",
+        "sct_rwa_acme_bm90LWEtcmVhbC10b2tlbi1qdXN0LWEtbG9uZy1ydW4",
+    ])
+    func aLongTokenShapedRunIsStillRedacted(run: String) {
+        #expect(Redaction.redact("bad \(run) here", token: Self.token) == "bad [redacted] here")
     }
 
     // MARK: - Exhaustive on purpose
