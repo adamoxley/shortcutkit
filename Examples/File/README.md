@@ -7,6 +7,7 @@ dependency and imported it.
 |---|---|
 | `Files.swift` | Walking every file, getting one in full, listing a story's files, and deleting one |
 | `UploadFiles.swift` | Uploading a large file from disk with progress, handling a failure, uploading several files or bytes in memory, and cancelling |
+| `BulkFiles.swift` | Deleting up to 100 files in one call |
 
 Nothing here changes anything unless you call a delete or upload function. The API has no update route for files.
 
