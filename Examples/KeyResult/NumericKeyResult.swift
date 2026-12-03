@@ -1,29 +1,29 @@
 import Foundation
 import ShortcutKit
 
-/// Reads every field of a numeric key result from `numericKeyResultJSON`, which is in `KeyResultJSON.swift`.
+/// Gets a numeric key result and reads every field of it.
 ///
 /// `type` says what the key result measures, and `measure` holds its three values in that kind's own type, so one
-/// `switch` reads them. A response whose values do not match `type` fails to decode.
+/// `switch` reads them. A response whose values do not match `type` throws a `DecodingError` that names the field.
 ///
 /// Prints:
 ///
 /// ```
-/// Reach 500 sign-ups [numeric]
-///   id         00000000-0000-4000-8000-000000000009
-///   progress   58%
-///   objective  Ship v2, id 1
-///              https://app.shortcut.com/acme/objective/1
-///              https://api.app.shortcut.com/api/v4/acme/objectives/1
-///   created    2026-01-01T09:00:00Z
-///   updated    2026-03-01T09:00:00Z
-///   uri        https://api.app.shortcut.com/api/v4/acme/key-results/00000000-0000-4000-8000-000000000009
-///   initial    120, recorded by Grace Example at 2026-01-01T09:00:00Z
-///   current    340, recorded by Grace Example at 2026-03-01T09:00:00Z
-///   target     500, recorded by Grace Example at 2026-01-01T09:00:00Z
+/// Signups [numeric]
+///   id         00000000-0000-4000-8000-0000000F0002
+///   progress   1%
+///   objective  Grow the business, id 14
+///              https://app.shortcut.com/acme/milestone/14
+///              https://api.app.shortcut.com/api/v4/acme/objectives/14
+///   created    2026-12-03T17:01:16Z
+///   updated    2026-12-03T18:25:53Z
+///   uri        https://api.app.shortcut.com/api/v4/acme/key-results/00000000-0000-4000-8000-0000000f0002
+///   initial    10, recorded by Ada Example at 2026-12-03T18:25:53Z
+///   current    12.34, recorded by Ada Example at 2026-12-03T18:25:53Z
+///   target     250.75, recorded by Ada Example at 2026-12-03T18:25:53Z
 /// ```
-func showNumericKeyResult() throws {
-    let keyResult = try keyResultDecoder().decode(KeyResult.Full.self, from: Data(numericKeyResultJSON.utf8))
+func showNumericKeyResult(_ id: KeyResult.ID, with client: ShortcutClient) async throws {
+    let keyResult = try await client.keyResults(id).get()
 
     print("\(keyResult.name) [\(keyResult.type.rawValue)]")
     print("  id         \(keyResult.id.rawValue)")

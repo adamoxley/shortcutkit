@@ -17,3 +17,9 @@ func record(
 ) async throws -> KeyResult.Full {
     try await client.keyResults(id).update(with: .init(name: .set(name), observedValue: .set(.numeric(value))))
 }
+
+/// A boolean key result takes `.boolean`, and a number for it throws `.validation`. The target is set the same way, so a
+/// key result can be aimed at `false` as well as `true`.
+func markDone(_ id: KeyResult.ID, with client: ShortcutClient) async throws -> KeyResult.Full {
+    try await client.keyResults(id).update(with: .init(observedValue: .set(.boolean(true))))
+}
