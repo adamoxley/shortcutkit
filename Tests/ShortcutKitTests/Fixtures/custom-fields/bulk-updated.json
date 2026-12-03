@@ -1,0 +1,125 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "canonical_name": "priority",
+      "created_at": "2026-11-22T14:47:31.256Z",
+      "description": "Used to filter and sort stories in order of priority.",
+      "enabled": true,
+      "field_type": "enum",
+      "fixed_position": false,
+      "icon_set_identifier": null,
+      "id": "00000000-0000-4000-8000-000000000c01",
+      "name": "Priority",
+      "position": 6,
+      "story_types": null,
+      "updated_at": "2026-12-03T00:03:18.030Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000c01",
+      "values": [
+        {
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000001",
+          "position": 0,
+          "value": "Highest"
+        },
+        {
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "position": 1,
+          "value": "High"
+        },
+        {
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "position": 2,
+          "value": "Medium"
+        },
+        {
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000004",
+          "position": 3,
+          "value": "Low"
+        },
+        {
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000005",
+          "position": 4,
+          "value": "Lowest"
+        }
+      ]
+    },
+    {
+      "canonical_name": "product-area",
+      "created_at": "2026-11-22T14:47:31.256Z",
+      "description": "The impacted area or feature of the product.",
+      "enabled": true,
+      "field_type": "enum",
+      "fixed_position": false,
+      "icon_set_identifier": null,
+      "id": "00000000-0000-4000-8000-000000000c02",
+      "name": "Product Area",
+      "position": 6,
+      "story_types": null,
+      "updated_at": "2026-12-03T00:03:18.030Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/custom-fields/00000000-0000-4000-8000-000000000c02",
+      "values": [
+        {
+          "color_key": "midnight-blue",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000006",
+          "position": 0,
+          "value": "Onboarding"
+        },
+        {
+          "color_key": "yellow-green",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000007",
+          "position": 1,
+          "value": "Billing"
+        },
+        {
+          "color_key": "yellow",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000008",
+          "position": 2,
+          "value": "Search"
+        },
+        {
+          "color_key": "fuchsia",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000009",
+          "position": 3,
+          "value": "Integrations"
+        },
+        {
+          "color_key": "blue",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000010",
+          "position": 4,
+          "value": "Demo"
+        },
+        {
+          "color_key": "pink",
+          "enabled": true,
+          "entity_type": "custom-field-value",
+          "id": "00000000-0000-4000-8000-000000000011",
+          "position": 5,
+          "value": "Notifications"
+        }
+      ]
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}

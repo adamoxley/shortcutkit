@@ -6,11 +6,12 @@ project as a dependency and imported it.
 | File | Shows |
 |---|---|
 | `CustomFields.swift` | Walking every custom field, getting one with its values, adding a value, listing the stories that use a field, and deleting one |
+| `BulkCustomFields.swift` | Updating and deleting up to 100 custom fields in one call |
 
 Nothing here changes anything unless you call an update or delete function.
 
-The lists are called on `client.customFields`, and an operation on one is called on `client.customFields(id)`. The API
-has no create route for custom fields.
+The lists, and the bulk `update` and `delete`, are called on `client.customFields`, and an operation on one is called on
+`client.customFields(id)`. The API has no create route for custom fields.
 
 What an operation returns depends on the shape you pass:
 
