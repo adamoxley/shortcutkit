@@ -23,6 +23,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `YourOwnCommentModel.swift` | Defining your own model for a story's comments, and passing its type to `all` |
 | `YourOwnStoryModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `get`, `create` and `update` |
 | `BulkStories.swift` | Creating, updating and deleting up to 100 stories in one call |
+| `BulkStoryComments.swift` | Posting, editing and deleting up to 100 comments of a story in one call |
 
 Nothing here changes anything unless you call a create, update or delete function.
 
