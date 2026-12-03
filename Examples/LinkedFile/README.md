@@ -6,6 +6,7 @@ project as a dependency and imported it.
 | File | Shows |
 |---|---|
 | `LinkedFiles.swift` | Walking every linked file, listing a story's linked files, creating, updating and deleting one |
+| `BulkLinkedFiles.swift` | Creating, updating and deleting up to 100 linked files in one call |
 
 Nothing here changes anything unless you call a create, update or delete function.
 

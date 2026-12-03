@@ -1,0 +1,82 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "content_type": null,
+      "created_at": "2026-12-03T01:49:25.092Z",
+      "description": "How to run it.",
+      "id": 703,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/linked-files/703/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/linked-files/703/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Runbook",
+      "size": null,
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/linked-files/703/stories",
+        "total_items": 0
+      },
+      "thumbnail_url": null,
+      "type": "url",
+      "updated_at": "2026-12-03T01:49:25.092Z",
+      "uploader": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/linked-files/703",
+      "url": "https://example.test/runbook"
+    },
+    {
+      "content_type": null,
+      "created_at": "2026-12-03T01:49:25.092Z",
+      "description": "",
+      "id": 704,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/linked-files/704/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/linked-files/704/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Onboarding guide",
+      "size": null,
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/linked-files/704/stories",
+        "total_items": 0
+      },
+      "thumbnail_url": null,
+      "type": "url",
+      "updated_at": "2026-12-03T01:49:25.092Z",
+      "uploader": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "uri": "https://api.app.shortcut.com/api/v4/acme/linked-files/704",
+      "url": "https://example.test/guide"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}
