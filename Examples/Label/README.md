@@ -8,6 +8,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `ListLabels.swift` | Walking every label with `for try await`, choosing a shape and whether archived ones count, paging by hand, and listing an epic's or a story's labels |
 | `ManageALabel.swift` | Getting, creating, updating and deleting one label |
 | `YourOwnLabelModel.swift` | Defining your own model that declares its fields, and passing its type to `all` and `get` |
+| `BulkLabels.swift` | Creating, updating and deleting up to 100 labels in one call |
 
 Nothing here changes anything unless you call a create, update or delete function.
 
