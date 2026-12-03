@@ -12,6 +12,7 @@ and imported it.
 | `YourOwnMemberModel.swift` | Defining your own model that declares its fields, naming its properties yourself with `@Key`, and passing its type to `list`, `all` and `get` | [List Members](https://developer.shortcut.com/api/rest/v4#List-Members), [Get Member](https://developer.shortcut.com/api/rest/v4#Get-Member) |
 | `MemberStories.swift` | Listing every story a member owns, newest first | [List Member Stories](https://developer.shortcut.com/api/rest/v4#List-Member-Stories) |
 | `MentionedMembers.swift` | Listing every member mentioned in a story, and naming a comment to list its mentions | [List Story Mentioned Members](https://developer.shortcut.com/api/rest/v4#List-Story-Mentioned-Members) |
+| `UpdateAMember.swift` | Changing a member's role, and disabling or enabling them | [Update Member](https://developer.shortcut.com/api/rest/v4#Update-Member) |
 
 The collection operations are called on `client.members`, and an operation on one member is called on
 `client.members(id)`.

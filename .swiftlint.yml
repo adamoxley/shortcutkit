@@ -137,7 +137,7 @@ custom_rules:
     name: "Member folder layout"
     included: ".*/Sources/ShortcutKit/Resources/Member/(?!(?:Member|Members)\\.swift$)[^/]+\\.swift$"
     regex: "\\A[\\s\\S]"
-    message: "Resources/Member/ holds Member.swift, Members.swift and the Models, Query and Requests folders. Put this file in one of them."
+    message: "Resources/Member/ holds Member.swift, Members.swift and the Models, Query, Body and Requests folders. Put this file in one of them."
     severity: error
 
   epic_files_are_grouped_by_role:

@@ -204,5 +204,39 @@ extension Members {
         where Model.Field == Member.Field, Model.ID == Member.ID {
             try await get(FieldShape<Model, Member.Field>(model))
         }
+
+        /// Updates the member and returns them as a ``Member/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Member.Update) async throws -> Member.Full {
+            try await self.update(with: update, .full)
+        }
+
+        /// Updates the member and returns them as they are afterwards.
+        ///
+        /// Only the fields set in `update` are sent. A role the API doesn't accept throws
+        /// ``ShortcutError/validation(fields:response:)`` before anything is sent. The API needs an admin for this, and
+        /// answers 403 to anyone else.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such member.
+        public func update<Model>(
+            with update: Member.Update,
+            _ shape: Member.Shape<Model>
+        ) async throws -> Model where Model.ID == Member.ID {
+            let violations = update.violations()
+
+            guard violations.isEmpty else {
+                throw ShortcutError.validation(fields: violations, response: nil)
+            }
+
+            return try await client.perform(UpdateMemberRequest<Model>(id: id, update: update, fields: shape.fields))
+                .entity
+        }
+
+        /// Updates the member and returns them as a model that declares its own fields.
+        public func update<Model: FieldsModel>(
+            with update: Member.Update,
+            _ model: Model.Type
+        ) async throws -> Model where Model.Field == Member.Field, Model.ID == Member.ID {
+            try await self.update(with: update, FieldShape<Model, Member.Field>(model))
+        }
     }
 }
