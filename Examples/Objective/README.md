@@ -13,6 +13,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `ObjectiveKeyResults.swift` | Listing an objective's key results and working out its average progress |
 | `ObjectiveOwners.swift` | Listing every owner of an objective, and checking whether a member owns it |
 | `ObjectiveEpics.swift` | Listing the epics in an objective, which the API answers in the slim form |
+| `BulkObjectives.swift` | Creating, updating and deleting up to 100 objectives in one call |
 
 Nothing here changes anything unless you call a create, update or delete function.
 
