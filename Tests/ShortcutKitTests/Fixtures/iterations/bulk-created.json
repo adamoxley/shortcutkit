@@ -1,0 +1,114 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/iteration/694",
+      "associated_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/associated-teams",
+        "total_items": 0
+      },
+      "created_at": "2026-12-03T01:44:06.453Z",
+      "description": "",
+      "end_date": "2027-03-28",
+      "followers": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/followers",
+        "total_items": 0
+      },
+      "id": 694,
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/labels",
+        "total_items": 0
+      },
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Sprint 13",
+      "start_date": "2027-03-15",
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/stories",
+        "total_items": 0
+      },
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/694/teams",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:44:06.453Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/iterations/694"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/iteration/693",
+      "associated_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/associated-teams",
+        "total_items": 0
+      },
+      "created_at": "2026-12-03T01:44:06.453Z",
+      "description": "First.",
+      "end_date": "2027-03-14",
+      "followers": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/followers",
+        "total_items": 0
+      },
+      "id": 693,
+      "labels": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/labels",
+        "total_items": 0
+      },
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/mentioned-teams",
+        "total_items": 0
+      },
+      "name": "Sprint 12",
+      "start_date": "2027-03-01",
+      "stories": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/stories",
+        "total_items": 0
+      },
+      "teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/iterations/693/teams",
+        "total_items": 0
+      },
+      "updated_at": "2026-12-03T01:44:06.453Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/iterations/693"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}

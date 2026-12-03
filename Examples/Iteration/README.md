@@ -14,6 +14,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 | `IterationAssociatedTeams.swift` | Reading the teams that have stories in an iteration without being associated with it |
 | `CurrentIterations.swift` | Reading the iterations in progress for the signed-in member, and handling there being none |
 | `YourOwnIterationModel.swift` | Defining your own model that declares its fields, and passing its type to `get`, `create` and `update` |
+| `BulkIterations.swift` | Creating, updating and deleting up to 100 iterations in one call |
 
 Nothing here changes anything unless you call a create, update or delete function.
 
