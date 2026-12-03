@@ -1,0 +1,508 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/story/107",
+      "archived": false,
+      "blocked": false,
+      "blocker": false,
+      "branches": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/branches",
+        "total_items": 0
+      },
+      "checklist_items": {
+        "current_items": 4,
+        "entities": [
+          {
+            "description": "Item 1",
+            "entity_type": "checklist-item:slim",
+            "id": 108,
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/107/checklist-items/108"
+          },
+          {
+            "description": "Item 2",
+            "entity_type": "checklist-item:slim",
+            "id": 109,
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/107/checklist-items/109"
+          },
+          {
+            "description": "Item 3",
+            "entity_type": "checklist-item:slim",
+            "id": 110,
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/107/checklist-items/110"
+          },
+          {
+            "description": "Item 4",
+            "entity_type": "checklist-item:slim",
+            "id": 111,
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/107/checklist-items/111"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/checklist-items",
+        "total_items": 4
+      },
+      "comments": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/107/draft-the-welcome-email#activity-388",
+            "deleted": false,
+            "entity_type": "comment:slim",
+            "id": 388,
+            "text": "Mentioning [@ada](shortcutapp://members/00000000-0000-4000-8000-0000000f0001) here.",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/107/comments/388"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/comments",
+        "total_items": 1
+      },
+      "commits": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/commits",
+        "total_items": 0
+      },
+      "completed": false,
+      "completed_at": null,
+      "completed_at_override": null,
+      "created_at": "2026-11-22T15:04:29.120Z",
+      "custom_field_values": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/custom-field-values",
+        "total_items": 0
+      },
+      "deadline": null,
+      "description": "\u00dcn\u00efc\u00f6d\u00e9 \u2713 \u65e5\u672c\u8a9e \ud83d\ude80 \u2014 caf\u00e9",
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/44",
+        "entity_type": "epic:slim",
+        "id": 44,
+        "name": "Retire the old flow",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/44"
+      },
+      "estimate": 2,
+      "external_id": null,
+      "external_links": {
+        "current_items": 2,
+        "entities": [
+          {
+            "entity_type": "external-link",
+            "value": "https://example.com/ref/10"
+          },
+          {
+            "entity_type": "external-link",
+            "value": "https://github.com/adamoxley/shortcutkit/issues/10"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/external-links",
+        "total_items": 2
+      },
+      "files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/files",
+        "total_items": 0
+      },
+      "followers": {
+        "current_items": 2,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0002",
+            "name": "Grace Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0002"
+          },
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0001",
+            "name": "Ada Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/followers",
+        "total_items": 2
+      },
+      "formatted_vcs_branch_name": null,
+      "id": 107,
+      "iterations": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/iterations",
+        "total_items": 0
+      },
+      "labels": {
+        "current_items": 2,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/label/72",
+            "entity_type": "label:slim",
+            "id": 72,
+            "name": "growth",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/label/8",
+            "entity_type": "label:slim",
+            "id": 8,
+            "name": "needs qa",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/8"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/labels",
+        "total_items": 2
+      },
+      "linked_files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/linked-files",
+        "total_items": 0
+      },
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/mentioned-teams",
+        "total_items": 0
+      },
+      "moved_at": "2026-11-22T15:04:29.120Z",
+      "name": "Draft the welcome email",
+      "owners": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0001",
+            "name": "Ada Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/owners",
+        "total_items": 1
+      },
+      "parent_story": null,
+      "position": 12147549184,
+      "project": null,
+      "pull_requests": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/pull-requests",
+        "total_items": 0
+      },
+      "requester": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0002",
+        "name": "Grace Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0002"
+      },
+      "started": false,
+      "started_at": null,
+      "started_at_override": null,
+      "story_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/story-links",
+        "total_items": 0
+      },
+      "story_template": null,
+      "story_type": "chore",
+      "sub_task_stories": {
+        "current_items": 2,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/366",
+            "entity_type": "story:slim",
+            "id": 366,
+            "name": "Subtask three",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/366"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/365",
+            "entity_type": "story:slim",
+            "id": 365,
+            "name": "Subtask two",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/365"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/107/sub-task-stories",
+        "total_items": 2
+      },
+      "team": null,
+      "updated_at": "2026-11-22T15:10:38.984Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/107",
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 500000005,
+        "name": "Standard",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflows/500000005"
+      },
+      "workflow_state": {
+        "entity_type": "workflow-state:slim",
+        "id": 500000006,
+        "name": "Backlog",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000006",
+        "workflow_name": "Standard"
+      }
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/story/100",
+      "archived": false,
+      "blocked": false,
+      "blocker": false,
+      "branches": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/branches",
+        "total_items": 0
+      },
+      "checklist_items": {
+        "current_items": 1,
+        "entities": [
+          {
+            "description": "Only item",
+            "entity_type": "checklist-item:slim",
+            "id": 101,
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/100/checklist-items/101"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/checklist-items",
+        "total_items": 1
+      },
+      "comments": {
+        "current_items": 2,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/100/write-the-runbook#activity-382",
+            "deleted": false,
+            "entity_type": "comment:slim",
+            "id": 382,
+            "text": "Looks good to me.",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/100/comments/382"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/story/100/write-the-runbook#activity-461",
+            "deleted": false,
+            "entity_type": "comment:slim",
+            "id": 461,
+            "text": "Reply 12: agreed.",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories/100/comments/461"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/comments",
+        "total_items": 2
+      },
+      "commits": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/commits",
+        "total_items": 0
+      },
+      "completed": false,
+      "completed_at": null,
+      "completed_at_override": null,
+      "created_at": "2026-11-22T15:04:25.296Z",
+      "custom_field_values": {
+        "current_items": 1,
+        "entities": [
+          {
+            "entity_type": "custom-field-value:slim",
+            "field": {
+              "entity_type": "custom-field:slim",
+              "id": "00000000-0000-4000-8000-0000000f0003",
+              "name": "Severity",
+              "uri": "https://api.app.shortcut.com/api/v4/acme/custom-fields/00000000-0000-4000-8000-0000000f0003"
+            },
+            "id": "00000000-0000-4000-8000-0000000f0004",
+            "value": "Severity 0"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/custom-field-values",
+        "total_items": 1
+      },
+      "deadline": "2027-01-20T00:00:00Z",
+      "description": "Plain text only, nothing special here.",
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/43",
+        "entity_type": "epic:slim",
+        "id": 43,
+        "name": "Launch the new onboarding",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/43"
+      },
+      "estimate": 13,
+      "external_id": null,
+      "external_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/external-links",
+        "total_items": 0
+      },
+      "files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/files",
+        "total_items": 0
+      },
+      "followers": {
+        "current_items": 2,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0002",
+            "name": "Grace Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0002"
+          },
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0001",
+            "name": "Ada Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/followers",
+        "total_items": 2
+      },
+      "formatted_vcs_branch_name": null,
+      "id": 100,
+      "iterations": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/iterations",
+        "total_items": 0
+      },
+      "labels": {
+        "current_items": 3,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/label/72",
+            "entity_type": "label:slim",
+            "id": 72,
+            "name": "growth",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/72"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/label/69",
+            "entity_type": "label:slim",
+            "id": 69,
+            "name": "later",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/69"
+          },
+          {
+            "app_url": "https://app.shortcut.com/acme/label/8",
+            "entity_type": "label:slim",
+            "id": 8,
+            "name": "needs qa",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/labels/8"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/labels",
+        "total_items": 3
+      },
+      "linked_files": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/linked-files",
+        "total_items": 0
+      },
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/mentioned-teams",
+        "total_items": 0
+      },
+      "moved_at": "2026-11-22T15:04:25.296Z",
+      "name": "Write the runbook",
+      "owners": {
+        "current_items": 2,
+        "entities": [
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0002",
+            "name": "Grace Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0002"
+          },
+          {
+            "entity_type": "member:slim",
+            "id": "00000000-0000-4000-8000-0000000f0001",
+            "name": "Ada Example",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/owners",
+        "total_items": 2
+      },
+      "parent_story": null,
+      "position": 32147549184,
+      "project": null,
+      "pull_requests": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/pull-requests",
+        "total_items": 0
+      },
+      "requester": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0002",
+        "name": "Grace Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0002"
+      },
+      "started": true,
+      "started_at": "2026-11-22T15:04:25.296Z",
+      "started_at_override": null,
+      "story_links": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/story-links",
+        "total_items": 0
+      },
+      "story_template": null,
+      "story_type": "chore",
+      "sub_task_stories": {
+        "current_items": 1,
+        "entities": [
+          {
+            "app_url": "https://app.shortcut.com/acme/story/361",
+            "entity_type": "story:slim",
+            "id": 361,
+            "name": "Subtask one",
+            "uri": "https://api.app.shortcut.com/api/v4/acme/stories/361"
+          }
+        ],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/stories/100/sub-task-stories",
+        "total_items": 1
+      },
+      "team": null,
+      "updated_at": "2026-11-22T15:10:21.427Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/stories/100",
+      "workflow": {
+        "entity_type": "workflow:slim",
+        "id": 500000005,
+        "name": "Standard",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflows/500000005"
+      },
+      "workflow_state": {
+        "entity_type": "workflow-state:slim",
+        "id": 500000008,
+        "name": "In Progress",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/workflow-states/500000008",
+        "workflow_name": "Standard"
+      }
+    }
+  ],
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/labels/72/stories?cursor=label-stories-two",
+  "total_items": 10,
+  "total_pages": 5
+}
