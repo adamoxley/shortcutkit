@@ -24,6 +24,7 @@ struct BulkUpdateEpicsRequest<Item: Decodable & Sendable>: APIRequest {
     }
 
     let updates: [Epic.BulkUpdate]
+    let archived: Epic.ArchivedFilter?
     let fields: Fields<Epic.Field>
 
     var method: HTTPMethod {
@@ -35,12 +36,15 @@ struct BulkUpdateEpicsRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/epics/bulk" }
 
-    /// The page is asked to hold every epic updated, and to include the archived ones. The API leaves archived epics
-    /// out of a page by default, so a epic that this update archives would be missing from the answer.
+    /// The page is asked to hold every epic updated. Archived ones are left off it unless `archived` says to include
+    /// them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
-        [
-            URLQueryItem(name: "limit", value: String(updates.count)),
-            URLQueryItem(name: "filter", value: "include_archived"),
-        ] + fields.queryItems
+        var items = [URLQueryItem(name: "limit", value: String(updates.count))]
+
+        if let archived {
+            items.append(archived.queryItem)
+        }
+
+        return items + fields.queryItems
     }
 }

@@ -97,9 +97,10 @@ import Testing
     /// Spec: `PATCH /api/v4/{workspace-slug}/objectives/bulk` takes `{"objectives": [...]}` with 1 to 100 items, each an
     /// `id` and the fields of a single update. It takes the list parameters and answers 200 with a page of the updated
     /// objectives.
-    /// Observed: Fixtures/objectives/bulk-updated.json, redacted from a live response. The page leaves out an objective
-    /// the update archived unless `filter=include_archived` is sent, and an id that is not an objective answers 422 and
-    /// applies none of the updates.
+    /// Observed: Fixtures/objectives/bulk-updated.json, redacted from a live response. The page leaves out an
+    /// objective the update archived unless `filter=include_archived` is sent, which the SDK does only when asked
+    /// to, which the SDK does only when asked to, and an id that is not an objective answers 422 and applies none
+    /// of the updates.
     /// Discrepancy: none. Validated against the live API.
     @Test func eachUpdateIsSentWithItsIdAndOnlyTheFieldsSet() async throws {
         let transport = MockTransport()
@@ -114,7 +115,7 @@ import Testing
             transport.requests.first,
             method: "PATCH",
             path: "/api/v4/acme/objectives/bulk",
-            query: ["limit": "2", "filter": "include_archived", "fields": everyObjectiveField],
+            query: ["limit": "2", "fields": everyObjectiveField],
             headers: ["Content-Type": "application/json"],
             json: """
                 {"objectives":[{"description":"Changed.","id":708,"name":"Grow the business faster"},\
@@ -135,6 +136,16 @@ import Testing
         expectRequest(transport.requests.first, json: #"{"objectives":[{"id":708}]}"#)
     }
 
+    @Test func archivedOnesAreOnThePageWhenAskedFor() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("objectives/bulk-updated", in: .module))
+
+        _ = try await testClient(transport).objectives.update([.init(id: Self.grow, fields: .init())], archived: .include)
+
+        expectRequest(
+            transport.requests.first,
+            query: ["limit": "1", "filter": "include_archived", "fields": everyObjectiveField])
+    }
     @Test(arguments: [0, 101])
     func anUpdateCountOutsideOneToAHundredIsRejectedBeforeAnythingIsSent(count: Int) async throws {
         let transport = MockTransport()

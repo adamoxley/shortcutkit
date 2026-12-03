@@ -14,7 +14,8 @@ func createSeveralCategories(with client: ShortcutClient) async throws -> [Short
 }
 
 /// Updates up to 100 categories in one call, each with its id and the fields to change. Only the fields you set are
-/// sent. The page that comes back holds every category updated, archived ones included.
+/// sent. The page that comes back holds the categories updated that are not archived,
+/// so one this update archives is left off it. `archived: .include` puts archived ones on the page too.
 func archiveAndRenameCategories(
     keeping kept: ShortcutKit.Category.ID, archiving old: ShortcutKit.Category.ID, with client: ShortcutClient
 ) async throws {

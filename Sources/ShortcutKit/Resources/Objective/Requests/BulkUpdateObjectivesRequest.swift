@@ -24,6 +24,7 @@ struct BulkUpdateObjectivesRequest<Item: Decodable & Sendable>: APIRequest {
     }
 
     let updates: [Objective.BulkUpdate]
+    let archived: Objective.ArchivedFilter?
     let fields: Fields<Objective.Field>
 
     var method: HTTPMethod {
@@ -35,12 +36,15 @@ struct BulkUpdateObjectivesRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/objectives/bulk" }
 
-    /// The page is asked to hold every objective updated, and to include the archived ones. The API leaves archived objectives
-    /// out of a page by default, so a objective that this update archives would be missing from the answer.
+    /// The page is asked to hold every objective updated. Archived ones are left off it unless `archived` says to include
+    /// them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
-        [
-            URLQueryItem(name: "limit", value: String(updates.count)),
-            URLQueryItem(name: "filter", value: "include_archived"),
-        ] + fields.queryItems
+        var items = [URLQueryItem(name: "limit", value: String(updates.count))]
+
+        if let archived {
+            items.append(archived.queryItem)
+        }
+
+        return items + fields.queryItems
     }
 }

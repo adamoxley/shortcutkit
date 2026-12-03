@@ -24,6 +24,7 @@ struct BulkUpdateLabelsRequest<Item: Decodable & Sendable>: APIRequest {
     }
 
     let updates: [Label.BulkUpdate]
+    let archived: Label.ArchivedFilter?
     let fields: Fields<Label.Field>
 
     var method: HTTPMethod {
@@ -35,12 +36,15 @@ struct BulkUpdateLabelsRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/labels/bulk" }
 
-    /// The page is asked to hold every label updated, and to include the archived ones. The API leaves archived labels
-    /// out of a page by default, so a label that this update archives would be missing from the answer.
+    /// The page is asked to hold every label updated. Archived ones are left off it unless `archived` says to include
+    /// them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
-        [
-            URLQueryItem(name: "limit", value: String(updates.count)),
-            URLQueryItem(name: "filter", value: "include_archived"),
-        ] + fields.queryItems
+        var items = [URLQueryItem(name: "limit", value: String(updates.count))]
+
+        if let archived {
+            items.append(archived.queryItem)
+        }
+
+        return items + fields.queryItems
     }
 }
