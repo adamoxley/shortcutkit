@@ -10,13 +10,15 @@ struct KeyResultProgress {
     let measure: KeyResult.Measure
 }
 
-func showYourOwnKeyResultModel() throws {
-    let progress = try keyResultDecoder().decode(KeyResultProgress.self, from: Data(percentKeyResultJSON.utf8))
+func showYourOwnKeyResultModel(_ id: KeyResult.ID, with client: ShortcutClient) async throws {
+    let progress = try await client.keyResults(id).get(KeyResultProgress.self)
 
     switch progress.measure {
     case .percent(let measurement):
         print("\(progress.name): \(measurement.current.value)% of \(measurement.target.value)%")
-    case .numeric, .boolean:
-        break
+    case .numeric(let measurement):
+        print("\(progress.name): \(measurement.current.value) of \(measurement.target.value)")
+    case .boolean(let measurement):
+        print("\(progress.name): \(measurement.current.value ? "done" : "not done")")
     }
 }
