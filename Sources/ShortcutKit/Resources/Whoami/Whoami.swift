@@ -4,8 +4,7 @@ import Foundation
 ///
 /// The endpoint takes no parameters, so there is no field selection and the result is always the same shape. The member
 /// is a ``Member/Full``, because the endpoint returns the API's `Member`. Every property of `Whoami` is optional,
-/// because the V4 schema declares no required fields. The default workflow and workflow state
-/// the response also carries are not exposed.
+/// because the V4 schema declares no required fields.
 public struct Whoami: Equatable, Sendable, Decodable {
     /// The workspace a token is connected to.
     public struct Workspace: Equatable, Sendable, Decodable {
@@ -49,8 +48,16 @@ public struct Whoami: Equatable, Sendable, Decodable {
     /// What the token is allowed to do, as the API names each scope.
     public let scopes: [String]?
 
+    /// The workspace's default workflow. A team that sets its own has it as ``Team/Full/defaultWorkflow``.
+    public let defaultWorkflow: Workflow.Slim?
+
+    /// The state a new story starts in, in the workspace's default workflow.
+    public let defaultWorkflowState: WorkflowState.Slim?
+
     private enum CodingKeys: String, CodingKey {
         case member, workspace, authorization
+        case defaultWorkflow = "default_workflow"
+        case defaultWorkflowState = "default_workflow_state"
     }
 
     private struct Authorization: Decodable {
@@ -73,5 +80,7 @@ public struct Whoami: Equatable, Sendable, Decodable {
         member = container.lenient(.member)
         workspace = container.lenient(.workspace)
         scopes = container.lenient(.authorization, as: Authorization.self)?.scopes
+        defaultWorkflow = container.lenient(.defaultWorkflow)
+        defaultWorkflowState = container.lenient(.defaultWorkflowState)
     }
 }
