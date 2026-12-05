@@ -28,6 +28,25 @@ import Testing
         #expect(whoami.scopes == ["read", "write"])
     }
 
+    /// Spec: `default_workflow` is a `WorkflowSlim` and `default_workflow_state` a `WorkflowStateSlim`, and neither is
+    /// required.
+    /// Observed: Fixtures/whoami/ok.json, written from the spec shape. A live `GET /whoami` on a workspace with one
+    /// workflow answered both, with the same keys and none null.
+    /// Discrepancy: none.
+    @Test func theDefaultWorkflowAndItsDefaultStateDecode() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("whoami/ok", in: .module))
+
+        let whoami = try await testClient(transport).whoami()
+
+        #expect(whoami.defaultWorkflow?.id == Workflow.ID(6100))
+        #expect(whoami.defaultWorkflow?.name == "Standard")
+        #expect(whoami.defaultWorkflow?.uri.absoluteString == "https://api.app.shortcut.com/api/v4/acme/workflows/6100")
+        #expect(whoami.defaultWorkflowState?.id == WorkflowState.ID(6101))
+        #expect(whoami.defaultWorkflowState?.name == "To Do")
+        #expect(whoami.defaultWorkflowState?.workflowName == "Standard")
+    }
+
     @Test func theRequestHasNoWorkspaceSegmentAndNoQuery() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("whoami/ok", in: .module))
@@ -113,5 +132,17 @@ import Testing
         #expect(whoami.member == nil)
         #expect(whoami.workspace == nil)
         #expect(whoami.scopes == nil)
+    }
+
+    @Test func aMissingDefaultWorkflowReadsAsNilAndTheRestStillDecodes() async throws {
+        let transport = MockTransport()
+        let body = #"{"entity":{"entity_type":"whoami","authorization":{"scopes":["read"]},"default_workflow":null}}"#
+        transport.script(.init(), reply: .json(body))
+
+        let whoami = try await testClient(transport).whoami()
+
+        #expect(whoami.defaultWorkflow == nil)
+        #expect(whoami.defaultWorkflowState == nil)
+        #expect(whoami.scopes == ["read"])
     }
 }

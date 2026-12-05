@@ -12,7 +12,7 @@ let client = ShortcutClient(identity: Identity(token: token, workspace: "your-wo
 let whoami = try await client.whoami()
 ```
 
-`whoami` contains the member, workspace and scopes associated with the token.
+`whoami` contains the member, workspace, scopes, default workflow and default workflow state for the token.
 See the v4 [Get Whoami](https://developer.shortcut.com/api/rest/v4#Get-Whoami) endpoint.
 
 ## What comes back
