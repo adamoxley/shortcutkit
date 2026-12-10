@@ -1,0 +1,57 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "created_at": "2026-12-05T16:54:34.363Z",
+      "description": "CI token",
+      "disabled": false,
+      "email_address": "ada@example.com",
+      "entity_type": "token",
+      "expires_at": null,
+      "id": "00000000-0000-4000-8000-0000000d0001",
+      "last_used_at": "2026-12-06T00:00:00Z",
+      "member": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "scopes": [
+        "read",
+        "write",
+        "admin"
+      ],
+      "status": "active",
+      "token_type": "v4",
+      "updated_at": "2026-12-05T16:54:34.363Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/admin/tokens/00000000-0000-4000-8000-0000000d0001"
+    },
+    {
+      "created_at": "2026-11-22T00:02:20.088Z",
+      "description": "Read only",
+      "disabled": false,
+      "email_address": "ada@example.com",
+      "entity_type": "token",
+      "expires_at": null,
+      "id": "00000000-0000-4000-8000-0000000d0002",
+      "last_used_at": "2026-11-25T00:00:00Z",
+      "member": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "scopes": [
+        "read"
+      ],
+      "status": "active",
+      "token_type": "v4",
+      "updated_at": "2026-11-22T00:02:20.088Z",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/admin/tokens/00000000-0000-4000-8000-0000000d0002"
+    }
+  ],
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/admin/tokens?cursor=token-cursor-two",
+  "total_items": 15,
+  "total_pages": 8
+}
