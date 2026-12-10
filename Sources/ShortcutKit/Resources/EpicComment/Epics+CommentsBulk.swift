@@ -123,7 +123,8 @@ extension Epics.ByID.Comments {
         }
     }
 
-    /// Every field of ``EpicComment/Full`` but `uri`, which is what the bulk calls return when given no shape.
+    /// Every field of ``EpicComment/Full`` but `uri`, which is what the bulk calls return when given no shape. `uri` is
+    /// left out because the API currently answers a bulk create or update with a 500 when it is asked for.
     private static var withoutURI: EpicComment.Shape<EpicComment.Full> {
         FieldShape(
             fields: Fields<EpicComment.Field>(
@@ -133,7 +134,9 @@ extension Epics.ByID.Comments {
                 EpicComment.Field.externalID, EpicComment.Field.mentionedMembers, EpicComment.Field.mentionedTeams))
     }
 
-    /// `uri`, asked for by name or through every field, makes the API fail after it has written the comments.
+    /// The API currently answers a bulk create or update with a 500 when `uri` is among the fields asked for, and it has
+    /// already written the comments by then, so a retry writes them again (seen on 2026-12-10). That is an API fault. The
+    /// request is refused here so that it is never made, and this check can go when the API is fixed.
     private static func violations(of fields: Fields<EpicComment.Field>) -> [ShortcutError.Field] {
         guard let names = fields.names, !names.contains("uri") else {
             return [.init(name: "fields", reason: "must not include uri, which the API fails on")]
