@@ -128,6 +128,18 @@ The path names the request, not the thing that was missing. A `notFound` for `/e
 whether the epic or the comment doesn't exist, so a handler for it should treat both as possible. The server's `message`
 may say more, and it is on the same `Response`.
 
+A `validation` error names the rejected fields, each with what the API expected of it, when the API says. A `forbidden`
+error's `Response.restriction` says when the cause is a feature the workspace has switched off or its plan, rather than
+a permission the token lacks.
+
+```swift
+} catch ShortcutError.validation(let fields, _) {
+    print(fields?.map { "\($0.name): \($0.reason ?? "invalid")" } ?? [])
+} catch ShortcutError.forbidden(let response) where response.restriction == .featureDisabled(tag: "docs") {
+    print("Docs are switched off in this workspace.")
+}
+```
+
 The Shortcut API token passed to `Identity` is kept out of error descriptions and `Observer` events. It is also omitted
 from the client's and identity's debug output.
 
