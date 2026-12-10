@@ -16,8 +16,8 @@
 
 | Name | API | SDK |
 |---|---|---|
-| List Workspace Tokens | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/admin/tokens` | ❌ Unsupported |
-| Delete Workspace Token | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/admin/tokens/{token-id}` | ❌ Unsupported |
+| List Workspace Tokens | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/admin/tokens` | `.admin.tokens.all()` |
+| Delete Workspace Token | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/admin/tokens/{token-id}` | `.admin.tokens(id).delete()` |
 
 ### Agent sessions
 
