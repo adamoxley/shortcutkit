@@ -1,0 +1,90 @@
+{
+  "current_items": 2,
+  "current_page": 1,
+  "entities": [
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/101#activity-701",
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "comments": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/threaded-comments/701/comments",
+        "total_items": 0
+      },
+      "created_at": "2026-12-10T01:16:08.987Z",
+      "deleted": false,
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "SDK Sandbox bulk epic comments host",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "external_id": "bulk-1",
+      "id": 701,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/threaded-comments/701/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/threaded-comments/701/mentioned-teams",
+        "total_items": 0
+      },
+      "parent_comment": null,
+      "text": "Kicking this off, now with a plan.",
+      "updated_at": "2026-12-10T01:16:18.588Z"
+    },
+    {
+      "app_url": "https://app.shortcut.com/acme/epic/101#activity-702",
+      "author": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-0000000f0001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-0000000f0001"
+      },
+      "comments": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/threaded-comments/702/comments",
+        "total_items": 0
+      },
+      "created_at": "2026-12-10T01:16:08.987Z",
+      "deleted": false,
+      "epic": {
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "SDK Sandbox bulk epic comments host",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "external_id": "bulk-2",
+      "id": 702,
+      "mentioned_members": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/threaded-comments/702/mentioned-members",
+        "total_items": 0
+      },
+      "mentioned_teams": {
+        "current_items": 0,
+        "entities": [],
+        "list_url": "https://api.app.shortcut.com/api/v4/acme/threaded-comments/702/mentioned-teams",
+        "total_items": 0
+      },
+      "parent_comment": null,
+      "text": "Scope is agreed, with one cut.",
+      "updated_at": "2026-12-10T01:16:18.588Z"
+    }
+  ],
+  "total_items": 2,
+  "total_pages": 1
+}

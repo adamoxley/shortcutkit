@@ -146,8 +146,8 @@
 | List Epic Healths | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/epic-healths` | `.epics(id).health.all()` |
 | Create Epic Health | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/epic-healths` | `.epics(id).health.create(_:)` |
 | Bulk Delete Epic Comments | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/bulk` | `.epics(id).comments.delete(_:)` |
-| Bulk Update Epic Comments | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/bulk` | ❌ Unsupported |
-| Bulk Create Epic Comments | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/bulk` | ❌ Unsupported |
+| Bulk Update Epic Comments | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/bulk` | `.epics(id).comments.update(_:)` |
+| Bulk Create Epic Comments | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/bulk` | `.epics(id).comments.create(_:)` |
 | List Epic Mentioned Teams | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/mentioned-teams` | `.epics(id).mentionedTeams.all()` |
 | List Epic Mentioned Members | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/mentioned-members` | `.epics(id).mentionedMembers.all()` |
 | Delete Epic Comment | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/{comment-id}` | `.epics(id).comments(commentID).delete()` |
