@@ -39,14 +39,16 @@ struct ErrorMapper: Sendable {
             method: failure.method,
             path: failure.path,
             status: failure.status,
-            message: ServerMessage.extract(from: failure.body, token: identity.token)
+            message: ServerMessage.extract(from: failure.body, token: identity.token),
+            restriction: failure.status == 403 ? ErrorBody.restriction(from: failure.body) : nil
         )
 
         switch failure.status {
         case 401: return .unauthorized(identity: identity.id, response: response)
         case 403: return .forbidden(response)
         case 404: return .notFound(response)
-        case 400, 422: return .validation(fields: nil, response: response)
+        case 400, 422:
+            return .validation(fields: ErrorBody.fields(from: failure.body, token: identity.token), response: response)
         case 429: return .rateLimited(RateLimit(retryAfter: Self.retryAfter(in: failure.headers)), response: response)
         case 500...599: return .server(response)
         default: return .unexpected(response)

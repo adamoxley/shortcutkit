@@ -21,12 +21,27 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
         /// truncated. It is never the raw body, a header or the request URL. `nil` when the response had none.
         public let message: String?
 
-        public init(method: String, path: String, status: Int, message: String?) {
+        /// Why a 403 was returned, when the API said. `nil` for any other status, and for a 403 that is a plain
+        /// permission failure.
+        public let restriction: Restriction?
+
+        public init(method: String, path: String, status: Int, message: String?, restriction: Restriction? = nil) {
             self.method = method
             self.path = path
             self.status = status
             self.message = message
+            self.restriction = restriction
         }
+    }
+
+    /// Why a request was refused although the token is valid.
+    public enum Restriction: Sendable, Equatable {
+        /// The workspace has switched off a feature, such as `docs`. A caller can tell this apart from a permission
+        /// failure and stop asking for it.
+        case featureDisabled(tag: String)
+
+        /// The workspace's plan doesn't allow the action.
+        case entitlement(tag: String)
     }
 
     /// A rejected field of a request.
@@ -48,6 +63,8 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     case unauthorized(identity: Identity.ID, response: Response)
 
     /// The token is valid but not permitted here (HTTP 403). It is not a rejected credential.
+    ///
+    /// ``Response/restriction`` says when the cause is a disabled feature or the workspace's plan.
     case forbidden(Response)
 
     /// The thing asked for does not exist (HTTP 404).
@@ -55,7 +72,8 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
 
     /// The request was rejected as invalid (HTTP 400 or 422), or caught as invalid before it was sent.
     ///
-    /// `fields` names the rejected fields when they are known, and `response` is present only when the API answered.
+    /// `fields` names the rejected fields when they are known, with what the API expected of each as the reason. It is
+    /// `nil` when the API named none. `response` is present only when the API answered.
     case validation(fields: [Field]?, response: Response?)
 
     /// Too many requests (HTTP 429). The ``RateLimit`` says when to try again, if the response did. A ``RetryPolicy`` retries it for you.

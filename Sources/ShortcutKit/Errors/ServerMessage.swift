@@ -8,8 +8,8 @@ enum ServerMessage {
 
     /// The body's top-level `message` string, redacted and truncated, or `nil` if there is none.
     ///
-    /// The API declares a `message` only on some errors (403 and the agent-session endpoints) and an empty object
-    /// for the 400, 404 and 422 of the entity endpoints, so a missing message is normal. A cut message ends in `…`.
+    /// The API declares a `message` only on some errors, but the live API sends one on 400, 403 and 404 as well, so a
+    /// missing message is still normal. A cut message ends in `…`.
     /// The raw body is never returned.
     static func extract(from body: Data, token: String) -> String? {
         guard
