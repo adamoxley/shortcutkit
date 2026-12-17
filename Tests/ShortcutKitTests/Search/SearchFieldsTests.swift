@@ -86,4 +86,35 @@ import Testing
 
         #expect(transport.requests.isEmpty)
     }
+
+    @Test func everyChoiceBelongsToItsFieldAndIsAcceptedByTheRawCheck() {
+        for field in Story.SearchFilter.fields {
+            guard case .choices(let criteria) = field.input else { continue }
+
+            for criterion in criteria {
+                #expect(criterion.field == field)
+                #expect(Story.SearchFilter.accepted.problem(in: Story.SearchFilter(criterion).term.rendered) == nil)
+            }
+        }
+
+        for field in Epic.SearchFilter.fields {
+            guard case .choices(let criteria) = field.input else { continue }
+
+            for criterion in criteria {
+                #expect(criterion.field == field)
+                #expect(Epic.SearchFilter.accepted.problem(in: Epic.SearchFilter(criterion).term.rendered) == nil)
+            }
+        }
+
+        for field in Iteration.SearchFilter.fields {
+            guard case .choices(let criteria) = field.input else { continue }
+
+            for criterion in criteria {
+                #expect(criterion.field == field)
+                #expect(
+                    Iteration.SearchFilter.accepted.problem(in: Iteration.SearchFilter(criterion).term.rendered)
+                        == nil)
+            }
+        }
+    }
 }
