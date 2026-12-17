@@ -161,10 +161,10 @@ import Testing
             transport.requests.first, method: "GET", path: "/api/v4/acme/commits/421", query: ["fields": fullFields])
     }
 
-    /// Observed: Fixtures/commits/entity.shortcutapp.json is a live commit from the shortcutapp workspace.
+    /// Observed: Fixtures/commits/entity.live.json is a live commit from a live workspace.
     @Test func aLiveCommitDecodes() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("commits/entity.shortcutapp", in: .module))
+        transport.script(.init(), reply: try .fixture("commits/entity.live", in: .module))
 
         let commit = try await testClient(transport).commits(Commit.ID(500_000_634)).get(.full)
 

@@ -31,7 +31,7 @@ import Testing
         expectRequest(transport.requests.first, method: "GET", path: path, query: [:])
     }
 
-    /// Observed: Fixtures/stories/history.push.json is the `commits` change of a live story in the shortcutapp
+    /// Observed: Fixtures/stories/history.push.json is the `commits` change of a story in a live
     /// workspace, whose action is `push`.
     @Test func aPushedCommitIsAPushAction() async throws {
         let transport = MockTransport()
