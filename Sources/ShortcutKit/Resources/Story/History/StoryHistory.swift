@@ -112,7 +112,7 @@ public enum StoryHistory {
         case update
         case delete
 
-        /// Several entities were changed in one request, such as an epic update made through a bulk call.
+        /// The change was made by a bulk update, such as archiving several epics in one request.
         case bulkUpdate
         case unknown(String)
 
