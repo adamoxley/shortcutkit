@@ -89,7 +89,13 @@ Tests use fixtures and `ShortcutKitTesting`'s mock transport; they do not call t
 
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
 
+## Disclaimer
+
+ShortcutKit is an unofficial, community-built Swift SDK for the Shortcut REST API. It is not affiliated with, endorsed by, or sponsored by Shortcut. "Shortcut" and related names and marks belong to their owners and are used here only to describe compatibility.
+
+You are responsible for using this SDK and the Shortcut API in line with Shortcut's terms of service, API rules and rate limits. Nothing in this repository changes or overrides them. At this present time the Shortcut API is in beta, and Shortcut may change it in ways that break this SDK. The rate limits and behaviour described here reflect the API at this present time and may change.
+
 ## License
 
-ShortcutKit is released under the [MIT License](LICENSE).
+ShortcutKit is released under the [MIT License](LICENSE). The license covers this SDK's code only. It grants no rights to Shortcut's API, service, names or marks, and it does not replace Shortcut's terms.
 
