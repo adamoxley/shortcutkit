@@ -1,7 +1,10 @@
 import Foundation
 
 extension Branch {
-    /// A branch in full. None of its properties is optional.
+    /// A branch in full.
+    ///
+    /// A branch of a repository that has been removed is kept, with the links that are no longer available left out, so
+    /// `repository` and `externalURL` are optional. Every other property is not.
     ///
     /// The embedded lists hold the first few items only: read a list's total for the count, or list them with
     /// ``Branches/ByID/pullRequests`` and ``Branches/ByID/stories``.
@@ -16,11 +19,11 @@ extension Branch {
         /// Whether the branch has been deleted.
         public let deleted: Bool
 
-        /// The address of the branch at the version control provider.
-        public let externalURL: String
+        /// The address of the branch at the version control provider, or `nil` when it is no longer available.
+        public let externalURL: String?
 
-        /// The repository that holds the branch.
-        public let repository: Repository.Slim
+        /// The repository that holds the branch, or `nil` when the repository has been removed.
+        public let repository: Repository.Slim?
 
         /// When the branch was added.
         public let createdAt: Date

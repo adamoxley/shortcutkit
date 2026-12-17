@@ -35,7 +35,7 @@ import Testing
         #expect(page.items[0].deleted == false)
         #expect(page.items[1].deleted)
         #expect(page.items[0].externalURL == "https://git.example.test/acme/web/tree/login")
-        #expect(page.items[0].repository.name.isEmpty == false)
+        #expect(page.items[0].repository?.name.isEmpty == false)
         #expect(page.items[0].stories.items.count == 1)
 
         expectRequest(transport.requests.first, query: ["fields": fullFields])
@@ -160,6 +160,21 @@ import Testing
         #expect(branch.name == "feature/sc-1/login")
         expectRequest(
             transport.requests.first, method: "GET", path: "/api/v4/acme/branches/411", query: ["fields": fullFields])
+    }
+
+    /// Release note 2026-12-14: the API keeps branch references of removed repositories and leaves out the links that
+    /// are no longer available.
+    /// Observed: Fixtures/branches/entity.removed-repository.json, the entity fixture without `repository` and
+    /// `external_url`, not recorded.
+    @Test func aBranchFromARemovedRepositoryDecodesWithoutItsLinks() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("branches/entity.removed-repository", in: .module))
+
+        let branch = try await testClient(transport).branches(Branch.ID(301)).get(.full)
+
+        #expect(branch.repository == nil)
+        #expect(branch.externalURL == nil)
+        #expect(branch.name.isEmpty == false)
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {

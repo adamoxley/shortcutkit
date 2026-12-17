@@ -28,3 +28,8 @@ func printTheFiles(of story: Story.ID, with client: ShortcutClient) async throws
 func deleteAFile(_ id: File.ID, with client: ShortcutClient) async throws {
     try await client.files(id).delete()
 }
+
+/// Renames a file. Only the fields you set are sent, and the file's content is never changed.
+func renameAFile(_ id: File.ID, to name: String, with client: ShortcutClient) async throws -> File.Full {
+    try await client.files(id).update(with: .init(name: .set(name)))
+}

@@ -49,7 +49,11 @@ struct ErrorMapper: Sendable {
         case 404: return .notFound(response)
         case 400, 422:
             return .validation(fields: ErrorBody.fields(from: failure.body, token: identity.token), response: response)
-        case 429: return .rateLimited(RateLimit(retryAfter: Self.retryAfter(in: failure.headers)), response: response)
+        case 429:
+            let limit = RateLimit(
+                retryAfter: Self.retryAfter(in: failure.headers), writeLimit: WriteLimit(headers: failure.headers))
+
+            return .rateLimited(limit, response: response)
         case 500...599: return .server(response)
         default: return .unexpected(response)
         }

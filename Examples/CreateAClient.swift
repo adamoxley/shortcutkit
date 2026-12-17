@@ -48,3 +48,18 @@ func makeClient(token: String, workspace: String, transport: any HTTPTransport) 
         configuration: Configuration(transport: transport)
     )
 }
+
+/// A client that watches the workspace's write quota. Every API token in a workspace shares one quota of write requests
+/// per window, and a response that reaches the limit check says how much is left. A `.writeLimit` event follows the
+/// `.response` event of such a response.
+func makeQuotaWatchingClient(token: String, workspace: String) -> ShortcutClient {
+    ShortcutClient(
+        identity: Identity(token: token, workspace: workspace),
+        configuration: Configuration(
+            observer: Observer { event in
+                if case .writeLimit(_, let limit) = event {
+                    print("\(limit.remaining ?? 0) of \(limit.allowance ?? 0) writes left.")
+                }
+            })
+    )
+}

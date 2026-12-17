@@ -111,6 +111,9 @@ public enum StoryHistory {
         case create
         case update
         case delete
+
+        /// Several entities were changed in one request, such as an epic update made through a bulk call.
+        case bulkUpdate
         case unknown(String)
 
         public init(rawValue: String) {
@@ -118,6 +121,7 @@ public enum StoryHistory {
             case "create": self = .create
             case "update": self = .update
             case "delete": self = .delete
+            case "bulk-update": self = .bulkUpdate
             default: self = .unknown(rawValue)
             }
         }
@@ -127,6 +131,7 @@ public enum StoryHistory {
             case .create: "create"
             case .update: "update"
             case .delete: "delete"
+            case .bulkUpdate: "bulk-update"
             case .unknown(let value): value
             }
         }

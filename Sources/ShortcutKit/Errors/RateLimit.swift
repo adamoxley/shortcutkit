@@ -8,11 +8,14 @@ import Foundation
 public struct RateLimit: Sendable, Equatable {
     /// How long to wait before trying again, or `nil` when the response did not say.
     ///
-    /// This is read from the standard `Retry-After` header, in seconds. The API declares no response headers and
-    /// no 429 for entity endpoints, so that header is unverified for them until a live response is recorded.
+    /// This is read from the standard `Retry-After` header, in seconds.
     public let retryAfter: Duration?
 
-    public init(retryAfter: Duration?) {
+    /// What the response said about the workspace's write limit, or `nil` when it said nothing.
+    public let writeLimit: WriteLimit?
+
+    public init(retryAfter: Duration?, writeLimit: WriteLimit? = nil) {
         self.retryAfter = retryAfter
+        self.writeLimit = writeLimit
     }
 }

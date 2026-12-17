@@ -33,6 +33,44 @@ public struct CustomFields: Sendable {
         CustomField.Listing(client: client, path: "/custom-fields")
     }
 
+    // MARK: - Create
+
+    /// Creates a custom field and returns it as a ``CustomField/Full``. See ``create(_:_:)``.
+    public func create(_ customField: CustomField.Create) async throws -> CustomField.Full {
+        try await create(customField, .full)
+    }
+
+    /// Creates a custom field and returns it as it is afterwards.
+    ///
+    /// A name, description, icon set or value outside the limits the API states throws
+    /// ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
+    ///
+    /// - Parameters:
+    ///   - customField: The custom field to create.
+    ///   - shape: What to return.
+    public func create<Model>(
+        _ customField: CustomField.Create,
+        _ shape: CustomField.Shape<Model>
+    ) async throws -> Model where Model.ID == CustomField.ID {
+        let violations = customField.violations()
+
+        guard violations.isEmpty else {
+            throw ShortcutError.validation(fields: violations, response: nil)
+        }
+
+        return try await client.perform(
+            CreateCustomFieldRequest<Model>(customField: customField, fields: shape.fields)
+        ).entity
+    }
+
+    /// Creates a custom field and returns it as a model that declares its own fields.
+    public func create<Model: FieldsModel>(
+        _ customField: CustomField.Create,
+        _ model: Model.Type
+    ) async throws -> Model where Model.Field == CustomField.Field, Model.ID == CustomField.ID {
+        try await create(customField, FieldShape<Model, CustomField.Field>(model))
+    }
+
     // MARK: - List
 
     /// One page of the workspace's custom fields, as ``CustomField/Full`` values. See ``CustomField/Listing``.

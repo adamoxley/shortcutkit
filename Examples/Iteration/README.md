@@ -7,6 +7,7 @@ assume you have already added ShortcutKit to your package or project as a depend
 |---|---|
 | `SearchIterations.swift` | Searching iterations by words, leaving some out, and walking every match |
 | `ListIterations.swift` | Walking every iteration with `for try await`, choosing a shape and order, and paging by hand |
+| `ToggleIterations.swift` | Turning the Iterations feature on and off for the workspace |
 | `ManageAnIteration.swift` | Getting, creating, updating and deleting one iteration |
 | `IterationFollowers.swift` | Listing every follower of an iteration |
 | `IterationStories.swift` | Reading every story in an iteration |

@@ -77,3 +77,15 @@ func showHealth(_ healthID: Epic.Health.ID, of id: Epic.ID, with client: Shortcu
         print("There is no such update.")
     }
 }
+
+/// Changes a health update. Only the fields you set are sent, and only the update's author may change it, so anyone
+/// else gets `.forbidden`. It comes back as an `Epic.Health.Full`. An objective's updates change the same way, with
+/// `client.objectives(id).health(healthID).update(with:)`.
+func reviseHealth(
+    of id: Epic.ID,
+    update healthID: Epic.Health.ID,
+    to status: Epic.Health.Status,
+    with client: ShortcutClient
+) async throws -> Epic.Health.Full {
+    try await client.epics(id).health(healthID).update(with: .init(status: .set(status)))
+}

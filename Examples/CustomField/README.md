@@ -6,6 +6,7 @@ project as a dependency and imported it.
 | File | Shows |
 |---|---|
 | `CustomFields.swift` | Walking every custom field, getting one with its values, adding a value, listing the stories that use a field, and deleting one |
+| `CreateACustomField.swift` | Creating an enum custom field with its values |
 | `BulkCustomFields.swift` | Updating and deleting up to 100 custom fields in one call |
 
 Nothing here changes anything unless you call an update or delete function.

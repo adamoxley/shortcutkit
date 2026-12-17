@@ -79,6 +79,7 @@
 | Name | API | SDK |
 |---|---|---|
 | List Custom Fields | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/custom-fields` | `.customFields.all()` |
+| Create Custom Field | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/custom-fields` | `.customFields.create(_:)` |
 | Bulk Delete Custom Fields | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/custom-fields/bulk` | `.customFields.delete(_:)` |
 | Bulk Update Custom Fields | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/custom-fields/bulk` | `.customFields.update(_:)` |
 | Delete Custom Field | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/custom-fields/{custom-field-id}` | `.customFields(id).delete()` |
@@ -106,6 +107,8 @@
 | Name | API | SDK |
 |---|---|---|
 | List Entity Templates | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/entity-templates` | `.entityTemplates.all()` |
+| Enable Entity Templates | `PUT https://api.app.shortcut.com/api/v4/{workspace-slug}/entity-templates/enabled` | `.entityTemplates.enable()` |
+| Disable Entity Templates | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/entity-templates/enabled` | `.entityTemplates.disable()` |
 | Create Entity Template | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/entity-templates` | `.entityTemplates.create(_:)` |
 | Bulk Delete Entity Templates | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/entity-templates/bulk` | `.entityTemplates.delete(_:)` |
 | Bulk Update Entity Templates | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/entity-templates/bulk` | `.entityTemplates.update(_:)` |
@@ -154,6 +157,9 @@
 | Get Epic Comment | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/{comment-id}` | `.epics(id).comments(commentID).get()` |
 | Update Epic Comment | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/{comment-id}` | `.epics(id).comments(commentID).update(with:)` |
 | Get Epic Health | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/epic-healths/{epic-health-id}` | `.epics(id).health(healthID).get()` |
+| Get Epic History | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/history` | `.epics(id).history.all()` |
+| Get Multiple Epics History | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/history` | `.epics.history(of:).all()` |
+| Update Epic Health | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/epic-healths/{epic-health-id}` | `.epics(id).health(healthID).update(with:)` |
 | List Epic Comment Comments | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/{comment-id}/comments` | `.epics(id).comments(commentID).replies.all()` |
 | List Epic Comment Mentioned Teams | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/{comment-id}/mentioned-teams` | `.epics(id).comments(commentID).mentionedTeams.all()` |
 | List Epic Comment Mentioned Members | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-id}/comments/{comment-id}/mentioned-members` | `.epics(id).comments(commentID).mentionedMembers.all()` |
@@ -167,6 +173,7 @@
 | Bulk Delete Files | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/files/bulk` | `.files.delete(_:)` |
 | Delete File | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-id}` | `.files(id).delete()` |
 | Get File | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-id}` | `.files(id).get()` |
+| Update File | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-id}` | `.files(id).update(with:)` |
 | List File Stories | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-id}/stories` | `.files(id).stories.all()` |
 | List File Mentioned Teams | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-id}/mentioned-teams` | `.files(id).mentionedTeams.all()` |
 | List File Mentioned Members | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-id}/mentioned-members` | `.files(id).mentionedMembers.all()` |
@@ -176,6 +183,8 @@
 | Name | API | SDK |
 |---|---|---|
 | List Iterations | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations` | `.iterations.all()` |
+| Enable Iterations | `PUT https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/enabled` | `.iterations.enable()` |
+| Disable Iterations | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/enabled` | `.iterations.disable()` |
 | Create Iteration | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations` | `.iterations.create(_:)` |
 | Bulk Delete Iterations | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/bulk` | `.iterations.delete(_:)` |
 | Bulk Update Iterations | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/bulk` | `.iterations.update(_:)` |
@@ -264,6 +273,7 @@
 | List Objective Healths | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/objectives/{objective-id}/objective-healths` | `.objectives(id).health.all()` |
 | Create Objective Health | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/objectives/{objective-id}/objective-healths` | `.objectives(id).health.create(_:)` |
 | Get Objective Health | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/objectives/{objective-id}/objective-healths/{objective-health-id}` | `.objectives(id).health(healthID).get()` |
+| Update Objective Health | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/objectives/{objective-id}/objective-healths/{objective-health-id}` | `.objectives(id).health(healthID).update(with:)` |
 
 ### Projects
 
@@ -407,3 +417,9 @@
 | List Workflow States within a Workflow | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflows/{workflow-id}/states` | `.workflows(id).states.all()` |
 | List Workflow Stories | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflows/{workflow-id}/stories` | `.workflows(id).stories.all()` |
 | List Workflow Projects | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflows/{workflow-id}/projects` | `.workflows(id).projects.all()` |
+
+### MCP feedback
+
+| Name | API | SDK |
+|---|---|---|
+| Create MCP Feedback | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/mcp-feedback` | ❌ Unsupported |

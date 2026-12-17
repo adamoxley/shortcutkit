@@ -274,6 +274,46 @@ import Testing
         expectRequest(transport.requests.first, json: #"{"status":"\#(raw)"}"#)
     }
 
+    // MARK: - Update
+
+    /// Spec: `PATCH /api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths/{epic-health-public-id}` takes `status`
+    /// and `text`, answers 200 with `{"entity": {...}}`, and only the author of the update can change it.
+    @Test func updatingAnUpdateSendsOnlyWhatIsSetAndReturnsItFull() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/health.created", in: .module))
+
+        let update = try await testClient(transport).epics(epic).health(firstHealth).update(
+            with: .init(status: .set(.atRisk)))
+
+        expectRequest(
+            transport.requests.first,
+            method: "PATCH",
+            path: "/api/v4/acme/epics/101/epic-healths/00000000-0000-4000-8000-000000000a01",
+            query: ["fields": everyEpicHealthField],
+            headers: ["Content-Type": "application/json"],
+            json: #"{"status":"At Risk"}"#
+        )
+        #expect(update.status == .onTrack)
+    }
+
+    @Test func updatingTheTextAloneSendsOnlyTheText() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/health.created", in: .module))
+
+        _ = try await testClient(transport).epics(epic).health(firstHealth).update(with: .init(text: .set("Back.")))
+
+        expectRequest(transport.requests.first, json: #"{"text":"Back."}"#)
+    }
+
+    @Test func updatingSomeoneElsesUpdateMapsToForbidden() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: .json(#"{"message":"Only the author can update"}"#, status: 403))
+
+        await #expect(throws: ShortcutError.self) {
+            _ = try await testClient(transport).epics(epic).health(firstHealth).update(with: .init(text: .set("x")))
+        }
+    }
+
     @Test func aMissingEpicMapsToNotFound() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))

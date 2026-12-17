@@ -14,7 +14,8 @@ you have already added ShortcutKit to your package or project as a dependency an
 | `CreateAndDeleteAnEpic.swift` | Creating an epic from one typed value, in each shape, and deleting one |
 | `EpicMembers.swift` | Listing every follower and owner of an epic, and the objectives it belongs to |
 | `YourOwnEpicModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `update` |
-| `EpicHealth.swift` | Posting a health update from one typed value, listing, walking and paging health, getting one update, in each shape |
+| `EpicHealth.swift` | Posting a health update from one typed value, changing one, listing, walking and paging health, getting one update, in each shape |
+| `EpicHistory.swift` | Walking an epic's changes, filtered by attribute, and the history of several epics at once |
 | `YourOwnHealthModel.swift` | Defining your own model that declares its fields, and passing its type to `all`, `get` and `create` |
 | `EpicComments.swift` | Posting a comment or a reply, walking and paging comments and replies, getting, editing and deleting one |
 | `YourOwnCommentModel.swift` | Defining your own model that declares its fields, and passing its type to `all` and `create` |

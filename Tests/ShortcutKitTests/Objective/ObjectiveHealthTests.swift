@@ -212,6 +212,28 @@ import Testing
         }
     }
 
+    // MARK: - Update
+
+    /// Spec: `PATCH /api/v4/{workspace-slug}/objectives/{objective-public-id}/objective-healths/{objective-health-public-id}`
+    /// takes `status` and `text`, answers 200 with `{"entity": {...}}`, and only the author of the update can change it.
+    @Test func updatingAnUpdateSendsOnlyWhatIsSetAndReturnsItFull() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("epics/health.created", in: .module))
+
+        let update = try await testClient(transport).objectives(objective).health(firstHealth).update(
+            with: .init(status: .set(.offTrack), text: .set("Slipping.")))
+
+        expectRequest(
+            transport.requests.first,
+            method: "PATCH",
+            path: "/api/v4/acme/objectives/901/objective-healths/00000000-0000-4000-8000-000000000a01",
+            query: ["fields": everyEpicHealthField],
+            headers: ["Content-Type": "application/json"],
+            json: #"{"status":"Off Track","text":"Slipping."}"#
+        )
+        #expect(update.status == .onTrack)
+    }
+
     // MARK: - Create
 
     /// Spec: `POST /api/v4/{workspace-slug}/objectives/{objective-public-id}/objective-healths` takes `status` (required) and `text`,

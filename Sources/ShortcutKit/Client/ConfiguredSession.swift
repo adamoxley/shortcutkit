@@ -49,6 +49,10 @@ struct ConfiguredSession: HTTPTransport {
                 let response = result.1 as? HTTPURLResponse
                 observer?.send(.response(url: url, status: response?.statusCode ?? 0))
 
+                if let response, let limit = WriteLimit(response: response) {
+                    observer?.send(.writeLimit(url: url, limit: limit))
+                }
+
                 guard let response, let wait = delayAfter(response, to: request, retry: retries + 1) else {
                     return result
                 }
