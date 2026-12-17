@@ -11,16 +11,21 @@ import Testing
     /// Spec: `POST /api/v4/{workspace-slug}/custom-fields` adds an enum custom field. It takes `name` and `values`
     /// (1 to 100, each with `value` and optional `color_key` and `enabled`), and optional `description`, `enabled` and
     /// `icon_set_identifier`. It answers 201 with `{"entity": CustomField}`.
-    /// Observed: Fixtures/custom-fields/entity.json is used as the response, not recorded.
+    /// Observed: Fixtures/custom-fields/created.json is the live response to this request in the shortcutapp workspace.
     @Test func creatingSendsTheBodyAndReturnsTheFieldFull() async throws {
         let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("custom-fields/entity", in: .module, status: 201))
+        transport.script(.init(), reply: try .fixture("custom-fields/created", in: .module, status: 201))
 
-        _ = try await testClient(transport).customFields.create(
+        let field = try await testClient(transport).customFields.create(
             .init(
                 name: "Priority",
                 values: [.init(value: "Urgent", colorKey: .red), .init(value: "Normal", enabled: false)],
                 enabled: true))
+
+        #expect(field.name == "SDK live check")
+        #expect(field.canonicalName == nil)
+        #expect(field.values?.count == 2)
+        #expect(field.values?[1].colorKey == nil)
 
         expectRequest(
             transport.requests.first,

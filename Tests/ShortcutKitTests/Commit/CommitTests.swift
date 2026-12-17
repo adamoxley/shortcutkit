@@ -161,6 +161,18 @@ import Testing
             transport.requests.first, method: "GET", path: "/api/v4/acme/commits/421", query: ["fields": fullFields])
     }
 
+    /// Observed: Fixtures/commits/entity.shortcutapp.json is a live commit from the shortcutapp workspace.
+    @Test func aLiveCommitDecodes() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("commits/entity.shortcutapp", in: .module))
+
+        let commit = try await testClient(transport).commits(Commit.ID(500_000_634)).get(.full)
+
+        #expect(commit.repository.name == "shortcutkit")
+        #expect(commit.author == nil)
+        #expect(commit.stories.total == 1)
+    }
+
     @Test func aMissingOneMapsToNotFound() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))

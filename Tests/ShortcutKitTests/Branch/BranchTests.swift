@@ -162,6 +162,18 @@ import Testing
             transport.requests.first, method: "GET", path: "/api/v4/acme/branches/411", query: ["fields": fullFields])
     }
 
+    /// Observed: Fixtures/branches/entity.shortcutapp.json is a live branch from the shortcutapp workspace.
+    @Test func aLiveBranchDecodes() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("branches/entity.shortcutapp", in: .module))
+
+        let branch = try await testClient(transport).branches(Branch.ID(500_000_481)).get(.full)
+
+        #expect(branch.repository.name == "shortcut")
+        #expect(branch.deleted == false)
+        #expect(branch.pullRequests.total == 1)
+    }
+
     @Test func aMissingOneMapsToNotFound() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))

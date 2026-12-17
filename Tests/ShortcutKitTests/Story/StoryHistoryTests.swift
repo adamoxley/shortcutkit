@@ -31,6 +31,18 @@ import Testing
         expectRequest(transport.requests.first, method: "GET", path: path, query: [:])
     }
 
+    /// Observed: Fixtures/stories/history.push.json is the `commits` change of a live story in the shortcutapp
+    /// workspace, whose action is `push`.
+    @Test func aPushedCommitIsAPushAction() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("stories/history.push", in: .module))
+
+        let page = try await testClient(transport).stories(story).history.list()
+
+        #expect(page.items[0].attribute == .commits)
+        #expect(page.items[0].action == .push)
+    }
+
     @Test func whatWasAddedKeepsItsShape() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/history.page", in: .module))

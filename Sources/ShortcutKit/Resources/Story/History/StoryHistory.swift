@@ -112,6 +112,9 @@ public enum StoryHistory {
         case update
         case delete
 
+        /// A commit or branch was pushed to a connected repository.
+        case push
+
         /// The change was made by a bulk update, such as archiving several epics in one request.
         case bulkUpdate
         case unknown(String)
@@ -121,6 +124,7 @@ public enum StoryHistory {
             case "create": self = .create
             case "update": self = .update
             case "delete": self = .delete
+            case "push": self = .push
             case "bulk-update": self = .bulkUpdate
             default: self = .unknown(rawValue)
             }
@@ -131,6 +135,7 @@ public enum StoryHistory {
             case .create: "create"
             case .update: "update"
             case .delete: "delete"
+            case .push: "push"
             case .bulkUpdate: "bulk-update"
             case .unknown(let value): value
             }
