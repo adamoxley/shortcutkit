@@ -15,9 +15,9 @@ import Testing
         #expect(limit?.isExhausted == false)
     }
 
-    @Test func oneHeaderGivesWhatItHolds() {
-        #expect(WriteLimit(policy: nil, status: status) == WriteLimit(remaining: 150, recoversIn: .seconds(42)))
-        #expect(WriteLimit(policy: policy, status: nil) == WriteLimit(allowance: 200, window: .seconds(60)))
+    @Test func oneHeaderAloneGivesNoLimit() {
+        #expect(WriteLimit(policy: nil, status: status) == nil)
+        #expect(WriteLimit(policy: policy, status: nil) == nil)
     }
 
     @Test func nothingUsableGivesNoLimit() {
@@ -27,13 +27,13 @@ import Testing
     }
 
     @Test func noWritesLeftIsExhausted() {
-        #expect(WriteLimit(policy: nil, status: "\"workspace-writes\";a=0;w=30")?.isExhausted == true)
+        #expect(WriteLimit(policy: policy, status: "\"workspace-writes\";a=0;w=30")?.isExhausted == true)
     }
 
     @Test func theWorkspaceWritesEntryIsFoundAmongOthers() {
         let list = "\"burst\";q=5;w=1, \"workspace-writes\";q=200;w=60"
 
-        #expect(WriteLimit(policy: list, status: nil)?.allowance == 200)
+        #expect(WriteLimit(policy: list, status: status)?.allowance == 200)
     }
 
     @Test func a429KeepsTheWriteLimitWithItsWait() async throws {
@@ -57,7 +57,7 @@ import Testing
     @Test func theObserverIsToldWhatIsLeftAfterEachResponseThatSaysSo() async throws {
         let events = ObservedEvents()
         let transport = MockTransport()
-        transport.script(.init(), reply: .json(#"{"entities":[]}"#, headers: ["RateLimit": status]), times: 1)
+        transport.script(.init(), reply: .json(#"{"entities":[]}"#, headers: ["RateLimit-Policy": policy, "RateLimit": status]), times: 1)
         transport.script(.init(), reply: .json(#"{"entities":[]}"#))
 
         let client = ShortcutClient(
@@ -71,6 +71,6 @@ import Testing
             if case .writeLimit(_, let limit) = event { limit } else { nil }
         }
 
-        #expect(limits == [WriteLimit(remaining: 150, recoversIn: .seconds(42))])
+        #expect(limits == [WriteLimit(allowance: 200, window: .seconds(60), remaining: 150, recoversIn: .seconds(42))])
     }
 }

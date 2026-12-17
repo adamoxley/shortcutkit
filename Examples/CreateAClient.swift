@@ -58,7 +58,7 @@ func makeQuotaWatchingClient(token: String, workspace: String) -> ShortcutClient
         configuration: Configuration(
             observer: Observer { event in
                 if case .writeLimit(_, let limit) = event {
-                    print("\(limit.remaining ?? 0) of \(limit.allowance ?? 0) writes left.")
+                    print("\(limit.remaining) of \(limit.allowance) writes left.")
                 }
             })
     )

@@ -10,27 +10,27 @@ import HTTPTypes
 /// ```swift
 /// let observer = Observer { event in
 ///     if case .writeLimit(_, let limit) = event, limit.isExhausted {
-///         print("Writes are used up, for \(limit.recoversIn ?? .zero) more")
+///         print("Writes are used up, for \(limit.recoversIn) more")
 ///     }
 /// }
 /// ```
 ///
-/// The API sends the headers on responses to API token requests that reach its limit check, so a response can have
-/// only one of them, or neither, for example a 401 or a 403. A value that is missing is `nil`.
+/// The API sends both headers together on responses to API token requests that reach its limit check. A response
+/// without both, for example a 401 or a 403, has no write limit.
 public struct WriteLimit: Sendable, Equatable {
     /// How many write requests the workspace may make in each ``window``, the `q` of `RateLimit-Policy`.
-    public let allowance: Int?
+    public let allowance: Int
 
     /// How long one window of the limit lasts, the `w` of `RateLimit-Policy`.
-    public let window: Duration?
+    public let window: Duration
 
     /// How many more write requests the workspace may make, the `a` of `RateLimit`.
-    public let remaining: Int?
+    public let remaining: Int
 
     /// How long until ``remaining`` starts to rise, the `w` of `RateLimit`.
-    public let recoversIn: Duration?
+    public let recoversIn: Duration
 
-    public init(allowance: Int? = nil, window: Duration? = nil, remaining: Int? = nil, recoversIn: Duration? = nil) {
+    public init(allowance: Int, window: Duration, remaining: Int, recoversIn: Duration) {
         self.allowance = allowance
         self.window = window
         self.remaining = remaining
@@ -42,27 +42,26 @@ public struct WriteLimit: Sendable, Equatable {
         remaining == 0
     }
 
-    /// Reads the two headers, or returns `nil` when neither holds a value the SDK understands.
+    /// Reads the two headers, or returns `nil` unless both hold the values the SDK understands.
     ///
     /// Each header looks like `"workspace-writes";a=150;w=42`: a name, then parameters.
     package init?(policy: String?, status: String?) {
-        let policy = policy.flatMap(Self.parameters)
-        let status = status.flatMap(Self.parameters)
-
-        let allowance = policy?["q"]
-        let window = policy?["w"]
-        let remaining = status?["a"]
-        let recoversIn = status?["w"]
-
-        guard allowance != nil || window != nil || remaining != nil || recoversIn != nil else {
+        guard
+            let policy = policy.flatMap(Self.parameters),
+            let status = status.flatMap(Self.parameters),
+            let allowance = policy["q"],
+            let window = policy["w"],
+            let remaining = status["a"],
+            let recoversIn = status["w"]
+        else {
             return nil
         }
 
         self.init(
             allowance: allowance,
-            window: window.map { .seconds($0) },
+            window: .seconds(window),
             remaining: remaining,
-            recoversIn: recoversIn.map { .seconds($0) })
+            recoversIn: .seconds(recoversIn))
     }
 
     package init?(headers: HTTPFields) {
