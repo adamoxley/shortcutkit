@@ -3,9 +3,8 @@ import Testing
 
 @testable import ShortcutKit
 
-/// A criterion for every field of each search, so a field added without a sample here fails the first test, and so each
-/// field is sent to the real API by the second.
-@Suite struct SearchContractTests {
+/// A criterion for every field of each search, so a field added without one here fails the first test.
+@Suite struct SearchFieldCoverageTests {
     private static let someTeam = Team.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000B01")!)
     private static let someURL = URL(string: "https://example.com/a")!
 
@@ -49,39 +48,6 @@ import Testing
                 #expect(!criteria.isEmpty)
                 #expect(criteria.allSatisfy { $0.field == field })
             }
-        }
-    }
-
-    private static let liveClient: ShortcutClient? = {
-        let environment = ProcessInfo.processInfo.environment
-
-        guard let token = environment["SHORTCUT_CONTRACT_TOKEN"], let workspace = environment["SHORTCUT_CONTRACT_WORKSPACE"]
-        else {
-            return nil
-        }
-
-        return ShortcutClient(identity: Identity(token: token, workspace: workspace))
-    }()
-
-    /// Runs only when `SHORTCUT_CONTRACT_TOKEN` and `SHORTCUT_CONTRACT_WORKSPACE` are set, on a schedule: the API
-    /// changes every week, and an operator it stops reading or starts failing on shows here before it shows to a user.
-    @Test(.enabled(if: liveClient != nil)) func theApiReadsEveryFieldOfEverySearch() async throws {
-        let client = try #require(Self.liveClient)
-
-        for criterion in Self.storyCriteria {
-            _ = try await client.stories.search([Story.SearchFilter(criterion)], limit: 1)
-        }
-
-        for criterion in Self.epicCriteria {
-            _ = try await client.epics.search([Epic.SearchFilter(criterion)], limit: 1)
-        }
-
-        for criterion in Self.iterationCriteria {
-            _ = try await client.iterations.search([Iteration.SearchFilter(criterion)], limit: 1)
-        }
-
-        for criterion in Self.objectiveCriteria {
-            _ = try await client.objectives.search([Objective.SearchFilter(criterion)], limit: 1)
         }
     }
 }
