@@ -113,6 +113,9 @@ extension Epics {
     ///
     /// Asking for many epics in one request is far fewer calls than asking for each epic's history in turn. A list
     /// of none, or of more than 100, throws ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    ///
+    /// The API allows 100, but in the sandbox a request for 70 or more epics took about 30 seconds and then answered
+    /// 500, while 65 answered 200 after the same wait. Ask for fewer at a time when the history is long.
     public func history(of ids: [Epic.ID]) -> EpicHistory.Listing {
         EpicHistory.Listing(client: client, path: "/epics/history", ids: ids)
     }

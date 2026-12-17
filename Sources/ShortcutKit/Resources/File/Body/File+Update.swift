@@ -4,7 +4,8 @@ extension File {
     /// The mutations to make to a file's properties. Every field starts as ``Mutation/unchanged``, so only the fields
     /// you set are sent. A file's content cannot be changed.
     ///
-    /// This covers every field the V4 update accepts, and no other.
+    /// This covers every field the V4 update accepts, and no other. The API refuses a name that holds HTML or a web
+    /// address, answering 400.
     ///
     /// ```swift
     /// let file = try await client.files(id).update(with: .init(name: .set("Wireframes.png")))

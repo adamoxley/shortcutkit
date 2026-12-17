@@ -79,7 +79,7 @@ func showHealth(_ healthID: Epic.Health.ID, of id: Epic.ID, with client: Shortcu
 }
 
 /// Changes a health update. Only the fields you set are sent, and only the update's author may change it, so anyone
-/// else gets `.forbidden`. It comes back as an `Epic.Health.Full`. An objective's updates change the same way, with
+/// else gets `.validation` with no fields. It comes back as an `Epic.Health.Full`. An objective's updates change the same way, with
 /// `client.objectives(id).health(healthID).update(with:)`.
 func reviseHealth(
     of id: Epic.ID,

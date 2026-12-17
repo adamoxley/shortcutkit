@@ -9,7 +9,9 @@ extension CustomField {
     ///     .init(name: "Priority", values: [.init(value: "Urgent", colorKey: .red), .init(value: "Normal")]))
     /// ```
     ///
-    /// This covers every field the V4 create accepts, and no other.
+    /// This covers every field the V4 create accepts, and no other. The API answers 422 when two values are the same, and
+    /// 403 when the workspace has reached the number of custom fields its plan allows. It refuses a name that holds
+    /// HTML or a web address, answering 400.
     @CreateFields
     public struct Create: Encodable, Sendable {
         /// The custom field's name, 1 to 63 characters.

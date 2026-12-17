@@ -50,4 +50,35 @@ import Testing
 
         #expect(transport.requests.isEmpty)
     }
+
+    /// Observed: the sandbox workspace is at its plan's custom field limit, so a live create answers 403 with this body.
+    @Test func aWorkspaceAtItsPlanLimitMapsToForbidden() async throws {
+        let transport = MockTransport()
+        transport.script(
+            .init(),
+            reply: .json(
+                #"{"reason_tag":"entitlement-violation","entitlement_tag":"true-custom-fields-create","#
+                    + #""message":"You've reached your limit for Custom Fields. Upgrade to a higher tier to get access to more."}"#,
+                status: 403))
+
+        do {
+            _ = try await testClient(transport).customFields.create(.init(name: "Priority", values: [.init(value: "A")]))
+            Issue.record("Expected a throw")
+        } catch ShortcutError.forbidden(let response) {
+            #expect(response.status == 403)
+        }
+    }
+
+    /// Observed: a live create with two equal values answers 422 and names them.
+    @Test func equalValuesMapToValidation() async throws {
+        let transport = MockTransport()
+        transport.script(
+            .init(),
+            reply: .json(#"{"message":"The enum values for a Custom Field must be distinct.","duplicates":["A"]}"#, status: 422))
+
+        await #expect(throws: ShortcutError.self) {
+            _ = try await testClient(transport).customFields.create(
+                .init(name: "Dup", values: [.init(value: "A"), .init(value: "A")]))
+        }
+    }
 }

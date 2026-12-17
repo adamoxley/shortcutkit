@@ -244,8 +244,9 @@ extension Objectives.ByID.Health {
         ///
         /// Only the fields set in `update` are sent.
         ///
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update, and ``ShortcutError/forbidden(_:)``
-        ///   when it is not yours: only the author of an update can change it.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update, and
+        ///   ``ShortcutError/validation(fields:response:)``, with no fields, when it is not yours: only the author of an
+        ///   update can change it, and the API answers 422 to anyone else.
         public func update<Model>(
             with update: Epic.Health.Update,
             _ shape: Epic.Health.Shape<Model>

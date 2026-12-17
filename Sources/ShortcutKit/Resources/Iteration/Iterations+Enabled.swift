@@ -8,7 +8,8 @@ extension Iterations {
         try await client.perform(EnableIterationsRequest())
     }
 
-    /// Turns off the Iterations feature for the workspace.
+    /// Turns off the Iterations feature for the workspace. Both calls succeed when the feature is already in the state
+    /// asked for.
     ///
     /// - Throws: ``ShortcutError/forbidden(_:)`` when the API refuses the token.
     public func disable() async throws {

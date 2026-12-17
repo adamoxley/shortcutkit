@@ -161,21 +161,6 @@ import Testing
             transport.requests.first, method: "GET", path: "/api/v4/acme/commits/421", query: ["fields": fullFields])
     }
 
-    /// Release note 2026-12-14: the API keeps commits from removed repositories and leaves out the links that are no
-    /// longer available.
-    /// Observed: Fixtures/commits/entity.removed-repository.json, the entity fixture without `repository` and
-    /// `external_url`, not recorded.
-    @Test func aCommitFromARemovedRepositoryDecodesWithoutItsLinks() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("commits/entity.removed-repository", in: .module))
-
-        let commit = try await testClient(transport).commits(Commit.ID(421)).get(.full)
-
-        #expect(commit.repository == nil)
-        #expect(commit.externalURL == nil)
-        #expect(commit.hash.isEmpty == false)
-    }
-
     @Test func aMissingOneMapsToNotFound() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json("{}", status: 404))
