@@ -1,45 +1,44 @@
 {
   "entity": {
-    "created_at": "2026-11-01T09:00:00Z",
     "deleted": false,
-    "entity_type": "branch",
-    "external_url": "https://git.example.test/acme/web/tree/login",
-    "id": 411,
+    "external_url": "https://github.com/acme/web/tree/feature/sc-1/login",
+    "repository": {
+      "entity_type": "repository:slim",
+      "id": 500000431,
+      "name": "web",
+      "uri": "https://api.app.shortcut.com/api/v4/acme/repositories/500000431"
+    },
     "name": "feature/sc-1/login",
+    "stories": {
+      "current_items": 1,
+      "entities": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/956",
+          "entity_type": "story:slim",
+          "id": 956,
+          "name": "Add the login page",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/956"
+        }
+      ],
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/500000481/stories",
+      "total_items": 1
+    },
+    "updated_at": "2026-12-17T20:14:40.610Z",
     "pull_requests": {
       "current_items": 1,
       "entities": [
         {
           "entity_type": "pull-request:slim",
-          "id": 103,
-          "name": "Name 1",
-          "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
+          "id": 500000491,
+          "name": "feat: add the login page",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/pull-requests/500000491"
         }
       ],
-      "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/411/items",
+      "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/500000481/pull-requests",
       "total_items": 1
     },
-    "repository": {
-      "entity_type": "repository:slim",
-      "id": 105,
-      "name": "Name 1",
-      "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
-    },
-    "stories": {
-      "current_items": 1,
-      "entities": [
-        {
-          "app_url": "https://app.shortcut.com/acme/branch/411",
-          "entity_type": "story:slim",
-          "id": 107,
-          "name": "Name 1",
-          "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
-        }
-      ],
-      "list_url": "https://api.app.shortcut.com/api/v4/acme/branches/411/items",
-      "total_items": 1
-    },
-    "updated_at": "2026-11-01T09:00:00Z",
-    "uri": "https://api.app.shortcut.com/api/v4/acme/branches/411"
+    "id": 500000481,
+    "uri": "https://api.app.shortcut.com/api/v4/acme/branches/500000481",
+    "created_at": "2026-12-11T01:56:11.495Z"
   }
 }

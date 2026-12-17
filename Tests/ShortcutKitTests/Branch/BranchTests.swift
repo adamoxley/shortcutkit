@@ -149,29 +149,20 @@ import Testing
     // MARK: - Get
 
     /// Spec: `GET /api/v4/{workspace-slug}/branches/{branch-public-id}` answers `{"entity": Branch}`.
-    /// Observed: Fixtures/branches/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Observed: Fixtures/branches/entity.json is a live branch, sanitized.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("branches/entity", in: .module))
 
-        let branch = try await testClient(transport).branches(Branch.ID(411)).get(.full)
-
-        #expect(branch.name == "feature/sc-1/login")
-        expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/branches/411", query: ["fields": fullFields])
-    }
-
-    /// Observed: Fixtures/branches/entity.live.json is a live branch from a live workspace.
-    @Test func aLiveBranchDecodes() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("branches/entity.live", in: .module))
-
         let branch = try await testClient(transport).branches(Branch.ID(500_000_481)).get(.full)
 
-        #expect(branch.repository.name == "shortcut")
+        #expect(branch.name == "feature/sc-1/login")
+        #expect(branch.repository.name == "web")
         #expect(branch.deleted == false)
         #expect(branch.pullRequests.total == 1)
+        expectRequest(
+            transport.requests.first, method: "GET", path: "/api/v4/acme/branches/500000481",
+            query: ["fields": fullFields])
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {

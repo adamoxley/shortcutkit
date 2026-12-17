@@ -148,29 +148,20 @@ import Testing
     // MARK: - Get
 
     /// Spec: `GET /api/v4/{workspace-slug}/commits/{commit-public-id}` answers `{"entity": Commit}`.
-    /// Observed: Fixtures/commits/entity.json, written from the spec shape and not recorded.
-    /// Discrepancy: not yet checked against a live response.
+    /// Observed: Fixtures/commits/entity.json is a live commit, sanitized. Its author is null.
     @Test func gettingOneDecodesIt() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("commits/entity", in: .module))
 
-        let commit = try await testClient(transport).commits(Commit.ID(421)).get(.full)
-
-        #expect(commit.message == "Add the login page")
-        expectRequest(
-            transport.requests.first, method: "GET", path: "/api/v4/acme/commits/421", query: ["fields": fullFields])
-    }
-
-    /// Observed: Fixtures/commits/entity.live.json is a live commit from a live workspace.
-    @Test func aLiveCommitDecodes() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("commits/entity.live", in: .module))
-
         let commit = try await testClient(transport).commits(Commit.ID(500_000_634)).get(.full)
 
-        #expect(commit.repository.name == "shortcutkit")
+        #expect(commit.message == "Add the login page")
+        #expect(commit.repository.name == "web")
         #expect(commit.author == nil)
         #expect(commit.stories.total == 1)
+        expectRequest(
+            transport.requests.first, method: "GET", path: "/api/v4/acme/commits/500000634",
+            query: ["fields": fullFields])
     }
 
     @Test func aMissingOneMapsToNotFound() async throws {
