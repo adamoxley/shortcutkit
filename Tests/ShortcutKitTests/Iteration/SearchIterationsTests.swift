@@ -68,14 +68,14 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("iterations/search.page-1", in: .module))
 
-        let page = try await testClient(transport).iterations.search([.not(.raw("is:archived"))], SearchedIteration.self)
+        let page = try await testClient(transport).iterations.search([.not(.raw("has:team"))], SearchedIteration.self)
 
-        expectRequest(transport.requests.first, query: ["query": "-is:archived", "fields": "id,name"])
+        expectRequest(transport.requests.first, query: ["query": "-has:team", "fields": "id,name"])
         #expect(page.items.first?.name == "Iteration 801")
     }
 
     @Test func theFilterListsOnlyTheOperatorsAnEpicSearchAccepts() {
-        #expect(Iteration.SearchFilter.operators == ["id", "team", "title"])
+        #expect(Iteration.SearchFilter.fields == [.id, .team, .has, .title, .created, .updated])
     }
 
     @Test func aSearchWithNoFiltersThrowsBeforeAnythingIsSent() async throws {

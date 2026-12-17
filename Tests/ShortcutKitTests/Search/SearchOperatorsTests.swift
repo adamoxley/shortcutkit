@@ -26,22 +26,21 @@ import Testing
         (.storyType(.feature), "type:feature"),
         (.storyType(.chore), "type:chore"),
         (.estimate(4), "estimate:4"),
-        (.state(.exactly("ready for dev")), "state:\"ready for dev\""),
-        (.state("done"), "state:done"),
+        (.state(WorkflowState.ID(500000007)), "state:500000007"),
         (.progress(.backlog), "is:backlog"),
         (.progress(.started), "is:started"),
         (.progress(.unstarted), "is:unstarted"),
         (.progress(.done), "is:done"),
-        (.team(.exactly("Engineering")), "team:\"Engineering\""),
-        (.label("release"), "label:release"),
-        (.label(.exactly("in review")), "label:\"in review\""),
-        (.epic("growth"), "epic:growth"),
-        (.epic(.exactly("growth hacks")), "epic:\"growth hacks\""),
-        (.objective(.exactly("Q1 Goals")), "objective:\"Q1 Goals\""),
-        (.workflow(.exactly("Standard")), "workflow:\"Standard\""),
+        (.team(Team.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000B01")!)), "team:00000000-0000-4000-8000-000000000b01"),
+        (.label(SearchSubject.label("release")), "label:\"release\""),
+        (.label(SearchSubject.label("needs: qa")), "label:\"needs: qa\""),
+        (.epic(Epic.ID(46)), "epic:46"),
+
+        (.objective(Objective.ID(1123)), "objective:1123"),
+        (.workflow(Workflow.ID(500000005)), "workflow:500000005"),
         (.iteration(.exactly("Sprint 12")), "iteration:\"Sprint 12\""),
-        (.owner("johnsmith"), "owner:johnsmith"),
-        (.requester("johnsmith"), "requester:johnsmith"),
+        (.owner(SearchSubject.member(mention: "johnsmith")), "owner:johnsmith"),
+        (.requester(SearchSubject.member(mention: "johnsmith")), "requester:johnsmith"),
         (.title("hello"), "title:hello"),
         (.title(.exactly("hello world")), "title:\"hello world\""),
         (.description("hello"), "description:hello"),
@@ -51,7 +50,7 @@ import Testing
             .pullRequest(.url(URL(string: "https://github.com/acme/app/pull/42")!)),
             "pr:https://github.com/acme/app/pull/42"
         ),
-        (.branch("feature-x"), "branch:feature-x"),
+        (.branch(SearchSubject.branch("feature-x")), "branch:feature-x"),
         (.commit(.hash("abc123def456")), "commit:abc123def456"),
         (
             .commit(.url(URL(string: "https://github.com/acme/app/commit/abc")!)),
@@ -70,12 +69,12 @@ import Testing
     }
 
     @Test(arguments: [
-        (SearchOperators.Has.owner, "has:owner"), (.epic, "has:epic"), (.comment, "has:comment"), (.task, "has:task"),
+        (Story.SearchFilter.Has.owner, "has:owner"), (.team, "has:team"), (.epic, "has:epic"), (.comment, "has:comment"), (.task, "has:task"),
         (.label, "has:label"), (.deadline, "has:deadline"), (.attachment, "has:attachment"), (.pullRequest, "has:pr"),
         (.branch, "has:branch"), (.commit, "has:commit"), (.iteration, "has:iteration"),
         (.externalLink, "has:external-link"), (.externalID, "has:external-id"),
     ])
-    func eachHasValueRendersItsDocumentedText(value: SearchOperators.Has, expected: String) async throws {
+    func eachHasValueRendersItsDocumentedText(value: Story.SearchFilter.Has, expected: String) async throws {
         #expect(try await rendered(.has(value)) == expected)
     }
 
@@ -226,7 +225,7 @@ import Testing
         let transport = MockTransport()
 
         await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).stories.search(.epic("growth hacks"))
+            _ = try await testClient(transport).stories.search(.iteration("Sprint 12"))
         }
 
         #expect(transport.requests.isEmpty)
@@ -267,13 +266,6 @@ import Testing
     }
 
     @Test func everyOperatorIsTypedForTheEntitiesTheArticleGivesItTo() {
-        #expect(Epic.SearchFilter.operators.contains("owner"))
-        #expect(!Epic.SearchFilter.operators.contains("storyType"))
-        #expect(Iteration.SearchFilter.operators == ["id", "team", "title"])
-        #expect(
-            Objective.SearchFilter.operators == [
-                "id", "title", "description", "created", "updated", "started", "completed", "archived",
-            ])
-        #expect(!Objective.SearchFilter.operators.contains("owner"))
+        #expect(Epic.SearchFilter.fields.contains(.owner))
     }
 }

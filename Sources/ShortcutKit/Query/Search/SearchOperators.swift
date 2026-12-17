@@ -5,7 +5,10 @@ import Foundation
 /// This is the one place an operator is defined. A search accepts it when the search's filter lists it in
 /// `@SearchFilters`, which writes the filter's static function from the operator of the same name.
 public protocol SearchOperator {
-    associatedtype Value: Sendable & Hashable
+    associatedtype Value: Sendable
+
+    /// The operator as Shortcut writes it, such as `skill-set`.
+    static var operatorName: String { get }
 
     /// The term for a value, with the reason it cannot be sent if there is one.
     static func term(for value: Value) -> SearchTerm
@@ -22,12 +25,13 @@ public protocol SearchFlag {
 /// The operators are Shortcut's [search operators](https://www.shortcut.com/help/fields-and-features/search-operators),
 /// and the few its web app lists that the article does not: `workflow`, `iteration`, `started`, `externalLink` and
 /// `externalID`, and the matching `has` values.
+///
+/// `progress` and `has` name the values the search accepts, because each kind of search accepts different ones, and
+/// `state` names where its values come from, because a story and an epic have different states.
 public enum SearchOperatorName: Sendable {
     case id
     case storyType
     case estimate
-    case state
-    case progress
     case team
     case label
     case epic
@@ -39,7 +43,6 @@ public enum SearchOperatorName: Sendable {
     case title
     case description
     case comment
-    case has
     case pullRequest
     case branch
     case commit
@@ -56,6 +59,15 @@ public enum SearchOperatorName: Sendable {
     case moved
     case started
     case due
+
+    /// `state:`, with the source of the states: ``LookupSource/workflowStates`` or ``LookupSource/epicStates``.
+    case state(LookupSource)
+
+    /// `is:` with the progress values the search accepts.
+    case progress([SearchOperators.Progress])
+
+    /// `has:` with the values the search accepts.
+    case has([SearchOperators.Has])
 }
 
 /// The operators that take no value. Each has a type of the same name in ``SearchFlags``.
@@ -75,8 +87,8 @@ public enum SearchFlagName: Sendable {
 /// From checking each of these against a live workspace:
 ///
 /// - An operator that a kind of entity does not support is accepted and finds nothing. It is not an error. Objectives
-///   support `id`, `title`, `description`, `is:archived`, `created`, `updated`, `started` and `completed`, and iterations
-///   support `id`, `title`, `team`, `has:team`, `created` and `updated`. An `owner`, `state` or `has:` operator finds no
+///   support `id`, `title`, `is:archived`, `created`, `updated`, `started` and `completed`, and iterations support `id`,
+///   `title`, `team`, `has:team`, `created` and `updated`. `description:` is accepted for objectives and does not filter. An `owner`, `state` or `has:` operator finds no
 ///   objectives and no iterations.
 /// - A date the API cannot read is dropped from the query: `created:nonsense` and `created:2026-13-01` do not filter,
 ///   and a query with nothing else in it finds nothing. A day that reads but does not exist, such as `2026-02-31`,

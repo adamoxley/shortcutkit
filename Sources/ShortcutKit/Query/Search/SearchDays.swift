@@ -138,8 +138,7 @@ public enum SearchDueDays: Sendable, Hashable {
 
 /// An operator whose value is ``SearchDays``, written as `name:days`.
 public protocol SearchDaysOperator: SearchOperator where Value == SearchDays {
-    /// The operator as Shortcut writes it.
-    static var operatorName: String { get }
+    // `operatorName` is the requirement of `SearchOperator`.
 }
 
 extension SearchDaysOperator {
@@ -149,26 +148,27 @@ extension SearchDaysOperator {
 }
 
 extension SearchOperators {
-    /// `created:`: what was created on, before or after a day. Accepted by stories.
+    /// `created:`: what was created on, before or after a day. Accepted by stories, epics, iterations and objectives.
     public enum Created: SearchDaysOperator { public static let operatorName = "created" }
 
-    /// `updated:`: what last changed on a day or within a range. Accepted by stories and epics.
+    /// `updated:`: what last changed on a day or within a range. Accepted by stories, epics, iterations and objectives.
     public enum Updated: SearchDaysOperator { public static let operatorName = "updated" }
 
-    /// `completed:`: stories completed on a day or within a range, such as `completed:2026-01-01..*`. Accepted by
-    /// stories.
+    /// `completed:`: what was completed on a day or within a range, such as `completed:2026-01-01..*`. Accepted by
+    /// stories, epics and objectives.
     public enum Completed: SearchDaysOperator { public static let operatorName = "completed" }
 
     /// `moved:`: stories that changed workflow state on a day or within a range. Accepted by stories.
     public enum Moved: SearchDaysOperator { public static let operatorName = "moved" }
 
-    /// `started:`: stories started on a day or within a range. Shortcut's web app lists this operator, and its help
-    /// article does not, so what it matches is not documented. Accepted by stories.
+    /// `started:`: what was started on a day or within a range. Shortcut's web app lists this operator, and its help
+    /// article does not, so what it matches is not documented. Accepted by stories, epics and objectives.
     public enum Started: SearchDaysOperator { public static let operatorName = "started" }
 
-    /// `due:`: stories with a due date on a day or within a range. It also accepts `tomorrow`. Accepted by stories.
+    /// `due:`: what has a due date on a day or within a range. It also accepts `tomorrow`. Accepted by stories and epics.
     public enum Due: SearchOperator {
         public typealias Value = SearchDueDays
+        public static let operatorName = "due"
 
         public static func term(for days: SearchDueDays) -> SearchTerm {
             SearchTerm("due:\(days.text)", operatorName: "due", problem: days.problem)

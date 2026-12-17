@@ -50,8 +50,7 @@ public enum SearchText: Sendable, Hashable, ExpressibleByStringLiteral {
 
 /// An operator whose value is ``SearchText``, written as `name:value`.
 public protocol SearchTextOperator: SearchOperator where Value == SearchText {
-    /// The operator as Shortcut writes it, such as `skill-set`.
-    static var operatorName: String { get }
+    // `operatorName` is the requirement of `SearchOperator`.
 }
 
 extension SearchTextOperator {
@@ -71,30 +70,6 @@ extension SearchOperators {
 
     /// `comment:`: what has a word or phrase in a comment. Accepted by stories and epics.
     public enum Comment: SearchTextOperator { public static let operatorName = "comment" }
-
-    /// `state:`: stories in a workflow state, such as `state:"ready for dev"`. Accepted by stories and epics, which match the state's name.
-    public enum State: SearchTextOperator { public static let operatorName = "state" }
-
-    /// `epic:`: stories in epics with a word in the title, or an exact title with ``SearchText/exactly(_:)``. Accepted
-    /// by stories.
-    public enum Epic: SearchTextOperator { public static let operatorName = "epic" }
-
-    /// `objective:`: stories in the epics of an objective, named in double quotes when it has several words. Accepted
-    /// by stories.
-    public enum Objective: SearchTextOperator { public static let operatorName = "objective" }
-
-    /// `team:`: what is associated with a team, by the team's display name and not its mention name. Accepted by
-    /// stories, epics and iterations.
-    public enum Team: SearchTextOperator { public static let operatorName = "team" }
-
-    /// `label:`: what has a label, in double quotes when it has several words. Accepted by stories and epics.
-    ///
-    /// A story in an epic does not inherit the epic's labels.
-    public enum Label: SearchTextOperator { public static let operatorName = "label" }
-
-    /// `workflow:`: stories in a workflow. Shortcut's web app lists this operator, and its help article does not, so
-    /// what it matches is not documented. Accepted by stories.
-    public enum Workflow: SearchTextOperator { public static let operatorName = "workflow" }
 
     /// `iteration:`: stories in an iteration. Shortcut's web app lists this operator, and its help article does not,
     /// so what it matches is not documented. Accepted by stories.

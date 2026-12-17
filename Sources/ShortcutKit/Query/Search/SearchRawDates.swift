@@ -29,7 +29,7 @@ package enum SearchRawDates {
         return nil
     }
 
-    private static func tokens(of query: String) -> [String] {
+    package static func tokens(of query: String) -> [String] {
         var tokens: [String] = []
         var current = ""
         var isQuoted = false

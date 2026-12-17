@@ -40,10 +40,9 @@ func storiesOnePageAtATime(in id: Epic.ID, with client: ShortcutClient) async th
     }
 }
 
-/// To combine an epic with other conditions, search instead. `.epic` matches the epic's name, not its id, so two epics
-/// with the same name are both matched. This route is the one to use when you hold the epic's id.
-func searchStoriesInAnEpic(named name: String, matching text: String, with client: ShortcutClient) async throws {
-    let page = try await client.stories.search(.epic(.exactly(name)), .text(text))
+/// To combine an epic with other conditions, search instead. `.epic` takes the epic's id.
+func searchStoriesInAnEpic(_ epic: Epic.ID, matching text: String, with client: ShortcutClient) async throws {
+    let page = try await client.stories.search(.epic(epic), .text(text))
 
     print("\(page.items.count) matching stories")
 }

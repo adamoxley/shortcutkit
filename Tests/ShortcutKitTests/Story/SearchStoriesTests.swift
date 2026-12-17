@@ -4,6 +4,8 @@ import ShortcutKitTesting
 import Testing
 
 @Suite struct SearchStoriesTests {
+    private let adam = SearchSubject.member(mention: "adam")
+
     /// Spec: `GET /api/v4/{workspace-slug}/stories/search`, operation `searchStories`, which pages with
     /// `next_page_url` and takes `query`, `limit`, `cursor` and `fields`.
     /// Observed: Fixtures/stories/search.page-1, -2 and -3, written from the spec shape and not recorded.
@@ -14,7 +16,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
         let page = try await testClient(transport).stories.search(
-            .owner("adam"), .progress(.started), limit: 25)
+            .owner(adam), .progress(.started), limit: 25)
 
         expectRequest(
             transport.requests.first,
@@ -70,7 +72,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
-        let page = try await testClient(transport).stories.search([.owner("adam")], SearchedStory.self)
+        let page = try await testClient(transport).stories.search([.owner(adam)], SearchedStory.self)
 
         expectRequest(transport.requests.first, query: ["query": "owner:adam", "fields": "id,name"])
         #expect(page.items.first?.name == "Story 6001")
@@ -79,7 +81,7 @@ import Testing
     @Test func filtersKeptInAnArrayAreSentAsWritten() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
-        let filters: [Story.SearchFilter] = [.owner("adam"), .progress(.done)]
+        let filters: [Story.SearchFilter] = [.owner(adam), .progress(.done)]
 
         _ = try await testClient(transport).stories.search(filters)
 
@@ -92,7 +94,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
         _ = try await testClient(transport).stories.search(
-            .not(.progress(.started)), .not(.not(.owner("adam"))), .not(.raw("has:comment")))
+            .not(.progress(.started)), .not(.not(.owner(adam))), .not(.raw("has:comment")))
 
         expectRequest(
             transport.requests.first,
@@ -128,7 +130,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
-        _ = try await testClient(transport).stories.search(.owner("adam"), .raw("label:\"in review\""))
+        _ = try await testClient(transport).stories.search(.owner(adam), .raw("label:\"in review\""))
 
         expectRequest(
             transport.requests.first,
@@ -137,12 +139,12 @@ import Testing
 
     @Test func theFilterListsTheOperatorsItAccepts() {
         #expect(
-            Story.SearchFilter.operators == [
-                "id", "storyType", "estimate", "state", "progress", "team", "label", "epic", "objective", "workflow",
-                "iteration", "owner", "requester", "title", "description", "comment", "has", "pullRequest", "branch", "commit",
-                "externalLink", "externalID", "skillSet", "productArea", "technicalArea", "priority", "severity",
-                "created", "updated", "completed", "moved", "started", "due", "archived", "unestimated", "blocked",
-                "blocker", "overdue",
+            Story.SearchFilter.fields == [
+                .id, .storyType, .estimate, .state, .progress, .team, .label, .epic, .objective, .workflow,
+                .iteration, .owner, .requester, .title, .description, .comment, .has, .pullRequest, .branch, .commit,
+                .externalLink, .externalID, .skillSet, .productArea, .technicalArea, .priority, .severity,
+                .created, .updated, .completed, .moved, .started, .due, .archived, .unestimated, .blocked,
+                .blocker, .overdue,
             ])
     }
 
@@ -159,19 +161,16 @@ import Testing
         #expect(transport.requests.isEmpty)
     }
 
-    @Test(arguments: ["", "ada lovelace", "ada\tlovelace"])
-    func anOwnerWithNoNameOrWhitespaceThrowsBeforeAnythingIsSent(mention: String) async throws {
+    @Test(arguments: ["ada lovelace", "ada\tlovelace"])
+    func anOwnerWithWhitespaceThrowsBeforeAnythingIsSent(mention: String) async throws {
         let transport = MockTransport()
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [
-                    .init(
-                        name: "query[0]",
-                        reason: "a mention name must not be empty or contain whitespace")
-                ], response: nil)
+                fields: [.init(name: "query[0]", reason: "a mention name must not contain whitespace")],
+                response: nil)
         ) {
-            _ = try await testClient(transport).stories.search(.owner(mention))
+            _ = try await testClient(transport).stories.search(.owner(SearchSubject.member(mention: mention)))
         }
 
         #expect(transport.requests.isEmpty)
@@ -198,7 +197,7 @@ import Testing
             throws: ShortcutError.validation(
                 fields: [.init(name: "limit", reason: "must be between 1 and 100")], response: nil)
         ) {
-            _ = try await testClient(transport).stories.search(.owner("adam"), limit: limit)
+            _ = try await testClient(transport).stories.search(.owner(adam), limit: limit)
         }
 
         #expect(transport.requests.isEmpty)
@@ -218,7 +217,7 @@ import Testing
         (Story.SearchFilter.progress(.started), "is:started"),
         (.progress(.unstarted), "is:unstarted"),
         (.progress(.done), "is:done"),
-        (.owner("adam"), "owner:adam"),
+        (.owner(SearchSubject.member(mention: "adam")), "owner:adam"),
         (.completed(.from(CalendarDay(year: 2026, month: 1, day: 5))), "completed:2026-01-05..*"),
         (.completed(.through(CalendarDay(year: 2026, month: 12, day: 31))), "completed:*..2026-12-31"),
         (
@@ -245,9 +244,9 @@ import Testing
         utc.timeZone = try #require(TimeZone(identifier: "UTC"))
         let since = CalendarDay(Date(timeIntervalSince1970: 1_762_300_800), in: utc)  // 2025-11-05T00:00:00Z
 
-        let started: [Story.SearchFilter] = [.owner("adam"), .progress(.started)]
-        let unstarted: [Story.SearchFilter] = [.owner("adam"), .progress(.unstarted)]
-        let completed: [Story.SearchFilter] = [.owner("adam"), .completed(.from(since))]
+        let started: [Story.SearchFilter] = [.owner(adam), .progress(.started)]
+        let unstarted: [Story.SearchFilter] = [.owner(adam), .progress(.unstarted)]
+        let completed: [Story.SearchFilter] = [.owner(adam), .completed(.from(since))]
 
         for search in [started, unstarted, completed] {
             _ = try await testClient(transport).stories.search(search, DashboardCard.self, limit: 100)

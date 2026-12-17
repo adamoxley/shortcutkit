@@ -97,9 +97,7 @@ import Testing
 
     @Test func theFilterListsOnlyTheOperatorsAnEpicSearchAccepts() {
         #expect(
-            Objective.SearchFilter.operators == [
-                "id", "title", "description", "created", "updated", "started", "completed", "archived",
-            ])
+            Objective.SearchFilter.fields == [.id, .title, .created, .updated, .started, .completed, .archived])
     }
 
     @Test func aSearchWithNoFiltersThrowsBeforeAnythingIsSent() async throws {
