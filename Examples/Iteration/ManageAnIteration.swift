@@ -33,3 +33,15 @@ func moveAnIterationBack(_ id: Iteration.ID, newEnd: CalendarDay, with client: S
 func deleteAnIteration(_ id: Iteration.ID, with client: ShortcutClient) async throws {
     try await client.iterations(id).delete()
 }
+
+/// An iteration's counts and points by state, from the one stats request. The route takes no `fields`. A team's are
+/// read the same way with `client.teams(id).stats()`.
+func iterationProgress(of id: Iteration.ID, with client: ShortcutClient) async throws -> Double {
+    let stats = try await client.iterations(id).stats()
+
+    guard stats.numPoints > 0 else {
+        return 0
+    }
+
+    return Double(stats.numPointsDone) / Double(stats.numPoints)
+}

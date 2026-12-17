@@ -1,7 +1,7 @@
 import Foundation
 
 extension Epics.ByID {
-    /// The epic's counts and points by state, and its average cycle and lead time.
+    /// The epic's counts and points by state.
     ///
     /// The route takes no `fields`, so the answer is always every property of ``Epic/Stats``.
     ///

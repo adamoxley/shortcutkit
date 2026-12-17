@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "num_points_done": 5,
+    "num_related_documents": 0,
+    "num_stories_unstarted": 1,
+    "num_points_started": 5,
+    "num_points_unstarted": 5,
+    "num_stories_started": 3,
+    "num_stories_unestimated": 3,
+    "num_stories_backlog": 1,
+    "num_points_backlog": 5,
+    "num_points": 20,
+    "num_stories_done": 2
+  }
+}

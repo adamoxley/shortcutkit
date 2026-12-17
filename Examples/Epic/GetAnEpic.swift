@@ -28,17 +28,12 @@ func epicName(_ id: Epic.ID, with client: ShortcutClient) async throws -> String
     try await client.epics(id).get().name
 }
 
-/// An epic's counts and points by state. The route takes no `fields`, so every property is there. The averages are
-/// durations, and `nil` until the epic has a done story.
+/// An epic's counts and points by state. The route takes no `fields`, so every property is there.
 func epicProgress(of id: Epic.ID, with client: ShortcutClient) async throws -> Double {
     let stats = try await client.epics(id).stats()
 
     guard stats.numStoriesTotal > 0 else {
         return 0
-    }
-
-    if let cycle = stats.averageCycleTime {
-        print("A done story took \(cycle) on average")
     }
 
     return Double(stats.numStoriesDone) / Double(stats.numStoriesTotal)

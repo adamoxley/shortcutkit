@@ -191,6 +191,7 @@
 | Bulk Create Iterations | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/bulk` | `.iterations.create(_:) with an array` |
 | Search Iterations | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/search` | `.iterations.search(_:)` |
 | Get Current Iterations | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/current` | `.iterations.current.all()` |
+| Get Iteration Stats | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/{iteration-id}/stats` | `.iterations(id).stats()` |
 | Delete Iteration | `DELETE https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/{iteration-id}` | `.iterations(id).delete()` |
 | Get Iteration | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/{iteration-id}` | `.iterations(id).get()` |
 | Update Iteration | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/iterations/{iteration-id}` | `.iterations(id).update(with:)` |
@@ -394,6 +395,7 @@
 | Bulk Update Teams | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/bulk` | `.teams.update(_:)` |
 | Bulk Create Teams | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/bulk` | `.teams.create(_:) with an array` |
 | Get Team | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/{team-id}` | `.teams(id).get()` |
+| Get Team Stats | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/{team-id}/stats` | `.teams(id).stats()` |
 | Update Team | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/{team-id}` | `.teams(id).update(with:)` |
 | List Team Members | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/{team-id}/members` | `.teams(id).members.all()` |
 | List Team Stories | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/teams/{team-id}/stories` | `.teams(id).stories.all()` |
