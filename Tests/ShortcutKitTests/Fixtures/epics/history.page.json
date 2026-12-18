@@ -1,0 +1,81 @@
+{
+  "current_items": 3,
+  "current_page": 1,
+  "total_items": 4,
+  "total_pages": 2,
+  "next_page_url": "https://api.app.shortcut.com/api/v4/acme/epics/101/history?cursor=history-cursor-two",
+  "changes": [
+    {
+      "tx_id": "00000000-0000-4000-8000-000000000d01",
+      "timestamp": "2026-11-12T10:00:00Z",
+      "attribute": "epic_state",
+      "entity": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "adds": [
+        500000003
+      ],
+      "removes": [
+        500000002
+      ],
+      "action": "update",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "tx_id": "00000000-0000-4000-8000-000000000d02",
+      "timestamp": "2026-11-12T11:00:00Z",
+      "attribute": "labels",
+      "entity": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "adds": [
+        {
+          "id": 801,
+          "name": "design"
+        }
+      ],
+      "removes": [],
+      "action": "create",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "tx_id": "00000000-0000-4000-8000-000000000d03",
+      "timestamp": "2026-11-12T12:00:00Z",
+      "attribute": "moon_phase",
+      "entity": {
+        "entity_type": "epic:slim",
+        "id": 101,
+        "name": "Launch the new onboarding",
+        "app_url": "https://app.shortcut.com/acme/epic/101",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/101"
+      },
+      "adds": [
+        "full"
+      ],
+      "removes": [],
+      "actor": {
+        "entity_type": "vcs-identity:slim",
+        "id": "x",
+        "name": "octocat"
+      }
+    }
+  ]
+}

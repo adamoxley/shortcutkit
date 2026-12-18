@@ -234,9 +234,9 @@ import Testing
         expectRequest(transport.requests.first, query: ["query": `operator`, "fields": everyStoryField])
     }
 
-    /// The shortcut app finds a member's stories with `owner:<mention> is:started`, `is:unstarted` and
-    /// `completed:<day>..*`, with the day read in UTC and a card's fields selected. The same search is built here.
-    @Test func theSearchesTheShortcutAppRunsAreExpressibleWithItsFields() async throws {
+    /// A member's stories are found with `owner:<mention> is:started`, `is:unstarted` and `completed:<day>..*`,
+    /// with the day read in UTC and a card's fields selected. The same searches are built here.
+    @Test func aMembersStartedUnstartedAndCompletedStoriesAreExpressibleWithTheFields() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: .json(#"{"entities":[]}"#))
 
@@ -249,7 +249,7 @@ import Testing
         let completed: [Story.SearchFilter] = [.owner(adam), .completed(.from(since))]
 
         for search in [started, unstarted, completed] {
-            _ = try await testClient(transport).stories.search(search, DashboardCard.self, limit: 100)
+            _ = try await testClient(transport).stories.search(search, StoryCard.self, limit: 100)
         }
 
         let cardFields = "id,name,story_type,workflow_state,epic,deadline,estimate,custom_field_values,checklist_items,team,updated_at"
@@ -283,7 +283,7 @@ private struct SearchedStory {
 }
 
 @Entity(Story.Field.self)
-private struct DashboardCard {
+private struct StoryCard {
     let id: Story.ID
     let name: String
     let storyType: Story.Kind

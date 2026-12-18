@@ -1,0 +1,796 @@
+{
+  "changes": [
+    {
+      "attribute": "deadline",
+      "removes": [],
+      "adds": [
+        "2027-04-01T00:00:00Z"
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "description",
+      "removes": [],
+      "adds": [
+        "Background in [the spec](https://developer.shortcut.com/api/rest/v4) and [the repo](https://github.com/acme/shortcutkit)."
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "epic_state",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "epic-state:slim",
+          "id": 500000003,
+          "name": "in progress",
+          "type": "started"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "followers",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "SDK Second",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+        },
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "SDK Tester",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000003"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "name",
+      "removes": [],
+      "adds": [
+        "SDK Sandbox E05 deadline only, in progress, markdown links"
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "objectives",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/milestone/26",
+          "entity_type": "objective:slim",
+          "id": 26,
+          "name": "SDK Sandbox",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/26"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "owners",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "SDK Second",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+        },
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "SDK Tester",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000003"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "requester",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "SDK Second",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "started",
+      "removes": [],
+      "adds": [
+        true
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:13.552Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "deadline",
+      "removes": [],
+      "adds": [
+        "2026-08-01T00:00:00Z"
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "description",
+      "removes": [],
+      "adds": [
+        "A plain description with no formatting at all. It has two sentences."
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "epic_state",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "epic-state:slim",
+          "id": 500000003,
+          "name": "in progress",
+          "type": "started"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "followers",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "SDK Second",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "name",
+      "removes": [],
+      "adds": [
+        "SDK Sandbox E06 overdue deadline, in progress, team"
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "objectives",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/milestone/26",
+          "entity_type": "objective:slim",
+          "id": 26,
+          "name": "SDK Sandbox",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/objectives/26"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "requester",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "member:slim",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "SDK Second",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "started",
+      "removes": [],
+      "adds": [
+        true
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "teams",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/team/00000000-0000-4000-8000-000000000005",
+          "entity_type": "team:slim",
+          "id": "00000000-0000-4000-8000-000000000005",
+          "name": "A O's Team",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/teams/00000000-0000-4000-8000-000000000005"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T14:57:14.781Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000004",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/136",
+          "entity_type": "story:slim",
+          "id": 136,
+          "name": "SDK Sandbox story 019 (E05)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/136"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:40.883Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000006",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/138",
+          "entity_type": "story:slim",
+          "id": 138,
+          "name": "SDK Sandbox story 020 (E05)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/138"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:42.349Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000007",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/139",
+          "entity_type": "story:slim",
+          "id": 139,
+          "name": "SDK Sandbox story 021 (E05)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/139"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:43.603Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000008",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/143",
+          "entity_type": "story:slim",
+          "id": 143,
+          "name": "SDK Sandbox story 022 (E06)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/143"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:44.850Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000009",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/148",
+          "entity_type": "story:slim",
+          "id": 148,
+          "name": "SDK Sandbox story 023 (E06)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/148"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:46.184Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-00000000000a",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/150",
+          "entity_type": "story:slim",
+          "id": 150,
+          "name": "SDK Sandbox story 024 (E06)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/150"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:47.577Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-00000000000b",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "stories",
+      "removes": [],
+      "adds": [
+        {
+          "app_url": "https://app.shortcut.com/acme/story/151",
+          "entity_type": "story:slim",
+          "id": 151,
+          "name": "SDK Sandbox story 025 (E06)",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/stories/151"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:04:48.870Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-00000000000c",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "healths",
+      "removes": [],
+      "adds": [
+        {
+          "created_at": "2026-11-22T15:12:14.373Z",
+          "entity_type": "health:slim",
+          "id": "00000000-0000-4000-8000-00000000000d",
+          "status": "On Track",
+          "updated_at": "2026-11-22T15:12:14.373Z"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:12:14.392Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/46",
+        "entity_type": "epic:slim",
+        "id": 46,
+        "name": "SDK Sandbox E05 deadline only, in progress, markdown links",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/46"
+      },
+      "tx_id": "00000000-0000-4000-8000-00000000000e",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "healths",
+      "removes": [],
+      "adds": [
+        {
+          "created_at": "2026-11-22T15:12:15.604Z",
+          "entity_type": "health:slim",
+          "id": "00000000-0000-4000-8000-00000000000f",
+          "status": "At Risk",
+          "updated_at": "2026-11-22T15:12:15.604Z"
+        }
+      ],
+      "action": "create",
+      "timestamp": "2026-11-22T15:12:15.618Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000010",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SDK Second",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "attribute": "archived",
+      "removes": [],
+      "adds": [
+        true
+      ],
+      "action": "bulk-update",
+      "timestamp": "2026-12-03T21:31:50.505Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000011",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "SDK Tester",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000003"
+      }
+    },
+    {
+      "attribute": "archived",
+      "removes": [
+        true
+      ],
+      "adds": [
+        false
+      ],
+      "action": "bulk-update",
+      "timestamp": "2026-12-03T21:31:51.636Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/epic/47",
+        "entity_type": "epic:slim",
+        "id": 47,
+        "name": "SDK Sandbox E06 overdue deadline, in progress, team",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/epics/47"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000012",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "SDK Tester",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000003"
+      }
+    }
+  ],
+  "current_items": 29,
+  "current_page": 1,
+  "total_items": 29,
+  "total_pages": 1
+}

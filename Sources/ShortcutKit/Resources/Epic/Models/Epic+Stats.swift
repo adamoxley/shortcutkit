@@ -1,7 +1,7 @@
 import Foundation
 
 extension Epic {
-    /// An epic's counts and points, by workflow state, with its average cycle and lead time.
+    /// An epic's counts and points, by workflow state.
     ///
     /// The stories are counted by the kind of state they are in: backlog, unstarted, started and done. The route takes no
     /// `fields`, so the answer is always every property.
@@ -47,12 +47,6 @@ extension Epic {
         /// How many documents relate to the epic.
         public let numRelatedDocuments: Int
 
-        /// The average cycle time of the epic's done stories, or `nil` when none is done.
-        public let averageCycleTime: Duration?
-
-        /// The average lead time of the epic's done stories, or `nil` when none is done.
-        public let averageLeadTime: Duration?
-
         /// When a story in the epic was last updated, or `nil` when the epic has no stories.
         public let lastStoryUpdate: Date?
 
@@ -69,8 +63,6 @@ extension Epic {
             case numPointsDone = "num_points_done"
             case numPoints = "num_points"
             case numRelatedDocuments = "num_related_documents"
-            case averageCycleTime = "average_cycle_time"
-            case averageLeadTime = "average_lead_time"
             case lastStoryUpdate = "last_story_update"
         }
 
@@ -89,8 +81,6 @@ extension Epic {
             numPointsDone = try container.decode(Int.self, forKey: .numPointsDone)
             numPoints = try container.decode(Int.self, forKey: .numPoints)
             numRelatedDocuments = try container.decode(Int.self, forKey: .numRelatedDocuments)
-            averageCycleTime = try container.decodeIfPresent(Int.self, forKey: .averageCycleTime).map { .seconds($0) }
-            averageLeadTime = try container.decodeIfPresent(Int.self, forKey: .averageLeadTime).map { .seconds($0) }
             lastStoryUpdate = try container.decodeIfPresent(Date.self, forKey: .lastStoryUpdate)
         }
     }

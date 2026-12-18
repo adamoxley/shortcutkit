@@ -14,9 +14,7 @@ extension Iterations {
     /// An iteration is current when it has started and one of the teams the member belongs to is associated with it.
     /// They come back sorted by start date, then end date, then id.
     ///
-    /// When no iteration is current the API answers HTTP 404, not an empty list, and every operation here throws
-    /// ``ShortcutError/notFound(_:)`` with its message: "The authenticated user is not associated with any teams that
-    /// have a currently started iteration."
+    /// When no iteration is current the API answers an empty list. Before the 2026-12-14 release it answered HTTP 404.
     public var current: Current {
         Current(client: client)
     }

@@ -2,7 +2,6 @@
   "entity": {
     "num_points_done": 0,
     "num_related_documents": 2,
-    "average_cycle_time": null,
     "num_stories_unstarted": 1,
     "num_stories_total": 0,
     "last_story_update": null,
@@ -11,7 +10,6 @@
     "num_stories_started": 1,
     "num_stories_unestimated": 1,
     "num_stories_backlog": 1,
-    "average_lead_time": null,
     "num_points_backlog": 8,
     "num_points": 26,
     "num_stories_done": 0

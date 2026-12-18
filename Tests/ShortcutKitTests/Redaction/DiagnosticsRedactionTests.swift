@@ -219,6 +219,7 @@ import Testing
         switch event {
         case .request: "request"
         case .response: "response"
+        case .writeLimit: "writeLimit"
         case .failure: "failure"
         case .retry: "retry"
         case .fieldDropped: "fieldDropped"

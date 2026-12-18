@@ -1,0 +1,36 @@
+{
+  "current_items": 1,
+  "current_page": 1,
+  "total_items": 1,
+  "total_pages": 1,
+  "changes": [
+    {
+      "attribute": "commits",
+      "removes": [],
+      "adds": [
+        {
+          "entity_type": "commit:slim",
+          "id": 500000634,
+          "message": "[sc-1841] Update to match the API spec as of 2026-12-17",
+          "uri": "https://api.app.shortcut.com/api/v4/acme/commits/500000634"
+        }
+      ],
+      "action": "push",
+      "timestamp": "2026-12-17T16:52:14.615Z",
+      "entity": {
+        "app_url": "https://app.shortcut.com/acme/story/1841",
+        "entity_type": "story:slim",
+        "id": 1841,
+        "name": "Update to match the API spec as of 2026-12-17",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/stories/1841"
+      },
+      "tx_id": "00000000-0000-4000-8000-000000000001",
+      "actor": {
+        "entity_type": "member:slim",
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Ada Example",
+        "uri": "https://api.app.shortcut.com/api/v4/acme/members/00000000-0000-4000-8000-000000000002"
+      }
+    }
+  ]
+}

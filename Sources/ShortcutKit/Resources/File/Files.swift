@@ -247,6 +247,39 @@ extension Files {
             try await get(FieldShape<Model, File.Field>(model))
         }
 
+        /// Changes the file's properties and returns it as a ``File/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: File.Update) async throws -> File.Full {
+            try await self.update(with: update, .full)
+        }
+
+        /// Changes the file's properties and returns it as it is afterwards.
+        ///
+        /// Only the fields set in `update` are sent. A name, description or external id outside the limits the API
+        /// states throws ``ShortcutError/validation(fields:response:)``, naming each field, before anything is sent.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such file.
+        public func update<Model>(
+            with update: File.Update,
+            _ shape: File.Shape<Model>
+        ) async throws -> Model where Model.ID == File.ID {
+            let violations = update.violations()
+
+            guard violations.isEmpty else {
+                throw ShortcutError.validation(fields: violations, response: nil)
+            }
+
+            return try await client.perform(UpdateFileRequest<Model>(id: id, update: update, fields: shape.fields))
+                .entity
+        }
+
+        /// Changes the file's properties and returns it as a model that declares its own fields.
+        public func update<Model: FieldsModel>(
+            with update: File.Update,
+            _ model: Model.Type
+        ) async throws -> Model where Model.Field == File.Field, Model.ID == File.ID {
+            try await self.update(with: update, FieldShape<Model, File.Field>(model))
+        }
+
         /// Deletes the file.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such file.

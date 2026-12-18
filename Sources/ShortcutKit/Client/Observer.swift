@@ -11,6 +11,10 @@ public struct Observer: Sendable {
         /// A response arrived, whatever its status.
         case response(url: URL, status: Int)
 
+        /// A response said what is left of the workspace's write limit. It is sent after ``response(url:status:)``, for
+        /// every response that has the `RateLimit` or `RateLimit-Policy` header.
+        case writeLimit(url: URL, limit: WriteLimit)
+
         /// The request failed before a response arrived, or was cancelled.
         case failure(url: URL)
 

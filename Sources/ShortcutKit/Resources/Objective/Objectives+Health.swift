@@ -234,5 +234,35 @@ extension Objectives.ByID.Health {
         where Model.Field == Epic.Health.Field, Model.ID == Epic.Health.ID {
             try await get(FieldShape<Model, Epic.Health.Field>(model))
         }
+
+        /// Changes the health update and returns it as an ``Epic/Health/Full`` afterwards. See ``update(with:_:)``.
+        public func update(with update: Epic.Health.Update) async throws -> Epic.Health.Full {
+            try await self.update(with: update, .full)
+        }
+
+        /// Changes the health update and returns it as it is afterwards.
+        ///
+        /// Only the fields set in `update` are sent.
+        ///
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update, and
+        ///   ``ShortcutError/validation(fields:response:)``, with no fields, when it is not yours: only the author of an
+        ///   update can change it, and the API answers 422 to anyone else.
+        public func update<Model>(
+            with update: Epic.Health.Update,
+            _ shape: Epic.Health.Shape<Model>
+        ) async throws -> Model where Model.ID == Epic.Health.ID {
+            let request = UpdateObjectiveHealthRequest<Model>(
+                objective: objective, health: id, update: update, fields: shape.fields)
+
+            return try await client.perform(request).entity
+        }
+
+        /// Changes the health update and returns it as a model that declares its own fields.
+        public func update<Model: FieldsModel>(
+            with update: Epic.Health.Update,
+            _ model: Model.Type
+        ) async throws -> Model where Model.Field == Epic.Health.Field, Model.ID == Epic.Health.ID {
+            try await self.update(with: update, FieldShape<Model, Epic.Health.Field>(model))
+        }
     }
 }

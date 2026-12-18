@@ -31,6 +31,11 @@ func describe(_ error: any Error) -> String {
         guard let retryAfter = limit.retryAfter else {
             return "Too many requests."
         }
+        // `writeLimit` is the workspace's shared write quota, when the response carried it. At zero remaining, every
+        // request with the workspace's tokens is refused, reads included, until `recoversIn` has passed (`write.recoversIn`).
+        if let write = limit.writeLimit, write.isExhausted {
+            return "The workspace is out of writes. Retry after \(retryAfter)."
+        }
         return "Too many requests. Retry after \(retryAfter)."
     case .server:
         return "Shortcut had a problem. Try again later."

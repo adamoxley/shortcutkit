@@ -6,12 +6,9 @@ import Testing
 @Suite struct CurrentIterationsTests {
     /// Spec: `GET /api/v4/{workspace-slug}/iterations`, operation `listIterations`, takes `limit`, `cursor`,
     /// `order_by` (`updated_at` or `start_date`), `order_dir`, `filter` (`all`) and `fields`.
-    /// Observed: on the sandbox, with no team on the started iteration the member's teams are tied to, the route answers
-    /// HTTP 404, not an empty page, with `{"error": "No started iteration found for user's teams", "message": "The
-    /// authenticated user is not associated with any teams that have a currently started iteration."}`. After the
-    /// member's team was added to the started iteration 76 it answered that iteration, `limit` gave one item and the
-    /// total was 1, and taking the team off again brought the 404 back. An option outside the values above is 400.
-    /// Discrepancy: the spec does not say that an empty result is a 404. Fixtures/iterations/list.first-page.json is used
+    /// Observed: the sandbox answered 404 for no current iteration before the 2026-12-14 release, and now answers 200
+    /// with an empty page (see the test below). An option outside the values above is 400.
+    /// Discrepancy: none. Fixtures/iterations/list.first-page.json is used
     /// as the response.
     @Test func aFirstPageDecodesIntoFullIterations() async throws {
         let transport = MockTransport()
@@ -113,29 +110,18 @@ import Testing
         #expect(transport.requests.isEmpty)
     }
 
-    private static let noCurrentIteration =
-        #"""
-        {"error":"No started iteration found for user's teams",
-        "message":"The authenticated user is not associated with any teams that have a currently started iteration."}
-        """#
-
-    @Test func whenNoIterationIsCurrentTheAPIsNotFoundIsThrownWithItsMessage() async throws {
+    /// Observed: a live `GET /iterations/current` with no started iteration for the member's teams answers 200 with
+    /// this empty page, where it answered 404 before the 2026-12-14 release.
+    @Test func whenNoIterationIsCurrentTheListIsEmpty() async throws {
         let transport = MockTransport()
         transport.script(
             .init(),
-            reply: .json(
-                Self.noCurrentIteration,
-                status: 404))
+            reply: .json(#"{"current_page":1,"current_items":0,"entities":[],"total_items":0,"total_pages":0}"#))
 
-        await #expect(
-            throws: ShortcutError.notFound(
-                .init(
-                    method: "GET", path: "/api/v4/acme/iterations/current", status: 404,
-                    message:
-                        "The authenticated user is not associated with any teams that have a currently started iteration."
-                ))
-        ) {
-            _ = try await testClient(transport).iterations.current.list()
-        }
+        let page = try await testClient(transport).iterations.current.list()
+
+        #expect(page.items.isEmpty)
+        #expect(page.total == 0)
+        #expect(page.nextCursor == nil)
     }
 }
