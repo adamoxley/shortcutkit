@@ -4,8 +4,8 @@ import ShortcutKit
 /// Finds the stories a member owns that have been started. Each filter renders to its search operator, here
 /// `owner:adam is:started`, so you never write the operator yourself. A story search accepts only the operators
 /// `Story.SearchFilter` has, so one it doesn't support, such as `.requester`, doesn't compile.
-func printAMembersStartedStories(mention: String, with client: ShortcutClient) async throws {
-    let search: [Story.SearchFilter] = [.owner(mention), .progress(.started)]
+func printAMembersStartedStories(member: Member.Full, with client: ShortcutClient) async throws {
+    let search: [Story.SearchFilter] = [.owner(member), .progress(.started)]
 
     for try await story in client.stories.all(matching: search) {
         print("#\(story.id)  \(story.name)")
@@ -29,8 +29,8 @@ func printStoriesCompletedThisWeek(with client: ShortcutClient) async throws {
 
 /// Filters combine with AND, so one search cannot ask for "started or recently completed". Run two and combine what
 /// they return. A search is an array of filters, so one is built from another with `+`.
-func printStartedAndRecentlyCompleted(mention: String, with client: ShortcutClient) async throws {
-    let mine: [Story.SearchFilter] = [.owner(mention)]
+func printStartedAndRecentlyCompleted(member: Member.Full, with client: ShortcutClient) async throws {
+    let mine: [Story.SearchFilter] = [.owner(member)]
     let started = mine + [.progress(.started)]
     let completed = mine + [.completed(.from(CalendarDay(year: 2026, month: 11, day: 1)))]
 
@@ -75,13 +75,12 @@ func printASearchAPageAtATime(_ search: [Story.SearchFilter], with client: Short
     }
 }
 
-/// Combines many typed operators. Names that are one word are written as they are, and a name with spaces says it is
-/// exact. `.has` takes what a story has, and a flag such as `.blocked` takes nothing. `.due` also accepts `.tomorrow`.
-func printBlockedBugsDueSoon(with client: ShortcutClient) async throws {
+/// Combines many typed operators. A team and an epic are found by their identifiers. `.has` takes what a story has, and a flag such as `.blocked` takes nothing. `.due` also accepts `.tomorrow`.
+func printBlockedBugsDueSoon(team: Team.ID, epic: Epic.ID, with client: ShortcutClient) async throws {
     let search: [Story.SearchFilter] = [
         .storyType(.bug),
-        .team(.exactly("Growth")),
-        .epic(.exactly("Launch the new onboarding")),
+        .team(team),
+        .epic(epic),
         .has(.deadline),
         .due(.between(CalendarDay(year: 2026, month: 11, day: 20), CalendarDay(year: 2026, month: 11, day: 30))),
         .blocked,

@@ -4,7 +4,7 @@ extension Epics {
     /// One page of the epics a search finds, as ``Epic/Full`` values.
     ///
     /// ```swift
-    /// let page = try await client.epics.search(.owner("adam"), .progress(.started))
+    /// let page = try await client.epics.search(.owner(member), .progress(.started))
     /// ```
     ///
     /// Options are as in ``search(_:_:limit:)``.

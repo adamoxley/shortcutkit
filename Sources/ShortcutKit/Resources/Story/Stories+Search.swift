@@ -4,7 +4,7 @@ extension Stories {
     /// One page of the stories a search finds, as ``Story/Full`` values.
     ///
     /// ```swift
-    /// let page = try await client.stories.search(.owner("adam"), .progress(.started))
+    /// let page = try await client.stories.search(.owner(member), .progress(.started))
     /// ```
     ///
     /// Options are as in ``search(_:_:limit:)``.

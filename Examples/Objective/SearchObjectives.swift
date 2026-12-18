@@ -2,7 +2,7 @@ import Foundation
 import ShortcutKit
 
 /// Searches words, and leaves out what you name. `.text` is sent as a quoted phrase and `.not` negates a filter. An
-/// objective search takes `id`, `title`, `description`, the date operators and `archived`, so `.owner` and `.progress`
+/// objective search takes `id`, `title`, the date operators and `archived`, so `.owner` and `.progress`
 /// don't compile on it.
 func printActivationObjectivesThatAreNotDrafts(with client: ShortcutClient) async throws {
     let page = try await client.objectives.search(.text("activation"), .not(.text("draft")), limit: 25)

@@ -8,6 +8,9 @@ import Foundation
 public protocol SearchFiltering: Sendable, Hashable {
     var term: SearchTerm { get }
 
+    /// What the filter accepts in a raw query.
+    static var accepted: SearchAcceptance { get }
+
     init(_ term: SearchTerm)
 }
 
@@ -24,7 +27,25 @@ extension SearchFiltering {
             SearchTerm(quoted.text, problem: isBlank ? "free text must not be empty" : quoted.problem))
     }
 
-    /// Matches what the filter does not: `.not(.owner("adam"))` is `-owner:adam`.
+    /// Stories, epics or whatever is searched that match every one of the words, in any order, in their title, description
+    /// or comments.
+    ///
+    /// The words are sent unquoted, so `.words("Live Island")` finds "Live Activities and Dynamic Island", which
+    /// ``text(_:)`` does not. A double quote in the text is replaced by a space, so typed input cannot make the search
+    /// throw. Text with no word left in it makes the search throw ``ShortcutError/validation(fields:response:)``
+    /// before anything is sent.
+    ///
+    /// ``not(_:)`` excludes each word on its own: `.not(.words("draft wip"))` is `-draft -wip`.
+    public static func words(_ text: String) -> Self {
+        let words = text.replacingOccurrences(of: "\"", with: " ").split(whereSeparator: \.isWhitespace)
+
+        return Self(
+            SearchTerm(
+                words.joined(separator: " "), problem: words.isEmpty ? "free text must not be empty" : nil,
+                isWordList: true))
+    }
+
+    /// Matches what the filter does not: `.not(.owner(adam))` is `-owner:adam`.
     ///
     /// Negating a negated filter gives the original back. The API's documentation says any operator can be negated, but
     /// the SDK has not checked each one.
@@ -34,10 +55,11 @@ extension SearchFiltering {
 
     /// A query term the SDK does not model, added to the query as written, such as `label:"in review"`.
     ///
-    /// The SDK does not read the text, apart from the date operators, so it cannot say what it does: Shortcut's
-    /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) are the reference. An
-    /// empty one makes the search throw ``ShortcutError/validation(fields:response:)`` before anything is sent, and so
-    /// does a `created`, `updated`, `completed`, `moved`, `started` or `due` value that is not a day that exists, a
+    /// The SDK does not model the text, so it cannot say what it does: Shortcut's
+    /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) are the reference. It
+    /// does check that every operator is one this search has, so `.raw("owner:adam")` on an objective search throws
+    /// ``ShortcutError/validation(fields:response:)`` before anything is sent, because the API would find nothing. An
+    /// empty one throws too, and so does a `created`, `updated`, `completed`, `moved`, `started` or `due` value that is not a day that exists, a
     /// range, `today`, `yesterday`, or `tomorrow` for `due`, because the API ignores a date it cannot read and
     /// returns everything.
     public static func raw(_ query: String) -> Self {
@@ -45,7 +67,8 @@ extension SearchFiltering {
             return Self(SearchTerm(query, problem: "a raw filter must not be empty"))
         }
 
-        return Self(SearchTerm(query, problem: SearchRawDates.problem(in: query)))
+        return Self(
+            SearchTerm(query, problem: accepted.problem(in: query) ?? SearchRawDates.problem(in: query)))
     }
 }
 
