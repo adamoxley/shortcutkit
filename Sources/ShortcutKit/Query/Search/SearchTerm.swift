@@ -7,14 +7,14 @@ public struct SearchTerm: Sendable, Hashable {
     /// How the API reads a term.
     package enum Delivery: Sendable, Hashable {
         /// Written into the `query` text, such as `is:archived`. A leading `-` negates it.
-        case inline(Inline)
+        case inline(QueryText)
 
         /// A parameter of the request, such as `archived=true`. `false` negates it.
         case parameter(Parameter, isOn: Bool)
     }
 
     /// The text of a term that is sent in the query.
-    package struct Inline: Sendable, Hashable {
+    package struct QueryText: Sendable, Hashable {
         /// The operator and its value, as written in the query: `owner:adam`.
         package let text: String
 
@@ -26,6 +26,11 @@ public struct SearchTerm: Sendable, Hashable {
 
         /// Whether the term is a list of bare words, which negate one by one: `-draft -wip`.
         package let isWordList: Bool
+
+        /// The text with its negation flipped.
+        package func negated() -> Self {
+            Self(text: text, operatorName: operatorName, isNegated: !isNegated, isWordList: isWordList)
+        }
     }
 
     /// The filters the API takes as parameters of the request and not as terms of the query.
@@ -61,7 +66,7 @@ public struct SearchTerm: Sendable, Hashable {
         isWordList: Bool = false
     ) {
         self.init(
-            .inline(Inline(text: text, operatorName: operatorName, isNegated: isNegated, isWordList: isWordList)),
+            .inline(QueryText(text: text, operatorName: operatorName, isNegated: isNegated, isWordList: isWordList)),
             problem: problem)
     }
 
@@ -73,55 +78,50 @@ public struct SearchTerm: Sendable, Hashable {
     /// The text of the term: what is written in the query, or the name of the parameter.
     package var text: String {
         switch delivery {
-        case .inline(let inline): inline.text
+        case .inline(let query): query.text
         case .parameter(let parameter, _): parameter.name
         }
     }
 
     /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, and for a parameter.
     package var operatorName: String? {
-        guard case .inline(let inline) = delivery else {
+        guard case .inline(let query) = delivery else {
             return nil
         }
 
-        return inline.operatorName
+        return query.operatorName
     }
 
     /// Whether the term excludes what it names: a leading `-` in the query, or a parameter sent as `false`.
     package var isNegated: Bool {
         switch delivery {
-        case .inline(let inline): inline.isNegated
+        case .inline(let query): query.isNegated
         case .parameter(_, let isOn): !isOn
         }
     }
 
     /// The term as it joins the query, or `nil` for a term that is sent as a parameter.
     package var queryText: String? {
-        guard case .inline(let inline) = delivery else {
+        guard case .inline(let query) = delivery else {
             return nil
         }
 
-        guard inline.isNegated else {
-            return inline.text
+        guard query.isNegated else {
+            return query.text
         }
 
-        guard inline.isWordList else {
-            return "-\(inline.text)"
+        guard query.isWordList else {
+            return "-\(query.text)"
         }
 
-        return inline.text.split(separator: " ").map { "-\($0)" }.joined(separator: " ")
+        return query.text.split(separator: " ").map { "-\($0)" }.joined(separator: " ")
     }
 
     /// The term with its negation flipped, so negating a negated term gives the original back.
     package func negated() -> Self {
         switch delivery {
-        case .inline(let inline):
-            Self(
-                .inline(
-                    Inline(
-                        text: inline.text, operatorName: inline.operatorName, isNegated: !inline.isNegated,
-                        isWordList: inline.isWordList)),
-                problem: problem)
+        case .inline(let query):
+            Self(.inline(query.negated()), problem: problem)
         case .parameter(let parameter, let isOn):
             Self(.parameter(parameter, isOn: !isOn), problem: problem)
         }

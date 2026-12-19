@@ -27,11 +27,11 @@ extension Doc.SearchFilter {
         var hasWords = false
 
         for (index, filter) in filters.enumerated() {
-            guard case .inline(let inline) = filter.term.delivery else {
+            guard case .inline(let query) = filter.term.delivery else {
                 continue
             }
 
-            if inline.isNegated {
+            if query.isNegated {
                 violations.append(
                     .init(
                         name: "query[\(index)]", reason: "a word cannot be excluded: the API ignores the minus sign"))
