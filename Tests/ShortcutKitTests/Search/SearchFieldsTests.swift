@@ -54,6 +54,13 @@ import Testing
         #expect(Epic.SearchFilter.Field.archived.input == .flag)
     }
 
+    @Test func aDocSearchListsItsThreeFlags() {
+        #expect(Doc.SearchFilter.fields == [.archived, .createdByMe, .followedByMe])
+        #expect(Doc.SearchFilter.fields.allSatisfy { $0.input == .flag })
+        #expect(Doc.SearchFilter(.createdByMe) == .createdByMe)
+        #expect(Doc.SearchFilter.Criterion.followedByMe.field == .followedByMe)
+    }
+
     @Test func aChoiceFieldListsACompleteCriterionForEachValue() {
         #expect(
             Epic.SearchFilter.Field.progress.input
