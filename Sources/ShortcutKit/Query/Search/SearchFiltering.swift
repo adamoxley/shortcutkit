@@ -90,15 +90,42 @@ package enum SearchQuery {
 
         let types = filters.filter { $0.term.operatorName == "type" && !$0.term.isNegated }.count
 
-        guard problems.isEmpty, types <= 1 else {
+        let contradictions = SearchTerm.Parameter.allCases.filter { parameter in
+            Set(parameterValues(of: filters).filter { $0.parameter == parameter }.map(\.isOn)).count > 1
+        }.map { ShortcutError.Field(name: $0.name, reason: "is both asked for and excluded") }
+
+        guard problems.isEmpty, types <= 1, contradictions.isEmpty else {
             let only =
                 types > 1
                 ? [ShortcutError.Field(name: "query", reason: "only one type filter is allowed")] : []
 
-            throw ShortcutError.validation(fields: problems + only, response: nil)
+            throw ShortcutError.validation(fields: problems + only + contradictions, response: nil)
         }
 
-        return filters.map(\.term.rendered).joined(separator: " ")
+        return filters.compactMap(\.term.queryText).joined(separator: " ")
+    }
+
+    /// The request parameters the filters ask for, one for each parameter named. A parameter named twice with one value
+    /// is sent once. ``render(_:)`` rejects one named with two.
+    package static func parameters<Filter: SearchFiltering>(_ filters: [Filter]) -> [URLQueryItem] {
+        var seen = Set<SearchTerm.Parameter>()
+
+        return parameterValues(of: filters).compactMap { value in
+            seen.insert(value.parameter).inserted
+                ? URLQueryItem(name: value.parameter.name, value: value.isOn ? "true" : "false") : nil
+        }
+    }
+
+    private static func parameterValues<Filter: SearchFiltering>(
+        of filters: [Filter]
+    ) -> [(parameter: SearchTerm.Parameter, isOn: Bool)] {
+        filters.compactMap { filter in
+            guard case .parameter(let parameter, let isOn) = filter.term.delivery else {
+                return nil
+            }
+
+            return (parameter, isOn)
+        }
     }
 }
 
@@ -117,6 +144,7 @@ extension PageRequest {
         fields: URLQueryItem?
     ) throws -> PageRequest {
         var parameters = [URLQueryItem(name: "query", value: try SearchQuery.render(filters))]
+        parameters += SearchQuery.parameters(filters)
 
         if let limit {
             parameters.append(try Limit(limit).queryItem)

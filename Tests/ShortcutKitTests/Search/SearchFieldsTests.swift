@@ -54,6 +54,13 @@ import Testing
         #expect(Epic.SearchFilter.Field.archived.input == .flag)
     }
 
+    @Test func aDocSearchListsItsThreeFlags() {
+        #expect(Doc.SearchFilter.fields == [.archived, .createdByMe, .followedByMe])
+        #expect(Doc.SearchFilter.fields.allSatisfy { $0.input == .flag })
+        #expect(Doc.SearchFilter(.createdByMe) == .createdByMe)
+        #expect(Doc.SearchFilter.Criterion.followedByMe.field == .followedByMe)
+    }
+
     @Test func aChoiceFieldListsACompleteCriterionForEachValue() {
         #expect(
             Epic.SearchFilter.Field.progress.input
@@ -93,7 +100,8 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(Story.SearchFilter.accepted.problem(in: Story.SearchFilter(criterion).term.rendered) == nil)
+                let query = Story.SearchFilter(criterion).term.queryText
+                #expect(Story.SearchFilter.accepted.problem(in: query ?? "") == nil)
             }
         }
 
@@ -102,7 +110,8 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(Epic.SearchFilter.accepted.problem(in: Epic.SearchFilter(criterion).term.rendered) == nil)
+                let query = Epic.SearchFilter(criterion).term.queryText
+                #expect(Epic.SearchFilter.accepted.problem(in: query ?? "") == nil)
             }
         }
 
@@ -112,7 +121,8 @@ import Testing
             for criterion in criteria {
                 #expect(criterion.field == field)
                 #expect(
-                    Iteration.SearchFilter.accepted.problem(in: Iteration.SearchFilter(criterion).term.rendered)
+                    Iteration.SearchFilter.accepted.problem(
+                        in: Iteration.SearchFilter(criterion).term.queryText ?? "")
                         == nil)
             }
         }

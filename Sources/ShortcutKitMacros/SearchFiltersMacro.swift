@@ -6,6 +6,13 @@ import SwiftSyntaxMacros
 /// function for each operator, a `Criterion` enum, a `Field` enum and the terms the filter accepts. The value type of
 /// each function comes from `SearchOperators.<Name>`, so the compiler checks that the operator exists.
 public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
+    /// What the macro's arguments name.
+    private struct Arguments {
+        var operators: [Operator] = []
+        var flags: [String] = []
+        var parameters: [String] = []
+    }
+
     /// One operator named in the macro's arguments.
     private struct Operator {
         let name: String
@@ -68,7 +75,9 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
         conformingTo protocols: [TypeSyntax],
         in context: some MacroExpansionContext
     ) throws -> [DeclSyntax] {
-        let (operators, flags) = try arguments(of: node)
+        let arguments = try arguments(of: node)
+        let (operators, flags, parameters) = (arguments.operators, arguments.flags, arguments.parameters)
+        let allFlags = flags + parameters
 
         var members: [DeclSyntax] = [
             "public let term: SearchTerm",
@@ -78,9 +87,10 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
         members += operators.map(function)
         members += try operators.filter(\.isChoice).map(choices)
         members += flags.map(flag)
-        members.append(criterion(operators: operators, flags: flags))
-        members.append(initializer(operators: operators, flags: flags))
-        members.append(try field(operators: operators, flags: flags))
+        members += parameters.map(parameter)
+        members.append(criterion(operators: operators, flags: allFlags))
+        members.append(initializer(operators: operators, flags: allFlags))
+        members.append(try field(operators: operators, flags: allFlags))
         members.append(
             """
             /// The fields this filter has, each a way to narrow the search.
@@ -165,6 +175,16 @@ extension SearchFiltersMacro {
                 }
             }
             """
+    }
+
+    /// A flag the API takes as a parameter of the request, written from ``SearchTerm/Parameter``.
+    private static func parameter(_ name: String) -> DeclSyntax {
+        """
+        /// The `\(raw: name)` flag, sent as a parameter of the request.
+        public static var \(raw: name): Self {
+            Self(SearchTerm(.\(raw: name)))
+        }
+        """
     }
 
     private static func flag(_ name: String) -> DeclSyntax {
@@ -288,31 +308,46 @@ extension SearchFiltersMacro {
             """
     }
 
-    /// The operators and the flags from `@SearchFilters(.owner, .progress([.started]), flags: .archived)`.
-    private static func arguments(of node: AttributeSyntax) throws -> (operators: [Operator], flags: [String]) {
+    /// The operators, the flags and the parameters from
+    /// `@SearchFilters(.owner, .progress([.started]), flags: .overdue, parameters: .archived)`.
+    private static func arguments(
+        of node: AttributeSyntax
+    ) throws -> Arguments {
         guard let arguments = node.arguments?.as(LabeledExprListSyntax.self) else {
-            return ([], [])
+            return Arguments()
+        }
+
+        enum Section {
+            case operators
+            case flags
+            case parameters
         }
 
         var operators: [Operator] = []
         var flags: [String] = []
+        var parameters: [String] = []
+        var section = Section.operators
 
         for argument in arguments {
-            let isFlag = argument.label?.text == "flags" || !flags.isEmpty
+            switch argument.label?.text {
+            case "flags": section = .flags
+            case "parameters": section = .parameters
+            default: break
+            }
 
             if let member = argument.expression.as(MemberAccessExprSyntax.self), member.base == nil {
                 let name = member.declName.baseName.text
 
-                if isFlag {
-                    flags.append(name)
-                } else {
-                    operators.append(Operator(name: name, values: []))
+                switch section {
+                case .operators: operators.append(Operator(name: name, values: []))
+                case .flags: flags.append(name)
+                case .parameters: parameters.append(name)
                 }
 
                 continue
             }
 
-            guard !isFlag,
+            guard section == .operators,
                 let call = argument.expression.as(FunctionCallExprSyntax.self),
                 let member = call.calledExpression.as(MemberAccessExprSyntax.self), member.base == nil
             else {
@@ -322,7 +357,7 @@ extension SearchFiltersMacro {
             operators.append(Operator(name: member.declName.baseName.text, values: try values(of: call)))
         }
 
-        return (operators, flags)
+        return Arguments(operators: operators, flags: flags, parameters: parameters)
     }
 
     /// The names inside `.has([.owner, .team])`, or the one name in `.state(.epicStates)`.
