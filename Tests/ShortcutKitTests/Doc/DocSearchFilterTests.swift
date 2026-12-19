@@ -61,6 +61,32 @@ import Testing
             transport.requests[0], query: ["query": "run", "archived": "false", "fields": fullFields])
     }
 
+    @Test func negatingAFlagTwiceSendsItAsAskedFor() async throws {
+        let transport = MockTransport()
+        transport.script(.init(), reply: try .fixture("docs/list", in: .module))
+
+        _ = try await testClient(transport).docs.search(.words("runbook"), .not(.not(.createdByMe)))
+
+        expectRequest(
+            transport.requests.first,
+            query: ["query": "runbook", "created_by_me": "true", "fields": fullFields]
+        )
+    }
+
+    @Test func aFlagIsNotATermOfTheQuery() async throws {
+        let transport = MockTransport()
+
+        await #expect(
+            throws: ShortcutError.validation(
+                fields: [.init(name: "query[1]", reason: "is:created-by-me is not a filter of this search")],
+                response: nil)
+        ) {
+            _ = try await testClient(transport).docs.search(.words("runbook"), .raw("is:created-by-me"))
+        }
+
+        #expect(transport.requests.isEmpty)
+    }
+
     @Test func aSearchThatCannotBeSentIsRejectedBeforeAnythingIsSent() async throws {
         let cases: [([Doc.SearchFilter], ShortcutError.Field)] = [
             ([.archived], .init(name: "query", reason: "must not be empty")),

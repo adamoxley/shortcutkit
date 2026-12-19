@@ -14,82 +14,38 @@ extension Doc {
     /// API requires some; a negated word, because the API ignores the minus sign and would find the word; and a flag
     /// both asked for and negated. An operator written with `.raw`, such as `owner:x`, throws too, because docs have
     /// none: the API reads it as a title word and finds nothing.
-    @SearchFilters(flags: .archived, .createdByMe, .followedByMe)
+    @SearchFilters(parameters: .archived, .createdByMe, .followedByMe)
     public struct SearchFilter: Sendable, Hashable {}
 }
 
 extension Doc.SearchFilter {
-    /// What a list of filters sends: the query, and the three parameters.
-    struct Parameters {
-        var query: String
-        var archived: Bool?
-        var createdByMe: Bool?
-        var followedByMe: Bool?
-    }
-
-    private enum Flag: CaseIterable {
-        case archived
-        case createdByMe
-        case followedByMe
-
-        var term: SearchTerm {
-            switch self {
-            case .archived: SearchFlags.Archived.term
-            case .createdByMe: SearchFlags.CreatedByMe.term
-            case .followedByMe: SearchFlags.FollowedByMe.term
-            }
-        }
-
-        var parameter: String {
-            switch self {
-            case .archived: "archived"
-            case .createdByMe: "created_by_me"
-            case .followedByMe: "followed_by_me"
-            }
-        }
-    }
-
-    /// The query and parameters of a list of filters.
+    /// Checks what only a doc search needs: some words, and none of them negated.
     ///
     /// - Throws: ``ShortcutError/validation(fields:response:)`` naming each filter that cannot be sent.
-    static func parameters(of filters: [Self]) throws -> Parameters {
+    static func requireWords(_ filters: [Self]) throws {
         var violations: [ShortcutError.Field] = []
-        var words: [String] = []
-        var flags: [Flag: Bool] = [:]
+        var hasWords = false
 
         for (index, filter) in filters.enumerated() {
-            let name = "query[\(index)]"
-            let term = filter.term
-
-            if let problem = term.problem {
-                violations.append(.init(name: name, reason: problem))
+            guard case .inline(let inline) = filter.term.delivery else {
                 continue
             }
 
-            let hasDash = term.text.hasPrefix("-")
-            let bare = hasDash ? String(term.text.dropFirst()) : term.text
-            let isNegated = term.isNegated != hasDash
-
-            if let flag = Flag.allCases.first(where: { $0.term.text == bare }) {
-                if let earlier = flags[flag], earlier == isNegated {
-                    violations.append(.init(name: flag.parameter, reason: "is both asked for and excluded"))
-                }
-
-                flags[flag] = !isNegated
-            } else if isNegated {
+            if inline.isNegated {
                 violations.append(
-                    .init(name: name, reason: "a word cannot be excluded: the API ignores the minus sign"))
+                    .init(
+                        name: "query[\(index)]", reason: "a word cannot be excluded: the API ignores the minus sign"))
             } else {
-                words.append(term.text)
+                hasWords = true
             }
+        }
+
+        if !hasWords && violations.isEmpty {
+            violations.append(.init(name: "query", reason: "must not be empty"))
         }
 
         guard violations.isEmpty else {
             throw ShortcutError.validation(fields: violations, response: nil)
         }
-
-        return Parameters(
-            query: words.joined(separator: " "), archived: flags[.archived], createdByMe: flags[.createdByMe],
-            followedByMe: flags[.followedByMe])
     }
 }

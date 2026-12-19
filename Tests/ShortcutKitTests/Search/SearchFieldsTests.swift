@@ -100,7 +100,8 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(Story.SearchFilter.accepted.problem(in: Story.SearchFilter(criterion).term.rendered) == nil)
+                let query = Story.SearchFilter(criterion).term.queryText
+                #expect(Story.SearchFilter.accepted.problem(in: query ?? "") == nil)
             }
         }
 
@@ -109,7 +110,8 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(Epic.SearchFilter.accepted.problem(in: Epic.SearchFilter(criterion).term.rendered) == nil)
+                let query = Epic.SearchFilter(criterion).term.queryText
+                #expect(Epic.SearchFilter.accepted.problem(in: query ?? "") == nil)
             }
         }
 
@@ -119,7 +121,8 @@ import Testing
             for criterion in criteria {
                 #expect(criterion.field == field)
                 #expect(
-                    Iteration.SearchFilter.accepted.problem(in: Iteration.SearchFilter(criterion).term.rendered)
+                    Iteration.SearchFilter.accepted.problem(
+                        in: Iteration.SearchFilter(criterion).term.queryText ?? "")
                         == nil)
             }
         }

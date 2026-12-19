@@ -77,8 +77,6 @@ public enum SearchFlagName: Sendable {
     case blocked
     case blocker
     case overdue
-    case createdByMe
-    case followedByMe
 }
 
 /// The search operators. See the [Shortcut search operators](https://www.shortcut.com/help/fields-and-features/search-operators)

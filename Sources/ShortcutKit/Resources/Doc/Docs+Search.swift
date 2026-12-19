@@ -152,11 +152,9 @@ extension Docs {
         _ shape: Doc.Shape<Model>,
         limit: Int?
     ) throws -> PageRequest<Model> where Model.ID == Doc.ID {
-        let parameters = try Doc.SearchFilter.parameters(of: filters)
+        try Doc.SearchFilter.requireWords(filters)
 
-        return try firstSearchPage(
-            parameters.query, shape, archived: parameters.archived, createdByMe: parameters.createdByMe,
-            followedByMe: parameters.followedByMe, limit: limit)
+        return try .search(path: "/documents/search", filters: filters, limit: limit, fields: shape.fields.queryItem)
     }
 
     // swiftlint:disable:next function_parameter_count

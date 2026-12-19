@@ -285,14 +285,4 @@ extension SearchFlags {
 
     /// `is:overdue`: stories and epics with a due date in the past, including a done one. Accepted by stories and epics.
     public enum Overdue: SearchFlag { public static let term = SearchTerm("is:overdue", operatorName: "is") }
-
-    /// The docs the current member created. Accepted by docs, which take it as the `created_by_me` parameter and not
-    /// as a term of the query, so this term is never sent.
-    public enum CreatedByMe: SearchFlag { public static let term = SearchTerm("is:created-by-me", operatorName: "is") }
-
-    /// The docs the current member follows. Accepted by docs, which take it as the `followed_by_me` parameter and not
-    /// as a term of the query, so this term is never sent.
-    public enum FollowedByMe: SearchFlag {
-        public static let term = SearchTerm("is:followed-by-me", operatorName: "is")
-    }
 }
