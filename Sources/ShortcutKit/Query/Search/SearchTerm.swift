@@ -13,23 +13,118 @@ public struct SearchTerm: Sendable, Hashable {
         case parameter(Parameter, isOn: Bool)
     }
 
+    /// The search operators a term can be written with.
+    public enum Operator: Sendable, Hashable, CaseIterable {
+        case id, team, objective, label, state, epic, workflow, type, estimate, progress, has
+        case pullRequest, branch, commit, externalLink, externalID
+        case owner, requester
+        case title, description, comment, iteration
+        case skillSet, productArea, technicalArea, priority, severity
+        case created, updated, completed, moved, started, due
+
+        /// The operator as Shortcut writes it in a query, such as `skill-set`.
+        package var name: String {
+            switch self {
+            case .progress: "is"
+            case .pullRequest: "pr"
+            case .externalLink: "external-link"
+            case .externalID: "external-id"
+            case .skillSet: "skill-set"
+            case .productArea: "product-area"
+            case .technicalArea: "technical-area"
+            default: "\(self)"
+            }
+        }
+    }
+
+    /// What follows an operator in a query, or stands alone as words.
+    package enum Value: Sendable, Hashable {
+        /// One word, sent as it is.
+        case word(String)
+
+        /// A name or phrase, sent in double quotes.
+        case phrase(String)
+
+        /// Bare words, which negate one by one: `-draft -wip`.
+        case words(String)
+
+        /// A day, a range of days, or `today` and `yesterday`.
+        case days(SearchDays)
+
+        /// A due day, a range of days, or `today`, `yesterday` and `tomorrow`.
+        case dueDays(SearchDueDays)
+
+        /// A query written by hand.
+        case raw(String)
+
+        /// What the field is called in the error for a free-text value, which has no operator.
+        package var freeTextName: String {
+            if case .words = self { "words" } else { "text" }
+        }
+
+        /// The value as it is written in the query.
+        package var text: String {
+            switch self {
+            case .word(let text), .words(let text), .raw(let text): text
+            case .phrase(let text): "\"\(text)\""
+            case .days(let days): days.text
+            case .dueDays(let days): days.text
+            }
+        }
+
+        /// Throws ``ShortcutError/validation(fields:response:)``, naming `field`, when the value cannot be sent. A
+        /// double quote inside a quoted value is not known to be escapable, so it is rejected and never altered.
+        package func validate(as field: String) throws {
+            switch self {
+            case .word(let text):
+                guard !text.isEmpty else { throw Self.rejected(field, "must not be empty") }
+                guard !text.contains(where: \.isWhitespace) else {
+                    throw Self.rejected(field, "must not contain whitespace")
+                }
+                guard !text.contains("\"") else { throw Self.rejected(field, "must not contain a double quote") }
+
+            case .phrase(let text):
+                guard !text.allSatisfy(\.isWhitespace) else { throw Self.rejected(field, "must not be empty") }
+                guard !text.contains("\"") else { throw Self.rejected(field, "must not contain a double quote") }
+
+            case .words(let text):
+                guard !text.allSatisfy(\.isWhitespace) else { throw Self.rejected(field, "must not be empty") }
+
+            case .days(let days):
+                if let reason = days.problem { throw Self.rejected(field, reason) }
+
+            case .dueDays(let days):
+                if let reason = days.problem { throw Self.rejected(field, reason) }
+
+            case .raw:
+                break
+            }
+        }
+
+        private static func rejected(_ field: String, _ reason: String) -> ShortcutError {
+            .validation(fields: [.init(name: field, reason: reason)], response: nil)
+        }
+    }
+
     /// The text of a term that is sent in the query.
     package struct QueryText: Sendable, Hashable {
-        /// The operator and its value, as written in the query: `owner:adam`.
-        package let text: String
+        /// The operator the value belongs to, or `nil` for words with no operator.
+        package let operatorName: Operator?
 
-        /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, such as free text.
-        package let operatorName: String?
+        /// What follows the operator, or the words when there is no operator.
+        package let value: Value
 
         /// Whether the term is negated with a leading `-`.
         package let isNegated: Bool
 
-        /// Whether the term is a list of bare words, which negate one by one: `-draft -wip`.
-        package let isWordList: Bool
+        /// What is written in the query: the operator and its value, such as `owner:adam`, or the words.
+        package var text: String {
+            operatorName.map { "\($0.name):\(value.text)" } ?? value.text
+        }
 
         /// The text with its negation flipped.
         package func negated() -> Self {
-            Self(text: text, operatorName: operatorName, isNegated: !isNegated, isWordList: isWordList)
+            Self(operatorName: operatorName, value: value, isNegated: !isNegated)
         }
     }
 
@@ -51,23 +146,43 @@ public struct SearchTerm: Sendable, Hashable {
 
     package let delivery: Delivery
 
-    /// Why the term cannot be sent, or `nil` when it can. A search reports it as ``ShortcutError/validation(fields:response:)``
-    /// before anything is sent.
-    package let problem: String?
-
-    package init(_ delivery: Delivery, problem: String? = nil) {
+    package init(_ delivery: Delivery) {
         self.delivery = delivery
-        self.problem = problem
     }
 
-    /// A term written into the query.
-    package init(
-        _ text: String, operatorName: String? = nil, problem: String? = nil, isNegated: Bool = false,
-        isWordList: Bool = false
-    ) {
-        self.init(
-            .inline(QueryText(text: text, operatorName: operatorName, isNegated: isNegated, isWordList: isWordList)),
-            problem: problem)
+    /// A term written into the query as an operator and its value.
+    package init(_ operatorName: Operator, _ value: Value) throws {
+        try value.validate(as: operatorName.name)
+        self.init(.inline(QueryText(operatorName: operatorName, value: value, isNegated: false)))
+    }
+
+    /// Words written into the query with no operator.
+    package init(words value: Value) throws {
+        try value.validate(as: value.freeTextName)
+        self.init(.inline(QueryText(operatorName: nil, value: value, isNegated: false)))
+    }
+
+    /// An `is:` flag. The names are fixed, so there is nothing to check.
+    package init(is flag: SearchFlagName) {
+        let name =
+            switch flag {
+            case .archived: "archived"
+            case .unestimated: "unestimated"
+            case .blocked: "blocked"
+            case .blocker: "blocker"
+            case .overdue: "overdue"
+            }
+
+        self.init(.inline(QueryText(operatorName: .progress, value: .word(name), isNegated: false)))
+    }
+
+    /// The operator the term is written with, or `nil` for words and for a parameter.
+    package var operatorName: Operator? {
+        guard case .inline(let query) = delivery else {
+            return nil
+        }
+
+        return query.operatorName
     }
 
     /// A term sent as a parameter of the request.
@@ -81,15 +196,6 @@ public struct SearchTerm: Sendable, Hashable {
         case .inline(let query): query.text
         case .parameter(let parameter, _): parameter.name
         }
-    }
-
-    /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, and for a parameter.
-    package var operatorName: String? {
-        guard case .inline(let query) = delivery else {
-            return nil
-        }
-
-        return query.operatorName
     }
 
     /// Whether the term excludes what it names: a leading `-` in the query, or a parameter sent as `false`.
@@ -110,7 +216,7 @@ public struct SearchTerm: Sendable, Hashable {
             return query.text
         }
 
-        guard query.isWordList else {
+        guard case .words = query.value else {
             return "-\(query.text)"
         }
 
@@ -121,19 +227,9 @@ public struct SearchTerm: Sendable, Hashable {
     package func negated() -> Self {
         switch delivery {
         case .inline(let query):
-            Self(.inline(query.negated()), problem: problem)
+            Self(.inline(query.negated()))
         case .parameter(let parameter, let isOn):
-            Self(.parameter(parameter, isOn: !isOn), problem: problem)
+            Self(.parameter(parameter, isOn: !isOn))
         }
-    }
-
-    /// A value quoted for the query, or the reason it cannot be: a double quote inside a quoted value is not known to
-    /// be escapable, so it is rejected and never altered.
-    package static func quoted(_ value: String) -> (text: String, problem: String?) {
-        guard !value.contains("\"") else {
-            return ("\"\"", "must not contain a double quote")
-        }
-
-        return ("\"\(value)\"", nil)
     }
 }

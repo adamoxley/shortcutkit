@@ -72,7 +72,7 @@ import Testing
             reply: try .fixture("objectives/search.page-3", in: .module))
 
         var ids: [Int] = []
-        for try await objective in testClient(transport).objectives.all(matching: [.text("launch")], limit: 1) {
+        for try await objective in try testClient(transport).objectives.all(matching: [.text("launch")], limit: 1) {
             ids.append(objective.id.rawValue)
         }
 
@@ -118,7 +118,7 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[1]", reason: "a raw filter must not be empty")], response: nil)
+                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
         ) {
             _ = try await testClient(transport).objectives.search(.text("activation"), .raw(""))
         }

@@ -24,24 +24,24 @@ import Testing
                     }
 
                     /// The `id` operator. See ``SearchOperators/EntityID``.
-                    public static func id(_ value: ID) -> Self {
-                        Self(SearchOperators.EntityID.term(for: value.rawValue))
+                    public static func id(_ value: ID) throws -> Self {
+                        Self(try SearchOperators.EntityID.term(for: value.rawValue))
                     }
 
                     /// The `owner` operator. See ``SearchOperators/Owner``.
-                    public static func owner(_ value: SearchOperators.Owner.Value) -> Self {
-                        Self(SearchOperators.Owner.term(for: value))
+                    public static func owner(_ value: SearchOperators.Owner.Value) throws -> Self {
+                        Self(try SearchOperators.Owner.term(for: value))
                     }
 
                     /// The `progress` operator, with the values this search accepts. See
                     /// ``SearchOperators/Progress``.
-                    public static func progress(_ value: Progress) -> Self {
-                        Self(SearchOperators.Progress.term(for: value.shared))
+                    public static func progress(_ value: Progress) throws -> Self {
+                        Self(try SearchOperators.Progress.term(for: value.shared))
                     }
 
                     /// The `state` operator. See ``SearchOperators/EpicState``.
-                    public static func state(_ value: SearchOperators.EpicState.Value) -> Self {
-                        Self(SearchOperators.EpicState.term(for: value))
+                    public static func state(_ value: SearchOperators.EpicState.Value) throws -> Self {
+                        Self(try SearchOperators.EpicState.term(for: value))
                     }
 
                     /// The values of `progress` this search accepts.
@@ -87,16 +87,16 @@ import Testing
                     }
 
                     /// The filter for a criterion.
-                    public init(_ criterion: Criterion) {
+                    public init(_ criterion: Criterion) throws {
                         switch criterion {
                         case .id(let value):
-                            self = .id(value)
+                            self = try .id(value)
                         case .owner(let value):
-                            self = .owner(value)
+                            self = try .owner(value)
                         case .progress(let value):
-                            self = .progress(value)
+                            self = try .progress(value)
                         case .state(let value):
-                            self = .state(value)
+                            self = try .state(value)
                         case .archived:
                             self = .archived
                         }
@@ -164,8 +164,8 @@ import Testing
 
                     public static let accepted = SearchAcceptance(
                         names: [SearchOperators.EntityID.operatorName, SearchOperators.Owner.operatorName, SearchOperators.EpicState.operatorName],
-                        terms: [SearchFlags.Archived.term.text] + Progress.allCases.map {
-                            SearchOperators.Progress.term(for: $0.shared).text
+                        terms: [SearchFlags.Archived.term.text] + Progress.allCases.compactMap {
+                            try? SearchOperators.Progress.term(for: $0.shared).text
                         })
                 }
                 """,

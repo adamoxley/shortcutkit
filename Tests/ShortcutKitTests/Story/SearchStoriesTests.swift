@@ -55,7 +55,7 @@ import Testing
             reply: try .fixture("stories/search.page-3", in: .module))
 
         var ids: [Int] = []
-        for try await story in testClient(transport).stories.all(matching: [.raw("label:launch")], limit: 1) {
+        for try await story in try testClient(transport).stories.all(matching: [.raw("label:launch")], limit: 1) {
             ids.append(story.id.rawValue)
         }
 
@@ -81,7 +81,7 @@ import Testing
     @Test func filtersKeptInAnArrayAreSentAsWritten() async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
-        let filters: [Story.SearchFilter] = [.owner(adam), .progress(.done)]
+        let filters: [Story.SearchFilter] = [try .owner(adam), try .progress(.done)]
 
         _ = try await testClient(transport).stories.search(filters)
 
@@ -112,12 +112,12 @@ import Testing
             query: ["query": "\"welcome owner:bob\"", "fields": everyStoryField])
     }
 
-    @Test(arguments: [("", "free text must not be empty"), ("say \"hi\"", "must not contain a double quote")])
+    @Test(arguments: [("", "must not be empty"), ("say \"hi\"", "must not contain a double quote")])
     func freeTextThatCannotBeSentThrowsBeforeAnythingIsSent(words: String, reason: String) async throws {
         let transport = MockTransport()
 
         await #expect(
-            throws: ShortcutError.validation(fields: [.init(name: "query[0]", reason: reason)], response: nil)
+            throws: ShortcutError.validation(fields: [.init(name: "text", reason: reason)], response: nil)
         ) {
             _ = try await testClient(transport).stories.search(.text(words))
         }
@@ -167,7 +167,7 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[0]", reason: "a mention name must not contain whitespace")],
+                fields: [.init(name: "owner", reason: "must not contain whitespace")],
                 response: nil)
         ) {
             _ = try await testClient(transport).stories.search(.owner(SearchSubject.member(mention: mention)))
@@ -176,12 +176,12 @@ import Testing
         #expect(transport.requests.isEmpty)
     }
 
-    @Test func anEmptyRawFilterThrowsBeforeAnythingIsSentAndNamesItsPosition() async throws {
+    @Test func anEmptyRawFilterThrowsBeforeAnythingIsSent() async throws {
         let transport = MockTransport()
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[1]", reason: "a raw filter must not be empty")], response: nil)
+                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
         ) {
             _ = try await testClient(transport).stories.search(.progress(.started), .raw(""))
         }
@@ -214,24 +214,24 @@ import Testing
     }
 
     @Test(arguments: [
-        (Story.SearchFilter.progress(.started), "is:started"),
-        (.progress(.unstarted), "is:unstarted"),
-        (.progress(.done), "is:done"),
-        (.owner(SearchSubject.member(mention: "adam")), "owner:adam"),
-        (.completed(.from(CalendarDay(year: 2026, month: 1, day: 5))), "completed:2026-01-05..*"),
-        (.completed(.through(CalendarDay(year: 2026, month: 12, day: 31))), "completed:*..2026-12-31"),
-        (
-            .completed(.between(CalendarDay(year: 2026, month: 1, day: 5), CalendarDay(year: 2026, month: 2, day: 1))),
+        StoryFilterCase({ try .progress(.started) }, "is:started"),
+        StoryFilterCase({ try .progress(.unstarted) }, "is:unstarted"),
+        StoryFilterCase({ try .progress(.done) }, "is:done"),
+        StoryFilterCase({ try .owner(SearchSubject.member(mention: "adam")) }, "owner:adam"),
+        StoryFilterCase({ try .completed(.from(CalendarDay(year: 2026, month: 1, day: 5))) }, "completed:2026-01-05..*"),
+        StoryFilterCase({ try .completed(.through(CalendarDay(year: 2026, month: 12, day: 31))) }, "completed:*..2026-12-31"),
+        StoryFilterCase(
+            { try .completed(.between(CalendarDay(year: 2026, month: 1, day: 5), CalendarDay(year: 2026, month: 2, day: 1))) },
             "completed:2026-01-05..2026-02-01"
         ),
     ])
-    func eachFilterRendersItsOperator(filter: Story.SearchFilter, operator: String) async throws {
+    func eachFilterRendersItsOperator(row: StoryFilterCase) async throws {
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
-        _ = try await testClient(transport).stories.search(filter)
+        _ = try await testClient(transport).stories.search(try row.filter())
 
-        expectRequest(transport.requests.first, query: ["query": `operator`, "fields": everyStoryField])
+        expectRequest(transport.requests.first, query: ["query": row.expected, "fields": everyStoryField])
     }
 
     /// A member's stories are found with `owner:<mention> is:started`, `is:unstarted` and `completed:<day>..*`,
@@ -244,9 +244,9 @@ import Testing
         utc.timeZone = try #require(TimeZone(identifier: "UTC"))
         let since = CalendarDay(Date(timeIntervalSince1970: 1_762_300_800), in: utc)  // 2025-11-05T00:00:00Z
 
-        let started: [Story.SearchFilter] = [.owner(adam), .progress(.started)]
-        let unstarted: [Story.SearchFilter] = [.owner(adam), .progress(.unstarted)]
-        let completed: [Story.SearchFilter] = [.owner(adam), .completed(.from(since))]
+        let started: [Story.SearchFilter] = [try .owner(adam), try .progress(.started)]
+        let unstarted: [Story.SearchFilter] = [try .owner(adam), try .progress(.unstarted)]
+        let completed: [Story.SearchFilter] = [try .owner(adam), try .completed(.from(since))]
 
         for search in [started, unstarted, completed] {
             _ = try await testClient(transport).stories.search(search, StoryCard.self, limit: 100)

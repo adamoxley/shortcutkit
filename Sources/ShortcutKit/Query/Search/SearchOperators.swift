@@ -7,11 +7,11 @@ import Foundation
 public protocol SearchOperator {
     associatedtype Value: Sendable
 
-    /// The operator as Shortcut writes it, such as `skill-set`.
-    static var operatorName: String { get }
+    /// The operator this is, such as ``SearchTerm/Operator/skillSet``, which Shortcut writes as `skill-set`.
+    static var operatorName: SearchTerm.Operator { get }
 
     /// The term for a value, with the reason it cannot be sent if there is one.
-    static func term(for value: Value) -> SearchTerm
+    static func term(for value: Value) throws -> SearchTerm
 }
 
 /// An operator that takes no value, such as `is:blocked`. `@SearchFilters` writes it as a static property.
@@ -92,7 +92,7 @@ public enum SearchFlagName: Sendable {
 ///   objectives and no iterations.
 /// - A date the API cannot read is dropped from the query: `created:nonsense` and `created:2026-13-01` do not filter,
 ///   and a query with nothing else in it finds nothing. A day that reads but does not exist, such as `2026-02-31`,
-///   finds nothing. The SDK throws for both before anything is sent.
+///   finds nothing. The filter throws for both when it is made, so nothing is sent.
 /// - A day is read in a time zone west of UTC, not in UTC, and the API does not say which. An epic with a deadline of
 ///   `2026-08-01T00:00:00Z` is found by `due:2026-07-31` and not by `due:2026-08-01`. Both ends of a range are
 ///   included.
