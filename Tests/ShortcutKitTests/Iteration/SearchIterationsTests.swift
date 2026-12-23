@@ -52,7 +52,7 @@ import Testing
             reply: try .fixture("iterations/search.page-3", in: .module))
 
         var ids: [Int] = []
-        for try await iteration in testClient(transport).iterations.all(matching: [.text("launch")], limit: 1) {
+        for try await iteration in try testClient(transport).iterations.all(matching: [.text("launch")], limit: 1) {
             ids.append(iteration.id.rawValue)
         }
 
@@ -96,7 +96,7 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[1]", reason: "a raw filter must not be empty")], response: nil)
+                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
         ) {
             _ = try await testClient(transport).iterations.search(.text("sprint"), .raw(""))
         }

@@ -6,14 +6,8 @@ public protocol SearchMentionOperator: SearchOperator where Value == Member.Full
 }
 
 extension SearchMentionOperator {
-    public static func term(for member: Member.Full) -> SearchTerm {
-        let mention = member.mentionName
-        let isInvalid = mention.contains(where: \.isWhitespace)
-
-        return SearchTerm(
-            "\(operatorName):\(mention)",
-            operatorName: operatorName,
-            problem: isInvalid ? "a mention name must not contain whitespace" : nil)
+    public static func term(for member: Member.Full) throws -> SearchTerm {
+        try SearchTerm(operatorName, .word(member.mentionName))
     }
 }
 
@@ -21,22 +15,22 @@ extension SearchOperators {
     /// `owner:<mention name>`: what is owned by a member, by the member's mention name without the `@`. Accepted by
     /// stories and epics. The API finds nothing for a member's identifier.
     ///
-    /// A mention name with whitespace in it makes the search throw ``ShortcutError/validation(fields:response:)`` before
-    /// anything is sent. The API reads the mention name with its case, so `owner:Adam` does not find `adam`'s work.
-    public enum Owner: SearchMentionOperator { public static let operatorName = "owner" }
+    /// A mention name with whitespace in it makes the filter throw ``ShortcutError/validation(fields:response:)``
+    /// when it is made, naming `owner`. The API reads the mention name with its case, so `owner:Adam` does not find `adam`'s work.
+    public enum Owner: SearchMentionOperator { public static let operatorName = SearchTerm.Operator.owner }
 
     /// `requester:<mention name>`: what was requested by a member, by the member's mention name without the `@`.
     /// Accepted by stories and epics.
-    public enum Requester: SearchMentionOperator { public static let operatorName = "requester" }
+    public enum Requester: SearchMentionOperator { public static let operatorName = SearchTerm.Operator.requester }
 
     /// `id:`: the one entity with this identifier. The filter takes the identifier type of the resource it searches,
     /// such as `Story.ID`. Accepted by stories, epics, iterations and objectives.
     public enum EntityID: SearchOperator {
         public typealias Value = Int
-        public static let operatorName = "id"
+        public static let operatorName = SearchTerm.Operator.id
 
-        public static func term(for id: Int) -> SearchTerm {
-            SearchTerm("id:\(id)", operatorName: "id")
+        public static func term(for id: Int) throws -> SearchTerm {
+            try SearchTerm(.id, .word("\(id)"))
         }
     }
 
@@ -44,10 +38,10 @@ extension SearchOperators {
     /// and the SDK does not offer it, because a team can be renamed. Accepted by stories, epics and iterations.
     public enum Team: SearchOperator {
         public typealias Value = ShortcutKit.Team.ID
-        public static let operatorName = "team"
+        public static let operatorName = SearchTerm.Operator.team
 
-        public static func term(for id: ShortcutKit.Team.ID) -> SearchTerm {
-            SearchTerm("team:\(id.rawValue.uuidString.lowercased())", operatorName: "team")
+        public static func term(for id: ShortcutKit.Team.ID) throws -> SearchTerm {
+            try SearchTerm(.team, .word(id.rawValue.uuidString.lowercased()))
         }
     }
 
@@ -55,10 +49,10 @@ extension SearchOperators {
     /// Accepted by stories and epics.
     public enum Objective: SearchOperator {
         public typealias Value = ShortcutKit.Objective.ID
-        public static let operatorName = "objective"
+        public static let operatorName = SearchTerm.Operator.objective
 
-        public static func term(for id: ShortcutKit.Objective.ID) -> SearchTerm {
-            SearchTerm("objective:\(id.rawValue)", operatorName: "objective")
+        public static func term(for id: ShortcutKit.Objective.ID) throws -> SearchTerm {
+            try SearchTerm(.objective, .word("\(id.rawValue)"))
         }
     }
 
@@ -67,12 +61,10 @@ extension SearchOperators {
     /// A story in an epic does not inherit the epic's labels. The API finds nothing for a label's identifier.
     public enum Label: SearchOperator {
         public typealias Value = ShortcutKit.Label.Full
-        public static let operatorName = "label"
+        public static let operatorName = SearchTerm.Operator.label
 
-        public static func term(for label: ShortcutKit.Label.Full) -> SearchTerm {
-            let quoted = SearchTerm.quoted(label.name)
-
-            return SearchTerm("label:\(quoted.text)", operatorName: "label", problem: quoted.problem)
+        public static func term(for label: ShortcutKit.Label.Full) throws -> SearchTerm {
+            try SearchTerm(.label, .phrase(label.name))
         }
     }
 
@@ -80,20 +72,20 @@ extension SearchOperators {
     /// the SDK does not offer it, because a state can be renamed. Accepted by stories.
     public enum WorkflowState: SearchOperator {
         public typealias Value = ShortcutKit.WorkflowState.ID
-        public static let operatorName = "state"
+        public static let operatorName = SearchTerm.Operator.state
 
-        public static func term(for id: ShortcutKit.WorkflowState.ID) -> SearchTerm {
-            SearchTerm("state:\(id.rawValue)", operatorName: "state")
+        public static func term(for id: ShortcutKit.WorkflowState.ID) throws -> SearchTerm {
+            try SearchTerm(.state, .word("\(id.rawValue)"))
         }
     }
 
     /// `state:<identifier>`: epics in an epic state, by ``Epic/State/ID``. Accepted by epics.
     public enum EpicState: SearchOperator {
         public typealias Value = ShortcutKit.Epic.State.ID
-        public static let operatorName = "state"
+        public static let operatorName = SearchTerm.Operator.state
 
-        public static func term(for id: ShortcutKit.Epic.State.ID) -> SearchTerm {
-            SearchTerm("state:\(id.rawValue)", operatorName: "state")
+        public static func term(for id: ShortcutKit.Epic.State.ID) throws -> SearchTerm {
+            try SearchTerm(.state, .word("\(id.rawValue)"))
         }
     }
 
@@ -101,10 +93,10 @@ extension SearchOperators {
     /// not offer them here, because a title can change. Accepted by stories.
     public enum Epic: SearchOperator {
         public typealias Value = ShortcutKit.Epic.ID
-        public static let operatorName = "epic"
+        public static let operatorName = SearchTerm.Operator.epic
 
-        public static func term(for id: ShortcutKit.Epic.ID) -> SearchTerm {
-            SearchTerm("epic:\(id.rawValue)", operatorName: "epic")
+        public static func term(for id: ShortcutKit.Epic.ID) throws -> SearchTerm {
+            try SearchTerm(.epic, .word("\(id.rawValue)"))
         }
     }
 
@@ -112,10 +104,10 @@ extension SearchOperators {
     /// its help article does not. Accepted by stories.
     public enum Workflow: SearchOperator {
         public typealias Value = ShortcutKit.Workflow.ID
-        public static let operatorName = "workflow"
+        public static let operatorName = SearchTerm.Operator.workflow
 
-        public static func term(for id: ShortcutKit.Workflow.ID) -> SearchTerm {
-            SearchTerm("workflow:\(id.rawValue)", operatorName: "workflow")
+        public static func term(for id: ShortcutKit.Workflow.ID) throws -> SearchTerm {
+            try SearchTerm(.workflow, .word("\(id.rawValue)"))
         }
     }
 
@@ -125,20 +117,20 @@ extension SearchOperators {
     /// ``ShortcutError/validation(fields:response:)`` before anything is sent.
     public enum StoryType: SearchOperator {
         public typealias Value = Story.Kind
-        public static let operatorName = "type"
+        public static let operatorName = SearchTerm.Operator.type
 
-        public static func term(for kind: Story.Kind) -> SearchTerm {
-            SearchTerm("type:\(kind.rawValue)", operatorName: "type")
+        public static func term(for kind: Story.Kind) throws -> SearchTerm {
+            try SearchTerm(.type, .word(kind.rawValue))
         }
     }
 
     /// `estimate:`: stories with a point value, such as `estimate:4`. Accepted by stories.
     public enum Estimate: SearchOperator {
         public typealias Value = Int
-        public static let operatorName = "estimate"
+        public static let operatorName = SearchTerm.Operator.estimate
 
-        public static func term(for points: Int) -> SearchTerm {
-            SearchTerm("estimate:\(points)", operatorName: "estimate")
+        public static func term(for points: Int) throws -> SearchTerm {
+            try SearchTerm(.estimate, .word("\(points)"))
         }
     }
 
@@ -154,10 +146,10 @@ extension SearchOperators {
         case done
 
         public typealias Value = Self
-        public static let operatorName = "is"
+        public static let operatorName = SearchTerm.Operator.progress
 
-        public static func term(for value: Self) -> SearchTerm {
-            SearchTerm("is:\(value.rawValue)", operatorName: "is")
+        public static func term(for value: Self) throws -> SearchTerm {
+            try SearchTerm(.progress, .word(value.rawValue))
         }
     }
 
@@ -187,57 +179,49 @@ extension SearchOperators {
         case externalID = "external-id"
 
         public typealias Value = Self
-        public static let operatorName = "has"
+        public static let operatorName = SearchTerm.Operator.has
 
-        public static func term(for value: Self) -> SearchTerm {
-            SearchTerm("has:\(value.rawValue)", operatorName: "has")
+        public static func term(for value: Self) throws -> SearchTerm {
+            try SearchTerm(.has, .word(value.rawValue))
         }
     }
 
     /// `pr:`: stories with a pull request, by number or by address. Accepted by stories.
     public enum PullRequest: SearchOperator {
         public typealias Value = SearchPullRequest
-        public static let operatorName = "pr"
+        public static let operatorName = SearchTerm.Operator.pullRequest
 
-        public static func term(for pullRequest: SearchPullRequest) -> SearchTerm {
+        public static func term(for pullRequest: SearchPullRequest) throws -> SearchTerm {
             switch pullRequest {
-            case .number(let number): SearchTerm("pr:\(number)", operatorName: "pr")
-            case .url(let url): SearchTerm("pr:\(url.absoluteString)", operatorName: "pr")
+            case .number(let number): try SearchTerm(.pullRequest, .word("\(number)"))
+            case .url(let url): try SearchTerm(.pullRequest, .word(url.absoluteString))
             }
         }
     }
 
     /// `branch:`: stories with a branch of this name. Accepted by stories. A name that has whitespace in it
-    /// makes the search throw ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    /// makes the filter throw ``ShortcutError/validation(fields:response:)`` when it is made, naming `branch`.
     public enum Branch: SearchOperator {
         public typealias Value = ShortcutKit.Branch.Full
-        public static let operatorName = "branch"
+        public static let operatorName = SearchTerm.Operator.branch
 
-        public static func term(for branch: ShortcutKit.Branch.Full) -> SearchTerm {
-            let isInvalid = branch.name.contains(where: \.isWhitespace)
-
-            return SearchTerm(
-                "branch:\(branch.name)", operatorName: "branch",
-                problem: isInvalid ? "a branch name must not contain whitespace" : nil)
+        public static func term(for branch: ShortcutKit.Branch.Full) throws -> SearchTerm {
+            try SearchTerm(.branch, .word(branch.name))
         }
     }
 
     /// `commit:`: stories with a commit, by its full hash or by address. Accepted by stories.
     public enum Commit: SearchOperator {
         public typealias Value = SearchCommit
-        public static let operatorName = "commit"
+        public static let operatorName = SearchTerm.Operator.commit
 
-        public static func term(for commit: SearchCommit) -> SearchTerm {
+        public static func term(for commit: SearchCommit) throws -> SearchTerm {
             switch commit {
             case .hash(let hash):
-                let isInvalid = hash.isEmpty || hash.contains(where: \.isWhitespace)
-
-                return SearchTerm(
-                    "commit:\(hash)", operatorName: "commit",
-                    problem: isInvalid ? "a commit hash must not be empty or contain whitespace" : nil)
+                return try SearchTerm(.commit, .word(hash))
 
             case .url(let url):
-                return SearchTerm("commit:\(url.absoluteString)", operatorName: "commit")
+                return try SearchTerm(.commit, .word(url.absoluteString))
             }
         }
     }
@@ -246,10 +230,10 @@ extension SearchOperators {
     /// its help article does not, so what it matches is not documented. Accepted by stories.
     public enum ExternalLink: SearchOperator {
         public typealias Value = URL
-        public static let operatorName = "external-link"
+        public static let operatorName = SearchTerm.Operator.externalLink
 
-        public static func term(for url: URL) -> SearchTerm {
-            SearchTerm("external-link:\(url.absoluteString)", operatorName: "external-link")
+        public static func term(for url: URL) throws -> SearchTerm {
+            try SearchTerm(.externalLink, .word(url.absoluteString))
         }
     }
 }
@@ -272,17 +256,17 @@ public enum SearchCommit: Sendable, Hashable {
 
 extension SearchFlags {
     /// `is:archived`: what is archived. Accepted by stories, epics and objectives.
-    public enum Archived: SearchFlag { public static let term = SearchTerm("is:archived", operatorName: "is") }
+    public enum Archived: SearchFlag { public static let term = SearchTerm(is: .archived) }
 
     /// `is:unestimated`: stories with no point estimate. Accepted by stories.
-    public enum Unestimated: SearchFlag { public static let term = SearchTerm("is:unestimated", operatorName: "is") }
+    public enum Unestimated: SearchFlag { public static let term = SearchTerm(is: .unestimated) }
 
     /// `is:blocked`: stories marked as blocked by another story. Accepted by stories.
-    public enum Blocked: SearchFlag { public static let term = SearchTerm("is:blocked", operatorName: "is") }
+    public enum Blocked: SearchFlag { public static let term = SearchTerm(is: .blocked) }
 
     /// `is:blocker`: stories marked as blocking another story. Accepted by stories.
-    public enum Blocker: SearchFlag { public static let term = SearchTerm("is:blocker", operatorName: "is") }
+    public enum Blocker: SearchFlag { public static let term = SearchTerm(is: .blocker) }
 
     /// `is:overdue`: stories and epics with a due date in the past, including a done one. Accepted by stories and epics.
-    public enum Overdue: SearchFlag { public static let term = SearchTerm("is:overdue", operatorName: "is") }
+    public enum Overdue: SearchFlag { public static let term = SearchTerm(is: .overdue) }
 }

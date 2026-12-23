@@ -44,7 +44,7 @@ import Testing
                     }
 
                     /// The filter for a criterion.
-                    public init(_ criterion: Criterion) {
+                    public init(_ criterion: Criterion) throws {
                         switch criterion {
                         case .archived:
                             self = .archived

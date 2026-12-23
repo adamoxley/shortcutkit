@@ -6,8 +6,8 @@ public struct SearchAcceptance: Sendable {
     /// The whole terms of `is:` and `has:`, such as `is:started` and `has:comment`.
     package let terms: Set<String>
 
-    package init(names: [String], terms: [String]) {
-        self.names = Set(names)
+    package init(names: [SearchTerm.Operator], terms: [String]) {
+        self.names = Set(names.map(\.name))
         self.terms = Set(terms)
     }
 

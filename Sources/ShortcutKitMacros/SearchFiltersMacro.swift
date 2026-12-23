@@ -127,8 +127,8 @@ extension SearchFiltersMacro {
         case "id":
             return """
                 /// The `id` operator. See ``SearchOperators/EntityID``.
-                public static func id(_ value: ID) -> Self {
-                    Self(SearchOperators.EntityID.term(for: value.rawValue))
+                public static func id(_ value: ID) throws -> Self {
+                    Self(try SearchOperators.EntityID.term(for: value.rawValue))
                 }
                 """
 
@@ -136,8 +136,8 @@ extension SearchFiltersMacro {
             return """
                 /// The `\(raw: filterOperator.name)` operator, with the values this search accepts. See
                 /// ``SearchOperators/\(raw: filterOperator.type)``.
-                public static func \(raw: filterOperator.name)(_ value: \(raw: filterOperator.type)) -> Self {
-                    Self(SearchOperators.\(raw: filterOperator.type).term(for: value.shared))
+                public static func \(raw: filterOperator.name)(_ value: \(raw: filterOperator.type)) throws -> Self {
+                    Self(try SearchOperators.\(raw: filterOperator.type).term(for: value.shared))
                 }
                 """
 
@@ -146,8 +146,8 @@ extension SearchFiltersMacro {
 
             return """
                 /// The `\(raw: name)` operator. See ``SearchOperators/\(raw: type)``.
-                public static func \(raw: name)(_ value: SearchOperators.\(raw: type).Value) -> Self {
-                    Self(SearchOperators.\(raw: type).term(for: value))
+                public static func \(raw: name)(_ value: SearchOperators.\(raw: type).Value) throws -> Self {
+                    Self(try SearchOperators.\(raw: type).term(for: value))
                 }
                 """
         }
@@ -224,12 +224,12 @@ extension SearchFiltersMacro {
 
     private static func initializer(operators: [Operator], flags: [String]) -> DeclSyntax {
         let cases =
-            operators.map { "case .\($0.name)(let value): self = .\($0.name)(value)" }
+            operators.map { "case .\($0.name)(let value): self = try .\($0.name)(value)" }
             + flags.map { "case .\($0): self = .\($0)" }
 
         return """
             /// The filter for a criterion.
-            public init(_ criterion: Criterion) {
+            public init(_ criterion: Criterion) throws {
                 switch criterion {
                 \(raw: cases.joined(separator: "\n"))
                 }
@@ -292,7 +292,7 @@ extension SearchFiltersMacro {
         let names = operators.filter { !$0.isChoice }.map { "SearchOperators.\($0.type).operatorName" }
         let flagTerms = flags.map { "SearchFlags.\(capitalized($0)).term.text" }
         let choiceTerms = operators.filter(\.isChoice).map {
-            "\($0.type).allCases.map { SearchOperators.\($0.type).term(for: $0.shared).text }"
+            "\($0.type).allCases.compactMap { try? SearchOperators.\($0.type).term(for: $0.shared).text }"
         }
 
         var parts = choiceTerms

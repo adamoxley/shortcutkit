@@ -2,10 +2,11 @@ import Foundation
 import ShortcutKit
 
 /// Finds the epics a member owns that have been started. Each filter renders to its search operator, here
-/// `owner:adam is:started`, from the member. An epic search accepts only the operators `Epic.SearchFilter` has, so one it doesn't
-/// support, such as `.completed`, doesn't compile.
+/// `owner:adam is:started`, from the member. An epic search accepts only the operators `Epic.SearchFilter` has, so one it
+/// doesn't support, such as `.completed`, doesn't compile. A filter checks its value when it is made, so one `try` in
+/// front of the call covers every filter written inside it.
 func printAMembersStartedEpics(member: Member.Full, with client: ShortcutClient) async throws {
-    for try await epic in client.epics.all(matching: [.owner(member), .progress(.started)]) {
+    for try await epic in try client.epics.all(matching: [.owner(member), .progress(.started)]) {
         print("#\(epic.id)  \(epic.name)")
     }
 }
@@ -38,7 +39,7 @@ func printAnEpicSearchAPageAtATime(_ filters: [Epic.SearchFilter], with client: 
 
 /// Asks the search what it can narrow by, and what each field needs, so nothing is listed by hand. `Field.input` says
 /// how to get the value: a lookup names the SDK call that lists it, and a choice lists every value that works. A
-/// `Criterion` carries a value, and `Epic.SearchFilter(criterion)` makes it a filter.
+/// `Criterion` carries a value, and `try Epic.SearchFilter(criterion)` makes it a filter.
 func listWhatAnEpicSearchCanNarrowBy(with client: ShortcutClient) async throws -> [Epic.SearchFilter] {
     var filters: [Epic.SearchFilter] = []
 
@@ -46,11 +47,11 @@ func listWhatAnEpicSearchCanNarrowBy(with client: ShortcutClient) async throws -
         switch field.input {
         case .lookup(.members):
             for try await member in client.members.all() {
-                filters.append(field == .owner ? .owner(member) : .requester(member))
+                filters.append(try field == .owner ? .owner(member) : .requester(member))
             }
 
         case .choices(let criteria):
-            filters += criteria.map { Epic.SearchFilter($0) }
+            filters += try criteria.map { try Epic.SearchFilter($0) }
 
         default:
             break

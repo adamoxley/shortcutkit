@@ -52,7 +52,7 @@ import Testing
             reply: .json(Self.emptyPage))
 
         var titles: [String?] = []
-        for try await doc in testClient(transport).docs.all(matching: [.words("run"), .not(.archived)]) {
+        for try await doc in try testClient(transport).docs.all(matching: [.words("run"), .not(.archived)]) {
             titles.append(doc.title)
         }
 
@@ -78,7 +78,7 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[1]", reason: "is:created-by-me is not a filter of this search")],
+                fields: [.init(name: "raw", reason: "is:created-by-me is not a filter of this search")],
                 response: nil)
         ) {
             _ = try await testClient(transport).docs.search(.words("runbook"), .raw("is:created-by-me"))
@@ -88,28 +88,28 @@ import Testing
     }
 
     @Test func aSearchThatCannotBeSentIsRejectedBeforeAnythingIsSent() async throws {
-        let cases: [([Doc.SearchFilter], ShortcutError.Field)] = [
-            ([.archived], .init(name: "query", reason: "must not be empty")),
+        let cases: [(() throws -> [Doc.SearchFilter], ShortcutError.Field)] = [
+            ({ [.archived] }, .init(name: "query", reason: "must not be empty")),
             (
-                [.words("run"), .not(.words("old"))],
+                { [try .words("run"), .not(try .words("old"))] },
                 .init(name: "query[1]", reason: "a word cannot be excluded: the API ignores the minus sign")
             ),
             (
-                [.words("run"), .archived, .not(.archived)],
+                { [try .words("run"), .archived, .not(.archived)] },
                 .init(name: "archived", reason: "is both asked for and excluded")
             ),
             (
-                [.words("run"), .raw("owner:adam")],
-                .init(name: "query[1]", reason: "owner: is not an operator of this search")
+                { [try .words("run"), try .raw("owner:adam")] },
+                .init(name: "raw", reason: "owner: is not an operator of this search")
             ),
-            ([.text(" ")], .init(name: "query[0]", reason: "free text must not be empty")),
+            ({ [try .text(" ")] }, .init(name: "text", reason: "must not be empty")),
         ]
 
         for (filters, field) in cases {
             let transport = MockTransport()
 
             await #expect(throws: ShortcutError.validation(fields: [field], response: nil)) {
-                _ = try await testClient(transport).docs.search(filters)
+                _ = try await testClient(transport).docs.search(try filters())
             }
 
             #expect(transport.requests.isEmpty)

@@ -14,7 +14,7 @@ func printActivationObjectivesThatAreNotDrafts(with client: ShortcutClient) asyn
 
 /// Walks every match with `for try await`. A search is an array of filters, so one is built from another with `+`.
 func printEveryObjectiveAbout(_ words: String, with client: ShortcutClient) async throws {
-    for try await objective in client.objectives.all(matching: [.text(words)]) {
+    for try await objective in try client.objectives.all(matching: [.text(words)]) {
         print("#\(objective.id)  \(objective.name)")
     }
 }
@@ -24,7 +24,9 @@ func printObjectivesTargetedForNextYear(with client: ShortcutClient) async throw
     let year = CalendarDay(year: 2027, month: 1, day: 1)
     let next = CalendarDay(year: 2027, month: 12, day: 31)
 
-    for try await objective in client.objectives.all(matching: [.completed(.between(year, next)), .not(.archived)]) {
+    let completedThatYear = try client.objectives.all(matching: [.completed(.between(year, next)), .not(.archived)])
+
+    for try await objective in completedThatYear {
         print("#\(objective.id)  \(objective.name)")
     }
 }

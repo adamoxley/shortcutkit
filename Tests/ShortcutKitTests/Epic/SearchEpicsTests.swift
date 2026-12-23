@@ -55,7 +55,7 @@ import Testing
             reply: try .fixture("epics/search.page-3", in: .module))
 
         var ids: [Int] = []
-        for try await epic in testClient(transport).epics.all(matching: [.text("launch")], limit: 1) {
+        for try await epic in try testClient(transport).epics.all(matching: [.text("launch")], limit: 1) {
             ids.append(epic.id.rawValue)
         }
 
@@ -96,7 +96,7 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[0]", reason: "free text must not be empty")], response: nil)
+                fields: [.init(name: "words", reason: "must not be empty")], response: nil)
         ) {
             _ = try await testClient(transport).epics.search(.words(" \" "))
         }
@@ -170,7 +170,7 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "query[1]", reason: "a raw filter must not be empty")], response: nil)
+                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
         ) {
             _ = try await testClient(transport).epics.search(.owner(adam), .raw(""))
         }

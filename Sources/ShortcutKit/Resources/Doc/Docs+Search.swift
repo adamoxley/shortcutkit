@@ -113,8 +113,9 @@ extension Docs {
     /// The filters and limit are sent on a first page only: a later page is asked for with ``search(after:_:)``.
     ///
     /// - Parameters:
-    ///   - filters: What to find, combined with AND. A search with no words, a negated word, a flag both asked for and
-    ///     negated, or an invalid filter throws ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    ///   - filters: What to find, combined with AND. A search with no words, a negated word, or a flag both asked for and
+    ///     negated throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A filter whose value
+    ///     cannot be searched for throws the same error when it is made.
     ///   - shape: What to return for each doc.
     ///   - limit: How many docs a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.

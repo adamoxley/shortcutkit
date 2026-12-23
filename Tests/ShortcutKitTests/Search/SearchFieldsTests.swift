@@ -22,14 +22,14 @@ import Testing
         #expect(Iteration.SearchFilter.Has.allCases == [.team])
     }
 
-    @Test func aCriterionMakesTheFilterOfTheSameName() {
+    @Test func aCriterionMakesTheFilterOfTheSameName() throws {
         let team = Team.ID(UUID(uuidString: "00000000-0000-4000-8000-000000000B01")!)
 
-        #expect(Epic.SearchFilter(.team(team)) == .team(team))
-        #expect(Epic.SearchFilter(.progress(.started)) == .progress(.started))
-        #expect(Epic.SearchFilter(.owner(SearchSubject.member(mention: "adam"))) == .owner(SearchSubject.member(mention: "adam")))
-        #expect(Epic.SearchFilter(.archived) == .archived)
-        #expect(Epic.SearchFilter(.id(Epic.ID(5))) == .id(Epic.ID(5)))
+        #expect(try Epic.SearchFilter(.team(team)) == .team(team))
+        #expect(try Epic.SearchFilter(.progress(.started)) == .progress(.started))
+        #expect(try Epic.SearchFilter(.owner(SearchSubject.member(mention: "adam"))) == .owner(SearchSubject.member(mention: "adam")))
+        #expect(try Epic.SearchFilter(.archived) == .archived)
+        #expect(try Epic.SearchFilter(.id(Epic.ID(5))) == .id(Epic.ID(5)))
     }
 
     @Test func aCriterionNamesItsField() {
@@ -54,10 +54,10 @@ import Testing
         #expect(Epic.SearchFilter.Field.archived.input == .flag)
     }
 
-    @Test func aDocSearchListsItsThreeFlags() {
+    @Test func aDocSearchListsItsThreeFlags() throws {
         #expect(Doc.SearchFilter.fields == [.archived, .createdByMe, .followedByMe])
         #expect(Doc.SearchFilter.fields.allSatisfy { $0.input == .flag })
-        #expect(Doc.SearchFilter(.createdByMe) == .createdByMe)
+        #expect(try Doc.SearchFilter(.createdByMe) == .createdByMe)
         #expect(Doc.SearchFilter.Criterion.followedByMe.field == .followedByMe)
     }
 

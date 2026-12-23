@@ -10,8 +10,8 @@ public enum SearchDays: Sendable, Hashable {
     /// One day: `created:2026-01-05`.
     case day(CalendarDay)
 
-    /// From one day to another: `2026-01-05..2026-02-01`. A start after the end makes the search throw
-    /// ``ShortcutError/validation(fields:response:)`` before anything is sent, as does a day that does not exist.
+    /// From one day to another: `2026-01-05..2026-02-01`. A start after the end makes the filter throw
+    /// ``ShortcutError/validation(fields:response:)`` when it is made, as does a day that does not exist.
     case between(CalendarDay, CalendarDay)
 
     /// From one day to `today` or `yesterday`: `2026-01-05..today`.
@@ -78,8 +78,8 @@ public enum SearchDueDays: Sendable, Hashable {
     /// One day: `due:2026-01-05`.
     case day(CalendarDay)
 
-    /// From one day to another. A start after the end makes the search throw
-    /// ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    /// From one day to another. A start after the end makes the filter throw
+    /// ``ShortcutError/validation(fields:response:)`` when it is made.
     case between(CalendarDay, CalendarDay)
 
     /// From one day to `today`, `yesterday` or `tomorrow`: `2026-01-05..tomorrow`.
@@ -142,36 +142,36 @@ public protocol SearchDaysOperator: SearchOperator where Value == SearchDays {
 }
 
 extension SearchDaysOperator {
-    public static func term(for days: SearchDays) -> SearchTerm {
-        SearchTerm("\(operatorName):\(days.text)", operatorName: operatorName, problem: days.problem)
+    public static func term(for days: SearchDays) throws -> SearchTerm {
+        try SearchTerm(operatorName, .days(days))
     }
 }
 
 extension SearchOperators {
     /// `created:`: what was created on, before or after a day. Accepted by stories, epics, iterations and objectives.
-    public enum Created: SearchDaysOperator { public static let operatorName = "created" }
+    public enum Created: SearchDaysOperator { public static let operatorName = SearchTerm.Operator.created }
 
     /// `updated:`: what last changed on a day or within a range. Accepted by stories, epics, iterations and objectives.
-    public enum Updated: SearchDaysOperator { public static let operatorName = "updated" }
+    public enum Updated: SearchDaysOperator { public static let operatorName = SearchTerm.Operator.updated }
 
     /// `completed:`: what was completed on a day or within a range, such as `completed:2026-01-01..*`. Accepted by
     /// stories, epics and objectives.
-    public enum Completed: SearchDaysOperator { public static let operatorName = "completed" }
+    public enum Completed: SearchDaysOperator { public static let operatorName = SearchTerm.Operator.completed }
 
     /// `moved:`: stories that changed workflow state on a day or within a range. Accepted by stories.
-    public enum Moved: SearchDaysOperator { public static let operatorName = "moved" }
+    public enum Moved: SearchDaysOperator { public static let operatorName = SearchTerm.Operator.moved }
 
     /// `started:`: what was started on a day or within a range. Shortcut's web app lists this operator, and its help
     /// article does not, so what it matches is not documented. Accepted by stories, epics and objectives.
-    public enum Started: SearchDaysOperator { public static let operatorName = "started" }
+    public enum Started: SearchDaysOperator { public static let operatorName = SearchTerm.Operator.started }
 
     /// `due:`: what has a due date on a day or within a range. It also accepts `tomorrow`. Accepted by stories and epics.
     public enum Due: SearchOperator {
         public typealias Value = SearchDueDays
-        public static let operatorName = "due"
+        public static let operatorName = SearchTerm.Operator.due
 
-        public static func term(for days: SearchDueDays) -> SearchTerm {
-            SearchTerm("due:\(days.text)", operatorName: "due", problem: days.problem)
+        public static func term(for days: SearchDueDays) throws -> SearchTerm {
+            try SearchTerm(.due, .dueDays(days))
         }
     }
 }

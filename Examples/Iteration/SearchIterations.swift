@@ -13,7 +13,7 @@ func printSprintIterationsThatAreNotDrafts(with client: ShortcutClient) async th
 
 /// Walks every match with `for try await`. A search is an array of filters, so one is built from another with `+`.
 func printEveryIterationAbout(_ words: String, with client: ShortcutClient) async throws {
-    for try await iteration in client.iterations.all(matching: [.text(words)]) {
+    for try await iteration in try client.iterations.all(matching: [.text(words)]) {
         print("#\(iteration.id)  \(iteration.name)")
     }
 }
