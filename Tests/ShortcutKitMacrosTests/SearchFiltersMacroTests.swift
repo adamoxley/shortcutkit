@@ -161,12 +161,6 @@ import Testing
                     public static var fields: [Field] {
                         Field.allCases
                     }
-
-                    public static let accepted = SearchAcceptance(
-                        names: [SearchOperators.EntityID.operatorName, SearchOperators.Owner.operatorName, SearchOperators.EpicState.operatorName],
-                        terms: [SearchFlags.Archived.term.text] + Progress.allCases.compactMap {
-                            try? SearchOperators.Progress.term(for: $0.shared).text
-                        })
                 }
                 """,
             macros: macros

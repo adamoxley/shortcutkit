@@ -2,7 +2,7 @@ import Foundation
 
 /// A filter of one kind of search, such as ``Story/SearchFilter``. The `@SearchFilters` macro writes each one.
 ///
-/// Every search filter has the three below, whatever it is searching. The operators that only some searches accept,
+/// Every search filter has the ones below, whatever it is searching. The operators that only some searches accept,
 /// such as `owner`, are written onto the filters of the searches that accept them, so a search cannot be given an
 /// operator it does not support.
 ///
@@ -19,9 +19,6 @@ import Foundation
 /// both.
 public protocol SearchFiltering: Sendable, Hashable {
     var term: SearchTerm { get }
-
-    /// What the filter accepts in a raw query.
-    static var accepted: SearchAcceptance { get }
 
     init(_ term: SearchTerm)
 }
@@ -56,27 +53,6 @@ extension SearchFiltering {
     /// the SDK has not checked each one.
     public static func not(_ filter: Self) -> Self {
         Self(filter.term.negated())
-    }
-
-    /// A query term the SDK does not model, added to the query as written, such as `label:"in review"`.
-    ///
-    /// The SDK does not model the text, so it cannot say what it does: Shortcut's
-    /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) are the reference. It
-    /// does check that every operator is one this search has, so `.raw("owner:adam")` on an objective search throws
-    /// ``ShortcutError/validation(fields:response:)`` before anything is sent, because the API would find nothing. An
-    /// empty one throws too, and so does a `created`, `updated`, `completed`, `moved`, `started` or `due` value that is not a day that exists, a
-    /// range, `today`, `yesterday`, or `tomorrow` for `due`, because the API ignores a date it cannot read and
-    /// returns everything.
-    public static func raw(_ query: String) throws -> Self {
-        guard !query.allSatisfy(\.isWhitespace) else {
-            throw ShortcutError.validation(fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
-        }
-
-        if let reason = accepted.problem(in: query) ?? SearchRawDates.problem(in: query) {
-            throw ShortcutError.validation(fields: [.init(name: "raw", reason: reason)], response: nil)
-        }
-
-        return Self(try SearchTerm(words: .raw(query)))
     }
 }
 

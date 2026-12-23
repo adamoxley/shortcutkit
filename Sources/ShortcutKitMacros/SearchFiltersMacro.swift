@@ -96,7 +96,6 @@ public struct SearchFiltersMacro: MemberMacro, ExtensionMacro {
             /// The fields this filter has, each a way to narrow the search.
             public static var fields: [Field] { Field.allCases }
             """)
-        members.append(accepted(operators: operators, flags: flags))
 
         return members
     }
@@ -284,27 +283,6 @@ extension SearchFiltersMacro {
                     }
                 }
             }
-            """
-    }
-
-    /// The names and terms a `.raw` filter is checked against.
-    private static func accepted(operators: [Operator], flags: [String]) -> DeclSyntax {
-        let names = operators.filter { !$0.isChoice }.map { "SearchOperators.\($0.type).operatorName" }
-        let flagTerms = flags.map { "SearchFlags.\(capitalized($0)).term.text" }
-        let choiceTerms = operators.filter(\.isChoice).map {
-            "\($0.type).allCases.compactMap { try? SearchOperators.\($0.type).term(for: $0.shared).text }"
-        }
-
-        var parts = choiceTerms
-
-        if !flagTerms.isEmpty {
-            parts.insert("[\(flagTerms.joined(separator: ", "))]", at: 0)
-        }
-
-        return """
-            public static let accepted = SearchAcceptance(
-                names: [\(raw: names.joined(separator: ", "))],
-                terms: \(raw: parts.isEmpty ? "[]" : parts.joined(separator: " + ")))
             """
     }
 

@@ -68,7 +68,7 @@ import Testing
         let transport = MockTransport()
         transport.script(.init(), reply: try .fixture("iterations/search.page-1", in: .module))
 
-        let page = try await testClient(transport).iterations.search([.not(.raw("has:team"))], SearchedIteration.self)
+        let page = try await testClient(transport).iterations.search([.not(.has(.team))], SearchedIteration.self)
 
         expectRequest(transport.requests.first, query: ["query": "-has:team", "fields": "id,name"])
         #expect(page.items.first?.name == "Iteration 801")
@@ -96,9 +96,9 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
+                fields: [.init(name: "text", reason: "must not be empty")], response: nil)
         ) {
-            _ = try await testClient(transport).iterations.search(.text("sprint"), .raw(""))
+            _ = try await testClient(transport).iterations.search(.text("sprint"), .text(""))
         }
 
         #expect(transport.requests.isEmpty)

@@ -6,7 +6,7 @@ extension Epic {
     /// let page = try await client.epics.search(.owner(member), .progress(.started))
     /// ```
     ///
-    /// Besides `text`, `not` and `raw`, which every search filter has, an epic search accepts the operators Shortcut's
+    /// Besides `text`, `words` and `not`, which every search filter has, an epic search accepts the operators Shortcut's
     /// [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) article gives epics:
     /// `id`, `state`, `progress`, `has`, `team`, `label`, `objective`, `owner`, `requester`, `title`, `description`, `comment`,
     /// `created`, `updated`, `started`, `completed`, `due`, `is:archived` and `is:overdue`. See ``SearchOperators`` and

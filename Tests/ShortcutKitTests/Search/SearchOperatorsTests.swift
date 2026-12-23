@@ -201,30 +201,6 @@ struct StoryFilterCase: Sendable {
         }
     }
 
-    @Test(arguments: [
-        "created:2026-01-05", "updated:2026-01-05..2026-02-01", "completed:2026-01-05..*", "moved:*..2026-02-01",
-        "started:today", "started:2026-01-05..yesterday", "due:tomorrow", "due:tomorrow..2026-02-01", "-due:today",
-        "created:\"2026-13-45\"", "label:created:nonsense", "owner:adam created:today",
-    ])
-    func aRawTermWithAReadableDateOrNoDateIsLeftAlone(query: String) async throws {
-        #expect(try await rendered(.raw(query)) == query)
-    }
-
-    @Test(arguments: [
-        "created:nonsense", "updated:2026-02-31", "completed:2026-1-5", "moved:*..*", "started:*", "created:tomorrow",
-        "due:2026-01-05..", "due:..2026-01-05", "created:2026-01-05..2026-01-06..2026-01-07", "-created:soon",
-        "owner:adam updated:lastweek",
-    ])
-    func aRawTermWithAnUnreadableDateThrowsBeforeAnythingIsSent(query: String) async throws {
-        let transport = MockTransport()
-
-        await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).stories.search(.raw(query))
-        }
-
-        #expect(transport.requests.isEmpty)
-    }
-
     @Test func aContainingValueWithASpaceThrowsAndPointsToExactly() async throws {
         let transport = MockTransport()
 

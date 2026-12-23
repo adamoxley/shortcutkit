@@ -170,9 +170,9 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
+                fields: [.init(name: "text", reason: "must not be empty")], response: nil)
         ) {
-            _ = try await testClient(transport).epics.search(.owner(adam), .raw(""))
+            _ = try await testClient(transport).epics.search(.owner(adam), .text(""))
         }
 
         #expect(transport.requests.isEmpty)
