@@ -92,6 +92,71 @@ extension Docs {
         }
     }
 
+    /// One page of the docs a search finds, as ``Doc/Full`` values.
+    ///
+    /// ```swift
+    /// let page = try await client.docs.search(.words("runbook"), .not(.archived))
+    /// ```
+    ///
+    /// Options are as in ``search(_:_:limit:)``.
+    public func search(_ filters: Doc.SearchFilter..., limit: Int? = nil) async throws -> Page<Doc.Full> {
+        try await search(filters, .full, limit: limit)
+    }
+
+    /// One page of the docs a search finds, as ``Doc/Full`` values, from filters you keep in an array.
+    public func search(_ filters: [Doc.SearchFilter], limit: Int? = nil) async throws -> Page<Doc.Full> {
+        try await search(filters, .full, limit: limit)
+    }
+
+    /// One page of the docs a search finds, the first or a later one.
+    ///
+    /// The filters and limit are sent on a first page only: a later page is asked for with ``search(after:_:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: What to find, combined with AND. A search with no words, a negated word, a flag both asked for and
+    ///     negated, or an invalid filter throws ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    ///   - shape: What to return for each doc.
+    ///   - limit: How many docs a page holds, from 1 to 100. A value outside that range throws
+    ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
+    public func search<Model>(
+        _ filters: [Doc.SearchFilter],
+        _ shape: Doc.Shape<Model>,
+        limit: Int? = nil
+    ) async throws -> Page<Model> where Model.ID == Doc.ID {
+        try await client.perform(try firstSearchPage(filters, shape, limit: limit))
+    }
+
+    /// Every doc a search finds, as ``Doc/Full`` values. Options are as in ``all(matching:_:limit:)``.
+    public func all(matching filters: [Doc.SearchFilter], limit: Int? = nil) -> PageSequence<Doc.Full> {
+        all(matching: filters, .full, limit: limit)
+    }
+
+    /// Every doc a search finds, fetched a page at a time as the sequence is read.
+    ///
+    /// A search that cannot be sent makes the sequence throw ``ShortcutError/validation(fields:response:)`` when it is
+    /// first read, before anything is sent.
+    public func all<Model>(
+        matching filters: [Doc.SearchFilter],
+        _ shape: Doc.Shape<Model>,
+        limit: Int? = nil
+    ) -> PageSequence<Model> where Model.ID == Doc.ID {
+        do {
+            return PageSequence(request: try firstSearchPage(filters, shape, limit: limit), client: client)
+        } catch {
+            return PageSequence { _ in throw error }
+        }
+    }
+
+    private func firstSearchPage<Model>(
+        _ filters: [Doc.SearchFilter],
+        _ shape: Doc.Shape<Model>,
+        limit: Int?
+    ) throws -> PageRequest<Model> where Model.ID == Doc.ID {
+        try Doc.SearchFilter.requireWords(filters)
+
+        return try .search(path: "/documents/search", filters: filters, limit: limit, fields: shape.fields.queryItem)
+    }
+
     // swiftlint:disable:next function_parameter_count
     private func firstSearchPage<Model>(
         _ query: String,

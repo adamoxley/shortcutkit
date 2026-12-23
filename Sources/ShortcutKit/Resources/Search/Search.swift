@@ -21,8 +21,10 @@ extension ShortcutClient {
 /// Shortcut help centre article on search operators.
 ///
 /// To search one kind of entity, pass `types`. Putting `is:objective` in the query does not scope it: the API ignores
-/// that term and finds nothing on its own. Docs are matched on their title only, and every operator finds no docs. The
-/// operators, and what the API does with one it does not support, are described at ``SearchOperators``.
+/// that term and finds nothing on its own. Docs are matched on their title only. An operator
+/// alone finds no docs, and an operator next to a word is dropped, so the docs found are the ones the word finds. To
+/// narrow docs, use ``Docs/search(_:limit:)``. The operators, and what the API does with one it does not support, are
+/// described at ``SearchOperators``.
 public struct Search: Sendable {
     let client: ShortcutClient
 

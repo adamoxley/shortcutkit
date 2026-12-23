@@ -94,7 +94,7 @@
 | List Docs | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/documents` | `.docs.all()` |
 | Create Doc | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/documents` | `.docs.create(_:)` |
 | Bulk Create Docs | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/bulk` | `.docs.create(_:) with an array` |
-| Search Docs | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/search` | `.docs.searchAll(_:)` |
+| Search Docs | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/search` | `.docs.search(_:limit:)`, `.docs.all(matching:)`, `.docs.searchAll(_:)` |
 | Get Doc | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/{doc-id}` | `.docs(id).get()` |
 | Update Doc | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/{doc-id}` | `.docs(id).update(with:)` |
 | List Doc Followers | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/{doc-id}/followers` | `.docs(id).followers.all()` |

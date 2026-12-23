@@ -1,51 +1,130 @@
-import Foundation
-
 /// One piece of a search query, as a filter renders it. You never build one: use the filters of the resource you are
 /// searching, such as ``Story/SearchFilter``.
+///
+/// A term is sent in one of two ways, its ``Delivery``: written into the `query` text, as `is:archived` is, or as a
+/// parameter of the request of its own, as `created_by_me=true` is. A filter does not say which: the search sends it.
 public struct SearchTerm: Sendable, Hashable {
-    /// The operator and its value, as written in the query: `owner:adam`.
-    package let text: String
+    /// How the API reads a term.
+    package enum Delivery: Sendable, Hashable {
+        /// Written into the `query` text, such as `is:archived`. A leading `-` negates it.
+        case inline(QueryText)
 
-    /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, such as free text.
-    package let operatorName: String?
+        /// A parameter of the request, such as `archived=true`. `false` negates it.
+        case parameter(Parameter, isOn: Bool)
+    }
 
-    /// Whether the term is negated with a leading `-`.
-    package let isNegated: Bool
+    /// The text of a term that is sent in the query.
+    package struct QueryText: Sendable, Hashable {
+        /// The operator and its value, as written in the query: `owner:adam`.
+        package let text: String
 
-    /// Whether the term is a list of bare words, which negate one by one: `-draft -wip`.
-    package let isWordList: Bool
+        /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, such as free text.
+        package let operatorName: String?
+
+        /// Whether the term is negated with a leading `-`.
+        package let isNegated: Bool
+
+        /// Whether the term is a list of bare words, which negate one by one: `-draft -wip`.
+        package let isWordList: Bool
+
+        /// The text with its negation flipped.
+        package func negated() -> Self {
+            Self(text: text, operatorName: operatorName, isNegated: !isNegated, isWordList: isWordList)
+        }
+    }
+
+    /// The filters the API takes as parameters of the request and not as terms of the query.
+    public enum Parameter: Sendable, Hashable, CaseIterable {
+        case archived
+        case createdByMe
+        case followedByMe
+
+        /// The parameter as the API names it.
+        package var name: String {
+            switch self {
+            case .archived: "archived"
+            case .createdByMe: "created_by_me"
+            case .followedByMe: "followed_by_me"
+            }
+        }
+    }
+
+    package let delivery: Delivery
 
     /// Why the term cannot be sent, or `nil` when it can. A search reports it as ``ShortcutError/validation(fields:response:)``
     /// before anything is sent.
     package let problem: String?
 
+    package init(_ delivery: Delivery, problem: String? = nil) {
+        self.delivery = delivery
+        self.problem = problem
+    }
+
+    /// A term written into the query.
     package init(
         _ text: String, operatorName: String? = nil, problem: String? = nil, isNegated: Bool = false,
         isWordList: Bool = false
     ) {
-        self.text = text
-        self.operatorName = operatorName
-        self.problem = problem
-        self.isNegated = isNegated
-        self.isWordList = isWordList
+        self.init(
+            .inline(QueryText(text: text, operatorName: operatorName, isNegated: isNegated, isWordList: isWordList)),
+            problem: problem)
     }
 
-    /// The term as it joins the query.
-    package var rendered: String {
-        guard isNegated else {
-            return text
+    /// A term sent as a parameter of the request.
+    package init(_ parameter: Parameter, isOn: Bool = true) {
+        self.init(.parameter(parameter, isOn: isOn))
+    }
+
+    /// The text of the term: what is written in the query, or the name of the parameter.
+    package var text: String {
+        switch delivery {
+        case .inline(let query): query.text
+        case .parameter(let parameter, _): parameter.name
+        }
+    }
+
+    /// The operator's name, such as `owner`, or `nil` for a term that is not one operator, and for a parameter.
+    package var operatorName: String? {
+        guard case .inline(let query) = delivery else {
+            return nil
         }
 
-        guard isWordList else {
-            return "-\(text)"
+        return query.operatorName
+    }
+
+    /// Whether the term excludes what it names: a leading `-` in the query, or a parameter sent as `false`.
+    package var isNegated: Bool {
+        switch delivery {
+        case .inline(let query): query.isNegated
+        case .parameter(_, let isOn): !isOn
+        }
+    }
+
+    /// The term as it joins the query, or `nil` for a term that is sent as a parameter.
+    package var queryText: String? {
+        guard case .inline(let query) = delivery else {
+            return nil
         }
 
-        return text.split(separator: " ").map { "-\($0)" }.joined(separator: " ")
+        guard query.isNegated else {
+            return query.text
+        }
+
+        guard query.isWordList else {
+            return "-\(query.text)"
+        }
+
+        return query.text.split(separator: " ").map { "-\($0)" }.joined(separator: " ")
     }
 
     /// The term with its negation flipped, so negating a negated term gives the original back.
     package func negated() -> Self {
-        Self(text, operatorName: operatorName, problem: problem, isNegated: !isNegated, isWordList: isWordList)
+        switch delivery {
+        case .inline(let query):
+            Self(.inline(query.negated()), problem: problem)
+        case .parameter(let parameter, let isOn):
+            Self(.parameter(parameter, isOn: !isOn), problem: problem)
+        }
     }
 
     /// A value quoted for the query, or the reason it cannot be: a double quote inside a quoted value is not known to
