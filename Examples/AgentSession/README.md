@@ -7,6 +7,7 @@ they assume you have already added ShortcutKit to your package or project as a d
 |---|---|---|
 | `ReadAgentSessions.swift` | Listing the sessions on a story or an epic, reading where each turn stands, and getting one session with its plan | [List Agent Sessions](https://developer.shortcut.com/api/rest/v4#List-Agent-Sessions), [Get Agent Session](https://developer.shortcut.com/api/rest/v4#Get-Agent-Session) |
 | `ReadAContext.swift` | Reading the current text of the story a session is on, and telling when the API cut it short | [Get Agent Session Context](https://developer.shortcut.com/api/rest/v4#Get-Agent-Session-Context) |
+| `ReadActivities.swift` | Printing a session as a transcript, reading the choices a question offers, and reading only what came after an activity | [List Agent Activities](https://developer.shortcut.com/api/rest/v4#List-Agent-Activities) |
 
 The sessions on a story or an epic are listed on `client.agentSessions`, and an operation on one session is called on
 `client.agentSessions(id)`.

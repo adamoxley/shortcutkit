@@ -57,13 +57,14 @@ private struct SampleItem: Decodable, Equatable, Sendable {
         expectRequest(transport.requests.first, query: ["cursor": "two", "fields": "id,name"])
     }
 
-    @Test func aNextPageOfAListThatCarriesParametersSendsThemAgainWithTheCursor() async throws {
+    @Test func aNextPageSendsTheCarriedParametersAgainAndNamesTheCursorAsTheListAsksFor() async throws {
         let transport = scriptedTransport()
         let request = PageRequest<SampleItem>(
             path: "/agent-sessions",
             parameters: [URLQueryItem(name: "order_by", value: "updated_at")],
             fields: nil,
-            carrying: [URLQueryItem(name: "entity_type", value: "story"), URLQueryItem(name: "entity_id", value: "7")]
+            carrying: [URLQueryItem(name: "entity_type", value: "story"), URLQueryItem(name: "entity_id", value: "7")],
+            cursorName: "after"
         )
 
         _ = try await makeClient(transport).perform(request)
@@ -74,7 +75,7 @@ private struct SampleItem: Decodable, Equatable, Sendable {
             query: ["entity_type": "story", "entity_id": "7", "order_by": "updated_at"])
         expectRequest(
             transport.requests.last,
-            query: ["entity_type": "story", "entity_id": "7", "cursor": "10"])
+            query: ["entity_type": "story", "entity_id": "7", "after": "10"])
     }
 
     @Test func aNextPageKeepsThePathAndScope() async throws {
