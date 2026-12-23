@@ -6,6 +6,10 @@ import Foundation
 /// carries the caller's parameters and `fields`, and a next page, made with ``next(cursor:)``, carries only the
 /// `cursor` and `fields`. The next page's request has no way to hold the caller's parameters, so no operation can build
 /// a cursor request with extra ones. The cursor already stands for the limit, order and filters of the first page.
+///
+/// A list that cannot be read without a parameter, such as the story or epic whose agent sessions are listed, names
+/// that parameter as `carrying`. It is the one thing a next page carries besides the cursor, because the list is
+/// meaningless without it.
 package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
     package typealias Response = Page<Item>
 
@@ -15,6 +19,7 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
 
     private let parameters: [URLQueryItem]
     private let fields: URLQueryItem?
+    private let carried: [URLQueryItem]
     private let cursor: String?
 
     /// A request for the first page.
@@ -23,13 +28,16 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
     ///   - path: The path of the list, such as `/epics`.
     ///   - parameters: The caller's parameters, such as `limit` and ordering.
     ///   - fields: The `fields` query item of the selection, or `nil` to leave it out and get every field.
+    ///   - carrying: Parameters that every page of the list needs, which a next page sends again with its cursor.
     package init(
         path: String,
         parameters: [URLQueryItem] = [],
         fields: URLQueryItem?,
+        carrying carried: [URLQueryItem] = [],
         scope: APIRequestPathScope = .scoped
     ) {
-        self.init(path: path, pathScope: scope, parameters: parameters, fields: fields, cursor: nil)
+        self.init(
+            path: path, pathScope: scope, parameters: parameters, fields: fields, carried: carried, cursor: nil)
     }
 
     private init(
@@ -37,25 +45,28 @@ package struct PageRequest<Item: Decodable & Sendable>: APIRequest {
         pathScope: APIRequestPathScope,
         parameters: [URLQueryItem],
         fields: URLQueryItem?,
+        carried: [URLQueryItem],
         cursor: String?
     ) {
         self.path = path
         self.pathScope = pathScope
         self.parameters = parameters
         self.fields = fields
+        self.carried = carried
         self.cursor = cursor
     }
 
-    /// A request for the page that follows one, carrying only `cursor` and `fields`.
+    /// A request for the page that follows one, carrying only `cursor`, `fields` and what the list carries.
     package func next(cursor: String) -> PageRequest {
-        PageRequest(path: path, pathScope: pathScope, parameters: [], fields: fields, cursor: cursor)
+        PageRequest(
+            path: path, pathScope: pathScope, parameters: [], fields: fields, carried: carried, cursor: cursor)
     }
 
     package var queryItems: [URLQueryItem] {
         if let cursor {
-            return [URLQueryItem(name: "cursor", value: cursor)] + (fields.map { [$0] } ?? [])
+            return carried + [URLQueryItem(name: "cursor", value: cursor)] + (fields.map { [$0] } ?? [])
         }
 
-        return parameters + (fields.map { [$0] } ?? [])
+        return carried + parameters + (fields.map { [$0] } ?? [])
     }
 }

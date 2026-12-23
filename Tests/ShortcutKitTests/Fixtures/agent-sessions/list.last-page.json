@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000503",
+      "workspace_id": "00000000-0000-4000-8000-000000000100",
+      "installation_id": "00000000-0000-4000-8000-000000000200",
+      "agent_member_id": "00000000-0000-4000-8000-000000000300",
+      "created_by": "00000000-0000-4000-8000-000000000400",
+      "entity_type": "story",
+      "entity_id": 123,
+      "thread_comment_id": 456,
+      "status": "pending",
+      "turn": 1,
+      "version": 1,
+      "plan": [],
+      "external_urls": [],
+      "created_at": "2026-11-17T15:04:05.152408Z",
+      "updated_at": "2026-11-17T15:04:05.152408Z",
+      "last_agent_activity_at": null,
+      "first_delivery_at": null,
+      "last_delivery_failed_at": null,
+      "last_delivery_error": null,
+      "acknowledged_at": null,
+      "stop_requested_at": null,
+      "closed_reason": null
+    }
+  ],
+  "next_cursor": null
+}
