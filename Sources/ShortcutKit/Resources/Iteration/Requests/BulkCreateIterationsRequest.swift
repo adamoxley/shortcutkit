@@ -24,8 +24,8 @@ struct BulkCreateIterationsRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/iterations/bulk" }
 
-    /// The API answers with a page that holds 10 of the new iterations unless asked for more, so the page is asked to hold
-    /// every iteration created. The count is already known to be 1 to 100, which is the range `limit` accepts.
+    /// The API answers with a page that holds 10 of the new iterations unless asked for more, so the page is asked to
+    /// hold every iteration created. The count is already known to be 1 to 100, which is the range `limit` accepts.
     var queryItems: [URLQueryItem] {
         [URLQueryItem(name: "limit", value: String(iterations.count))] + fields.queryItems
     }

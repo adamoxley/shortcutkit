@@ -22,24 +22,36 @@ func reply(
 }
 
 /// Walks the epic's top-level comments, newest first. The pages are fetched as the loop advances. A comment that was
-/// deleted has no id and no text, so both are optional.
+/// deleted has no id and no text, so both are optional and a deleted one is skipped.
 func printComments(on id: Epic.ID, with client: ShortcutClient) async throws {
     for try await comment in client.epics(id).comments.all(order: .descending(.createdAt)) {
-        print("\(comment.author.name): \(comment.text ?? "(deleted)")")
+        guard let text = comment.text else {
+            continue
+        }
+
+        print("\(comment.author.name): \(text)")
     }
 }
 
 /// An `EpicComment.Full` has the replies, the epic, the addresses and the mentions as well as the text.
 func printCommentsWithTheirReplies(on id: Epic.ID, with client: ShortcutClient) async throws {
     for try await comment in client.epics(id).comments.all() {
-        print("\(comment.text ?? "(deleted)")  [\(comment.comments.total) replies]")
+        guard let text = comment.text else {
+            continue
+        }
+
+        print("\(text)  [\(comment.comments.total) replies]")
     }
 }
 
 /// The replies to one comment are listed on `replies`. A reply has none of its own.
 func printReplies(to parent: Comment.ID, on id: Epic.ID, with client: ShortcutClient) async throws {
     for try await reply in client.epics(id).comments(parent).replies.all() {
-        print("  \(reply.author.name): \(reply.text ?? "(deleted)")")
+        guard let text = reply.text else {
+            continue
+        }
+
+        print("  \(reply.author.name): \(text)")
     }
 }
 
@@ -50,7 +62,11 @@ func commentsOnePageAtATime(on id: Epic.ID, with client: ShortcutClient) async t
 
     while true {
         for comment in page.items {
-            print(comment.text ?? "(deleted)")
+            guard let text = comment.text else {
+                continue
+            }
+
+            print(text)
         }
 
         guard let cursor = page.nextCursor else {
@@ -61,13 +77,18 @@ func commentsOnePageAtATime(on id: Epic.ID, with client: ShortcutClient) async t
     }
 }
 
-/// One comment, when you already have its id from a list. `client.epics(id).comments(commentID)` names the comment once,
-/// as the path does. A missing comment throws `.notFound`.
+/// One comment, when you already have its id from a list. `client.epics(id).comments(commentID)` names the comment
+/// once, as the path does. A missing comment throws `.notFound`.
 func showComment(_ commentID: Comment.ID, on id: Epic.ID, with client: ShortcutClient) async throws {
     do {
         let comment = try await client.epics(id).comments(commentID).get()
 
-        print("\(comment.author.name): \(comment.text ?? "(deleted)")")
+        guard let text = comment.text else {
+            print("That comment was deleted.")
+            return
+        }
+
+        print("\(comment.author.name): \(text)")
     } catch ShortcutError.notFound {
         print("There is no such comment.")
     }

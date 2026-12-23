@@ -1,9 +1,9 @@
 import Foundation
 import ShortcutKit
 
-/// Updates up to 100 members in one call, each with their id and the fields to change. Only the fields you set are sent,
-/// and the page that comes back holds the members updated who are not disabled. A role other than admin, member or
-/// observer throws `.validation` before anything is sent, naming the member by their place in the list, such as
+/// Updates up to 100 members in one call, each with their id and the fields to change. Only the fields you set are
+/// sent, and the page that comes back holds the members updated who are not disabled. A role other than admin, member
+/// or observer throws `.validation` before anything is sent, naming the member by their place in the list, such as
 /// `members[1].role`. An id that is not a member throws `.validation` too, and none of the updates is applied.
 func changeRoles(_ ids: (Member.ID, Member.ID), with client: ShortcutClient) async throws {
     let page = try await client.members.update([

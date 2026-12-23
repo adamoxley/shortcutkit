@@ -13,9 +13,9 @@ extension CustomFields {
     /// fields.
     ///
     /// Only the fields set in each update are sent. The page holds every custom field updated, disabled ones included,
-    /// and ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside the limits a single
-    /// update states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update
-    /// is named by its place in `updates`, such as `custom_fields[2].name`. An id that is not a custom field is
+    /// and ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside the limits a
+    /// single update states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected
+    /// update is named by its place in `updates`, such as `custom_fields[2].name`. An id that is not a custom field is
     /// answered with the same error, and so is a new name or description for a custom field Shortcut defines. None of
     /// the updates is applied.
     ///

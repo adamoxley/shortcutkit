@@ -4,8 +4,8 @@ extension Label {
     /// A label in full.
     ///
     /// The API can send null for `color` and `external_id`, so they are the only optional properties. A response that
-    /// leaves any other field out fails to decode. The embedded lists hold the first few items only: read a list's total
-    /// for the count.
+    /// leaves any other field out fails to decode. The embedded lists hold the first few items only: read a list's
+    /// total for the count.
     @Entity(Label.Field.self)
     public struct Full: Equatable {
         /// The label's identifier.

@@ -1,7 +1,8 @@
 import Foundation
 
 extension PullRequest {
-    /// A list of pull requests, paged by cursor: all the workspace's pull requests, or those of one repository, branch or story.
+    /// A list of pull requests, paged by cursor: all the workspace's pull requests, or those of one repository, branch
+    /// or story.
     ///
     /// ```swift
     /// let requests = try await client.pullRequests.list()                // the workspace's pull requests
@@ -14,7 +15,8 @@ extension PullRequest {
         let client: ShortcutClient
         let path: String
 
-        /// One page of pull requests, as ``PullRequest/Full`` values. Options are as in ``list(_:limit:order:closed:)``.
+        /// One page of pull requests, as ``PullRequest/Full`` values. Options are as in
+        /// ``list(_:limit:order:closed:)``.
         public func list(
             limit: Int? = nil,
             order: Order<PullRequest.OrderField>? = nil,

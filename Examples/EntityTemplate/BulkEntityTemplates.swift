@@ -13,7 +13,8 @@ func createSeveralTemplates(with client: ShortcutClient) async throws -> [Entity
     return page.items.map(\.id)
 }
 
-/// Updates up to 100 templates in one call, each with its id and the fields to change. Only the fields you set are sent.
+/// Updates up to 100 templates in one call, each with its id and the fields to change. Only the fields you set are
+/// sent.
 func renameTemplates(_ ids: (EntityTemplate.ID, EntityTemplate.ID), with client: ShortcutClient) async throws {
     _ = try await client.entityTemplates.update([
         .init(id: ids.0, fields: .init(name: .set("Bug"))),

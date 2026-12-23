@@ -1,7 +1,8 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every project with `for try await`, which fetches a page at a time as you read. Each one is a `Project.Full`. Archived projects are left out unless you ask for them.
+/// Walks every project with `for try await`, which fetches a page at a time as you read. Each one is a `Project.Full`.
+/// Archived projects are left out unless you ask for them.
 func printEveryProject(with client: ShortcutClient) async throws {
     for try await project in client.projects.all() {
         print("#\(project.id)  \(project.name)")
@@ -18,8 +19,8 @@ func printEveryProjectWithItsSize(with client: ShortcutClient) async throws {
     }
 }
 
-/// The followers and stories of one project are listed on `followers` and `stories` of that project, and the projects of
-/// a workflow on `projects` of the workflow.
+/// The followers and stories of one project are listed on `followers` and `stories` of that project, and the projects
+/// of a workflow on `projects` of the workflow.
 func printTheFollowersAndStories(of project: Project.ID, with client: ShortcutClient) async throws {
     for try await follower in client.projects(project).followers.all() {
         print("Follower: \(follower.name)")

@@ -88,7 +88,8 @@ public struct Projects: Sendable {
 
     // MARK: - All
 
-    /// Every project in the workspace, as ``Project/Full`` values. See ``Project/Listing/all(_:limit:order:archived:)``.
+    /// Every project in the workspace, as ``Project/Full`` values. See
+    /// ``Project/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Project.OrderField>? = nil,

@@ -9,8 +9,8 @@ func printEveryRepository(with client: ShortcutClient) async throws {
     }
 }
 
-/// The branches, commits and pull requests of a repository are listed on `branches`, `commits` and `pullRequests` of the
-/// repository. Deleted branches and closed pull requests are left out unless you ask for them.
+/// The branches, commits and pull requests of a repository are listed on `branches`, `commits` and `pullRequests` of
+/// the repository. Deleted branches and closed pull requests are left out unless you ask for them.
 func printTheActivity(of repository: Repository.ID, with client: ShortcutClient) async throws {
     for try await branch in client.repositories(repository).branches.all(deleted: .include) {
         print("Branch: \(branch.name)")

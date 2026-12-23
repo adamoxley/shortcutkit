@@ -13,9 +13,9 @@ func createSeveralLabels(with client: ShortcutClient) async throws -> [Label.ID]
     return page.items.map(\.id)
 }
 
-/// Updates up to 100 labels in one call, each with its id and the fields to change. Only the fields you set are sent. The
-/// page that comes back holds the labels updated that are not archived,
-/// so one this update archives is left off it. `archived: .include` puts archived ones on the page too.
+/// Updates up to 100 labels in one call, each with its id and the fields to change. Only the fields you set are sent.
+/// The page that comes back holds the labels updated that are not archived, so one this update archives is left off it.
+/// `archived: .include` puts archived ones on the page too.
 func archiveAndRenameLabels(
     keeping kept: Label.ID, archiving old: Label.ID, with client: ShortcutClient
 ) async throws {

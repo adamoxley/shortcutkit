@@ -13,9 +13,9 @@ extension EntityTemplates {
     ///
     /// The request asks for a page as large as the number of templates, so every new template is on the page and
     /// ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or a template with a value outside the limits a single
-    /// create states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected template
-    /// is named by its place in `templates`, such as `entity_templates[2].name`. When the API rejects one, it creates
-    /// none.
+    /// create states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected
+    /// template is named by its place in `templates`, such as `entity_templates[2].name`. When the API rejects one, it
+    /// creates none.
     ///
     /// - Parameters:
     ///   - templates: The templates to create, from 1 to 100.
@@ -94,8 +94,8 @@ extension EntityTemplates {
 
     /// Deletes 1 to 100 entity templates in one call.
     ///
-    /// An id that is not a template throws ``ShortcutError/validation(fields:response:)``, and none of them is deleted. A
-    /// count outside 1 to 100 throws the same error before anything is sent.
+    /// An id that is not a template throws ``ShortcutError/validation(fields:response:)``, and none of them is deleted.
+    /// A count outside 1 to 100 throws the same error before anything is sent.
     ///
     /// - Parameter ids: The templates to delete, from 1 to 100.
     public func delete(_ ids: [EntityTemplate.ID]) async throws {

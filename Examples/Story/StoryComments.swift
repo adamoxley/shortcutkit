@@ -22,10 +22,14 @@ func reply(
 }
 
 /// Walks the story's top-level comments in thread order. The pages are fetched as the loop advances. A comment that was
-/// deleted has no id and no text, so both are optional.
+/// deleted has no id and no text, so both are optional and a deleted one is skipped.
 func printComments(on id: Story.ID, with client: ShortcutClient) async throws {
     for try await comment in client.stories(id).comments.all(order: .ascending(.position)) {
-        print(comment.text ?? "(deleted)")
+        guard let text = comment.text else {
+            continue
+        }
+
+        print(text)
     }
 }
 
@@ -33,14 +37,22 @@ func printComments(on id: Story.ID, with client: ShortcutClient) async throws {
 /// text. The embedded lists hold the first few items only: read a list's total for the count.
 func printCommentsWithTheirAuthors(on id: Story.ID, with client: ShortcutClient) async throws {
     for try await comment in client.stories(id).comments.all() {
-        print("\(comment.author.name): \(comment.text ?? "(deleted)")  [\(comment.reactions.total) reactions]")
+        guard let text = comment.text else {
+            continue
+        }
+
+        print("\(comment.author.name): \(text)  [\(comment.reactions.total) reactions]")
     }
 }
 
 /// The replies to one comment are listed on `replies`. A reply has none of its own.
 func printReplies(to parent: Comment.ID, on id: Story.ID, with client: ShortcutClient) async throws {
     for try await reply in client.stories(id).comments(parent).replies.all() {
-        print("  \(reply.author.name): \(reply.text ?? "(deleted)")")
+        guard let text = reply.text else {
+            continue
+        }
+
+        print("  \(reply.author.name): \(text)")
     }
 }
 
@@ -51,7 +63,11 @@ func commentsOnePageAtATime(on id: Story.ID, with client: ShortcutClient) async 
 
     while true {
         for comment in page.items {
-            print(comment.text ?? "(deleted)")
+            guard let text = comment.text else {
+                continue
+            }
+
+            print(text)
         }
 
         guard let cursor = page.nextCursor else {
@@ -68,7 +84,12 @@ func showComment(_ commentID: Comment.ID, on id: Story.ID, with client: Shortcut
     do {
         let comment = try await client.stories(id).comments(commentID).get()
 
-        print("\(comment.author.name): \(comment.text ?? "(deleted)")")
+        guard let text = comment.text else {
+            print("That comment was deleted.")
+            return
+        }
+
+        print("\(comment.author.name): \(text)")
     } catch ShortcutError.notFound {
         print("There is no such comment.")
     }

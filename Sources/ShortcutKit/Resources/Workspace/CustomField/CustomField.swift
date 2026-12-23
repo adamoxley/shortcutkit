@@ -7,8 +7,8 @@ public enum CustomField {
 
     /// A short form of a custom field, which other resources embed, such as a custom field value's field.
     ///
-    /// Every property is required, so a slim custom field that leaves one out fails to decode, and so does the item that
-    /// holds it.
+    /// Every property is required, so a slim custom field that leaves one out fails to decode, and so does the item
+    /// that holds it.
     @Entity(CustomField.Field.self)
     public struct Slim: Hashable {
         /// The custom field's identifier.

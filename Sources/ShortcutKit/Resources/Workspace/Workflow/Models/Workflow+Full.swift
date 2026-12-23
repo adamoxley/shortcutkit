@@ -4,8 +4,8 @@ extension Workflow {
     /// A workflow in full.
     ///
     /// The API can send null for `description`, so it is the only optional property. The API's workflow has no `uri`. A
-    /// response that leaves any other field out fails to decode. The embedded lists hold the first few items only: read a
-    /// list's total for the count, or list the states with ``Workflows/ByID/states``.
+    /// response that leaves any other field out fails to decode. The embedded lists hold the first few items only: read
+    /// a list's total for the count, or list the states with ``Workflows/ByID/states``.
     @Entity(Workflow.Field.self)
     public struct Full: Equatable {
         /// The workflow's identifier.

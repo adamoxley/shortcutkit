@@ -84,7 +84,8 @@ public struct LinkedFiles: Sendable {
 
     // MARK: - All
 
-    /// Every linked file in the workspace, as ``LinkedFile/Full`` values. See ``LinkedFile/Listing/all(_:limit:order:)``.
+    /// Every linked file in the workspace, as ``LinkedFile/Full`` values. See
+    /// ``LinkedFile/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<LinkedFile.OrderField>? = nil
@@ -164,8 +165,8 @@ extension LinkedFiles {
         /// The linked file.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such linked file, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such linked file, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: LinkedFile.Shape<Model>) async throws -> Model where Model.ID == LinkedFile.ID {
             try await client.perform(GetLinkedFileRequest<Model>(id: id, fields: shape.fields)).entity
         }

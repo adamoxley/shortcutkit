@@ -15,8 +15,9 @@ extension SearchOperators {
     /// `owner:<mention name>`: what is owned by a member, by the member's mention name without the `@`. Accepted by
     /// stories and epics. The API finds nothing for a member's identifier.
     ///
-    /// A mention name with whitespace in it makes the filter throw ``ShortcutError/validation(fields:response:)``
-    /// when it is made, naming `owner`. The API reads the mention name with its case, so `owner:Adam` does not find `adam`'s work.
+    /// A mention name with whitespace in it makes the filter throw ``ShortcutError/validation(fields:response:)`` when
+    /// it is made, naming `owner`. The API reads the mention name with its case, so `owner:Adam` does not find
+    /// `adam`'s work.
     public enum Owner: SearchMentionOperator { public static let operatorName = SearchTerm.Operator.owner }
 
     /// `requester:<mention name>`: what was requested by a member, by the member's mention name without the `@`.
@@ -68,8 +69,8 @@ extension SearchOperators {
         }
     }
 
-    /// `state:<identifier>`: stories in a workflow state, by ``WorkflowState/ID``. The API reads the state's name too, and
-    /// the SDK does not offer it, because a state can be renamed. Accepted by stories.
+    /// `state:<identifier>`: stories in a workflow state, by ``WorkflowState/ID``. The API reads the state's name too,
+    /// and the SDK does not offer it, because a state can be renamed. Accepted by stories.
     public enum WorkflowState: SearchOperator {
         public typealias Value = ShortcutKit.WorkflowState.ID
         public static let operatorName = SearchTerm.Operator.state
@@ -134,8 +135,8 @@ extension SearchOperators {
         }
     }
 
-    /// `is:backlog`, `is:started`, `is:unstarted` or `is:done`: what is in any workflow state of that category. Accepted
-    /// by stories and epics.
+    /// `is:backlog`, `is:started`, `is:unstarted` or `is:done`: what is in any workflow state of that category.
+    /// Accepted by stories and epics.
     ///
     /// Shortcut's help article lists `unstarted`, `started` and `done` only. `backlog` is accepted too, and it finds
     /// stories in a backlog state. An epic workflow has no backlog state, so `backlog` finds no epics.
@@ -267,6 +268,7 @@ extension SearchFlags {
     /// `is:blocker`: stories marked as blocking another story. Accepted by stories.
     public enum Blocker: SearchFlag { public static let term = SearchTerm(is: .blocker) }
 
-    /// `is:overdue`: stories and epics with a due date in the past, including a done one. Accepted by stories and epics.
+    /// `is:overdue`: stories and epics with a due date in the past, including a done one. Accepted by stories and
+    /// epics.
     public enum Overdue: SearchFlag { public static let term = SearchTerm(is: .overdue) }
 }

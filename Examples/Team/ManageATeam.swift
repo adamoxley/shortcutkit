@@ -6,7 +6,10 @@ func printATeam(_ id: Team.ID, with client: ShortcutClient) async throws {
     let team = try await client.teams(id).get()
 
     print("\(team.name): \(team.description)")
-    print(team.defaultWorkflow.map { "Default workflow \($0.name)" } ?? "No default workflow")
+
+    if let defaultWorkflow = team.defaultWorkflow {
+        print("Default workflow \(defaultWorkflow.name)")
+    }
 }
 
 /// Creates a team from one typed value. A name, a mention name and at least one workflow are needed. A name or mention

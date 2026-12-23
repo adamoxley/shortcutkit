@@ -6,7 +6,10 @@ func printAnObjective(_ id: Objective.ID, with client: ShortcutClient) async thr
     let objective = try await client.objectives(id).get()
 
     print("\(objective.name) is \(objective.state.rawValue)")
-    print(objective.completedAt.map { "Completed \($0)" } ?? "Not completed")
+
+    if let completedAt = objective.completedAt {
+        print("Completed \(completedAt.formatted())")
+    }
 }
 
 /// Creates an objective from one typed value. Only the name is needed.

@@ -7,8 +7,8 @@ public enum Branch {
 
     /// A short form of a branch, which other resources embed, such as a story's branches.
     ///
-    /// Every property is required, so a slim branch that leaves one out fails to decode, and so does the item that holds
-    /// it.
+    /// Every property is required, so a slim branch that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Branch.Field.self)
     public struct Slim: Hashable {
         /// The branch's identifier.

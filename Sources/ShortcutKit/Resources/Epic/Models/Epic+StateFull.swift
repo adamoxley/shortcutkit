@@ -3,8 +3,8 @@ import Foundation
 extension Epic.State {
     /// A workflow state in full.
     ///
-    /// The API can send null for `color`, so it is the only optional property. A response that leaves any other field out
-    /// fails to decode. Its ``type`` is unknown-safe.
+    /// The API can send null for `color`, so it is the only optional property. A response that leaves any other field
+    /// out fails to decode. Its ``type`` is unknown-safe.
     @Entity(Epic.State.Field.self)
     public struct Full: Equatable {
         /// The state's identifier.

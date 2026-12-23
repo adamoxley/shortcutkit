@@ -38,7 +38,8 @@ public struct Search: Sendable {
     ///   - query: What to find. An empty query throws ``ShortcutError/validation(fields:response:)`` before anything is
     ///     sent.
     ///   - types: Which kinds of entity to search. Every kind is searched when `nil`. An empty list throws
-    ///     ``ShortcutError/validation(fields:response:)``. The API leaves docs out of a workspace that doesn't have them.
+    ///     ``ShortcutError/validation(fields:response:)``. The API leaves docs out of a workspace that doesn't have
+    ///     them.
     ///   - limit: How many results a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     /// - Returns: The results on the page, and the cursor for the next page if there is one.

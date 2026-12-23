@@ -27,9 +27,9 @@ package struct MultipartPart: Sendable, Equatable {
 /// A `multipart/form-data` body of parts, separated by a boundary.
 ///
 /// The body is read as a stream, never built in memory and never written to disk. A background thread copies each part
-/// into one end of a pair of bound streams, a megabyte at a time, and the transport reads the other end as it sends. The
-/// thread waits whenever the stream is full, so how far ahead of the network it gets is bounded and a large file is not
-/// held at once. A quotation mark or a line break in a name is percent-encoded, as the HTML standard does, since it
+/// into one end of a pair of bound streams, a megabyte at a time, and the transport reads the other end as it sends.
+/// The thread waits whenever the stream is full, so how far ahead of the network it gets is bounded and a large file is
+/// not held at once. A quotation mark or a line break in a name is percent-encoded, as the HTML standard does, since it
 /// cannot sit inside the quoted value of `Content-Disposition`.
 package struct MultipartForm: Sendable {
     package let boundary: String
@@ -69,8 +69,8 @@ package struct MultipartForm: Sendable {
     /// A stream of the body, from its first byte, that is filled as it is read.
     ///
     /// Each call starts a new copy, so a transport that has to send the body again asks for another stream. If a file
-    /// can't be read part-way the stream ends early, and the transport fails the request for sending fewer bytes than it
-    /// said it would.
+    /// can't be read part-way the stream ends early, and the transport fails the request for sending fewer bytes than
+    /// it said it would.
     package func makeStream() -> InputStream {
         var input: InputStream?
         var output: OutputStream?

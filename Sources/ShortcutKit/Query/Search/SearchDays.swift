@@ -165,7 +165,8 @@ extension SearchOperators {
     /// article does not, so what it matches is not documented. Accepted by stories, epics and objectives.
     public enum Started: SearchDaysOperator { public static let operatorName = SearchTerm.Operator.started }
 
-    /// `due:`: what has a due date on a day or within a range. It also accepts `tomorrow`. Accepted by stories and epics.
+    /// `due:`: what has a due date on a day or within a range. It also accepts `tomorrow`. Accepted by stories and
+    /// epics.
     public enum Due: SearchOperator {
         public typealias Value = SearchDueDays
         public static let operatorName = SearchTerm.Operator.due

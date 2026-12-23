@@ -94,7 +94,8 @@ extension Iterations.ByID {
 
         // MARK: - All
 
-        /// Every follower of the iteration, as ``Member/Full`` values. Options are as in ``all(_:limit:order:disabled:)``.
+        /// Every follower of the iteration, as ``Member/Full`` values. Options are as in
+        /// ``all(_:limit:order:disabled:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Member.OrderField>? = nil,

@@ -12,8 +12,8 @@ extension Doc {
     /// be in the title, in any order.
     ///
     /// Three things throw ``ShortcutError/validation(fields:response:)`` before anything is sent: no words, because the
-    /// API requires some; a negated word, because the API ignores the minus sign and would find the word; and a flag both
-    /// asked for and negated.
+    /// API requires some; a negated word, because the API ignores the minus sign and would find the word; and a flag
+    /// both asked for and negated.
     @SearchFilters(parameters: .archived, .createdByMe, .followedByMe)
     public struct SearchFilter: Sendable, Hashable {}
 }

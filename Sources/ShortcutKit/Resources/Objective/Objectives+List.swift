@@ -84,8 +84,8 @@ extension Objectives {
     ///
     /// - Parameters:
     ///   - shape: What to return for each objective.
-    ///   - limit: How many objectives each page holds, from 1 to 100. A value outside that range makes the sequence throw
-    ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
+    ///   - limit: How many objectives each page holds, from 1 to 100. A value outside that range makes the sequence
+    ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the objectives are ordered. The API's default applies when `nil`.
     ///   - archived: Whether archived objectives are included. They are left out when `nil`.
     public func all<Model>(

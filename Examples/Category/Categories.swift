@@ -1,10 +1,15 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every category with `for try await`, which fetches a page at a time as you read. Each one is a `ShortcutKit.Category.Full`. Archived categories are left out unless you ask for them.
+/// Walks every category with `for try await`, which fetches a page at a time as you read. Each one is a
+/// `ShortcutKit.Category.Full`. Archived categories are left out unless you ask for them.
 func printEveryCategory(with client: ShortcutClient) async throws {
     for try await category in client.categories.all(order: .ascending(.name), archived: .include) {
-        print("\(category.name)  \(category.color ?? "no color")\(category.archived ? "  (archived)" : "")")
+        print("\(category.name)  \(category.archived ? "archived" : "active")")
+
+        if let color = category.color {
+            print("  color \(color)")
+        }
     }
 }
 

@@ -6,8 +6,8 @@ extension Doc {
     ///
     /// This covers every field the V4 update accepts, and no other. New content replaces the existing content.
     ///
-    /// A title can be changed but not cleared: the API answers 400 to a null title, because nothing in Shortcut can set a
-    /// title back to null once it has one. The Shortcut API team confirmed this is intended.
+    /// A title can be changed but not cleared: the API answers 400 to a null title, because nothing in Shortcut can set
+    /// a title back to null once it has one. The Shortcut API team confirmed this is intended.
     @UpdateFields
     public struct Update: Sendable {
         /// The doc's new content, in the format of ``contentFormat``. It replaces the existing content.

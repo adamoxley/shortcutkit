@@ -3,9 +3,9 @@ import Foundation
 extension File {
     /// A file in full.
     ///
-    /// The API can send null for `external_id` and `thumbnail_url`, so they are the only optional properties. A response
-    /// that leaves any other field out fails to decode. The embedded lists hold the first few items only: read a list's
-    /// total for the count, or list the stories with ``Files/ByID/stories``.
+    /// The API can send null for `external_id` and `thumbnail_url`, so they are the only optional properties. A
+    /// response that leaves any other field out fails to decode. The embedded lists hold the first few items only: read
+    /// a list's total for the count, or list the stories with ``Files/ByID/stories``.
     @Entity(File.Field.self)
     public struct Full: Equatable {
         /// The file's identifier.

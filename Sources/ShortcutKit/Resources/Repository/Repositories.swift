@@ -84,7 +84,8 @@ public struct Repositories: Sendable {
 
     // MARK: - All
 
-    /// Every repository in the workspace, as ``Repository/Full`` values. See ``Repository/Listing/all(_:limit:order:)``.
+    /// Every repository in the workspace, as ``Repository/Full`` values. See
+    /// ``Repository/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Repository.OrderField>? = nil
@@ -127,8 +128,8 @@ extension Repositories {
         /// The repository.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such repository, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such repository, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Repository.Shape<Model>) async throws -> Model where Model.ID == Repository.ID {
             try await client.perform(GetRepositoryRequest<Model>(id: id, fields: shape.fields)).entity
         }

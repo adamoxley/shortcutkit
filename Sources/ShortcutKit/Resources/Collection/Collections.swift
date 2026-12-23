@@ -87,7 +87,8 @@ public struct Collections: Sendable {
 
     // MARK: - All
 
-    /// Every collection in the workspace, as ``Collection/Full`` values. See ``Collection/Listing/all(_:limit:order:filter:)``.
+    /// Every collection in the workspace, as ``Collection/Full`` values. See
+    /// ``Collection/Listing/all(_:limit:order:filter:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Collection.OrderField>? = nil,
@@ -170,8 +171,8 @@ extension Collections {
         /// The collection.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such collection, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such collection, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: Collection.Shape<Model>) async throws -> Model where Model.ID == Collection.ID {
             try await client.perform(GetCollectionRequest<Model>(id: id, fields: shape.fields)).entity
         }

@@ -15,7 +15,11 @@ func printEveryLabelWithItsUse(with client: ShortcutClient) async throws {
     let labels = client.labels.all(limit: 50, order: .ascending(.name), archived: .include)
 
     for try await label in labels {
-        print("\(label.name)  \(label.color ?? "no color")  \(label.stories.total) stories, \(label.epics.total) epics")
+        print("\(label.name)  \(label.stories.total) stories, \(label.epics.total) epics")
+
+        if let color = label.color {
+            print("  \(color)")
+        }
     }
 }
 

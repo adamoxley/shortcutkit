@@ -3,8 +3,8 @@ import Foundation
 extension Objectives {
     // MARK: - Bulk create
 
-    /// Creates several objectives in one call and returns them as ``Objective/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Creates several objectives in one call and returns them as ``Objective/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func create(_ objectives: [Objective.Create]) async throws -> Page<Objective.Full> {
         try await create(objectives, .full)
     }
@@ -13,8 +13,9 @@ extension Objectives {
     ///
     /// The request asks for a page as large as the number of objectives, so every new objective is on the page and
     /// ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or a objective with a value outside the limits a single
-    /// create states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected objective
-    /// is named by its place in `objectives`, such as `objectives[2].name`. When the API rejects one, it creates none.
+    /// create states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected
+    /// objective is named by its place in `objectives`, such as `objectives[2].name`. When the API rejects one, it
+    /// creates none.
     ///
     /// - Parameters:
     ///   - objectives: The objectives to create, from 1 to 100.
@@ -43,8 +44,8 @@ extension Objectives {
 
     // MARK: - Bulk update
 
-    /// Updates several objectives in one call and returns them as ``Objective/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Updates several objectives in one call and returns them as ``Objective/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func update(
         _ updates: [Objective.BulkUpdate],
         archived: Objective.ArchivedFilter? = nil
@@ -93,8 +94,8 @@ extension Objectives {
 
     /// Deletes 1 to 100 objectives in one call.
     ///
-    /// An id that is not a objective throws ``ShortcutError/validation(fields:response:)``, and none of them is deleted. A
-    /// count outside 1 to 100 throws the same error before anything is sent.
+    /// An id that is not a objective throws ``ShortcutError/validation(fields:response:)``, and none of them is
+    /// deleted. A count outside 1 to 100 throws the same error before anything is sent.
     ///
     /// - Parameters:
     ///   - ids: The objectives to delete, from 1 to 100.

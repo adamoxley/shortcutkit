@@ -1,8 +1,8 @@
 import Foundation
 
 extension Member {
-    /// A list of members, paged by cursor: the members mentioned in an epic, an epic comment, a file, an iteration, a linked
-    /// file, a story, a story comment or a checklist item.
+    /// A list of members, paged by cursor: the members mentioned in an epic, an epic comment, a file, an iteration, a
+    /// linked file, a story, a story comment or a checklist item.
     ///
     /// ```swift
     /// let inEpic = try await client.epics(id).mentionedMembers.list()

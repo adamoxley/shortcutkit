@@ -1,7 +1,8 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every workflow with `for try await`, which fetches a page at a time as you read. Each one is a `Workflow.Full`: its own fields, without the embedded lists. The workflow routes are read-only.
+/// Walks every workflow with `for try await`, which fetches a page at a time as you read. Each one is a
+/// `Workflow.Full`: its own fields, without the embedded lists. The workflow routes are read-only.
 func printEveryWorkflow(with client: ShortcutClient) async throws {
     for try await workflow in client.workflows.all() {
         print("#\(workflow.id)  \(workflow.name)")

@@ -36,8 +36,8 @@ struct BulkUpdateChecklistItemsRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/stories/\(story.rawValue)/checklist-items/bulk" }
 
-    /// The page is asked to hold every checklist item updated. The count is already known to be 1 to 100, which is the range
-    /// `limit` accepts.
+    /// The page is asked to hold every checklist item updated. The count is already known to be 1 to 100, which is the
+    /// range `limit` accepts.
     var queryItems: [URLQueryItem] {
         [URLQueryItem(name: "limit", value: String(updates.count))] + fields.queryItems
     }

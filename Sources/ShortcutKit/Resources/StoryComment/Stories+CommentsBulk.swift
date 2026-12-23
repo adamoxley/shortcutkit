@@ -3,8 +3,8 @@ import Foundation
 extension Stories.ByID.Comments {
     // MARK: - Bulk create
 
-    /// Creates several comments in one call and returns them as ``StoryComment/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Creates several comments in one call and returns them as ``StoryComment/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func create(_ comments: [StoryComment.Create]) async throws -> Page<StoryComment.Full> {
         try await create(comments, .full)
     }
@@ -43,8 +43,8 @@ extension Stories.ByID.Comments {
 
     // MARK: - Bulk update
 
-    /// Updates several comments in one call and returns them as ``StoryComment/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Updates several comments in one call and returns them as ``StoryComment/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func update(_ updates: [StoryComment.BulkUpdate]) async throws -> Page<StoryComment.Full> {
         try await update(updates, .full)
     }
@@ -86,8 +86,8 @@ extension Stories.ByID.Comments {
 
     /// Deletes 1 to 100 comments in one call.
     ///
-    /// An id that is not a comment throws ``ShortcutError/validation(fields:response:)``, and none of them is deleted. A
-    /// count outside 1 to 100 throws the same error before anything is sent.
+    /// An id that is not a comment throws ``ShortcutError/validation(fields:response:)``, and none of them is deleted.
+    /// A count outside 1 to 100 throws the same error before anything is sent.
     ///
     /// - Parameters:
     ///   - ids: The comments to delete, from 1 to 100.

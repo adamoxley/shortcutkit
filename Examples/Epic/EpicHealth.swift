@@ -30,7 +30,11 @@ func reportHealthAndReadItBack(of id: Epic.ID, with client: ShortcutClient) asyn
 func latestStatus(of id: Epic.ID, with client: ShortcutClient) async throws -> Epic.Health.Status? {
     let page = try await client.epics(id).health.list(limit: 1, order: .descending(.createdAt))
 
-    return page.items.first?.status
+    guard let latest = page.items.first else {
+        return nil
+    }
+
+    return latest.status
 }
 
 /// Each is a `Epic.Health.Full`, which has the text and the author as well. Only `text`, `objective` and `epic`
@@ -44,7 +48,11 @@ func latestHealth(of id: Epic.ID, with client: ShortcutClient) async throws -> E
 /// Walks the epic's whole health history, oldest first. The pages are fetched as the loop advances.
 func printHealthHistory(of id: Epic.ID, with client: ShortcutClient) async throws {
     for try await update in client.epics(id).health.all(order: .ascending(.createdAt)) {
-        print("\(update.createdAt.formatted())  \(update.status.rawValue)  \(update.text ?? "")")
+        print("\(update.createdAt.formatted())  \(update.status.rawValue)")
+
+        if let text = update.text {
+            print("  \(text)")
+        }
     }
 }
 
@@ -72,15 +80,19 @@ func showHealth(_ healthID: Epic.Health.ID, of id: Epic.ID, with client: Shortcu
     do {
         let update = try await client.epics(id).health(healthID).get()
 
-        print("\(update.author.name): \(update.status.rawValue) \(update.text ?? "")")
+        print("\(update.author.name): \(update.status.rawValue)")
+
+        if let text = update.text {
+            print(text)
+        }
     } catch ShortcutError.notFound {
         print("There is no such update.")
     }
 }
 
 /// Changes a health update. Only the fields you set are sent, and only the update's author may change it, so anyone
-/// else gets `.validation` with no fields. It comes back as an `Epic.Health.Full`. An objective's updates change the same way, with
-/// `client.objectives(id).health(healthID).update(with:)`.
+/// else gets `.validation` with no fields. It comes back as an `Epic.Health.Full`. An objective's updates change the
+/// same way, with `client.objectives(id).health(healthID).update(with:)`.
 func reviseHealth(
     of id: Epic.ID,
     update healthID: Epic.Health.ID,

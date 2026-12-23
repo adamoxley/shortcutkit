@@ -9,12 +9,12 @@ extension ShortcutClient {
 
 /// Operations on objectives, reached through ``ShortcutClient/objectives``.
 ///
-/// `create` and the lists are called on `client.objectives`. An operation on one objective is called on `client.objectives(id)`, which
-/// names the objective once, as the path does.
+/// `create` and the lists are called on `client.objectives`. An operation on one objective is called on
+/// `client.objectives(id)`, which names the objective once, as the path does.
 ///
 /// Every operation that returns an objective takes an ``Objective/Shape`` that says what comes back. With none, it is
-/// ``Objective/Full``. Pass `.full` for ``Objective/Full``, or the type of a model of your own. The shape also decides which
-/// `fields` the request sends.
+/// ``Objective/Full``. Pass `.full` for ``Objective/Full``, or the type of a model of your own. The shape also decides
+/// which `fields` the request sends.
 public struct Objectives: Sendable {
     let client: ShortcutClient
 

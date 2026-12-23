@@ -92,7 +92,8 @@ extension Labels.ByID {
 
         // MARK: - All
 
-        /// Every story that has the label, as ``Story/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every story that has the label, as ``Story/Full`` values. Options are as in
+        /// ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Story.OrderField>? = nil,

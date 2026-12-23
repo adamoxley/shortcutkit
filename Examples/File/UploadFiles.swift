@@ -23,10 +23,12 @@ func uploadVideo(at url: URL, to story: Story.ID, with client: ShortcutClient) a
                 print("Uploaded \(files.map(\.name).joined(separator: ", "))")
             }
         }
-    } catch ShortcutError.validation(let fields, _) {
+    } catch ShortcutError.validation(let fields?, _) {
         // The upload was refused: before it was sent, for a file the API can't take, or by the API, for a story that
         // doesn't exist.
-        print("Not uploaded: \(fields?.map(\.name) ?? [])")
+        print("Not uploaded: \(fields.map(\.name))")
+    } catch ShortcutError.validation {
+        print("Not uploaded: the API refused the request.")
     } catch ShortcutError.transport(let summary) {
         // The connection failed, perhaps part-way. The files may or may not have been created.
         print("Upload failed: \(summary)")

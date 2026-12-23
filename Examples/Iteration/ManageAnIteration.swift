@@ -6,7 +6,10 @@ func printAnIteration(_ id: Iteration.ID, with client: ShortcutClient) async thr
     let iteration = try await client.iterations(id).get()
 
     print("\(iteration.name): \(iteration.startDate) to \(iteration.endDate)")
-    print(iteration.description ?? "No description")
+
+    if let description = iteration.description {
+        print(description)
+    }
 }
 
 /// Creates an iteration from one typed value. A name, a start day and an end day are needed. A day has no time zone,

@@ -1,9 +1,9 @@
 import Foundation
 
 extension Team {
-    /// A list of teams, paged by cursor: all the workspace's teams, those of one epic, iteration, member or objective, or
-    /// the teams mentioned in an epic, an epic comment, a file, an iteration, a linked file, a story, a story comment or a
-    /// checklist item.
+    /// A list of teams, paged by cursor: all the workspace's teams, those of one epic, iteration, member or objective,
+    /// or the teams mentioned in an epic, an epic comment, a file, an iteration, a linked file, a story, a story
+    /// comment or a checklist item.
     ///
     /// ```swift
     /// let teams = try await client.teams.list()                    // the workspace's teams

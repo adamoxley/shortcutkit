@@ -13,8 +13,8 @@ extension ShortcutClient {
 /// `client.customFields(id)`. The stories that use a custom field are listed on
 /// `client.customFields(id).stories`.
 ///
-/// Every operation that returns a custom field takes a ``CustomField/Shape`` that says what comes back. With none, it is
-/// ``CustomField/Full``. Pass `.full` for ``CustomField/Full``, or the type of a model of your own.
+/// Every operation that returns a custom field takes a ``CustomField/Shape`` that says what comes back. With none, it
+/// is ``CustomField/Full``. Pass `.full` for ``CustomField/Full``, or the type of a model of your own.
 public struct CustomFields: Sendable {
     let client: ShortcutClient
 
@@ -122,7 +122,8 @@ public struct CustomFields: Sendable {
 
     // MARK: - All
 
-    /// Every custom field in the workspace, as ``CustomField/Full`` values. See ``CustomField/Listing/all(_:limit:order:)``.
+    /// Every custom field in the workspace, as ``CustomField/Full`` values. See
+    /// ``CustomField/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<CustomField.OrderField>? = nil
@@ -165,8 +166,8 @@ extension CustomFields {
         /// The custom field.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such custom field, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such custom field, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: CustomField.Shape<Model>) async throws -> Model
         where Model.ID == CustomField.ID {
             try await client.perform(GetCustomFieldRequest<Model>(id: id, fields: shape.fields)).entity

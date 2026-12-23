@@ -44,7 +44,8 @@ extension Stories.ByID {
         ///   - limit: How many custom field values a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the custom field values are ordered. The API's default applies when `nil`.
-        ///   - filter: Which values are listed. The API's only value is ``CustomFieldValue/ListFilter/all``, and it does not say what is listed without it.
+        ///   - filter: Which values are listed. The API's only value is ``CustomFieldValue/ListFilter/all``, and it
+        ///     does not say what is listed without it.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story.
         public func list<Model>(
             _ shape: CustomFieldValue.Shape<Model>,
@@ -94,7 +95,8 @@ extension Stories.ByID {
 
         // MARK: - All
 
-        /// Every custom field value of the story, as ``CustomFieldValue/Full`` values. Options are as in ``all(_:limit:order:filter:)``.
+        /// Every custom field value of the story, as ``CustomFieldValue/Full`` values. Options are as in
+        /// ``all(_:limit:order:filter:)``.
         public func all(
             limit: Int? = nil,
             order: Order<CustomFieldValue.OrderField>? = nil,

@@ -3,8 +3,8 @@ import Foundation
 extension Stories {
     // MARK: - Bulk create
 
-    /// Creates several stories in one call and returns them as ``Story/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Creates several stories in one call and returns them as ``Story/Full`` values. Options are as in the overload
+    /// that takes a shape.
     public func create(_ stories: [Story.Create]) async throws -> Page<Story.Full> {
         try await create(stories, .full)
     }
@@ -43,8 +43,8 @@ extension Stories {
 
     // MARK: - Bulk update
 
-    /// Updates several stories in one call and returns them as ``Story/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Updates several stories in one call and returns them as ``Story/Full`` values. Options are as in the overload
+    /// that takes a shape.
     public func update(
         _ updates: [Story.BulkUpdate],
         archived: Story.ArchivedFilter? = nil

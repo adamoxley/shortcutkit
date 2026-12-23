@@ -84,7 +84,8 @@ public struct WorkflowStates: Sendable {
 
     // MARK: - All
 
-    /// Every workflow state in the workspace, as ``WorkflowState/Full`` values. See ``WorkflowState/Listing/all(_:limit:order:)``.
+    /// Every workflow state in the workspace, as ``WorkflowState/Full`` values. See
+    /// ``WorkflowState/Listing/all(_:limit:order:)``.
     public func all(
         limit: Int? = nil,
         order: Order<WorkflowState.OrderField>? = nil
@@ -127,8 +128,8 @@ extension WorkflowStates {
         /// The workflow state.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such workflow state, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such workflow state, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: WorkflowState.Shape<Model>) async throws -> Model
         where Model.ID == WorkflowState.ID {
             try await client.perform(GetWorkflowStateRequest<Model>(id: id, fields: shape.fields)).entity

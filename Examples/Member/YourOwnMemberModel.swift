@@ -1,8 +1,8 @@
 import Foundation
 import ShortcutKit
 
-/// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and a
-/// decoder that reads each one. A property is a field of the resource, so a name that isn't a `Member.Field` doesn't
+/// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and
+/// a decoder that reads each one. A property is a field of the resource, so a name that isn't a `Member.Field` doesn't
 /// compile. Its type is the field's type, so `emailAddress` is a `String?` because the API allows it to be null, and
 /// declaring it as a `String` doesn't compile. It must have an `id` of type `Member.ID`, which every request asks for.
 @Entity(Member.Field.self)
@@ -16,7 +16,11 @@ struct MemberContact {
 /// result is `MemberContact`.
 func printContacts(with client: ShortcutClient) async throws {
     for try await contact in client.members.all(MemberContact.self, limit: 100, order: .ascending(.name)) {
-        print("\(contact.name)  \(contact.emailAddress ?? "no email")")
+        print(contact.name)
+
+        if let emailAddress = contact.emailAddress {
+            print("  \(emailAddress)")
+        }
     }
 }
 
@@ -53,7 +57,11 @@ func printCards(with client: ShortcutClient) async throws {
     for try await card in client.members.all(MemberCard.self, limit: 100, disabled: .include) {
         let status = card.isDisabled ? " (disabled)" : ""
 
-        print("\(card.fullName) @\(card.handle)  \(card.contactAddress ?? "no email")\(status)")
+        print("\(card.fullName) @\(card.handle)\(status)")
+
+        if let contactAddress = card.contactAddress {
+            print("  \(contactAddress)")
+        }
     }
 }
 

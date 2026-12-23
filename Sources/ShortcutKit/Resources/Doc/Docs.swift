@@ -198,8 +198,8 @@ extension Docs {
             try await add(to: collection, .full)
         }
 
-        /// Adds the doc to a collection, keeping its other collections, and returns the doc as it is afterwards. It needs
-        /// write access to the doc.
+        /// Adds the doc to a collection, keeping its other collections, and returns the doc as it is afterwards. It
+        /// needs write access to the doc.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such doc or collection.
         public func add<Model>(

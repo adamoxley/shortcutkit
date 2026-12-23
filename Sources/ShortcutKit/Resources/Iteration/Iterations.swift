@@ -9,12 +9,12 @@ extension ShortcutClient {
 
 /// Operations on iterations, reached through ``ShortcutClient/iterations``.
 ///
-/// `create` and the lists are called on `client.iterations`. An operation on one iteration is called on `client.iterations(id)`, which
-/// names the iteration once, as the path does.
+/// `create` and the lists are called on `client.iterations`. An operation on one iteration is called on
+/// `client.iterations(id)`, which names the iteration once, as the path does.
 ///
 /// Every operation that returns an iteration takes an ``Iteration/Shape`` that says what comes back. With none, it is
-/// ``Iteration/Full``. Pass `.full` for ``Iteration/Full``, or the type of a model of your own. The shape also decides which
-/// `fields` the request sends.
+/// ``Iteration/Full``. Pass `.full` for ``Iteration/Full``, or the type of a model of your own. The shape also decides
+/// which `fields` the request sends.
 public struct Iterations: Sendable {
     let client: ShortcutClient
 

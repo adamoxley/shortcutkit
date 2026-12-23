@@ -2,8 +2,9 @@ import Foundation
 import ShortcutKit
 
 // A story's history is the list of changes made to its attributes, oldest first by default. One story's history is
-// called on `client.stories(id).history`, and the history of up to 100 stories at once on `client.stories.history(of:)`.
-// Asking for many stories in one request is far fewer calls than asking for each in turn.
+// called on `client.stories(id).history`, and the history of up to 100 stories at once on
+// `client.stories.history(of:)`. Asking for many stories in one request is far fewer calls than asking for each in
+// turn.
 
 /// Walks every change to a story. The pages are fetched as the loop advances. What was added and removed is a
 /// `JSONValue` list, because its shape depends on the attribute.

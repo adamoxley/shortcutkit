@@ -1,8 +1,8 @@
 import Foundation
 
 extension Members {
-    /// Updates several members in one call and returns them as ``Member/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Updates several members in one call and returns them as ``Member/Full`` values. Options are as in the overload
+    /// that takes a shape.
     public func update(
         _ updates: [Member.BulkUpdate],
         disabled: Member.DisabledFilter? = nil
@@ -12,12 +12,12 @@ extension Members {
 
     /// Updates 1 to 100 members in one call and returns them as the API answers: a page of the updated members.
     ///
-    /// Only the fields set in each update are sent. The page holds every member updated that is not disabled, as the API
-    /// answers, so a member this update disables is not on it. Pass `disabled: .include` to have disabled members on the
-    /// page too. ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside what a single update
-    /// accepts, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update is named
-    /// by its place in `updates`, such as `members[2].role`. An id that is not a member is answered with the same error,
-    /// and none of the updates is applied.
+    /// Only the fields set in each update are sent. The page holds every member updated that is not disabled, as the
+    /// API answers, so a member this update disables is not on it. Pass `disabled: .include` to have disabled members
+    /// on the page too. ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside what
+    /// a single update accepts, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A
+    /// rejected update is named by its place in `updates`, such as `members[2].role`. An id that is not a member is
+    /// answered with the same error, and none of the updates is applied.
     ///
     /// Disabling a member removes them from their teams, and enabling them again does not put them back.
     ///

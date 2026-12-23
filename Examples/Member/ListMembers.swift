@@ -15,9 +15,11 @@ func listMembersWithDetails(with client: ShortcutClient) async throws {
     for try await member in members {
         let state = member.disabled ? "disabled" : "active"
 
-        let email = member.emailAddress ?? "no email"
+        print("\(member.name)  @\(member.mentionName)  \(member.role.rawValue)  \(state)")
 
-        print("\(member.name)  @\(member.mentionName)  \(member.role.rawValue)  \(state)  \(email)")
+        if let email = member.emailAddress {
+            print("  \(email)")
+        }
     }
 }
 

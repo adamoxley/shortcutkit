@@ -13,8 +13,8 @@ extension ShortcutClient {
 /// `client.epics(id)`.
 ///
 /// Every operation that returns an epic takes an ``Epic/Shape`` that says what comes back. With none, it is
-/// ``Epic/Full``. Pass `.full` for ``Epic/Full``, or the type of a model of your own. The shape also decides which `fields` the
-/// request sends.
+/// ``Epic/Full``. Pass `.full` for ``Epic/Full``, or the type of a model of your own. The shape also decides which
+/// `fields` the request sends.
 public struct Epics: Sendable {
     let client: ShortcutClient
 

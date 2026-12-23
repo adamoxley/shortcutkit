@@ -1,10 +1,10 @@
 import Foundation
 import ShortcutKit
 
-/// Finds the epics a member owns that have been started. Each filter renders to its search operator, here
-/// `owner:adam is:started`, from the member. An epic search accepts only the operators `Epic.SearchFilter` has, so one it
-/// doesn't support, such as `.completed`, doesn't compile. A filter checks its value when it is made, so one `try` in
-/// front of the call covers every filter written inside it.
+/// Finds the epics a member owns that have been started. Each filter renders to its search operator, here `owner:adam
+/// is:started`, from the member. An epic search accepts only the operators `Epic.SearchFilter` has, so one it doesn't
+/// support, such as `.completed`, doesn't compile. A filter checks its value when it is made, so one `try` in front of
+/// the call covers every filter written inside it.
 func printAMembersStartedEpics(member: Member.Full, with client: ShortcutClient) async throws {
     for try await epic in try client.epics.all(matching: [.owner(member), .progress(.started)]) {
         print("#\(epic.id)  \(epic.name)")
@@ -37,26 +37,27 @@ func printAnEpicSearchAPageAtATime(_ filters: [Epic.SearchFilter], with client: 
     }
 }
 
-/// Asks the search what it can narrow by, and what each field needs, so nothing is listed by hand. `Field.input` says
-/// how to get the value: a lookup names the SDK call that lists it, and a choice lists every value that works. A
-/// `Criterion` carries a value, and `try Epic.SearchFilter(criterion)` makes it a filter.
-func listWhatAnEpicSearchCanNarrowBy(with client: ShortcutClient) async throws -> [Epic.SearchFilter] {
-    var filters: [Epic.SearchFilter] = []
-
-    for field in Epic.SearchFilter.fields {
-        switch field.input {
-        case .lookup(.members):
-            for try await member in client.members.all() {
-                filters.append(try field == .owner ? .owner(member) : .requester(member))
-            }
-
-        case .choices(let criteria):
-            filters += try criteria.map { try Epic.SearchFilter($0) }
-
-        default:
-            break
+/// Finds the epics of a team by the team's name. A team filter takes the team's identifier, so list the teams and pick
+/// the one you want, then search with its `id`. Prints lines such as `#46  Onboarding revamp`.
+func printTheOpenEpicsOfATeam(named name: String, with client: ShortcutClient) async throws {
+    for try await team in client.teams.all() where team.name == name {
+        for try await epic in try client.epics.all(matching: [.team(team.id), .not(.progress(.done))]) {
+            print("#\(epic.id)  \(epic.name)")
         }
+
+        return
     }
 
-    return filters
+    print("No team is named \(name)")
+}
+
+/// Finds the epics due in the first quarter of 2027 that are not done. Filters combine with AND, so each one narrows the
+/// result further, and `.due` takes the first and last day of the range.
+func printEpicsDueInTheFirstQuarter(with client: ShortcutClient) async throws {
+    let start = CalendarDay(year: 2027, month: 1, day: 1)
+    let end = CalendarDay(year: 2027, month: 3, day: 31)
+
+    for try await epic in try client.epics.all(matching: [.due(.between(start, end)), .not(.progress(.done))]) {
+        print("#\(epic.id)  \(epic.name)")
+    }
 }

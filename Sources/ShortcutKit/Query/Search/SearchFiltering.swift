@@ -32,8 +32,8 @@ extension SearchFiltering {
         Self(try SearchTerm(words: .phrase(words)))
     }
 
-    /// Stories, epics or whatever is searched that match every one of the words, in any order, in their title, description
-    /// or comments.
+    /// Stories, epics or whatever is searched that match every one of the words, in any order, in their title,
+    /// description or comments.
     ///
     /// The words are sent unquoted, so `.words("Live Island")` finds "Live Activities and Dynamic Island", which
     /// ``text(_:)`` does not. A double quote in the text is replaced by a space, so typed input cannot make the filter

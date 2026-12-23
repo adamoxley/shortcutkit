@@ -34,7 +34,11 @@ func makeScriptedClient() -> (client: ShortcutClient, transport: MockTransport) 
 /// Reads back what the code under test sent: a `URLRequest` for each request, in order.
 func describeRequests(sentTo transport: MockTransport) -> [String] {
     transport.requests.map { request in
-        "\(request.httpMethod ?? "GET") \(request.url?.path ?? "")?\(request.url?.query ?? "")"
+        guard let method = request.httpMethod, let url = request.url else {
+            return "a request with no method or address"
+        }
+
+        return "\(method) \(url.path)"
     }
 }
 
