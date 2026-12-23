@@ -54,6 +54,13 @@ import Testing
         #expect(Epic.SearchFilter.Field.archived.input == .flag)
     }
 
+    @Test func aDocSearchListsItsThreeFlags() {
+        #expect(Doc.SearchFilter.fields == [.archived, .createdByMe, .followedByMe])
+        #expect(Doc.SearchFilter.fields.allSatisfy { $0.input == .flag })
+        #expect(Doc.SearchFilter(.createdByMe) == .createdByMe)
+        #expect(Doc.SearchFilter.Criterion.followedByMe.field == .followedByMe)
+    }
+
     @Test func aChoiceFieldListsACompleteCriterionForEachValue() {
         #expect(
             Epic.SearchFilter.Field.progress.input
@@ -87,13 +94,14 @@ import Testing
         #expect(transport.requests.isEmpty)
     }
 
-    @Test func everyChoiceBelongsToItsFieldAndIsAcceptedByTheRawCheck() {
+    @Test func everyChoiceBelongsToItsFieldAndIsAcceptedByTheRawCheck() throws {
         for field in Story.SearchFilter.fields {
             guard case .choices(let criteria) = field.input else { continue }
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(Story.SearchFilter.accepted.problem(in: Story.SearchFilter(criterion).term.rendered) == nil)
+                let query = try #require(Story.SearchFilter(criterion).term.queryText)
+                #expect(Story.SearchFilter.accepted.problem(in: query) == nil)
             }
         }
 
@@ -102,7 +110,8 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(Epic.SearchFilter.accepted.problem(in: Epic.SearchFilter(criterion).term.rendered) == nil)
+                let query = try #require(Epic.SearchFilter(criterion).term.queryText)
+                #expect(Epic.SearchFilter.accepted.problem(in: query) == nil)
             }
         }
 
@@ -111,9 +120,8 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                #expect(
-                    Iteration.SearchFilter.accepted.problem(in: Iteration.SearchFilter(criterion).term.rendered)
-                        == nil)
+                let query = try #require(Iteration.SearchFilter(criterion).term.queryText)
+                #expect(Iteration.SearchFilter.accepted.problem(in: query) == nil)
             }
         }
     }
