@@ -1,9 +1,9 @@
 import Foundation
 import ShortcutKit
 
-/// Posts up to 100 comments on an epic in one call. The page that comes back holds every new comment, with a nil
-/// `uri`, because the API fails when it is asked for. A text outside the limits throws `.validation` before anything is sent, naming the
-/// comment by its place in the list, such as `comments[1].text`.
+/// Posts up to 100 comments on an epic in one call. The page that comes back holds every new comment, with a nil `uri`,
+/// because the API fails when it is asked for. A text outside the limits throws `.validation` before anything is sent,
+/// naming the comment by its place in the list, such as `comments[1].text`.
 func commentSeveralTimes(on epic: Epic.ID, with client: ShortcutClient) async throws {
     _ = try await client.epics(epic).comments.create([
         .init(text: "Kicking this off."),

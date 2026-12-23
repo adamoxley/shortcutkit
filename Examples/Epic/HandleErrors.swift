@@ -24,8 +24,11 @@ func describe(_ error: any Error) -> String {
         return "That doesn't exist."
     case .validation(let fields, _):
         // Raised before anything is sent when a value is outside a limit, or by the API when it rejects a request.
-        let names = fields?.map(\.name).joined(separator: ", ") ?? "the request"
-        return "Check \(names)."
+        guard let fields else {
+            return "Check the request."
+        }
+
+        return "Check \(fields.map(\.name).joined(separator: ", "))."
     case .rateLimited(let limit, _):
         // `retryAfter` is present only when the response said how long to wait.
         guard let retryAfter = limit.retryAfter else {

@@ -2,8 +2,8 @@ import Foundation
 import ShortcutKit
 
 // The epic workflow belongs to the workspace, not to any one epic, so it is called on `client.epicWorkflow` and its
-// states on `client.epicWorkflow.states`. The workflow returns an `Epic.Workflow.Full` and a state an `Epic.State.Full`, as
-// the API does, or your own model when you pass its type.
+// states on `client.epicWorkflow.states`. The workflow returns an `Epic.Workflow.Full` and a state an
+// `Epic.State.Full`, as the API does, or your own model when you pass its type.
 
 /// Prints the states an epic can be in, in workflow order. Each state is an `Epic.State.Full`, with its name, type and
 /// position.
@@ -29,7 +29,11 @@ func listEpicStates(with client: ShortcutClient) async throws {
 /// optional, because the API allows null there.
 func printStatePositions(with client: ShortcutClient) async throws {
     for try await state in client.epicWorkflow.states.all(order: .ascending(.position)) {
-        print("\(state.position). \(state.name)  \(state.color ?? "no colour")")
+        print("\(state.position). \(state.name)")
+
+        if let color = state.color {
+            print("   \(color)")
+        }
     }
 }
 

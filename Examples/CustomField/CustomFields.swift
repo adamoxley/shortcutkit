@@ -16,7 +16,11 @@ func printACustomFieldWithItsValues(_ id: CustomField.ID, with client: ShortcutC
 
     print("\(field.name) (\(field.fieldType), \(field.enabled ? "enabled" : "disabled"))")
 
-    for value in field.values ?? [] {
+    guard let values = field.values else {
+        return
+    }
+
+    for value in values {
         print("  \(value.position)  \(value.value)")
     }
 }

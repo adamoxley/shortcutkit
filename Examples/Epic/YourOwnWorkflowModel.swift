@@ -18,11 +18,15 @@ struct WorkflowDates {
     let updatedAt: Date
 }
 
-/// Pass the type where you would pass a shape. The request asks for `StateColor.fields` and nothing else, and the result
-/// is `StateColor`.
+/// Pass the type where you would pass a shape. The request asks for `StateColor.fields` and nothing else, and the
+/// result is `StateColor`.
 func printStateColors(with client: ShortcutClient) async throws {
     for try await state in client.epicWorkflow.states.all(StateColor.self, order: .ascending(.position)) {
-        print("\(state.name)  \(state.color ?? "no colour")")
+        print(state.name)
+
+        if let color = state.color {
+            print("  \(color)")
+        }
     }
 }
 

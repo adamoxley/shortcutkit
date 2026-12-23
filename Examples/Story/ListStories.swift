@@ -1,7 +1,8 @@
 import Foundation
 import ShortcutKit
 
-/// Walks every story with `for try await`, which fetches a page at a time as you read. Each one is a `Story.Full`. Stopping early fetches no more pages than were needed.
+/// Walks every story with `for try await`, which fetches a page at a time as you read. Each one is a `Story.Full`.
+/// Stopping early fetches no more pages than were needed.
 func printEveryStory(with client: ShortcutClient) async throws {
     for try await story in client.stories.all() {
         print("#\(story.id)  \(story.name)")

@@ -92,7 +92,8 @@ extension Epics.ByID {
 
         // MARK: - All
 
-        /// Every objective the epic belongs to, as ``Objective/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every objective the epic belongs to, as ``Objective/Slim`` values. Options are as in
+        /// ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Objective.OrderField>? = nil,

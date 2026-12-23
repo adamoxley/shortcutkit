@@ -3,8 +3,8 @@ import Foundation
 extension Epic {
     /// An epic's counts and points, by workflow state.
     ///
-    /// The stories are counted by the kind of state they are in: backlog, unstarted, started and done. The route takes no
-    /// `fields`, so the answer is always every property.
+    /// The stories are counted by the kind of state they are in: backlog, unstarted, started and done. The route takes
+    /// no `fields`, so the answer is always every property.
     ///
     /// ```swift
     /// let stats = try await client.epics(id).stats()

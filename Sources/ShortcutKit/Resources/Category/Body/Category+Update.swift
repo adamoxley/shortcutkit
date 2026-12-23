@@ -1,6 +1,6 @@
 extension Category {
-    /// The mutations to make to a category. Every field starts as ``Mutation/unchanged``, so only the fields you set are
-    /// sent.
+    /// The mutations to make to a category. Every field starts as ``Mutation/unchanged``, so only the fields you set
+    /// are sent.
     ///
     /// This covers every field the V4 update accepts, and no other. The category's color can be cleared, which uses
     /// ``NullableMutation``.

@@ -7,8 +7,8 @@ public enum Project {
 
     /// A short form of a project, which other resources embed, such as a story's project.
     ///
-    /// Every property is required, so a slim project that leaves one out fails to decode, and so does the item that holds
-    /// it.
+    /// Every property is required, so a slim project that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Project.Field.self)
     public struct Slim: Hashable {
         /// The project's identifier.

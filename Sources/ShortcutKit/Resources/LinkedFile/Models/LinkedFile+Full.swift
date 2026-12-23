@@ -3,9 +3,9 @@ import Foundation
 extension LinkedFile {
     /// A linked file in full.
     ///
-    /// The API can send null for `content_type`, `description`, `size` and `thumbnail_url`, so they are the only optional
-    /// properties. A response that leaves any other field out fails to decode. The embedded lists hold the first few
-    /// items only: read a list's total for the count, or list the stories with ``LinkedFiles/ByID/stories``.
+    /// The API can send null for `content_type`, `description`, `size` and `thumbnail_url`, so they are the only
+    /// optional properties. A response that leaves any other field out fails to decode. The embedded lists hold the
+    /// first few items only: read a list's total for the count, or list the stories with ``LinkedFiles/ByID/stories``.
     @Entity(LinkedFile.Field.self)
     public struct Full: Equatable {
         /// The linked file's identifier.

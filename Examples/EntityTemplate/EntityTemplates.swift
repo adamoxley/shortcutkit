@@ -5,7 +5,11 @@ import ShortcutKit
 /// `EntityTemplate.Full`. With no order the newest change comes first.
 func printEveryTemplate(with client: ShortcutClient) async throws {
     for try await template in client.entityTemplates.all(order: .ascending(.updatedAt)) {
-        print("\(template.name)  by \(template.author?.name ?? "unknown")")
+        print(template.name)
+
+        if let author = template.author {
+            print("  by \(author.name)")
+        }
     }
 }
 
@@ -14,18 +18,25 @@ func printEveryTemplate(with client: ShortcutClient) async throws {
 func printWhatATemplateSets(_ id: EntityTemplate.ID, with client: ShortcutClient) async throws {
     let contents = try await client.entityTemplates(id).get().storyContents
 
-    print(contents.name ?? "no story name", contents.storyType.map { "\($0)" } ?? "no type")
+    if let name = contents.name {
+        print(name)
+    }
+
+    if let storyType = contents.storyType {
+        print("type: \(storyType)")
+    }
 
     for item in contents.tasks {
         print("  \(item.complete ? "[x]" : "[ ]") \(item.description)")
     }
 }
 
-/// Creates a story from a template. The API does not apply a template: it stores the story fields and nothing more, and the
-/// request that creates a story has no template option. So read the fields and fill in the story yourself, as the Shortcut
-/// app does when it opens a new story from a template. A story made this way is not linked to the template.
+/// Creates a story from a template. The API does not apply a template: it stores the story fields and nothing more, and
+/// the request that creates a story has no template option. So read the fields and fill in the story yourself, as the
+/// Shortcut app does when it opens a new story from a template. A story made this way is not linked to the template.
 ///
-/// A story needs a name and a workflow state, which a template may leave empty, so the caller gives both.
+/// A story needs a name and a workflow state, which a template may leave empty, so the caller gives both. The checklist,
+/// description, estimate, labels, owners and type come from the template.
 func createAStory(
     from template: EntityTemplate.ID, named name: String, in state: WorkflowState.ID, with client: ShortcutClient
 ) async throws -> Story.Full {
@@ -34,20 +45,18 @@ func createAStory(
     return try await client.stories.create(
         .init(
             name: name,
-            workflowStateID: contents.workflowState?.id ?? state,
+            workflowStateID: state,
             checklistItems: contents.tasks.map { .init(description: $0.description, completed: $0.complete) },
             description: contents.description,
-            epicID: contents.epic?.id,
             estimate: contents.estimate,
-            iterationID: contents.iteration?.id,
             labelIDs: contents.labels.map(\.id),
             ownerIDs: contents.owners.map(\.id),
-            storyType: contents.storyType,
-            teamID: contents.team?.id))
+            storyType: contents.storyType))
 }
 
 /// Creates a template from one typed value. The API needs a name and the story fields to store, and they can be empty.
-/// A name or description over its limit, or a checklist item with no text, throws `.validation` before anything is sent.
+/// A name or description over its limit, or a checklist item with no text, throws `.validation` before anything is
+/// sent.
 func createATemplate(owner: Member.ID, with client: ShortcutClient) async throws -> EntityTemplate.Full {
     try await client.entityTemplates.create(
         .init(

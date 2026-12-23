@@ -3,11 +3,11 @@ import Foundation
 extension Epics.ByID {
     /// The operations on one epic's health updates, from ``Epics/ByID/health``.
     ///
-    /// The collection operations (`list`, `all`, `create`) are called on `client.epics(id).health`. An operation on one update is
-    /// called on `client.epics(id).health(healthID)`.
+    /// The collection operations (`list`, `all`, `create`) are called on `client.epics(id).health`. An operation on one
+    /// update is called on `client.epics(id).health(healthID)`.
     ///
-    /// Every operation returns an ``Epic/Health/Full``, as the API does. Pass the type of a model of your own to ask for
-    /// fewer fields.
+    /// Every operation returns an ``Epic/Health/Full``, as the API does. Pass the type of a model of your own to ask
+    /// for fewer fields.
     public struct Health: Sendable {
         let client: ShortcutClient
         let epic: Epic.ID
@@ -38,9 +38,9 @@ extension Epics.ByID {
 
         /// One page of the epic's health updates, the first or a later one.
         ///
-        /// A first page carries the options given. The API rejects a request that sends a cursor together with any other
-        /// parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options: its cursor
-        /// already stands for the first page's limit and order.
+        /// A first page carries the options given. The API rejects a request that sends a cursor together with any
+        /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options: its
+        /// cursor already stands for the first page's limit and order.
         ///
         /// - Parameters:
         ///   - shape: What to return for each update.
@@ -232,8 +232,8 @@ extension Epics.ByID.Health {
         /// Only the fields set in `update` are sent.
         ///
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such update, and
-        ///   ``ShortcutError/validation(fields:response:)``, with no fields, when it is not yours: only the author of an
-        ///   update can change it, and the API answers 422 to anyone else.
+        ///   ``ShortcutError/validation(fields:response:)``, with no fields, when it is not yours: only the author of
+        ///   an update can change it, and the API answers 422 to anyone else.
         public func update<Model>(
             with update: Epic.Health.Update,
             _ shape: Epic.Health.Shape<Model>

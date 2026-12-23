@@ -6,7 +6,10 @@ func printALabel(_ id: Label.ID, with client: ShortcutClient) async throws {
     let label = try await client.labels(id).get()
 
     print("\(label.name): \(label.description)")
-    print(label.color.map { "Color \($0)" } ?? "No color")
+
+    if let color = label.color {
+        print("Color \(color)")
+    }
 }
 
 /// Creates a label from one typed value. Only the name is needed. A color is `#` and six hex digits, and one that isn't

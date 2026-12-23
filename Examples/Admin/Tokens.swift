@@ -5,7 +5,15 @@ import ShortcutKit
 /// throws `.forbidden` without it. A token's secret is never part of what comes back.
 func listTokens(with client: ShortcutClient) async throws {
     for try await token in client.admin.tokens.all(disabled: .include) {
-        print(token.description, token.scopes ?? [], token.lastUsedAt as Any)
+        print(token.description)
+
+        if let scopes = token.scopes {
+            print("  scopes: \(scopes)")
+        }
+
+        if let lastUsedAt = token.lastUsedAt {
+            print("  last used \(lastUsedAt.formatted())")
+        }
     }
 }
 

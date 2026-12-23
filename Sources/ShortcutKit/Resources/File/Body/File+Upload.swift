@@ -4,8 +4,8 @@ import UniformTypeIdentifiers
 extension File {
     /// Files to upload, and the story to attach them to.
     ///
-    /// A file is read from disk as it is sent, so a large one is not held in memory. See ``Files/upload(_:)`` to watch an
-    /// upload's progress.
+    /// A file is read from disk as it is sent, so a large one is not held in memory. See ``Files/upload(_:)`` to watch
+    /// an upload's progress.
     ///
     /// ```swift
     /// let upload = File.Upload(files: [.init(contentsOf: videoURL)], storyID: story)
@@ -27,8 +27,8 @@ extension File {
             /// The file's name, such as `notes.txt`.
             public var name: String
 
-            /// The file's content type, such as `text/plain` or `image/png`. The API needs one, and answers HTTP 500 to a
-            /// file that has none.
+            /// The file's content type, such as `text/plain` or `image/png`. The API needs one, and answers HTTP 500 to
+            /// a file that has none.
             public var contentType: String
 
             /// Where the file's bytes are.
@@ -58,7 +58,8 @@ extension File {
             }
 
             /// The type the file's extension stands for, or `application/octet-stream` when it stands for none. Apple
-            /// types `.bin` as `application/macbinary`, an obsolete format, so it is sent as `application/octet-stream`.
+            /// types `.bin` as `application/macbinary`, an obsolete format, so it is sent as
+            /// `application/octet-stream`.
             private static func inferredContentType(of url: URL) -> String {
                 guard
                     let type = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType,
@@ -86,8 +87,8 @@ extension File {
 
         /// How much of an upload has been sent.
         ///
-        /// The count is of the bytes of the whole request, which are the files' bytes and the few that frame each one, so
-        /// it is a little more than the files' sizes added up.
+        /// The count is of the bytes of the whole request, which are the files' bytes and the few that frame each one,
+        /// so it is a little more than the files' sizes added up.
         public struct Progress: Sendable, Equatable {
             /// The bytes sent so far.
             public let bytesSent: Int64

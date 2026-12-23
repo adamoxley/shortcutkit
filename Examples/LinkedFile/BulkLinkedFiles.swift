@@ -22,8 +22,8 @@ func renameLinkedFiles(_ ids: (LinkedFile.ID, LinkedFile.ID), with client: Short
     ])
 }
 
-/// Deletes up to 100 linked files in one call. An id that is not a linked file throws `.validation`, and none of them is
-/// deleted.
+/// Deletes up to 100 linked files in one call. An id that is not a linked file throws `.validation`, and none of them
+/// is deleted.
 func deleteSeveralLinkedFiles(_ ids: [LinkedFile.ID], with client: ShortcutClient) async throws {
     try await client.linkedFiles.delete(ids)
 }

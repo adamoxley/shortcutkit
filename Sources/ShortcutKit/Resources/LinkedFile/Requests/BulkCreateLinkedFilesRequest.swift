@@ -24,8 +24,8 @@ struct BulkCreateLinkedFilesRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/linked-files/bulk" }
 
-    /// The API answers with a page that holds 10 of the new linked files unless asked for more, so the page is asked to hold
-    /// every linked file created. The count is already known to be 1 to 100, which is the range `limit` accepts.
+    /// The API answers with a page that holds 10 of the new linked files unless asked for more, so the page is asked to
+    /// hold every linked file created. The count is already known to be 1 to 100, which is the range `limit` accepts.
     var queryItems: [URLQueryItem] {
         [URLQueryItem(name: "limit", value: String(linkedFiles.count))] + fields.queryItems
     }

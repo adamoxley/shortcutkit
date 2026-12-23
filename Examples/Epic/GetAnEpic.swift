@@ -7,14 +7,20 @@ func showEpic(_ number: Int, with client: ShortcutClient) async throws {
     do {
         let epic = try await client.epics(Epic.ID(number)).get()  // Epic.Full: every field
 
-        let deadline = epic.deadline?.formatted(date: .abbreviated, time: .omitted) ?? "none"
         let owners = epic.owners.items.map(\.name).joined(separator: ", ")
         let labels = epic.labels.items.compactMap(\.name).joined(separator: ", ")
 
         print("#\(epic.id)  \(epic.name)")
         print("state:     \(epic.epicState.name)")
-        print("deadline:  \(deadline)")
-        print("requester: \(epic.requester?.name ?? "none")")
+
+        if let deadline = epic.deadline {
+            print("deadline:  \(deadline.formatted(date: .abbreviated, time: .omitted))")
+        }
+
+        if let requester = epic.requester {
+            print("requester: \(requester.name)")
+        }
+
         print("owners:    \(owners)")
         print("labels:    \(labels)")
         print("url:       \(epic.appURL.absoluteString)")

@@ -21,7 +21,8 @@ extension Iterations {
     ///   - limit: How many iterations a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     ///   - order: How the iterations are ordered. The API's default applies when `nil`.
-    ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not say what is listed without it.
+    ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not say
+    ///     what is listed without it.
     /// - Returns: The iterations on the page, and the cursor for the next page if there is one.
     public func list<Model>(
         _ shape: Iteration.Shape<Model>,
@@ -84,10 +85,11 @@ extension Iterations {
     ///
     /// - Parameters:
     ///   - shape: What to return for each iteration.
-    ///   - limit: How many iterations each page holds, from 1 to 100. A value outside that range makes the sequence throw
-    ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
+    ///   - limit: How many iterations each page holds, from 1 to 100. A value outside that range makes the sequence
+    ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
     ///   - order: How the iterations are ordered. The API's default applies when `nil`.
-    ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not say what is listed without it.
+    ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not say
+    ///     what is listed without it.
     public func all<Model>(
         _ shape: Iteration.Shape<Model>,
         limit: Int? = nil,

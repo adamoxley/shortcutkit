@@ -18,12 +18,22 @@ func searchEverything(for query: String, with client: ShortcutClient) async thro
 /// SDK doesn't know is `.unknown`, and it doesn't fail the page.
 func describe(_ result: Search.Result) -> String {
     switch result {
-    case .epic(let epic): "Epic \(epic.name)"
-    case .story(let story): "Story \(story.name)"
-    case .iteration(let iteration): "Iteration \(iteration.name)"
-    case .objective(let objective): "Objective \(objective.name)"
-    case .doc(let doc): "Doc \(doc.title ?? "Untitled")"
-    case .unknown(let entityType): "Something new: \(entityType)"
+    case .epic(let epic):
+        return "Epic \(epic.name)"
+    case .story(let story):
+        return "Story \(story.name)"
+    case .iteration(let iteration):
+        return "Iteration \(iteration.name)"
+    case .objective(let objective):
+        return "Objective \(objective.name)"
+    case .doc(let doc):
+        guard let title = doc.title else {
+            return "Doc \(doc.id)"
+        }
+
+        return "Doc \(title)"
+    case .unknown(let entityType):
+        return "Something new: \(entityType)"
     }
 }
 

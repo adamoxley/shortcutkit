@@ -8,11 +8,25 @@ func whoAmI(with client: ShortcutClient) async throws {
     do {
         let whoami = try await client.whoami()
 
-        print("member:    \(whoami.member?.name ?? "unknown") (@\(whoami.member?.mentionName ?? "?"))")
-        print("workspace: \(whoami.workspace?.name ?? "unknown") [\(whoami.workspace?.slug ?? "?")]")
-        print("scopes:    \(whoami.scopes?.joined(separator: ", ") ?? "none")")
-        print("workflow:  \(whoami.defaultWorkflow?.name ?? "none")")
-        print("state:     \(whoami.defaultWorkflowState?.name ?? "none")")
+        if let member = whoami.member {
+            print("member:    \(member.name) (@\(member.mentionName))")
+        }
+
+        if let workspace = whoami.workspace {
+            print("workspace: \(workspace.name) [\(workspace.slug)]")
+        }
+
+        if let scopes = whoami.scopes {
+            print("scopes:    \(scopes.joined(separator: ", "))")
+        }
+
+        if let workflow = whoami.defaultWorkflow {
+            print("workflow:  \(workflow.name)")
+        }
+
+        if let state = whoami.defaultWorkflowState {
+            print("state:     \(state.name)")
+        }
     } catch ShortcutError.unauthorized {
         print("The token was rejected.")
     } catch ShortcutError.forbidden {

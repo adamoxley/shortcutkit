@@ -92,7 +92,8 @@ extension CustomFields.ByID {
 
         // MARK: - All
 
-        /// Every story in the customField, as ``Story/Full`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every story in the customField, as ``Story/Full`` values. Options are as in
+        /// ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Story.OrderField>? = nil,

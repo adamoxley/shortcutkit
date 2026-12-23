@@ -6,7 +6,9 @@ extension Iteration {
     ///
     /// ```swift
     /// let iteration = try await client.iterations.create(
-    ///     .init(name: "Sprint 12", startDate: .init(year: 2026, month: 11, day: 2), endDate: .init(year: 2026, month: 11, day: 15)))
+    ///     .init(
+    ///         name: "Sprint 12", startDate: .init(year: 2026, month: 11, day: 2),
+    ///         endDate: .init(year: 2026, month: 11, day: 15)))
     /// ```
     ///
     /// This covers every field the V4 create accepts, and no other.

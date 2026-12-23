@@ -13,9 +13,9 @@ func createSeveralObjectives(with client: ShortcutClient) async throws -> [Objec
     return page.items.map(\.id)
 }
 
-/// Updates up to 100 objectives in one call, each with its id and the fields to change. Only the fields you set are sent.
-/// The page that comes back holds the objectives updated that are not archived,
-/// so one this update archives is left off it. `archived: .include` puts archived ones on the page too.
+/// Updates up to 100 objectives in one call, each with its id and the fields to change. Only the fields you set are
+/// sent. The page that comes back holds the objectives updated that are not archived, so one this update archives is
+/// left off it. `archived: .include` puts archived ones on the page too.
 func archiveAndRenameObjectives(
     keeping kept: Objective.ID, archiving old: Objective.ID, with client: ShortcutClient
 ) async throws {

@@ -87,7 +87,8 @@ public struct Categories: Sendable {
 
     // MARK: - All
 
-    /// Every category in the workspace, as ``Category/Full`` values. See ``Category/Listing/all(_:limit:order:archived:)``.
+    /// Every category in the workspace, as ``Category/Full`` values. See
+    /// ``Category/Listing/all(_:limit:order:archived:)``.
     public func all(
         limit: Int? = nil,
         order: Order<Category.OrderField>? = nil,

@@ -3,18 +3,20 @@ import Foundation
 extension Stories.ByID.ChecklistItems {
     // MARK: - Bulk create
 
-    /// Creates several checklist items in one call and returns them as ``ChecklistItem/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Creates several checklist items in one call and returns them as ``ChecklistItem/Full`` values. Options are as in
+    /// the overload that takes a shape.
     public func create(_ checklistItems: [ChecklistItem.Create]) async throws -> Page<ChecklistItem.Full> {
         try await create(checklistItems, .full)
     }
 
-    /// Creates 1 to 100 checklist items in one call and returns them as the API answers: a page of the new checklist items.
+    /// Creates 1 to 100 checklist items in one call and returns them as the API answers: a page of the new checklist
+    /// items.
     ///
-    /// The request asks for a page as large as the number of checklist items, so every new checklist item is on the page and
-    /// ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or a checklist item with a value outside the limits a single
-    /// create states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected checklist item
-    /// is named by its place in `checklistItems`, such as `checklist_items[2].name`. When the API rejects one, it creates none.
+    /// The request asks for a page as large as the number of checklist items, so every new checklist item is on the
+    /// page and ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or a checklist item with a value outside the
+    /// limits a single create states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A
+    /// rejected checklist item is named by its place in `checklistItems`, such as `checklist_items[2].name`. When the
+    /// API rejects one, it creates none.
     ///
     /// - Parameters:
     ///   - checklistItems: The checklist items to create, from 1 to 100.
@@ -43,19 +45,20 @@ extension Stories.ByID.ChecklistItems {
 
     // MARK: - Bulk update
 
-    /// Updates several checklist items in one call and returns them as ``ChecklistItem/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Updates several checklist items in one call and returns them as ``ChecklistItem/Full`` values. Options are as in
+    /// the overload that takes a shape.
     public func update(_ updates: [ChecklistItem.BulkUpdate]) async throws -> Page<ChecklistItem.Full> {
         try await update(updates, .full)
     }
 
-    /// Updates 1 to 100 checklist items in one call and returns them as the API answers: a page of the updated checklist items.
+    /// Updates 1 to 100 checklist items in one call and returns them as the API answers: a page of the updated
+    /// checklist items.
     ///
-    /// Only the fields set in each update are sent. The page holds every checklist item updated and
-    /// ``Page/nextCursor`` is `nil`. A count outside 1 to 100, or an update with a value outside the limits a single
-    /// update states, throws ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update
-    /// is named by its place in `updates`, such as `checklist_items[2].name`. An id that is not a checklist item is answered with the
-    /// same error, and none of the updates is applied.
+    /// Only the fields set in each update are sent. The page holds every checklist item updated and ``Page/nextCursor``
+    /// is `nil`. A count outside 1 to 100, or an update with a value outside the limits a single update states, throws
+    /// ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected update is named by its place
+    /// in `updates`, such as `checklist_items[2].name`. An id that is not a checklist item is answered with the same
+    /// error, and none of the updates is applied.
     ///
     /// - Parameters:
     ///   - updates: Each checklist item to update and the fields to change on it, from 1 to 100.
@@ -86,8 +89,8 @@ extension Stories.ByID.ChecklistItems {
 
     /// Deletes 1 to 100 checklist items in one call.
     ///
-    /// An id that is not a checklist item throws ``ShortcutError/validation(fields:response:)``, and none of them is deleted. A
-    /// count outside 1 to 100 throws the same error before anything is sent.
+    /// An id that is not a checklist item throws ``ShortcutError/validation(fields:response:)``, and none of them is
+    /// deleted. A count outside 1 to 100 throws the same error before anything is sent.
     ///
     /// - Parameters:
     ///   - ids: The checklist items to delete, from 1 to 100.

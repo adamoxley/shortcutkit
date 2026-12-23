@@ -7,8 +7,8 @@ public enum PullRequest {
 
     /// A short form of a pull request, which other resources embed, such as a story's pull requests.
     ///
-    /// Every property is required, so a slim pull request that leaves one out fails to decode, and so does the item that
-    /// holds it.
+    /// Every property is required, so a slim pull request that leaves one out fails to decode, and so does the item
+    /// that holds it.
     @Entity(PullRequest.Field.self)
     public struct Slim: Hashable {
         /// The pull request's identifier.

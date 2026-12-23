@@ -4,9 +4,9 @@ extension EpicComment {
     /// A comment on an epic in full.
     ///
     /// ``id`` is always present. The API sends a deleted comment with a null `id`, so for one the identifier is read
-    /// from the comment's own addresses, which still name it. That path format is not documented by the API, so a response
-    /// whose addresses hold no identifier fails to decode. ``parentID`` is recovered the same way for a reply to a
-    /// deleted comment, whose `parent_comment` carries no identifier either.
+    /// from the comment's own addresses, which still name it. That path format is not documented by the API, so a
+    /// response whose addresses hold no identifier fails to decode. ``parentID`` is recovered the same way for a reply
+    /// to a deleted comment, whose `parent_comment` carries no identifier either.
     public struct Full: FieldsModel, Equatable {
         /// The comment's identifier. For a deleted comment it is read from the comment's addresses.
         public let id: Comment.ID

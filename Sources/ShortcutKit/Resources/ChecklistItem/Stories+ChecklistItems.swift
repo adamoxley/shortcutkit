@@ -235,8 +235,8 @@ extension Stories.ByID.ChecklistItems {
         /// The checklist item.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such checklist item, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such checklist item, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: ChecklistItem.Shape<Model>) async throws -> Model
         where Model.ID == ChecklistItem.ID {
             try await client.perform(

@@ -36,8 +36,8 @@ struct BulkUpdateObjectivesRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/objectives/bulk" }
 
-    /// The page is asked to hold every objective updated. Archived ones are left off it unless `archived` says to include
-    /// them, which is what the API does when no filter is sent.
+    /// The page is asked to hold every objective updated. Archived ones are left off it unless `archived` says to
+    /// include them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
         var items = [URLQueryItem(name: "limit", value: String(updates.count))]
 

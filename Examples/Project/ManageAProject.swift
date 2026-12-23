@@ -5,7 +5,11 @@ import ShortcutKit
 func printAProject(_ id: Project.ID, with client: ShortcutClient) async throws {
     let project = try await client.projects(id).get()
 
-    print("\(project.name): \(project.description ?? "No description")")
+    print(project.name)
+
+    if let description = project.description {
+        print(description)
+    }
 }
 
 /// Creates a project from one typed value. Only the name is needed. A color is `#` and six hex digits, and one that

@@ -1,5 +1,5 @@
 extension Story {
-    /// One condition of a story search, such as `.owner(member)` or `.progress(.started)`. Pass them to
+    /// A filter of a story search, such as `.owner(member)` or `.progress(.started)`. Pass them to
     /// ``Stories/search(_:limit:)``. The filters combine with AND, so one search cannot ask for "started or recently
     /// completed": run two searches and combine what they return.
     ///

@@ -79,17 +79,18 @@ public enum SearchFlagName: Sendable {
     case overdue
 }
 
-/// The search operators. See the [Shortcut search operators](https://www.shortcut.com/help/fields-and-features/search-operators)
-/// for what each one finds. Which searches accept each is given by that search's filter, such as ``Story/SearchFilter``.
+/// The search operators. See the [Shortcut search
+/// operators](https://www.shortcut.com/help/fields-and-features/search-operators) for what each one finds. Which
+/// searches accept each is given by that search's filter, such as ``Story/SearchFilter``.
 ///
 /// ## How the API reads a query
 ///
 /// From checking each of these against a live workspace:
 ///
 /// - An operator that a kind of entity does not support is accepted and finds nothing. It is not an error. Objectives
-///   support `id`, `title`, `is:archived`, `created`, `updated`, `started` and `completed`, and iterations support `id`,
-///   `title`, `team`, `has:team`, `created` and `updated`. `description:` is accepted for objectives and does not filter. An `owner`, `state` or `has:` operator finds no
-///   objectives and no iterations.
+///   support `id`, `title`, `is:archived`, `created`, `updated`, `started` and `completed`, and iterations support
+///   `id`, `title`, `team`, `has:team`, `created` and `updated`. An `owner`, `state` or `has:` operator finds no
+///   objectives and no iterations. `description:` finds objectives by the words of their description.
 /// - A date the API cannot read is dropped from the query: `created:nonsense` and `created:2026-13-01` do not filter,
 ///   and a query with nothing else in it finds nothing. A day that reads but does not exist, such as `2026-02-31`,
 ///   finds nothing. The filter throws for both when it is made, so nothing is sent.

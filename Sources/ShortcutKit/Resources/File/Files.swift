@@ -112,8 +112,8 @@ public struct Files: Sendable {
 
     // MARK: - Upload
 
-    /// Uploads files, and attaches them to a story when the upload names one. The events say how far it has got, and the
-    /// last one holds the files the API created.
+    /// Uploads files, and attaches them to a story when the upload names one. The events say how far it has got, and
+    /// the last one holds the files the API created.
     ///
     /// ```swift
     /// for try await event in client.files.upload(.init(files: [.init(contentsOf: videoURL)], storyID: story)) {
@@ -124,14 +124,14 @@ public struct Files: Sendable {
     /// }
     /// ```
     ///
-    /// A file on disk is read as it is sent, a megabyte at a time, so a large upload is never held in memory and nothing is
-    /// written to disk. Stopping the loop, or cancelling the task that runs it, cancels the upload.
+    /// A file on disk is read as it is sent, a megabyte at a time, so a large upload is never held in memory and
+    /// nothing is written to disk. Stopping the loop, or cancelling the task that runs it, cancels the upload.
     ///
     /// The sequence throws when the upload fails, and nothing more follows. It throws:
-    /// - ``ShortcutError/validation(fields:response:)`` before anything is sent, for an upload with no files, a file with
-    ///   no name or content type, a name with a quotation mark, a backslash or a line break, or a file that can't be read.
-    ///   The API would answer 201 and create nothing, answer HTTP 500, or store the name with its escape sequence. The
-    ///   API also answers it, with HTTP 422, when the story does not exist.
+    /// - ``ShortcutError/validation(fields:response:)`` before anything is sent, for an upload with no files, a file
+    ///   with no name or content type, a name with a quotation mark, a backslash or a line break, or a file that can't
+    ///   be read. The API would answer 201 and create nothing, answer HTTP 500, or store the name with its escape
+    ///   sequence. The API also answers it, with HTTP 422, when the story does not exist.
     /// - ``ShortcutError/transport(summary:)`` when the connection fails part-way, or a file can't be read. A request
     ///   that fails part-way is not tried again, so the files may or may not have been created.
     ///

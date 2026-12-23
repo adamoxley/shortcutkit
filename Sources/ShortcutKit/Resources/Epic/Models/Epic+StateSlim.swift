@@ -6,8 +6,8 @@ extension Epic.State {
     /// An epic embeds it as its state, and the workflow embeds it as its default state. An epic state operation returns
     /// it when no shape is given or for ``Shape/slim``.
     ///
-    /// Every property is required, so a slim state that leaves one out fails to decode, and so does the epic or page that
-    /// holds it.
+    /// Every property is required, so a slim state that leaves one out fails to decode, and so does the epic or page
+    /// that holds it.
     @Entity(Epic.State.Field.self)
     public struct Slim: Hashable {
         /// The state's identifier.

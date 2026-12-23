@@ -63,9 +63,9 @@ extension EpicWorkflow {
 
         /// One page of the workflow's states, the first or a later one.
         ///
-        /// A first page carries the options given. The API rejects a request that sends a cursor together with any other
-        /// parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options: its cursor
-        /// already stands for the first page's limit and order.
+        /// A first page carries the options given. The API rejects a request that sends a cursor together with any
+        /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options: its
+        /// cursor already stands for the first page's limit and order.
         ///
         /// - Parameters:
         ///   - shape: What to return for each state.

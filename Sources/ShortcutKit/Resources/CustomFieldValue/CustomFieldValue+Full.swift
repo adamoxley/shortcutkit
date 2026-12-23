@@ -3,9 +3,9 @@ import Foundation
 extension CustomFieldValue {
     /// A custom field value in full.
     ///
-    /// The API can send null for `color_key`, and the API leaves `field` out of a value it returns inside its own custom
-    /// field's `values`, so those two are the optional properties. A response that leaves any other field out fails to
-    /// decode.
+    /// The API can send null for `color_key`, and the API leaves `field` out of a value it returns inside its own
+    /// custom field's `values`, so those two are the optional properties. A response that leaves any other field out
+    /// fails to decode.
     @Entity(CustomFieldValue.Field.self)
     public struct Full: Equatable {
         /// The value's identifier.
@@ -17,8 +17,8 @@ extension CustomFieldValue {
         /// Whether the value can be chosen.
         public let enabled: Bool
 
-        /// The custom field the value is for, or `nil` when the value was read inside its field's own `values`, where the
-        /// API leaves it out because the field is the parent.
+        /// The custom field the value is for, or `nil` when the value was read inside its field's own `values`, where
+        /// the API leaves it out because the field is the parent.
         @Key(CustomFieldValue.Field.fieldIfPresent)
         public let field: CustomField.Slim?
 

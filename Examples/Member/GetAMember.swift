@@ -25,5 +25,9 @@ func showTheFirstOwner(of epicID: Epic.ID, with client: ShortcutClient) async th
 
     let member = try await client.members(owner.id).get()
 
-    print("\(member.name) (\(member.emailAddress ?? "no email"))")
+    print(member.name)
+
+    if let email = member.emailAddress {
+        print(email)
+    }
 }

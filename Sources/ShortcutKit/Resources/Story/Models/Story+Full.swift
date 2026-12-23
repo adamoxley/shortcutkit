@@ -5,8 +5,8 @@ extension Story {
     ///
     /// The API marks `completed_at`, `completed_at_override`, `deadline`, `epic`, `estimate`, `external_id`,
     /// `formatted_vcs_branch_name`, `moved_at`, `parent_story`, `project`, `started_at`, `started_at_override`,
-    /// `story_template` and `team` nullable, so those are the only optional properties. A response that leaves any other
-    /// field out fails to decode.
+    /// `story_template` and `team` nullable, so those are the only optional properties. A response that leaves any
+    /// other field out fails to decode.
     ///
     /// The embedded lists hold the first few items only: read a list's total for the count.
     @Entity(Story.Field.self)

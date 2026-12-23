@@ -1,8 +1,8 @@
 import Foundation
 
 extension Docs {
-    /// Creates several docs in one call and returns the API's page as ``Doc/Full`` values. Options are as in the overload
-    /// that takes a shape.
+    /// Creates several docs in one call and returns the API's page as ``Doc/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func create(_ docs: [Doc.Create]) async throws -> Page<Doc.Full> {
         try await create(docs, .full)
     }
@@ -15,8 +15,8 @@ extension Docs {
     ///
     /// A count outside 1 to 100, or a doc with a value outside the limits a single create states, throws
     /// ``ShortcutError/validation(fields:response:)`` before anything is sent. A rejected doc is named by its place in
-    /// `docs`, such as `documents[2].title`. The API accepts no collections here, so a doc with ``Doc/Create/collectionIDs``
-    /// set is rejected too. When the API rejects one doc, it creates none.
+    /// `docs`, such as `documents[2].title`. The API accepts no collections here, so a doc with
+    /// ``Doc/Create/collectionIDs`` set is rejected too. When the API rejects one doc, it creates none.
     ///
     /// - Parameters:
     ///   - docs: The docs to create, from 1 to 100.

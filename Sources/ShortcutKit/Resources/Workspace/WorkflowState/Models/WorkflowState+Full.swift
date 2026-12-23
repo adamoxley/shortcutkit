@@ -3,8 +3,8 @@ import Foundation
 extension WorkflowState {
     /// A workflow state in full.
     ///
-    /// The API can send null for `color` and `verb`, so they are the only optional properties. A response that leaves any
-    /// other field out fails to decode.
+    /// The API can send null for `color` and `verb`, so they are the only optional properties. A response that leaves
+    /// any other field out fails to decode.
     ///
     /// The API's workflow state has no `uri` or `workflow_name`, so the request names the other fields in
     /// ``WorkflowState/Field``.

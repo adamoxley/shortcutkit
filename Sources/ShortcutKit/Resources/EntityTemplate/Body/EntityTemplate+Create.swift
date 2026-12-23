@@ -36,8 +36,8 @@ extension EntityTemplate {
 }
 
 extension EntityTemplate.StoryContents {
-    /// The story fields to store in a template, to create. The API stores them and does not apply them to a story. Every
-    /// field is optional, and a field left `nil` is left out of the request.
+    /// The story fields to store in a template, to create. The API stores them and does not apply them to a story.
+    /// Every field is optional, and a field left `nil` is left out of the request.
     ///
     /// This covers every field the V4 create accepts, and no other. The team is the API's `group_id`.
     @CreateFields

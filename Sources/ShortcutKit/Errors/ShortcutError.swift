@@ -76,7 +76,8 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// `nil` when the API named none. `response` is present only when the API answered.
     case validation(fields: [Field]?, response: Response?)
 
-    /// Too many requests (HTTP 429). The ``RateLimit`` says when to try again, if the response did. A ``RetryPolicy`` retries it for you.
+    /// Too many requests (HTTP 429). The ``RateLimit`` says when to try again, if the response did. A ``RetryPolicy``
+    /// retries it for you.
     case rateLimited(RateLimit, response: Response)
 
     /// The server failed (HTTP 5xx).

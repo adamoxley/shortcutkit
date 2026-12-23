@@ -3,8 +3,8 @@ import Foundation
 extension EntityTemplate {
     /// A short form of a template, which other resources embed.
     ///
-    /// A story carries it for the template it was made from. It is the same entity as an ``EntityTemplate/Full``: the id
-    /// and name a story reports are the template's own, so the id can be passed to
+    /// A story carries it for the template it was made from. It is the same entity as an ``EntityTemplate/Full``: the
+    /// id and name a story reports are the template's own, so the id can be passed to
     /// ``EntityTemplates/callAsFunction(_:)``.
     ///
     /// Every property is required, so a slim template that leaves one out fails to decode, and so does the story that

@@ -92,7 +92,8 @@ extension Categories.ByID {
 
         // MARK: - All
 
-        /// Every objective in the category, as ``Objective/Slim`` values. Options are as in ``all(_:limit:order:archived:)``.
+        /// Every objective in the category, as ``Objective/Slim`` values. Options are as in
+        /// ``all(_:limit:order:archived:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Objective.OrderField>? = nil,

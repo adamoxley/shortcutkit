@@ -1,8 +1,8 @@
 import Foundation
 import ShortcutKit
 
-/// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and a
-/// decoder that reads each one. It must have an `id` of type `Epic.ID`, which every request asks for.
+/// A model of your own. `@Entity` reads its stored properties and writes what the SDK needs: the fields to ask for, and
+/// a decoder that reads each one. It must have an `id` of type `Epic.ID`, which every request asks for.
 @Entity(Epic.Field.self)
 struct EpicDeadline {
     let id: Epic.ID
@@ -14,7 +14,11 @@ struct EpicDeadline {
 /// result is `EpicDeadline`.
 func printDeadlines(with client: ShortcutClient) async throws {
     for try await epic in client.epics.all(EpicDeadline.self, limit: 100, order: .ascending(.updatedAt)) {
-        print("\(epic.name)  \(epic.deadline?.formatted(date: .abbreviated, time: .omitted) ?? "no deadline")")
+        print(epic.name)
+
+        if let deadline = epic.deadline {
+            print("  due \(deadline.formatted(date: .abbreviated, time: .omitted))")
+        }
     }
 }
 

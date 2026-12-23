@@ -16,8 +16,8 @@ extension ShortcutClient {
 ///
 /// The API lists the member's latest 50 views in the workspace, newest first, and leaves out an entity that has been
 /// deleted or a doc the member can no longer read. Asking for some types only looks through the latest 250 views and
-/// keeps up to 50 that match. The API takes no `fields` here, and each entity comes as its `Slim` model. A view can't be
-/// recorded through the API: the web app and the apps record them.
+/// keeps up to 50 that match. The API takes no `fields` here, and each entity comes as its `Slim` model. A view can't
+/// be recorded through the API: Shortcut's own clients record them.
 public struct RecentlyViewed: Sendable {
     let client: ShortcutClient
 
@@ -28,7 +28,8 @@ public struct RecentlyViewed: Sendable {
     ///
     /// - Parameters:
     ///   - types: Which kinds of entity to include. Every kind is included when `nil`. An empty list throws
-    ///     ``ShortcutError/validation(fields:response:)``. The API leaves docs out of a workspace that doesn't have them.
+    ///     ``ShortcutError/validation(fields:response:)``. The API leaves docs out of a workspace that doesn't have
+    ///     them.
     ///   - limit: How many items a page holds, from 1 to 100. A value outside that range throws
     ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
     /// - Returns: The items on the page, and the cursor for the next page if there is one.

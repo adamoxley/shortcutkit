@@ -7,7 +7,13 @@ import ShortcutKit
 
 /// The objective's current health, which is its newest update, or `nil` when it has none.
 func currentHealth(of objective: Objective.ID, with client: ShortcutClient) async throws -> Epic.Health.Status? {
-    try await client.objectives(objective).health.list(limit: 1).items.first?.status
+    let page = try await client.objectives(objective).health.list(limit: 1)
+
+    guard let latest = page.items.first else {
+        return nil
+    }
+
+    return latest.status
 }
 
 /// Posts an update. The status is one of the API's four values, and the text is optional.

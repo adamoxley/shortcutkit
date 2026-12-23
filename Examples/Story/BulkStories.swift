@@ -12,9 +12,9 @@ func createSeveralStories(in state: WorkflowState.ID, with client: ShortcutClien
     return page.items.map(\.id)
 }
 
-/// Updates up to 100 stories in one call, each with its id and the fields to change. Only the fields you set are sent. The
-/// page that comes back holds the stories updated that are not archived,
-/// so one this update archives is left off it. `archived: .include` puts archived ones on the page too.
+/// Updates up to 100 stories in one call, each with its id and the fields to change. Only the fields you set are sent.
+/// The page that comes back holds the stories updated that are not archived, so one this update archives is left off
+/// it. `archived: .include` puts archived ones on the page too.
 func archiveAndRenameStories(
     keeping kept: Story.ID, archiving old: Story.ID, with client: ShortcutClient
 ) async throws {
@@ -24,9 +24,9 @@ func archiveAndRenameStories(
     ])
 }
 
-/// Deletes up to 100 stories in one call. A story has to be archived first, or the API refuses and none is deleted. Pass
-/// `force: true` to delete stories that are not archived. An id that is not a story throws `.validation`, and none of
-/// them is deleted.
+/// Deletes up to 100 stories in one call. A story has to be archived first, or the API refuses and none is deleted.
+/// Pass `force: true` to delete stories that are not archived. An id that is not a story throws `.validation`, and none
+/// of them is deleted.
 func deleteSeveralStories(_ ids: [Story.ID], with client: ShortcutClient) async throws {
     try await client.stories.delete(ids, force: true)
 }

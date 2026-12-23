@@ -15,7 +15,8 @@ import Foundation
 /// - **HTTP 500 to 599** and **a failed connection** (a timeout, a dropped connection, a host that can't be reached)
 ///   are retried for `GET` only. The API may have run a write before it failed, and repeating one could run it twice.
 ///
-/// A task that is cancelled is never retried. Each retry is reported to the ``Observer`` as ``Observer/Event/retry(url:attempt:delay:)``.
+/// A task that is cancelled is never retried. Each retry is reported to the ``Observer`` as
+/// ``Observer/Event/retry(url:attempt:delay:)``.
 public struct RetryPolicy: Sendable, Equatable {
     /// How many times a request is tried again after it first fails. `0` means never.
     public var maximumRetries: Int

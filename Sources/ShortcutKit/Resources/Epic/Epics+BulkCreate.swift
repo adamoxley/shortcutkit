@@ -1,7 +1,8 @@
 import Foundation
 
 extension Epics {
-    /// Creates several epics in one call and returns them as ``Epic/Full`` values. Options are as in the overload that takes a shape.
+    /// Creates several epics in one call and returns them as ``Epic/Full`` values. Options are as in the overload that
+    /// takes a shape.
     public func create(_ epics: [Epic.Create]) async throws -> Page<Epic.Full> {
         try await create(epics, .full)
     }

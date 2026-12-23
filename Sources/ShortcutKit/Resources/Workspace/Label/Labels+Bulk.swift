@@ -3,8 +3,8 @@ import Foundation
 extension Labels {
     // MARK: - Bulk create
 
-    /// Creates several labels in one call and returns them as ``Label/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Creates several labels in one call and returns them as ``Label/Full`` values. Options are as in the overload
+    /// that takes a shape.
     public func create(_ labels: [Label.Create]) async throws -> Page<Label.Full> {
         try await create(labels, .full)
     }
@@ -43,8 +43,8 @@ extension Labels {
 
     // MARK: - Bulk update
 
-    /// Updates several labels in one call and returns them as ``Label/Full`` values. Options are as in the overload that
-    /// takes a shape.
+    /// Updates several labels in one call and returns them as ``Label/Full`` values. Options are as in the overload
+    /// that takes a shape.
     public func update(
         _ updates: [Label.BulkUpdate],
         archived: Label.ArchivedFilter? = nil

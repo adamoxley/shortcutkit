@@ -3,7 +3,8 @@ import Foundation
 extension Categories {
     // MARK: - Bulk create
 
-    /// Creates several categories in one call and returns them as ``Category/Full`` values. Options are as in the overload that takes a shape.
+    /// Creates several categories in one call and returns them as ``Category/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func create(_ categories: [Category.Create]) async throws -> Page<Category.Full> {
         try await create(categories, .full)
     }
@@ -43,7 +44,8 @@ extension Categories {
 
     // MARK: - Bulk update
 
-    /// Updates several categories in one call and returns them as ``Category/Full`` values. Options are as in the overload that takes a shape.
+    /// Updates several categories in one call and returns them as ``Category/Full`` values. Options are as in the
+    /// overload that takes a shape.
     public func update(
         _ updates: [Category.BulkUpdate],
         archived: Category.ArchivedFilter? = nil

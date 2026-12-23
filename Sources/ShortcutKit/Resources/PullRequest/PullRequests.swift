@@ -13,8 +13,8 @@ extension ShortcutClient {
 /// `client.pullRequests(id)`. The stories of a pull request are listed on
 /// `client.pullRequests(id).stories`.
 ///
-/// Every operation that returns a pull request takes a ``PullRequest/Shape`` that says what comes back. With none, it is
-/// ``PullRequest/Full``. Pass `.full` for ``PullRequest/Full``, or the type of a model of your own.
+/// Every operation that returns a pull request takes a ``PullRequest/Shape`` that says what comes back. With none, it
+/// is ``PullRequest/Full``. Pass `.full` for ``PullRequest/Full``, or the type of a model of your own.
 public struct PullRequests: Sendable {
     let client: ShortcutClient
 
@@ -87,7 +87,8 @@ public struct PullRequests: Sendable {
 
     // MARK: - All
 
-    /// Every pull request in the workspace, as ``PullRequest/Full`` values. See ``PullRequest/Listing/all(_:limit:order:closed:)``.
+    /// Every pull request in the workspace, as ``PullRequest/Full`` values. See
+    /// ``PullRequest/Listing/all(_:limit:order:closed:)``.
     public func all(
         limit: Int? = nil,
         order: Order<PullRequest.OrderField>? = nil,
@@ -133,8 +134,8 @@ extension PullRequests {
         /// The pull request.
         ///
         /// - Parameter shape: What to return.
-        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such pull request, and ``ShortcutError/decoding(_:)``
-        ///   when the response leaves out a field the shape's model needs.
+        /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such pull request, and
+        ///   ``ShortcutError/decoding(_:)`` when the response leaves out a field the shape's model needs.
         public func get<Model>(_ shape: PullRequest.Shape<Model>) async throws -> Model
         where Model.ID == PullRequest.ID {
             try await client.perform(GetPullRequestRequest<Model>(id: id, fields: shape.fields)).entity

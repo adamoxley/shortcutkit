@@ -14,6 +14,14 @@ struct TeamCard {
 /// Passes the type where you would pass a shape.
 func printTeamCards(with client: ShortcutClient) async throws {
     for try await card in client.teams.all(TeamCard.self) {
-        print("\(card.name) @\(card.mentionName ?? "-") \(card.colorKey?.rawValue ?? "no color")")
+        print(card.name)
+
+        if let mentionName = card.mentionName {
+            print("  @\(mentionName)")
+        }
+
+        if let colorKey = card.colorKey {
+            print("  \(colorKey.rawValue)")
+        }
     }
 }

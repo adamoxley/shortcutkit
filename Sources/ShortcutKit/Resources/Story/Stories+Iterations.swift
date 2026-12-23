@@ -44,7 +44,8 @@ extension Stories.ByID {
         ///   - limit: How many iterations a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent.
         ///   - order: How the iterations are ordered. The API's default applies when `nil`.
-        ///   - filter: Which iterations are listed. The API's only value is ``Iteration/ListFilter/all``, and it does not say what is listed without it.
+        ///   - filter: Which iterations are listed. The API's only value is ``Iteration/ListFilter/all``, and it does
+        ///     not say what is listed without it.
         /// - Throws: ``ShortcutError/notFound(_:)`` when there is no such story.
         public func list<Model>(
             _ shape: Iteration.Shape<Model>,
@@ -94,7 +95,8 @@ extension Stories.ByID {
 
         // MARK: - All
 
-        /// Every iteration of the story, as ``Iteration/Full`` values. Options are as in ``all(_:limit:order:filter:)``.
+        /// Every iteration of the story, as ``Iteration/Full`` values. Options are as in
+        /// ``all(_:limit:order:filter:)``.
         public func all(
             limit: Int? = nil,
             order: Order<Iteration.OrderField>? = nil,

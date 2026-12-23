@@ -7,8 +7,8 @@ public enum Commit {
 
     /// A short form of a commit, which other resources embed, such as a story's commits.
     ///
-    /// Every property is required, so a slim commit that leaves one out fails to decode, and so does the item that holds
-    /// it.
+    /// Every property is required, so a slim commit that leaves one out fails to decode, and so does the item that
+    /// holds it.
     @Entity(Commit.Field.self)
     public struct Slim: Hashable {
         /// The commit's identifier.

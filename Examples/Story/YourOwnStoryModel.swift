@@ -53,7 +53,11 @@ struct StoryRow {
 /// your model.
 func printStoryRows(with client: ShortcutClient) async throws {
     for try await card in client.stories.all(StoryRow.self, limit: 50, order: .descending(.updatedAt)) {
-        print("#\(card.id)  \(card.title)  [\(card.kind.rawValue), \(card.state.name)]  \(card.points ?? 0) points")
+        print("#\(card.id)  \(card.title)  [\(card.kind.rawValue), \(card.state.name)]")
+
+        if let points = card.points {
+            print("  \(points) points")
+        }
     }
 }
 

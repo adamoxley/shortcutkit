@@ -11,8 +11,8 @@ public protocol HTTPTransport: Sendable {
     /// Sends `request` with `body` as its body, and returns the body and response.
     ///
     /// A transport that streams the body keeps it out of memory, and calls `progress` with the number of bytes sent so
-    /// far as they go. The default reads the whole body, sends it with ``data(for:)`` and reports it all as sent when the
-    /// response arrives, so a transport that only answers from canned data needs nothing more.
+    /// far as they go. The default reads the whole body, sends it with ``data(for:)`` and reports it all as sent when
+    /// the response arrives, so a transport that only answers from canned data needs nothing more.
     ///
     /// - Parameters:
     ///   - request: The request, with no body of its own.
@@ -30,8 +30,8 @@ public struct UploadBody: Sendable {
     /// How many bytes the body holds.
     public let length: Int64
 
-    /// Makes a stream of the body, from its first byte. A transport asks again when a request has to be sent again, such
-    /// as after a redirect, and each stream is read once.
+    /// Makes a stream of the body, from its first byte. A transport asks again when a request has to be sent again,
+    /// such as after a redirect, and each stream is read once.
     public let makeStream: @Sendable () -> InputStream
 
     public init(length: Int64, makeStream: @escaping @Sendable () -> InputStream) {

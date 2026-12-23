@@ -37,16 +37,17 @@ extension Iterations {
 
         /// One page of iterations, the first or a later one.
         ///
-        /// A first page carries the options given. The API rejects a request that sends a cursor together with any other
-        /// parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options: its cursor already
-        /// stands for the first page's limit, order and filter.
+        /// A first page carries the options given. The API rejects a request that sends a cursor together with any
+        /// other parameter but `fields`, so a later page, asked for with ``list(after:_:)``, takes no options: its
+        /// cursor already stands for the first page's limit, order and filter.
         ///
         /// - Parameters:
         ///   - shape: What to return for each iteration.
         ///   - limit: How many iterations a page holds, from 1 to 100. A value outside that range throws
         ///     ``ShortcutError/validation(fields:response:)`` before anything is sent. The API's default is 10.
         ///   - order: How the iterations are ordered. The API's default applies when `nil`.
-        ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not say what is listed without it.
+        ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not
+        ///     say what is listed without it.
         /// - Returns: The iterations on the page, and the cursor for the next page if there is one.
         public func list<Model>(
             _ shape: Iteration.Shape<Model>,
@@ -104,17 +105,18 @@ extension Iterations {
 
         /// Every iteration, fetched a page at a time as the sequence is read.
         ///
-        /// Iterate it with `for try await`. The options apply to the first request and the pages after it follow by cursor,
-        /// so they are never sent again, apart from `fields`. Stopping early fetches no more pages than were needed, an
-        /// error on any page ends the sequence, and cancelling the task stops it fetching. It does not say whether what it
-        /// produced is the complete list.
+        /// Iterate it with `for try await`. The options apply to the first request and the pages after it follow by
+        /// cursor, so they are never sent again, apart from `fields`. Stopping early fetches no more pages than were
+        /// needed, an error on any page ends the sequence, and cancelling the task stops it fetching. It does not say
+        /// whether what it produced is the complete list.
         ///
         /// - Parameters:
         ///   - shape: What to return for each iteration.
-        ///   - limit: How many iterations each page holds, from 1 to 100. A value outside that range makes the sequence throw
-        ///     ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
+        ///   - limit: How many iterations each page holds, from 1 to 100. A value outside that range makes the sequence
+        ///     throw ``ShortcutError/validation(fields:response:)`` when it is first read, before anything is sent.
         ///   - order: How the iterations are ordered. The API's default applies when `nil`.
-        ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not say what is listed without it.
+        ///   - filter: Which iterations are listed. The API's only value is Iteration/ListFilter/all, and it does not
+        ///     say what is listed without it.
         public func all<Model>(
             _ shape: Iteration.Shape<Model>,
             limit: Int? = nil,

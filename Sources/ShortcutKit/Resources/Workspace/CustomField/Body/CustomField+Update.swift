@@ -1,8 +1,8 @@
 import Foundation
 
 extension CustomField {
-    /// The mutations to make to a custom field. Every field starts as ``Mutation/unchanged``, so only the fields you set
-    /// are sent.
+    /// The mutations to make to a custom field. Every field starts as ``Mutation/unchanged``, so only the fields you
+    /// set are sent.
     ///
     /// This covers every field the V4 update accepts, and no other. The values can be replaced as a whole, which
     /// deletes every existing value not in the list, or added to and removed from.

@@ -7,14 +7,20 @@ func showStory(_ number: Int, with client: ShortcutClient) async throws {
     do {
         let story = try await client.stories(Story.ID(number)).get()  // Story.Full: every field
 
-        let estimate = story.estimate.map(String.init) ?? "none"
         let owners = story.owners.items.map(\.name).joined(separator: ", ")
 
         print("#\(story.id)  \(story.name)")
         print("type:      \(story.storyType.rawValue)")
         print("state:     \(story.workflowState.name)")
-        print("estimate:  \(estimate)")
-        print("epic:      \(story.epic?.name ?? "none")")
+
+        if let estimate = story.estimate {
+            print("estimate:  \(estimate)")
+        }
+
+        if let epic = story.epic {
+            print("epic:      \(epic.name)")
+        }
+
         print("requester: \(story.requester.name)")
         print("owners:    \(owners)")
         print("blocked:   \(story.blocked)")

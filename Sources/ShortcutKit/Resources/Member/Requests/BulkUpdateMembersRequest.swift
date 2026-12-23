@@ -33,8 +33,8 @@ struct BulkUpdateMembersRequest<Item: Decodable & Sendable>: APIRequest {
 
     var path: String { "/members/bulk" }
 
-    /// The page is asked to hold every member updated. Disabled members are left off it unless `disabled` says to include
-    /// them, which is what the API does when no filter is sent.
+    /// The page is asked to hold every member updated. Disabled members are left off it unless `disabled` says to
+    /// include them, which is what the API does when no filter is sent.
     var queryItems: [URLQueryItem] {
         var items = [URLQueryItem(name: "limit", value: String(updates.count))]
 
