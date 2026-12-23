@@ -41,7 +41,7 @@ import Testing
                 == .server(Self.response(status: status, message: nil)))
     }
 
-    @Test(arguments: [301, 402, 409, 418])
+    @Test(arguments: [301, 402, 418])
     func anyOtherStatusIsUnexpected(status: Int) async throws {
         #expect(
             try await failure(of: makeClient(statusCode: status))

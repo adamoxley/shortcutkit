@@ -22,6 +22,13 @@ func describe(_ error: any Error) -> String {
         return "This token can't do that in this workspace."
     case .notFound:
         return "That doesn't exist."
+    case .conflict(let response):
+        // The request was valid and what it changes is in a state that refuses it, and `message` says why.
+        guard let message = response.message else {
+            return "That can't be changed right now."
+        }
+
+        return message
     case .validation(let fields, _):
         // Raised before anything is sent when a value is outside a limit, or by the API when it rejects a request.
         guard let fields else {

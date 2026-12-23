@@ -47,6 +47,7 @@ struct ErrorMapper: Sendable {
         case 401: return .unauthorized(identity: identity.id, response: response)
         case 403: return .forbidden(response)
         case 404: return .notFound(response)
+        case 409: return .conflict(response)
         case 400, 422:
             return .validation(fields: ErrorBody.fields(from: failure.body, token: identity.token), response: response)
         case 429:
