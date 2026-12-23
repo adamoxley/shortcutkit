@@ -96,10 +96,6 @@ import Testing
                     public static var fields: [Field] {
                         Field.allCases
                     }
-
-                    public static let accepted = SearchAcceptance(
-                        names: [],
-                        terms: [])
                 }
                 """,
             macros: macros

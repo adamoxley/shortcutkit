@@ -71,37 +71,12 @@ import Testing
                 == .choices([.storyType(.feature), .storyType(.bug), .storyType(.chore)]))
     }
 
-    @Test(arguments: ["owner:adam", "-owner:adam", "has:comment", "is:archived", "title:\"owner: x\"", "plain words"])
-    func aRawQueryOfTermsTheSearchHasIsSent(query: String) async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: .json(#"{"entities":[]}"#))
-
-        _ = try await testClient(transport).epics.search(.raw(query))
-
-        #expect(transport.requests.count == 1)
-    }
-
-    @Test(arguments: [
-        "estimate:3", "has:pr", "is:backlog", "-type:bug", "description:x", "has:commit",
-    ])
-    func aRawQueryOfATermTheSearchDoesNotHaveThrowsBeforeAnythingIsSent(query: String) async throws {
-        let transport = MockTransport()
-
-        await #expect(throws: ShortcutError.self) {
-            _ = try await testClient(transport).objectives.search(.raw(query))
-        }
-
-        #expect(transport.requests.isEmpty)
-    }
-
-    @Test func everyChoiceBelongsToItsFieldAndIsAcceptedByTheRawCheck() throws {
+    @Test func everyChoiceBelongsToItsField() {
         for field in Story.SearchFilter.fields {
             guard case .choices(let criteria) = field.input else { continue }
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                let query = try #require(Story.SearchFilter(criterion).term.queryText)
-                #expect(Story.SearchFilter.accepted.problem(in: query) == nil)
             }
         }
 
@@ -110,8 +85,6 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                let query = try #require(Epic.SearchFilter(criterion).term.queryText)
-                #expect(Epic.SearchFilter.accepted.problem(in: query) == nil)
             }
         }
 
@@ -120,8 +93,6 @@ import Testing
 
             for criterion in criteria {
                 #expect(criterion.field == field)
-                let query = try #require(Iteration.SearchFilter(criterion).term.queryText)
-                #expect(Iteration.SearchFilter.accepted.problem(in: query) == nil)
             }
         }
     }

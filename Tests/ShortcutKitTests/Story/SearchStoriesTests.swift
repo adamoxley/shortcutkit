@@ -55,7 +55,7 @@ import Testing
             reply: try .fixture("stories/search.page-3", in: .module))
 
         var ids: [Int] = []
-        for try await story in try testClient(transport).stories.all(matching: [.raw("label:launch")], limit: 1) {
+        for try await story in try testClient(transport).stories.all(matching: [.archived], limit: 1) {
             ids.append(story.id.rawValue)
         }
 
@@ -63,7 +63,7 @@ import Testing
         #expect(transport.requests.count == 3)
         expectRequest(
             transport.requests[0],
-            query: ["query": "label:launch", "limit": "1", "fields": everyStoryField])
+            query: ["query": "is:archived", "limit": "1", "fields": everyStoryField])
         expectRequest(transport.requests[1], query: ["cursor": "cursor-two", "fields": everyStoryField])
         expectRequest(transport.requests[2], query: ["cursor": "cursor-three", "fields": everyStoryField])
     }
@@ -94,7 +94,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
 
         _ = try await testClient(transport).stories.search(
-            .not(.progress(.started)), .not(.not(.owner(adam))), .not(.raw("has:comment")))
+            .not(.progress(.started)), .not(.not(.owner(adam))), .not(.has(.comment)))
 
         expectRequest(
             transport.requests.first,
@@ -123,18 +123,6 @@ import Testing
         }
 
         #expect(transport.requests.isEmpty)
-    }
-
-    /// The SDK sends a raw filter as written and does not read it, so the one thing it checks is that it is not empty.
-    @Test func aRawFilterIsSentAsWrittenNextToTypedFilters() async throws {
-        let transport = MockTransport()
-        transport.script(.init(), reply: try .fixture("stories/search.page-1", in: .module))
-
-        _ = try await testClient(transport).stories.search(.owner(adam), .raw("label:\"in review\""))
-
-        expectRequest(
-            transport.requests.first,
-            query: ["query": "owner:adam label:\"in review\"", "fields": everyStoryField])
     }
 
     @Test func theFilterListsTheOperatorsItAccepts() {
@@ -171,19 +159,6 @@ import Testing
                 response: nil)
         ) {
             _ = try await testClient(transport).stories.search(.owner(SearchSubject.member(mention: mention)))
-        }
-
-        #expect(transport.requests.isEmpty)
-    }
-
-    @Test func anEmptyRawFilterThrowsBeforeAnythingIsSent() async throws {
-        let transport = MockTransport()
-
-        await #expect(
-            throws: ShortcutError.validation(
-                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
-        ) {
-            _ = try await testClient(transport).stories.search(.progress(.started), .raw(""))
         }
 
         #expect(transport.requests.isEmpty)

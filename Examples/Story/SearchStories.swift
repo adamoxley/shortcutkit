@@ -53,10 +53,9 @@ func printStoriesNotStartedThatMentionAnEmail(with client: ShortcutClient) async
     }
 }
 
-/// Uses an operator the SDK doesn't model. A raw filter is added to the query as written, and the SDK doesn't read
-/// it, so Shortcut's search operator documentation is the reference. An empty one throws `.validation`.
-func printStoriesWithALabel(_ label: String, with client: ShortcutClient) async throws {
-    for try await story in try client.stories.all(matching: [.raw("label:\"\(label)\"")]) {
+/// Finds the stories that have a label.
+func printStoriesWithALabel(_ label: Label.Full, with client: ShortcutClient) async throws {
+    for try await story in try client.stories.all(matching: [.label(label)]) {
         print("#\(story.id)  \(story.name)")
     }
 }

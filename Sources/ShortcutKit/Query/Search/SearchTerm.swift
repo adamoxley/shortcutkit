@@ -54,9 +54,6 @@ public struct SearchTerm: Sendable, Hashable {
         /// A due day, a range of days, or `today`, `yesterday` and `tomorrow`.
         case dueDays(SearchDueDays)
 
-        /// A query written by hand.
-        case raw(String)
-
         /// What the field is called in the error for a free-text value, which has no operator.
         package var freeTextName: String {
             if case .words = self { "words" } else { "text" }
@@ -65,7 +62,7 @@ public struct SearchTerm: Sendable, Hashable {
         /// The value as it is written in the query.
         package var text: String {
             switch self {
-            case .word(let text), .words(let text), .raw(let text): text
+            case .word(let text), .words(let text): text
             case .phrase(let text): "\"\(text)\""
             case .days(let days): days.text
             case .dueDays(let days): days.text
@@ -95,9 +92,6 @@ public struct SearchTerm: Sendable, Hashable {
 
             case .dueDays(let days):
                 if let reason = days.problem { throw Self.rejected(field, reason) }
-
-            case .raw:
-                break
             }
         }
 

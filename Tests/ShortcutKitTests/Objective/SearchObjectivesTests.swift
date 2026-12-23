@@ -89,7 +89,7 @@ import Testing
         transport.script(.init(), reply: try .fixture("objectives/search.page-1", in: .module))
 
         let page = try await testClient(transport).objectives.search(
-            [.not(.raw("is:archived"))], SearchedObjective.self)
+            [.not(.archived)], SearchedObjective.self)
 
         expectRequest(transport.requests.first, query: ["query": "-is:archived", "fields": "id,name"])
         #expect(page.items.first?.name == "Objective 1001")
@@ -118,9 +118,9 @@ import Testing
 
         await #expect(
             throws: ShortcutError.validation(
-                fields: [.init(name: "raw", reason: "must not be empty")], response: nil)
+                fields: [.init(name: "text", reason: "must not be empty")], response: nil)
         ) {
-            _ = try await testClient(transport).objectives.search(.text("activation"), .raw(""))
+            _ = try await testClient(transport).objectives.search(.text("activation"), .text(""))
         }
 
         #expect(transport.requests.isEmpty)

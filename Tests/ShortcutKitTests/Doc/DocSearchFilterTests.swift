@@ -73,20 +73,6 @@ import Testing
         )
     }
 
-    @Test func aFlagIsNotATermOfTheQuery() async throws {
-        let transport = MockTransport()
-
-        await #expect(
-            throws: ShortcutError.validation(
-                fields: [.init(name: "raw", reason: "is:created-by-me is not a filter of this search")],
-                response: nil)
-        ) {
-            _ = try await testClient(transport).docs.search(.words("runbook"), .raw("is:created-by-me"))
-        }
-
-        #expect(transport.requests.isEmpty)
-    }
-
     @Test func aSearchThatCannotBeSentIsRejectedBeforeAnythingIsSent() async throws {
         let cases: [(() throws -> [Doc.SearchFilter], ShortcutError.Field)] = [
             ({ [.archived] }, .init(name: "query", reason: "must not be empty")),
@@ -97,10 +83,6 @@ import Testing
             (
                 { [try .words("run"), .archived, .not(.archived)] },
                 .init(name: "archived", reason: "is both asked for and excluded")
-            ),
-            (
-                { [try .words("run"), try .raw("owner:adam")] },
-                .init(name: "raw", reason: "owner: is not an operator of this search")
             ),
             ({ [try .text(" ")] }, .init(name: "text", reason: "must not be empty")),
         ]

@@ -6,7 +6,7 @@ extension Objective {
     /// let page = try await client.objectives.search(.title("activation"), .not(.archived))
     /// ```
     ///
-    /// Besides `text`, `not` and `raw`, which every search filter has, an objective search accepts the operators
+    /// Besides `text`, `words` and `not`, which every search filter has, an objective search accepts the operators
     /// Shortcut's [search operators](https://www.shortcut.com/help/fields-and-features/search-operators) article gives
     /// objectives: `id`, `title` and `is:archived`, and the four date operators `created`, `updated`, `started` and
     /// `completed`. See ``SearchOperators`` and ``SearchFlags`` for what each does.

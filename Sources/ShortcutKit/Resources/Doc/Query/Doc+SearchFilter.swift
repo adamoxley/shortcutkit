@@ -11,10 +11,9 @@ extension Doc {
     /// is sent as `archived=false`. The words are `.text` and `.words`, which every search filter has. Every word must
     /// be in the title, in any order.
     ///
-    /// Four things throw ``ShortcutError/validation(fields:response:)`` before anything is sent: no words, because the
-    /// API requires some; a negated word, because the API ignores the minus sign and would find the word; a flag both
-    /// asked for and negated; and an operator written with `.raw`, such as `owner:x`, because docs have none: the API
-    /// reads it as a title word and finds nothing.
+    /// Three things throw ``ShortcutError/validation(fields:response:)`` before anything is sent: no words, because the
+    /// API requires some; a negated word, because the API ignores the minus sign and would find the word; and a flag both
+    /// asked for and negated.
     @SearchFilters(parameters: .archived, .createdByMe, .followedByMe)
     public struct SearchFilter: Sendable, Hashable {}
 }
