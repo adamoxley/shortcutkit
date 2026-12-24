@@ -1,0 +1,90 @@
+{
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000601",
+      "session_id": "00000000-0000-4000-8000-000000000501",
+      "workspace_id": "00000000-0000-4000-8000-000000000100",
+      "sequence": 1,
+      "turn": 1,
+      "author_id": "00000000-0000-4000-8000-000000000400",
+      "in_reply_to": null,
+      "content": {
+        "type": "prompt",
+        "body": "@triage-bot can you split this Story into smaller ones?"
+      },
+      "signal": null,
+      "signal_metadata": null,
+      "ephemeral": false,
+      "superseded": false,
+      "created_at": "2026-11-17T15:04:01.152408Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000602",
+      "session_id": "00000000-0000-4000-8000-000000000501",
+      "workspace_id": "00000000-0000-4000-8000-000000000100",
+      "sequence": 2,
+      "turn": 1,
+      "author_id": "00000000-0000-4000-8000-000000000300",
+      "in_reply_to": null,
+      "content": {
+        "type": "thought",
+        "body": "Reading the Story and the Stories linked to it."
+      },
+      "signal": null,
+      "signal_metadata": null,
+      "ephemeral": true,
+      "superseded": true,
+      "created_at": "2026-11-17T15:04:02.152408Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000603",
+      "session_id": "00000000-0000-4000-8000-000000000501",
+      "workspace_id": "00000000-0000-4000-8000-000000000100",
+      "sequence": 3,
+      "turn": 1,
+      "author_id": "00000000-0000-4000-8000-000000000300",
+      "in_reply_to": null,
+      "content": {
+        "type": "action",
+        "action": "Created Story",
+        "parameter": "Add CSV export to the billing page",
+        "result": "Created SC-125."
+      },
+      "signal": null,
+      "signal_metadata": null,
+      "ephemeral": false,
+      "superseded": false,
+      "created_at": "2026-11-17T15:04:03.152408Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000604",
+      "session_id": "00000000-0000-4000-8000-000000000501",
+      "workspace_id": "00000000-0000-4000-8000-000000000100",
+      "sequence": 4,
+      "turn": 1,
+      "author_id": "00000000-0000-4000-8000-000000000300",
+      "in_reply_to": null,
+      "content": {
+        "type": "elicitation",
+        "body": "Where should the new Stories go?"
+      },
+      "signal": "select",
+      "signal_metadata": {
+        "options": [
+          {
+            "label": "Current Iteration",
+            "value": "current"
+          },
+          {
+            "label": "Backlog",
+            "value": "backlog"
+          }
+        ]
+      },
+      "ephemeral": false,
+      "superseded": false,
+      "created_at": "2026-11-17T15:04:04.152408Z"
+    }
+  ],
+  "next_cursor": "4"
+}
