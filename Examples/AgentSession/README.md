@@ -12,8 +12,9 @@ they assume you have already added ShortcutKit to your package or project as a d
 | `SubscribeToSessions.swift` | Building a client from an agent's OAuth access token, subscribing to session events and unsubscribing | [Subscribe to Agent Sessions](https://developer.shortcut.com/api/rest/v4#Subscribe-to-Agent-Sessions) |
 | `StartASession.swift` | Starting a session on a story as the agent, and subscribing first when the API asks for it | [Create Agent Session](https://developer.shortcut.com/api/rest/v4#Create-Agent-Session) |
 | `ReportProgress.swift` | Showing an agent's plan and links on a session, and updating again when the session changed in the meantime | [Update Agent Session](https://developer.shortcut.com/api/rest/v4#Update-Agent-Session) |
+| `ReportWork.swift` | Posting thoughts, actions and a final response as an agent works, asking a question with buttons, and a turn that has moved on | [Create Agent Activity](https://developer.shortcut.com/api/rest/v4#Create-Agent-Activity) |
 
 The sessions on a story or an epic are listed on `client.agentSessions`, and an operation on one session is called on
 `client.agentSessions(id)`.
 
-Only `PromptASession.swift`, `SubscribeToSessions.swift`, `StartASession.swift` and `ReportProgress.swift` change anything.
+Only `PromptASession.swift`, `SubscribeToSessions.swift`, `StartASession.swift`, `ReportProgress.swift` and `ReportWork.swift` change anything.

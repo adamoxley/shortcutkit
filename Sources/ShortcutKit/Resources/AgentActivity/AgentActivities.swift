@@ -65,6 +65,45 @@ extension AgentSessions {
             }
         }
 
+        // MARK: - Post
+
+        /// Posts one step of the agent's work to the session. It needs the agent's own token, with the `write` scope.
+        ///
+        /// ```swift
+        /// let key = AgentSession.IdempotencyKey()
+        /// let posted = try await agent.agentSessions(id).activities.post(
+        ///     try .response("I split this Story into SC-124 and SC-125."), turn: session.turn, idempotencyKey: key)
+        /// ```
+        ///
+        /// A thought or an action makes the session ``AgentSession/Status/active``, a question
+        /// ``AgentSession/Status/awaitingInput``, a response ``AgentSession/Status/complete`` and an error
+        /// ``AgentSession/Status/error``. After a response or an error the turn is over, and the API refuses more
+        /// activities until a person prompts the session again. Repeat a failed call with the same key.
+        ///
+        /// - Parameters:
+        ///   - draft: What to post.
+        ///   - turn: The session's current ``AgentSession/turn``, which an event for the session carries.
+        ///   - idempotencyKey: The key of this activity. Keep it for a retry.
+        /// - Returns: The stored activity.
+        /// - Throws: ``ShortcutError/validation(fields:response:)`` before anything is sent when `turn` is not positive,
+        ///   ``ShortcutError/forbidden(_:)`` when the token is not the agent's own, ``ShortcutError/notFound(_:)`` when
+        ///   there is no such session, and ``ShortcutError/conflict(_:)`` when the session is closed, the turn is not the
+        ///   current one or is over, a stop was requested and the draft is not a response or an error, or the key was
+        ///   used with a different activity.
+        public func post(
+            _ draft: AgentActivity.Draft,
+            turn: Int,
+            idempotencyKey: AgentSession.IdempotencyKey
+        ) async throws -> AgentActivity {
+            if let violation = AgentSession.violation(ofTurn: turn) {
+                throw ShortcutError.validation(fields: [violation], response: nil)
+            }
+
+            let body = CreateAgentActivityBody(idempotencyKey: idempotencyKey, turn: turn, draft: draft)
+
+            return try await client.perform(CreateAgentActivityRequest(session: session, body: body))
+        }
+
         private func firstPage(limit: Int?) throws -> PageRequest<AgentActivity> {
             var carried: [URLQueryItem] = []
 
