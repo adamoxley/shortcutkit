@@ -1,0 +1,13 @@
+# Agent session examples
+
+How to use ShortcutKit's agent session operations. Each file is one task, written as it would be in your own code, so
+they assume you have already added ShortcutKit to your package or project as a dependency and imported it.
+
+| File | Shows | v4 endpoint |
+|---|---|---|
+| `ReadAgentSessions.swift` | Listing the sessions on a story or an epic, reading where each turn stands, and getting one session with its plan | [List Agent Sessions](https://developer.shortcut.com/api/rest/v4#List-Agent-Sessions), [Get Agent Session](https://developer.shortcut.com/api/rest/v4#Get-Agent-Session) |
+
+The sessions on a story or an epic are listed on `client.agentSessions`, and an operation on one session is called on
+`client.agentSessions(id)`.
+
+Nothing here changes anything.

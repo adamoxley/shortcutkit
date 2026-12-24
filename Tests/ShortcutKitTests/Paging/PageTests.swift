@@ -115,6 +115,22 @@ private struct SampleItem: Decodable, Sendable, Equatable {
         }
     }
 
+    /// Spec: the agent session lists name their items `data` and give the next cursor in `next_cursor`, which is
+    /// `null` on the last page.
+    @Test func aListThatNamesItsItemsDataAndGivesItsCursorDirectlyIsAPage() throws {
+        let page = try decode(json: #"{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"next_cursor":"812"}"#)
+
+        #expect(page.items.map(\.id) == [1, 2])
+        #expect(page.nextCursor == "812")
+    }
+
+    @Test func aNullNextCursorEndsAListThatNamesItsItemsData() throws {
+        let page = try decode(json: #"{"data":[{"id":1,"name":"a"}],"next_cursor":null}"#)
+
+        #expect(page.items.count == 1)
+        #expect(page.nextCursor == nil)
+    }
+
     private func decode(fixture name: String) throws -> Page<SampleItem> {
         try ResponseDecoderForTests.decoder.decode(Page<SampleItem>.self, from: Fixture.data(named: name, in: .module))
     }

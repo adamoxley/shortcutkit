@@ -18,6 +18,8 @@ public struct Page<Item: Decodable & Sendable>: Decodable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case items = "entities"
         case changes
+        case data
+        case nextCursor = "next_cursor"
         case total = "total_items"
         case nextPageURL = "next_page_url"
     }
@@ -25,11 +27,14 @@ public struct Page<Item: Decodable & Sendable>: Decodable, Sendable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        // A story's history names its list `changes`; every other list names it `entities`.
+        // A story's history names its list `changes` and the agent session lists name theirs `data`. Every other list
+        // names it `entities`.
         if let entities = try container.decodeIfPresent([Item].self, forKey: .items) {
             items = entities
+        } else if let changes = try container.decodeIfPresent([Item].self, forKey: .changes) {
+            items = changes
         } else {
-            items = try container.decodeIfPresent([Item].self, forKey: .changes) ?? []
+            items = try container.decodeIfPresent([Item].self, forKey: .data) ?? []
         }
         total = container.lenient(.total)
         nextCursor = try Self.cursor(in: container)
@@ -41,6 +46,11 @@ public struct Page<Item: Decodable & Sendable>: Decodable, Sendable {
     /// announced but no cursor can be read from it, this fails and does not return `nil`, so a list is never quietly
     /// cut short.
     private static func cursor(in container: KeyedDecodingContainer<CodingKeys>) throws -> String? {
+        // The agent session lists give the cursor itself, in `next_cursor`, and have no `next_page_url`.
+        if let cursor = try container.decodeIfPresent(String.self, forKey: .nextCursor) {
+            return cursor
+        }
+
         guard let urlString = try container.decodeIfPresent(String.self, forKey: .nextPageURL) else {
             return nil
         }
