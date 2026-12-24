@@ -70,6 +70,14 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
     /// The thing asked for does not exist (HTTP 404).
     case notFound(Response)
 
+    /// The request was valid and the token may make it, and the thing it changes is in a state that refuses it
+    /// (HTTP 409). A write that names a version or a turn that is out of date is one example, and a key that was
+    /// already used with a different body is another.
+    ///
+    /// ``Response/message`` says which. A request that fails this way fails again until the caller has read the
+    /// current state and decided what to send.
+    case conflict(Response)
+
     /// The request was rejected as invalid (HTTP 400 or 422), or caught as invalid before it was sent.
     ///
     /// `fields` names the rejected fields when they are known, with what the API expected of each as the reason. It is
@@ -103,6 +111,8 @@ public enum ShortcutError: Error, Sendable, Equatable, CustomStringConvertible {
             "forbidden\(Self.text(of: response))"
         case .notFound(let response):
             "not found\(Self.text(of: response))"
+        case .conflict(let response):
+            "conflict\(Self.text(of: response))"
         case .validation(let fields, let response):
             "invalid request\(fields.map { " (\($0.map(\.name).joined(separator: ", ")))" } ?? "")"
                 + (response.map(Self.text(of:)) ?? "")

@@ -197,7 +197,7 @@ import Testing
     // stops this file compiling, so the new diagnostic cannot be forgotten.
 
     private static let allErrorKinds: Set<String> = [
-        "unauthorized", "forbidden", "notFound", "validation", "rateLimited",
+        "unauthorized", "forbidden", "notFound", "conflict", "validation", "rateLimited",
         "server", "unexpected", "transport", "decoding",
     ]
 
@@ -206,6 +206,7 @@ import Testing
         case .unauthorized: "unauthorized"
         case .forbidden: "forbidden"
         case .notFound: "notFound"
+        case .conflict: "conflict"
         case .validation: "validation"
         case .rateLimited: "rateLimited"
         case .server: "server"
@@ -234,7 +235,7 @@ import Testing
 
     private func scenarios() throws -> [Scenario] {
         let message = Data(#"{"message":"rejected s3cr3t-token for acme"}"#.utf8)
-        let statuses = [401, 403, 404, 400, 429, 500, 418]
+        let statuses = [401, 403, 404, 409, 400, 429, 500, 418]
 
         return statuses.map { Scenario(transport: MockHTTPSession(data: message, statusCode: $0)) } + [
             Scenario(transport: ThrowingHTTPSession(error: URLError(.notConnectedToInternet))),
