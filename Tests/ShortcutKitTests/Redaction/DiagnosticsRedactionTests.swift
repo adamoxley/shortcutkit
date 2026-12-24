@@ -170,6 +170,30 @@ import Testing
         #expect(redacted == "a [redacted] b [redacted] c")
     }
 
+    /// A token as the API issues it: a prefix naming the kind and the workspace, then a long encoded run.
+    private static let issuedToken =
+        "sct_rwa_acme_OTFmY2FkODEtZGJmYy00NTRmLTg1MzgtMDZkNThiOWFlMzdkOmQ4YzExODJiLTE4"
+        + "NTItNGFmYi05MTcyLTFkMDU0NzVkZmEzZTpjMGE2NWFmNmY5ZjY0OGJkYmIwN2JjYjRlYjgwNDliMA"
+
+    @Test func aTokenAsTheAPIIssuesItIsRedactedWhenTheClientHoldsIt() {
+        let redacted = Redaction.redact("rejected \(Self.issuedToken) for acme", token: Self.issuedToken)
+
+        #expect(redacted == "rejected [redacted] for acme")
+    }
+
+    @Test func aTokenAsTheAPIIssuesItIsRedactedByItsShapeAlone() {
+        let redacted = Redaction.redact("rejected \(Self.issuedToken) for acme", token: "")
+
+        #expect(redacted == "rejected [redacted] for acme")
+    }
+
+    @Test func aTokenAsTheAPIIssuesItIsRedactedAfterBearer() {
+        let redacted = Redaction.redact("Bearer \(Self.issuedToken)", token: Self.issuedToken)
+
+        #expect(!redacted.contains(Self.issuedToken))
+        #expect(redacted.contains("[redacted]"))
+    }
+
     @Test func aUUIDOnItsOwnIsAnIdAndIsKept() {
         let text = "Invalid param: id=|00000000-0000-4000-8000-000000000001|"
 
