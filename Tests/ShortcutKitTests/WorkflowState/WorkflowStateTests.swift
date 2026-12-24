@@ -6,7 +6,7 @@ import Testing
 @Suite struct WorkflowStateTests {
     private let fullFields =
         "id,name,description,type,position,color,"
-        + "verb,num_stories,num_story_templates,workflow,created_at,updated_at"
+        + "verb,workflow,created_at,updated_at"
 
     // MARK: - List
 
@@ -37,7 +37,6 @@ import Testing
         #expect(page.items[0].position == 0)
         #expect(page.items[0].color == "#cccccc")
         #expect(page.items[0].verb == "backlog")
-        #expect(page.items[0].numStories == 4)
         #expect(page.items[0].workflow.name == "Standard")
         #expect(page.items[1].type == .unstarted)
         #expect(page.items[1].color == nil)

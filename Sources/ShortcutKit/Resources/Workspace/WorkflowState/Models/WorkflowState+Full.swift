@@ -31,12 +31,6 @@ extension WorkflowState {
         /// The verb that moves a story to the state when it appears in a VCS commit, or `nil` when there is none.
         public let verb: String?
 
-        /// How many stories are in the state.
-        public let numStories: Int
-
-        /// How many story templates use the state.
-        public let numStoryTemplates: Int
-
         /// The workflow the state belongs to.
         public let workflow: Workflow.Slim
 
