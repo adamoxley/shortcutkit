@@ -407,6 +407,7 @@
 |---|---|---|
 | List Workflow States | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflow-states` | `.workflowStates.all()` |
 | Get Workflow State | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflow-states/{workflow-state-id}` | `.workflowStates(id).get()` |
+| Get Workflow State Stats | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflow-states/{workflow-state-id}/stats` | ❌ Unsupported |
 | List Workflow State Stories | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/workflow-states/{workflow-state-id}/stories` | `.workflowStates(id).stories.all()` |
 
 ### Workflows
