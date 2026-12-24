@@ -43,7 +43,7 @@ import Testing
         #expect(member.emailAddress == "ada@example.test")
         expectRequest(
             transport.requests.first,
-            query: ["fields": "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams"])
+            query: ["fields": "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams,agent"])
     }
 
     @Test func fullFailsWhenTheResponseLeavesOutAField() async throws {
@@ -163,7 +163,7 @@ import Testing
         #expect(Member.Slim.fields.names == ["id", "name", "uri"])
         #expect(
             Member.Full.fields.names
-                == "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams".split(
+                == "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams,agent".split(
                     separator: ","
                 ).map(String.init))
     }

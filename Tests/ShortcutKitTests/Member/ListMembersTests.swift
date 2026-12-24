@@ -138,7 +138,7 @@ import Testing
 
     /// Spec: the `Member` schema lists these fields, and the V4 `fields` parameter names them.
     /// Observed: Fixtures/members/entity.all-fields.json holds every field, written from the spec shape.
-    /// Discrepancy: none. Validated against the live API. `agent` is not requested.
+    /// Discrepancy: none. Validated against the live API.
     @Test func aFullMemberDecodesEveryFieldTheFixtureHolds() throws {
         let data = try Fixture.data(named: "members/entity.all-fields", in: .module)
 

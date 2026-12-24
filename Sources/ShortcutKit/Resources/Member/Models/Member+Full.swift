@@ -3,8 +3,8 @@ import Foundation
 extension Member {
     /// A member in full.
     ///
-    /// The API can send null for `email_address`, because bot and application users have none, so it is the only
-    /// optional property. A response that leaves any other field out fails to decode.
+    /// `email_address` and `agent` can be null, so they are the only optional properties. A response that leaves any
+    /// other field out fails to decode.
     ///
     /// The embedded `teams` list holds the first few teams only: read its total for the count.
     @Entity(Member.Field.self)
@@ -38,5 +38,8 @@ extension Member {
 
         /// The teams the member belongs to.
         public let teams: EmbeddedList<Team.Slim>
+
+        /// The agent capabilities of the member, or `nil` when it is a person.
+        public let agent: Agent?
     }
 }

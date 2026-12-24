@@ -15,5 +15,6 @@ extension Member {
         public static let updatedAt = FieldDescriptor<Field, Date>("updated_at")
         public static let uri = FieldDescriptor<Field, URL>("uri")
         public static let teams = FieldDescriptor<Field, EmbeddedList<Team.Slim>>("teams")
+        public static let agent = FieldDescriptor<Field, Member.Agent?>("agent")
     }
 }
