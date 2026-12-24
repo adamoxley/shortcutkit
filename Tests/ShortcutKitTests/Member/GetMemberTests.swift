@@ -66,7 +66,7 @@ import Testing
 
         expectRequest(
             transport.requests.first,
-            query: ["fields": "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams"])
+            query: ["fields": "id,name,mention_name,email_address,role,disabled,created_at,updated_at,uri,teams,agent"])
     }
 
     @Test func aMissingMemberMapsToNotFound() async throws {
