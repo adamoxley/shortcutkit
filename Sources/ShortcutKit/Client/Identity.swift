@@ -4,6 +4,10 @@ import Foundation
 ///
 /// A new sign-in is a new identity, and a new identity needs a new ``ShortcutClient``. The SDK holds the token only
 /// in memory. It never stores it, clears it or signs anyone out.
+///
+/// The token is an API token, or the OAuth access token an agent receives when it is activated in a workspace. Both are
+/// sent the same way. An access token expires after 30 minutes, so an agent builds a new identity and a new client each
+/// time it refreshes its token. The SDK does not run the OAuth flow.
 public struct Identity: Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
     /// A non-secret identifier for one identity: its workspace and a session id.
     ///
@@ -45,7 +49,7 @@ public struct Identity: Sendable, CustomStringConvertible, CustomDebugStringConv
     }
 
     /// - Parameters:
-    ///   - token: A Shortcut API token.
+    ///   - token: A Shortcut API token, or an agent's OAuth access token.
     ///   - workspace: The slug of the workspace the token is used with.
     public init(token: String, workspace: String) {
         self.token = token

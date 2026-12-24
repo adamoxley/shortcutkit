@@ -25,7 +25,7 @@
 |---|---|---|
 | List Agent Sessions | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions` | `.agentSessions.list(on:)` |
 | Create Agent Session | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions` | ❌ Unsupported |
-| Subscribe to Agent Sessions | `PUT https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/subscription` | ❌ Unsupported |
+| Subscribe to Agent Sessions | `PUT https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/subscription` | `.agentSessions.subscribe()`, `.agentSessions.unsubscribe()` |
 | Get Agent Session | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}` | `.agentSessions(id).get()` |
 | Update Agent Session | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}` | ❌ Unsupported |
 | Get Agent Session Context | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/context` | `.agentSessions(id).context()` |
