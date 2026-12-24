@@ -27,7 +27,7 @@
 | Create Agent Session | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions` | `.agentSessions.create(on:idempotencyKey:)` |
 | Subscribe to Agent Sessions | `PUT https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/subscription` | `.agentSessions.subscribe()`, `.agentSessions.unsubscribe()` |
 | Get Agent Session | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}` | `.agentSessions(id).get()` |
-| Update Agent Session | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}` | ❌ Unsupported |
+| Update Agent Session | `PATCH https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}` | `.agentSessions(id).update(with:version:)` |
 | Get Agent Session Context | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/context` | `.agentSessions(id).context()` |
 | Prompt Agent Session | `POST https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/prompts` | `.agentSessions(id).prompt(_:turn:idempotencyKey:)` |
 | List Agent Activities | `GET https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/activities` | `.agentSessions(id).activities.list()` |
