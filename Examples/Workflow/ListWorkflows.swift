@@ -22,7 +22,7 @@ func printAWorkflowInFull(_ id: Workflow.ID, with client: ShortcutClient) async 
 /// the workflows of a team on `workflows` of the team.
 func printTheStates(of workflow: Workflow.ID, with client: ShortcutClient) async throws {
     for try await state in client.workflows(workflow).states.all() {
-        print("\(state.position)  \(state.name) (\(state.type.rawValue), \(state.numStories) stories)")
+        print("\(state.position)  \(state.name) (\(state.type.rawValue))")
     }
 }
 
