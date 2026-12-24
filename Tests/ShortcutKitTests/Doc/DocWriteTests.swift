@@ -116,7 +116,7 @@ import Testing
             _ = try await testClient(transport).docs(Self.id).update(with: .init(title: .set("Runbook v2")))
             Issue.record("Expected the update to throw")
         } catch ShortcutError.validation(let fields, let response) {
-            #expect(fields == nil)
+            #expect(fields == [.init(name: "title", reason: "instance?")])
             #expect(response?.status == 400)
             #expect(response?.message == "The request included invalid or missing parameters.")
         }
