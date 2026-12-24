@@ -14,7 +14,7 @@ ShortcutKit is a Swift SDK for the [Shortcut](https://shortcut.com) REST API v4.
 
 For API walkthroughs, see the [usage guide](Docs/Usage.md) and [examples](Examples/).
 
-ShortcutKit covers 269 of the 272 routes in the v4 API. [API coverage](Docs/APICoverage.md) lists every route with how to call it, and marks the ones that aren't supported yet.
+ShortcutKit covers 270 of the 272 routes in the v4 API. [API coverage](Docs/APICoverage.md) lists every route with how to call it, and marks the ones that aren't supported yet.
 
 ## Installation
 
