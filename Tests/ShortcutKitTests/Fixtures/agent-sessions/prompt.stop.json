@@ -1,0 +1,18 @@
+{
+  "id": "00000000-0000-4000-8000-000000000611",
+  "session_id": "00000000-0000-4000-8000-000000000501",
+  "workspace_id": "00000000-0000-4000-8000-000000000100",
+  "sequence": 13,
+  "turn": 2,
+  "author_id": "00000000-0000-4000-8000-000000000400",
+  "in_reply_to": null,
+  "content": {
+    "type": "prompt",
+    "body": "Stop please"
+  },
+  "signal": "stop",
+  "signal_metadata": null,
+  "ephemeral": false,
+  "superseded": false,
+  "created_at": "2026-11-17T15:20:00.152408Z"
+}
